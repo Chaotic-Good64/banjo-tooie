@@ -3,7 +3,7 @@
 
 #include "common.h"
 
-s32 _gldialog_entrypoint_0();
-s32 _gldialog_entrypoint_1();
+s32 _gldialog_getLanguageIndex();
+s32 _gldialog_isAlternateFont();
 
 #endif

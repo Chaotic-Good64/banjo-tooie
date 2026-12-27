@@ -33,28 +33,28 @@
 #include "core2/anctrl.h"
 #include "player.h"
 
-// func_80800000_bsjump
-// bsjump_entrypoint_0
-// bsjump_entrypoint_1
-// bsjump_entrypoint_2
-BsScript _bsjump_entrypoint_3(BsScriptType);
+// bsjump_enter
+// bsjump_update
+// bsjump_updateJump
+// bsjump_resetJumpGravity
+BsScript _bsjump_jump_getScript(BsScriptType);
 
-// bsjump_entrypoint_4
+// bsjump_enterLand
 // bsjump_entrypoint_5
 void bsjump_entrypoint_6(PlayerState* self);
 BsScript _bsjump_entrypoint_7(BsScriptType);
-// bsjump_entrypoint_8
-// bsjump_entrypoint_9
-void bsjump_entrypoint_10(PlayerState* self);
-BsScript _bsjump_entrypoint_11(BsScriptType);
-// bsjump_entrypoint_12
-// bsjump_entrypoint_13
-void bsjump_entrypoint_14(PlayerState* self);
-BsScript _bsjump_entrypoint_15(BsScriptType);
+// bsjump_enterClimbJump
+// bsjump_updateFlap
+void bsjump_resetCollisionAndGravity(PlayerState* self);
+BsScript _bsjump_state51_getScript(BsScriptType);
+// bsjump_enterRecovery
+// bsjump_updateRecovery
+void bsjump_state3F_end(PlayerState* self);
+BsScript _bsjump_state3F_getScript(BsScriptType);
 s32 _bsjump_entrypoint_16(PlayerState*);
-// bsjump_entrypoint_17
-// bsjump_entrypoint_18
-// bsjump_entrypoint_19
-// bsjump_entrypoint_20
+// bsjump_enterFlap
+// bsjump_fallTumbling_update
+// bsjump_exitClimbJump
+// bsjump_fallTumbling_getScript
 
 #endif // __BS_JUMP__

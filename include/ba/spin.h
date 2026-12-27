@@ -27,8 +27,8 @@
 #include "core2/1ECB0F0.h"
 #include "core2/1ECD170.h"
 
-void _baspin_entrypoint_1(PlayerState* self);
-void _baspin_entrypoint_2(PlayerState *self, s32, f32, s32, s32);
-s32 _baspin_entrypoint_3(PlayerState *self);
+void _baspin_end(PlayerState* self);
+void _baspin_start(PlayerState *self, s32, f32, s32, s32);
+s32 _baspin_update(PlayerState *self);
 
 #endif // __BA_SPIN_H__

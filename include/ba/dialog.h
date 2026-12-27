@@ -16,10 +16,10 @@ typedef struct {
     u16 unk1A_0 : 5;
 } UNKBADIALOGARG0;
 
-void _badialog_entrypoint_0(UNKBADIALOGARG0*, s32, s32);
+void _badialog_sendInterrupt(UNKBADIALOGARG0*, s32, s32);
 void _badialog_entrypoint_1(s32, s32, s32);
 s32 _badialog_entrypoint_2(s32, s32, s32);
-s32 _badialog_entrypoint_3(PlayerState*, u32, u32);
-s32 _badialog_entrypoint_4(PlayerState*, u32, u32, GameFlag);
+s32 _badialog_startAtPlayer(PlayerState*, u32, u32);
+s32 _badialog_startOnce(PlayerState*, u32, u32, GameFlag);
 
 #endif // __BA_DIALOG__

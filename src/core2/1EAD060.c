@@ -11,7 +11,7 @@ extern s8 D_8012B3F4;
 extern s8 D_8012B3F5;
 extern s16 D_8012B3FC;
 
-s32 func_800D3770() {
+s32 game_canSaveProgress() {
     s32 var_a0;
     s32 var_v0;
     s32 var_v1;
@@ -39,12 +39,12 @@ s32 func_800D3770() {
     }
 }
 
-void func_800D37C0(s32 arg0) {
+void game_setSaveSlotToLoad(s32 arg0) {
     D_8012B3F0.unk0 = arg0;
     D_8012B3F0.unk1 = arg0;
 }
 
-void func_800D37D4(void) {
+void game_clearSaveSlot(void) {
     D_8012B3F0.unk1 = -1;
     D_8012B3F0.unk0 = D_8012B3F0.unk1;
 }
@@ -53,10 +53,10 @@ s8 func_800D37F0(void) {
     return D_8012B3F1;
 }
 
-void func_800D37FC(void) {
+void game_applyPendingLoad(void) {
     if (D_8012B3F0.unk9 == 3) {
-        _glgamedata_entrypoint_2(func_8001B798(D_8012B3F0.unk6));
-        func_8001B754(D_8012B3F0.unk6);
+        _glgamedata_read(heap_getHandlePointer(D_8012B3F0.unk6));
+        heap_freeHandle(D_8012B3F0.unk6);
         D_8012B3F0.unk1 = D_8012B3F0.unk8;
         D_8012B3F0.unk3 = D_8012B3F0.unkB;
         D_8012B3F0.unk2 = D_8012B3F0.unkA;
@@ -65,21 +65,21 @@ void func_800D37FC(void) {
         D_8012B3F0.unk6 = 0;
     }
     if (D_8012B3F0.unk0 != -1) {
-        _glsavegame_entrypoint_8(D_8012B3F0.unk0);
+        _glsavegame_load(D_8012B3F0.unk0);
         D_8012B3F0.unk0 = -1;
     }
-    func_800D3C70();
+    game_runStartActions();
 }
 
-void func_800D389C(void) {
+void game_savePendingProgress(void) {
     s8 temp_t7;
 
-    if (func_800D3770() != 0) {
-        _glsavegame_entrypoint_7(D_8012B3F0.unk1);
+    if (game_canSaveProgress() != 0) {
+        _glsavegame_save(D_8012B3F0.unk1);
     }
     if (D_8012B3F0.unk9 == 1) {
-        D_8012B3F0.unk6 = func_8001B668(0, 0x1C0);
-        _glgamedata_entrypoint_1(func_8001B798(D_8012B3F0.unk6));
+        D_8012B3F0.unk6 = heap_allocHandle(0, 0x1C0);
+        _glgamedata_write(heap_getHandlePointer(D_8012B3F0.unk6));
         D_8012B3F0.unk8 = D_8012B3F0.unk1;
         D_8012B3F0.unkB = D_8012B3F0.unk3;
         D_8012B3F0.unkA = D_8012B3F0.unk2;
@@ -100,65 +100,65 @@ s32 game_isReplayMinigame(void) {
     return D_8012B3F2 == 2;
 }
 
-void func_800D3970(void) {
-    func_800D37D4();
-    func_800D3A14(1);
-    func_800D3CF8(0);
-    func_800D3D10(1);
+void game_resetForNewGame(void) {
+    game_clearSaveSlot();
+    game_setStartingProgress(1);
+    game_setStartingLevel(0);
+    game_setStartingSpawn(1);
 }
 
-void func_800D39A8(void) {
-    D_8012B3FC = func_800B2DC0(0x14, 1);
+void game_initStartActions(void) {
+    D_8012B3FC = vector_newByHandle(0x14, 1);
 }
 
 
-void func_800D39D0(s32 arg0) {
+void game_setPlayVariant(s32 arg0) {
     D_8012B3F2 = arg0;
 }
 
-void func_800D39DC(s32 arg0) {
+void game_queuePlayVariant(s32 arg0) {
     if (arg0 >= 0) {
-        func_800D3B6C(1, &func_800D39D0, arg0, 0, 0);
+        game_addStartAction(1, &game_setPlayVariant, arg0, 0, 0);
     }
 }
 
 
-void func_800D3A14(s32 arg0) {
+void game_setStartingProgress(s32 arg0) {
     D_8012B3F3 = arg0;
 }
 
-void func_800D3A20(s32 arg0) {
-    func_800D3B6C(1, &flag_setValueTrue, arg0, 0, 0);
+void game_queueSetFlag(s32 arg0) {
+    game_addStartAction(1, &flag_setValueTrue, arg0, 0, 0);
 }
 
-void func_800D3A54(s32 arg0, s32 arg1) {
-    func_800D3B6C(2, &ability_setValue, arg0, arg1, 0);
+void game_queueSetAbility(s32 arg0, s32 arg1) {
+    game_addStartAction(2, &ability_setValue, arg0, arg1, 0);
 }
 
-void func_800D3A88(void) {
-    func_800D3B6C(0, &func_800C7010, 0, 0, 0);
+void game_queueLearnAllAbilities(void) {
+    game_addStartAction(0, &ability_unlockAll, 0, 0, 0);
 }
 
 void func_800D3ABC(s32 arg0, s32 arg1) {
-    func_800D3B6C(3, &func_800D1864, arg0, arg1, 0);
+    game_addStartAction(3, &inventory_setValueById, arg0, arg1, 0);
 }
 
-void func_800D3AF0(s32 arg0) {
-    func_800D3B6C(3, &func_800D1864, arg0, 0x3E8, 0);
+void game_queueMaxInventory(s32 arg0) {
+    game_addStartAction(3, &inventory_setValueById, arg0, 0x3E8, 0);
 }
 
-void func_800D3B24(void) {
-    func_800D3B6C(1, &rand_setSeed, osGetCount(), 0, 0);
+void game_queueRandomSeed(void) {
+    game_addStartAction(1, &rand_setSeed, osGetCount(), 0, 0);
 }
 
-u8 func_800D3B60(void) {
+u8 game_getStartingProgress(void) {
     return D_8012B3F3;
 }
 
-void func_800D3B6C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+void game_addStartAction(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     unkStruct800D3B6C* temp_v0;
 
-    temp_v0 = func_800B2A58(D_8012B3FC);
+    temp_v0 = vector_pushBackByHandle(D_8012B3FC);
     temp_v0->unk0 = arg0;
     temp_v0->unk4 = arg1;
     temp_v0->unk8 = arg2;
@@ -166,7 +166,7 @@ void func_800D3B6C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     temp_v0->unk10 = arg4;
 }
 
-void func_800D3BC8(unkStruct800D3BC8* arg0) {
+void game_runStartAction(unkStruct800D3BC8* arg0) {
     switch (arg0->unk0) {
         case 0:
             arg0->unk4();
@@ -183,44 +183,44 @@ void func_800D3BC8(unkStruct800D3BC8* arg0) {
     }
 }
 
-void func_800D3C70(void) {
+void game_runStartActions(void) {
     s32 temp_v0;
     u32 temp_v0_2;
     u32 var_s0;
 
     if (D_8012B3FC != 0) {
-        temp_v0 = func_800B2890(D_8012B3FC);
+        temp_v0 = vector_getByHandle(D_8012B3FC);
         var_s0 = vector_begin(temp_v0);
         temp_v0_2 = vector_end(temp_v0);
         if (var_s0 < temp_v0_2) {
             do {
-                func_800D3BC8(var_s0);
+                game_runStartAction(var_s0);
                 var_s0 += 0x14;
             } while (var_s0 < temp_v0_2);
         }
-        func_800B2D48(D_8012B3FC);
+        vector_freeByHandle(D_8012B3FC);
         D_8012B3FC = 0;
     }
 }
 
-void func_800D3CF8(s32 arg0) {
+void game_setStartingLevel(s32 arg0) {
     D_8012B3F4 = arg0;
 }
 
 
-u8 func_800D3D04(void) {
+u8 game_getStartingLevel(void) {
     return D_8012B3F4;
 }
 
-void func_800D3D10(s32 arg0) {
+void game_setStartingSpawn(s32 arg0) {
     D_8012B3F5 = arg0;
 }
 
-u8 func_800D3D1C(void) {
+u8 game_getStartingSpawn(void) {
     return D_8012B3F5;
 }
 
-s32 func_800D3D28(void) {
+s32 game_beginProgressSave(void) {
     if (D_8012B3F0.unk9 != 0) {
         return 0;
     }
@@ -229,7 +229,7 @@ s32 func_800D3D28(void) {
 }
 
 
-s32 func_800D3D58(void) {
+s32 game_advanceProgressSave(void) {
     switch (D_8012B3F0.unk9) {
     case 1:
         D_8012B3F0.unk9 = 0U;
@@ -242,6 +242,6 @@ s32 func_800D3D58(void) {
     }
 }
 
-s32 func_800D3DA4(s32 charIndex) {
+s32 game_getControllerIndex(s32 charIndex) {
     return character_getControllerIndex(charIndex);
 }

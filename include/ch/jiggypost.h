@@ -13,6 +13,6 @@ typedef struct {
     s16 lower;
 } splitS32;
 
-void func_80800014_chjiggypost(Actor* arg0, s32 arg1);
+void chjiggypost_startDialogue(Actor* arg0, s32 arg1);
 
 #endif

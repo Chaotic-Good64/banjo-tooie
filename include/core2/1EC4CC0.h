@@ -18,27 +18,31 @@
 #include "vector.h"
 #include "gs/propprop.h"
 
-void func_800EB51C(s32, GraphicsBuffers*);
-void func_800EB7A8(void);
-s32 func_800EB854();
+void actor_drawProps(s32, GraphicsBuffers*);
+void actor_defragDrawLists(void);
+s32 actor_getDrawListIndex();
 void func_800EBB5C();
-void func_800EBD2C(ActorMarker*, s32*, s32);
-void func_800EBE24(ActorMarker*);
-ActorMarker* func_800EBED4(s32*, s32, s16, s32);
-void func_800EBF8C(s32, s32, s32, s32);
-void func_800EBFF4(ActorMarker*);
-void func_800EC030(ActorMarker*, s32*);
-void func_800EC058(s32[3], ActorMarker*);
-void func_800EC0EC(f32[3], ActorMarker*);
-void func_800EC340(ActorMarker*, s32);
-void func_800EC360(ActorMarker*, s32);
-void func_800EC368(ActorMarker*, s32);
-void func_800EC370(ActorMarker*, s16[3]);
-void func_800EC398(ActorMarker*, f32[3]);
-CallbackTable* func_800EC3C4(ActorMarker*);
-f32 func_800EC708(ActorMarker*);
-f32 func_800EC75C(s32, f32*);
-void func_800EC7D4(ActorMarker*, GraphicsBuffers*);
-int func_800EC800(ActorMarker*);
-void func_800EC828();
+void actorMarker_updateProp(ActorMarker*, s32*, s32);
+void actorMarker_free(ActorMarker*);
+#ifndef MERGE_OWN_func_800EBED4
+ActorMarker* actorMarker_newAtIntegerPosition(s32*, s32, s16, s32);
+#endif
+void actorMarker_newAtPosition(s32, s32, s32, s32);
+void actorMarker_removeAndFree(ActorMarker*);
+void actorMarker_setRotation(ActorMarker*, s32*);
+void actorMarker_updatePosition(s32[3], ActorMarker*);
+void actorMarker_updateFloatPosition(f32[3], ActorMarker*);
+void actorMarker_setPlayerIndex(ActorMarker*, s32);
+void actorMarker_setModel(ActorMarker*, s32);
+void actorMarker_setType(ActorMarker*, s32);
+void actorMarker_getRotation(ActorMarker*, s16[3]);
+void actorMarker_getPosition(ActorMarker*, f32[3]);
+CallbackTable* actorMarker_getCallbacks(ActorMarker*);
+#ifndef MERGE_OWN_func_800EC708
+f32 actorMarker_getCollisionRadius(ActorMarker*);
+#endif
+f32 actorMarker_getClosestPoint(s32, f32*);
+void actorMarker_drawActor(ActorMarker*, GraphicsBuffers*);
+int actorMarker_isModelProp(ActorMarker*);
+void actorMarker_updateCounter();
 #endif

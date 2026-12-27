@@ -29,9 +29,9 @@
 #include "core2/1ECA640.h"
 #include "core2/1ECB0F0.h"
 #include "bs.h"
-extern void _bskazdie_entrypoint_0(PlayerState *self);
-extern void _bskazdie_entrypoint_1(PlayerState *self);
-extern void _bskazdie_entrypoint_2(PlayerState *self);
-BsScript _bskazdie_entrypoint_3(BsScriptType);
+extern void _bskazdie_enter(PlayerState *self);
+extern void _bskazdie_update(PlayerState *self);
+extern void _bskazdie_exit(PlayerState *self);
+BsScript _bskazdie_getScript(BsScriptType);
 
 #endif // __BS_KAZ_DIE_H__

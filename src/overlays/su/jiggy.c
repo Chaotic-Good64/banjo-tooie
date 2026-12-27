@@ -3,7 +3,7 @@
 extern JiggyData D_808008E0_sujiggy[11];
 
 
-s32 func_80800000_sujiggy(s32 arg0)
+s32 chsujiggy_getDataSize(s32 arg0)
 {
     u32 sp2C;
     u32 temp_a2;
@@ -41,12 +41,12 @@ s32 func_80800000_sujiggy(s32 arg0)
     return arg0 + 0xA0;
 }
 
-s32 sujiggy_entrypoint_0()
+s32 sujiggy_getChallengeCount()
 {
     return flag_getMultipleValue(FLAG_35C_JIGGYWIGGY_CHALLENGE_COMPLETION_1, 4);
 }
 
-s32 sujiggy_entrypoint_1() 
+s32 sujiggy_getChallengeLimit() 
 {
     return 0xB;
 }
@@ -56,38 +56,38 @@ u8 world_getJiggyRequirement(s32 arg0)
     return D_808008E0_sujiggy[arg0].WorldCost;
 }
 
-f32 sujiggy_entrypoint_3(s32 arg0)
+f32 sujiggy_getChallengeTimeLimit(s32 arg0)
 {
     return (f32)(_glreflight_entrypoint_0() & D_808008E0_sujiggy[arg0].unk9 & 0x7F);
 }
 
-s32 sujiggy_entrypoint_4(s32 arg0)
+s32 sujiggy_getDemoStart(s32 arg0)
 {
-    return func_80800000_sujiggy(D_808008E0_sujiggy[arg0].unk4);
+    return chsujiggy_getDataSize(D_808008E0_sujiggy[arg0].unk4);
 }
 
-s32 sujiggy_entrypoint_5(s32 arg0)
+s32 sujiggy_getDemoDuration(s32 arg0)
 {
     return D_808008E0_sujiggy[arg0].unk8;
 }
 
-u8 sujiggy_entrypoint_6(s32 arg0)
+u8 sujiggy_getPrefilledPieceCount(s32 arg0)
 {
     return D_808008E0_sujiggy[arg0].unk11;
 }
 
-u8 sujiggy_entrypoint_7(s32 arg0)
+u8 sujiggy_getRotatedPieceCount(s32 arg0)
 {
     return D_808008E0_sujiggy[arg0].unk12;
 }
 
-void sujiggy_entrypoint_8(void)
+void sujiggy_startChallengeDemo(void)
 {
     s32 sp24;
     s32 s20;
     s32 sp1C;
 
-    sp24 = sujiggy_entrypoint_0();
+    sp24 = sujiggy_getChallengeCount();
     if (flag_getValue(FLAG_3E9_PHYSICAL_IoH_PineGroveDoorOpen) == 0)
     {
         flag_setMultipleValue(GFLAG_C0D_UNK, 0, 8);
@@ -107,23 +107,23 @@ void sujiggy_entrypoint_8(void)
     flag_setMultipleValue(FLAG5_D50_UNK, sp24, 4);
     flag_setValueFalse(FLAG5_D73_UNK);
     func_800FE844(2);
-    func_800FE734(1);
+    comusic_setUpdateMode(1);
     func_800FC6B0(0x2E);
     func_800A9B84();
-    func_800A9B8C(0x151, 3);
-    sp1C = sujiggy_entrypoint_4(sp24);
-    demo_playDemo(DEMO_1_JIGGYWIGGY, sp1C, sujiggy_entrypoint_5(sp24));
+    demo_setReturnMap(0x151, 3);
+    sp1C = sujiggy_getDemoStart(sp24);
+    demo_playDemo(DEMO_1_JIGGYWIGGY, sp1C, sujiggy_getDemoDuration(sp24));
 }
 
-void sujiggy_entrypoint_9()
+void sujiggy_setChallengeReady()
 {
     flag_setValueTrue(FLAG5_D4D_UNK);
 }
 
-void sujiggy_entrypoint_10(void)
+void sujiggy_updateChallenge(void)
 {
     func_800FE844(2U);
-    func_800FE734(1U);
+    comusic_setUpdateMode(1U);
     flag_setValueTrue(FLAG5_D4F_UNK);
     if (flag_getValue(FLAG5_D4D_UNK) != 0)
     {
@@ -131,35 +131,35 @@ void sujiggy_entrypoint_10(void)
     }
     else
     {
-        flag_setMultipleValue(FLAG5_D57_UNK, sujiggy_entrypoint_19() + 1, 4);
+        flag_setMultipleValue(FLAG5_D57_UNK, sujiggy_getChallengeProgress() + 1, 4);
     }
-    func_800A9C50();
+    game_returnToTargetMap();
 }
 
-void sujiggy_entrypoint_11(s32 arg0)
+void sujiggy_playChallengeDemo(s32 arg0)
 {
     func_800FC6B0(0x2EU);
     func_800FE844(2U);
-    func_800FE734(1U);
-    flag_setMultipleValue(FLAG5_D57_UNK, sujiggy_entrypoint_19() + 1, 4);
-    demo_playDemo(DEMO_1_JIGGYWIGGY, sujiggy_entrypoint_4(arg0), sujiggy_entrypoint_5(arg0));
+    comusic_setUpdateMode(1U);
+    flag_setMultipleValue(FLAG5_D57_UNK, sujiggy_getChallengeProgress() + 1, 4);
+    demo_playDemo(DEMO_1_JIGGYWIGGY, sujiggy_getDemoStart(arg0), sujiggy_getDemoDuration(arg0));
 }
 
-s32 sujiggy_entrypoint_12(void)
+s32 sujiggy_getSavedChallenge(void)
 {
     return flag_getMultipleValue(FLAG5_D50_UNK, 4);
 }
 
-s32 sujiggy_entrypoint_13()
+s32 sujiggy_isChallengeFlagSet()
 {
     return flag_getValue(FLAG5_D4F_UNK);
 }
 
-s32 sujiggy_entrypoint_14(void)
+s32 sujiggy_finishChallengeDemo(void)
 {
     s32 sp1C;
 
-    if (sujiggy_entrypoint_21() != 0)
+    if (sujiggy_isMasterChallengeReady() != 0)
     {
         if (flag_getValue(FLAG5_D4D_UNK) != 0)
         {
@@ -179,7 +179,7 @@ s32 sujiggy_entrypoint_14(void)
         sp1C = 0;
     }
     flag_setMultipleValue(FLAG_35C_JIGGYWIGGY_CHALLENGE_COMPLETION_1, flag_getMultipleValue(FLAG5_D50_UNK, 4), 4);
-    if (sujiggy_entrypoint_21() != 0)
+    if (sujiggy_isMasterChallengeReady() != 0)
     {
         flag_setValue(FLAG_589_ATTEMPTED_JIGGYWIGGY_SPECIAL_PUZZLE, flag_getValue(FLAG5_D49_TEMPCOPY_ATTEMPTED_JIGGYWIGGY_PUZZLE));
     }
@@ -190,43 +190,43 @@ s32 sujiggy_entrypoint_14(void)
     flag_setValue(FLAG_57B_UNK, flag_getValue(FLAG5_D74_UNK));
     if (sp1C == 1)
     {
-        func_800DA944(FLAG_35C_JIGGYWIGGY_CHALLENGE_COMPLETION_1, 4);
+        flag_incrementMultipleValue(FLAG_35C_JIGGYWIGGY_CHALLENGE_COMPLETION_1, 4);
     }
     flag_setValueFalse(FLAG5_D4F_UNK);
     flag_setValueFalse(FLAG5_D4E_UNK);
     if (flag_getValue(FLAG5_D73_UNK) != 0)
     {
-        func_800D2054(1, 0x96, sujiggy_entrypoint_24());
+        func_800D2054(1, 0x96, sujiggy_getBestTime());
         flag_setValueFalse(FLAG5_D73_UNK);
     }
     return sp1C;
 }
 
-void sujiggy_entrypoint_15(s32 arg0, s32 arg1)
+void sujiggy_startWorldCutscene(s32 arg0, s32 arg1)
 {
     if (flag_getValue(FLAG_58A_UNK) != 0)
     {
-        _glcutDll_entrypoint_6(func_80800000_sujiggy(D_808008E0_sujiggy[arg0].unkC), arg0 + 0x7A);
+        _glcutDll_startCutscene(chsujiggy_getDataSize(D_808008E0_sujiggy[arg0].unkC), arg0 + 0x7A);
         return;
     }
     if (arg1 != 0)
     {
-        _glcutDll_entrypoint_6(MAP_14F_IOH_WOODED_HOLLOW, 0x67U);
+        _glcutDll_startCutscene(MAP_14F_IOH_WOODED_HOLLOW, 0x67U);
         return;
     }
     flag_setValueTrue(FLAG_58A_UNK);
-    _glcutDll_entrypoint_24(func_80800000_sujiggy(D_808008E0_sujiggy[arg0].unkC), 0x151, arg0 + 0x7A);
+    _glcutDll_setCutscene(chsujiggy_getDataSize(D_808008E0_sujiggy[arg0].unkC), 0x151, arg0 + 0x7A);
 }
 
-s32 sujiggy_entrypoint_16(void)
+s32 sujiggy_getJiggiesNeeded(void)
 {
     s32 sp24;
     s32 temp_v1;
     s32 sp1C;
     s32 a1;
 
-    sp24 = sujiggy_entrypoint_0();
-    if (sujiggy_entrypoint_1() == sp24)
+    sp24 = sujiggy_getChallengeCount();
+    if (sujiggy_getChallengeLimit() == sp24)
     {
         return 0;
     }
@@ -243,15 +243,15 @@ s32 sujiggy_entrypoint_16(void)
     return sp1C;
 }
 
-s32 sujiggy_entrypoint_17(void)
+s32 sujiggy_isRequirementMet(void)
 {
     s32 sp24;
     s32 sp20;
     s32 sp1C;
     s32 var_v1;
 
-    sp24 = sujiggy_entrypoint_0();
-    if (sujiggy_entrypoint_1() == sp24)
+    sp24 = sujiggy_getChallengeCount();
+    if (sujiggy_getChallengeLimit() == sp24)
     {
         return -1;
     }
@@ -267,22 +267,22 @@ s32 sujiggy_entrypoint_17(void)
     return var_v1;
 }
 
-s32 sujiggy_entrypoint_18(void)
+s32 sujiggy_isChallengeLimitReached(void)
 {
-    return (sujiggy_entrypoint_19() < 3) ^ 1;
+    return (sujiggy_getChallengeProgress() < 3) ^ 1;
 }
 
-s32 sujiggy_entrypoint_19(void)
+s32 sujiggy_getChallengeProgress(void)
 {
     return flag_getMultipleValue(FLAG5_D57_UNK, 4);
 }
 
-int sujiggy_entrypoint_20(s32 arg0)
+int sujiggy_isWorldDoorAvailable(s32 arg0)
 {
-    return (_glcutDll_entrypoint_19(arg0 + 0x7A) == 0) && (arg0 < sujiggy_entrypoint_0()) && flag_getValue(arg0 + FLAG_392_PROGRESS_OPENED_WORLD_MT) == 0;
+    return (_glcutDll_isCutsceneActive(arg0 + 0x7A) == 0) && (arg0 < sujiggy_getChallengeCount()) && flag_getValue(arg0 + FLAG_392_PROGRESS_OPENED_WORLD_MT) == 0;
 }
 
-s32 sujiggy_entrypoint_21(void)
+s32 sujiggy_isMasterChallengeReady(void)
 {
     s32 var_v0;
     if (flag_getValue(FLAG5_D4E_UNK) != 0)
@@ -291,31 +291,31 @@ s32 sujiggy_entrypoint_21(void)
     }
     else
     {
-        var_v0 = sujiggy_entrypoint_0();
+        var_v0 = sujiggy_getChallengeCount();
     }
     return var_v0 >= 10;
 }
 
-u8 sujiggy_entrypoint_22(s32 arg0)
+u8 sujiggy_getDoorLinkId(s32 arg0)
 {
     return D_808008E0_sujiggy[arg0].unk13;
 }
 
-u16 sujiggy_entrypoint_23(s32 arg0)
+u16 sujiggy_getDoorActorId(s32 arg0)
 {
     return D_808008E0_sujiggy[arg0].unk14;
 }
 
-s32 sujiggy_entrypoint_24(void)
+s32 sujiggy_getBestTime(void)
 {
     return flag_getMultipleValue(GFLAG_C0D_UNK, 8);
 }
 
-s32 sujiggy_entrypoint_25(s32 arg0)
+s32 sujiggy_updateBestScore(s32 arg0)
 {
     s32 temp_v0;
 
-    temp_v0 = sujiggy_entrypoint_24();
+    temp_v0 = sujiggy_getBestTime();
     if (arg0 == 0)
     {
         return 0;

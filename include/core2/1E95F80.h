@@ -3,7 +3,7 @@
 
 #include "common.h"
 
-void func_800BC8F8(GraphicsBuffers*);
-void func_800BC948(GraphicsBuffers*);
+void mapMirror_startCapture(GraphicsBuffers*);
+void mapMirror_draw(GraphicsBuffers*);
 
 #endif

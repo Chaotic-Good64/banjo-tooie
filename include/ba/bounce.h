@@ -17,29 +17,29 @@ typedef struct ba_bounce_s {
     f32 unk1C;
 } BaBounce;
 
-s32 babounce_entrypoint_0(void);
-s32 babounce_entrypoint_1(PlayerState *self);
-int babounce_entrypoint_2(PlayerState *self);
-void babounce_entrypoint_3(PlayerState *self);
-void babounce_entrypoint_4(PlayerState *self, s32 arg1);
-void babounce_entrypoint_5(PlayerState *self, AssetId asset_id, f32 arg2);
-void babounce_entrypoint_6(PlayerState *self, AssetId asset_id, f32 arg2, f32 arg3, f32 arg4);
-void babounce_entrypoint_7(PlayerState *self, ActorMarker* arg1);
-s32 babounce_entrypoint_8(PlayerState *self);
-s32 babounce_entrypoint_9(PlayerState *self);
-s32 babounce_entrypoint_10(PlayerState *self);
+s32 babounce_getStructSize(void);
+s32 babounce_getState(PlayerState *self);
+int babounce_isReaction(PlayerState *self);
+void babounce_restorePhysics(PlayerState *self);
+void babounce_start(PlayerState *self, s32 arg1);
+void babounce_startAnimation(PlayerState *self, AssetId asset_id, f32 arg2);
+void babounce_startTimedAnimation(PlayerState *self, AssetId asset_id, f32 arg2, f32 arg3, f32 arg4);
+void babounce_setBounceMarker(PlayerState *self, ActorMarker* arg1);
+s32 babounce_updateLanding(PlayerState *self);
+s32 babounce_updateAnimation(PlayerState *self);
+s32 babounce_hasLanded(PlayerState *self);
 
 
-s32 _babounce_entrypoint_0(void);
-s32 _babounce_entrypoint_1(PlayerState *self);
-int _babounce_entrypoint_2(PlayerState *self);
-void _babounce_entrypoint_3(PlayerState *self);
-void _babounce_entrypoint_4(PlayerState *self, s32 arg1);
-void _babounce_entrypoint_5(PlayerState *self, AssetId asset_id, f32 arg2);
-void _babounce_entrypoint_6(PlayerState *self, AssetId asset_id, f32 arg2, f32 arg3, f32 arg4);
-void _babounce_entrypoint_7(PlayerState *self, ActorMarker* arg1);
-s32 _babounce_entrypoint_8(PlayerState *self);
-s32 _babounce_entrypoint_9(PlayerState *self);
-s32 _babounce_entrypoint_10(PlayerState *self);
+s32 _babounce_getStructSize(void);
+s32 _babounce_getState(PlayerState *self);
+int _babounce_isReaction(PlayerState *self);
+void _babounce_restorePhysics(PlayerState *self);
+void _babounce_start(PlayerState *self, s32 arg1);
+void _babounce_startAnimation(PlayerState *self, AssetId asset_id, f32 arg2);
+void _babounce_startTimedAnimation(PlayerState *self, AssetId asset_id, f32 arg2, f32 arg3, f32 arg4);
+void _babounce_setBounceMarker(PlayerState *self, ActorMarker* arg1);
+s32 _babounce_updateLanding(PlayerState *self);
+s32 _babounce_updateAnimation(PlayerState *self);
+s32 _babounce_hasLanded(PlayerState *self);
 
 #endif // __BA_BOUNCE_H__

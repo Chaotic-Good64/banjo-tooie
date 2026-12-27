@@ -1,6 +1,6 @@
 #include "ch/climbbase.h"
 
-s32 func_80800000_chclimbbase(Actor* arg0, f32* arg1)
+s32 chclimbbase_findAnchor(Actor* arg0, f32* arg1)
 {
 	f32 sp44[3];
 	f32 sp38[3];
@@ -8,8 +8,8 @@ s32 func_80800000_chclimbbase(Actor* arg0, f32* arg1)
 	s32 temp_v0;
 	s32 var_v1;
 	s32 temp;
-	var_v1 = _gccubesearch_entrypoint_13(sp44, 0x1FA, arg0->position);
-	temp_v0 = _gccubesearch_entrypoint_13(sp38, 0x1FB, arg0->position);
+	var_v1 = _gccubesearch_findNearestPositionHorizontal(sp44, 0x1FA, arg0->position);
+	temp_v0 = _gccubesearch_findNearestPositionHorizontal(sp38, 0x1FB, arg0->position);
 	if ((var_v1 == 0) && (temp_v0 == 0))
 	{
 		return 0;
@@ -35,16 +35,37 @@ s32 func_80800000_chclimbbase(Actor* arg0, f32* arg1)
 	return 1;
 }
 
-s32 func_808000FC_chclimbbase(void) 
+s32 chclimbbase_getLevel(void) 
 {
-	if (_gclevel_entrypoint_4(0x80) != 0) 
+	if (_gclevel_hasLevelFlag(0x80) != 0) 
 	{
 		return 2;
 	}
 	return 1;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/overlays/ch/climbbase/func_80800128_chclimbbase.s")
+typedef struct {
+    s32 id;
+    f32 scale;
+} Struct_chclimbbase_3B0;
+
+extern Struct_chclimbbase_3B0 D_808003B0_chclimbbase[];
+
+void chclimbbase_init(Actor *this) {
+    Struct_chclimbbase_3B0 *p;
+
+    chclimbbase_findAnchor(this, &this->actorDataf[0]);
+    p = D_808003B0_chclimbbase;
+    if (this->scale == 1.0f) {
+        this->actorData[3] = chclimbbase_getLevel();
+    } else {
+        while (p->id != 4 && p->scale != this->scale) {
+            p++;
+        }
+        this->actorData[3] = p->id;
+    }
+    this->unk7C = (s32)ml_vec3f_distance(this->position, &this->actorDataf[0]) + 500;
+}
 
 void chclimbbase_update(Actor* arg0)
 {
@@ -53,7 +74,7 @@ void chclimbbase_update(Actor* arg0)
 	f32 sp3C[3];
 
 	sp48 = (((s32)arg0->unk74_7) + 0x19);
-	func_8010D254(sp3C);
+	player_getCachedCoords(sp3C);
 	ml_getdiff_vec3f(sp4C, arg0->position, sp3C);
 	if (((SQ(sp4C[0]) + SQ(sp4C[2])) < SQ(sp48)) && (arg0->position[1] < sp3C[1]) && (sp3C[1] <= (arg0->actorDataf)[1]))
 	{
@@ -71,14 +92,14 @@ void chclimbbase_update(Actor* arg0)
 
 //Pole
 extern ActorData D_808003D0_chclimbbase;
-ActorData* chclimbbase_entrypoint_0()
+ActorData* chclimbbase_actor1F9_getActorData()
 {
     return &D_808003D0_chclimbbase;
 }
 
 //Ladder
 extern ActorData D_80800418_chclimbbase;
-ActorData* chclimbbase_entrypoint_1()
+ActorData* chclimbbase_actor16E_getActorData()
 {
     return &D_80800418_chclimbbase;
 }

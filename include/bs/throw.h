@@ -22,10 +22,10 @@
 #include "core2/1EDFED0.h"
 #include "core2/anctrl.h"
 
-void _bsthrow_entrypoint_0(PlayerState* self);
-void _bsthrow_entrypoint_1(PlayerState* self);
-void _bsthrow_entrypoint_2(PlayerState* self);
-extern BsScript _bsthrow_entrypoint_3(BsScriptType);
-void _bsthrow_entrypoint_4(PlayerState* self);
+void _bsthrow_startThrow(PlayerState* self);
+void _bsthrow_updateThrow(PlayerState* self);
+void _bsthrow_resetThrow(PlayerState* self);
+extern BsScript _bsthrow_getScript(BsScriptType);
+void _bsthrow_updateInterruptResponse(PlayerState* self);
 
 #endif // __BS_THROW__

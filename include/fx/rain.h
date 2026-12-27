@@ -3,12 +3,12 @@
 
 #include "common.h"
 
-void _fxrain_entrypoint_0(s32);
-void _fxrain_entrypoint_1(s32);
-void _fxrain_entrypoint_4(s32);
-s32 _fxrain_entrypoint_5(s32);
-void _fxrain_entrypoint_7(s32);
-void _fxrain_entrypoint_8(s32);
-void _fxrain_entrypoint_9(s32);
+void _fxrain_clearDrops(s32);
+void _fxrain_drawDrops(s32);
+void _fxrain_free(s32);
+s32 _fxrain_init(s32);
+void _fxrain_start(s32);
+void _fxrain_stop(s32);
+void _fxrain_update(s32);
 
 #endif

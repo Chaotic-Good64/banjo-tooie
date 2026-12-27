@@ -1,3 +1,9 @@
-#include "common.h"
+#include "core1/n_synth.h"
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core1/1E3C9C0/func_80024E90.s")
+// alCSPStop
+void audioTrack_stop(N_ALCSPlayer *seqp) {
+    N_ALEvent evt;
+
+    evt.type = AL_SEQP_STOPPING_EVT;
+    audio_postEvent(&seqp->evtq, &evt, 0, 0);
+}

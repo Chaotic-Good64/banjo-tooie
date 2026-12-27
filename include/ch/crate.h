@@ -17,6 +17,6 @@
 #include "core2/1EE27C0.h"
 #include "su/baddieaudioquick.h"
 
-void _chcrate_entrypoint_3(s32, s32, s32, s32, s32);
+void _chcrate_spawnFromEvent(s32, s32, s32, s32, s32);
 
 #endif

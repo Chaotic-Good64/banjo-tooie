@@ -27,19 +27,19 @@
 #include "core2/1EDA900.h"
 #include "core2/1EE7080.h"
 
-void _basub_entrypoint_1(PlayerState*);
+void _basub_signalTorpedoes(PlayerState*);
 f32 _basub_entrypoint_2(PlayerState*);
 void _basub_entrypoint_3(PlayerState*, f32, f32);
-void _basub_entrypoint_4(s32);
-void _basub_entrypoint_5(PlayerState*);
-void _basub_entrypoint_6(ActorMarker*, s32, s32);
-void _basub_entrypoint_7(s32, s32);
-void _basub_entrypoint_8(PlayerState*, f32);
-void _basub_entrypoint_9(PlayerState*);
-void _basub_entrypoint_10(PlayerState*);
-void _basub_entrypoint_11(PlayerState*, f32);
+void _basub_spawnPing(s32);
+void _basub_startTorpedo(PlayerState*);
+void _basub_handleTorpedoEvent(ActorMarker*, s32, s32);
+void _basub_fireTorpedo(s32, s32);
+void _basub_queueTorpedoRequest(PlayerState*, f32);
+void _basub_end(PlayerState*);
+void _basub_init(PlayerState*);
+void _basub_setEnginePitch(PlayerState*, f32);
 void _basub_entrypoint_12(PlayerState*, f32);
-void _basub_entrypoint_13(PlayerState*, f32);
-void _basub_entrypoint_15(PlayerState*, s32);
+void _basub_setModelSpinSpeed(PlayerState*, f32);
+void _basub_setTorpedoBurstUpgrade(PlayerState*, s32);
 
 #endif // __BA_SUB__

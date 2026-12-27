@@ -20,11 +20,11 @@ void func_800EE55C(unkStruct800EE530 *arg0) {
     arg0->unk2C = arg0->unk24 + (sp1C << 2);
 }
 
-void func_800EE5AC(unkStruct800EE530* arg0) {
+void dialog_defragSecondaryPointer(unkStruct800EE530* arg0) {
     arg0->unk24 = defrag(arg0->unk24);
 }
 
-s32 func_800EE5D8(s32 arg0) 
+s32 dialog_defragPointer(s32 arg0) 
 {
     s32 var_a3;
     unkStruct800EE530 *var_s0;
@@ -46,7 +46,7 @@ s32 func_800EE5D8(s32 arg0)
     return var_a3;
 }
 
-void func_800EE670(void) 
+void dialog_defrag(void) 
 {
     u32 temp_s2;
     unkStruct800EE530 *var_s0;
@@ -68,14 +68,14 @@ void func_800EE670(void)
     }
 }
 
-void func_800EE718(void) {
+void idBounce_updateFirst(void) {
     if (D_80135483 != 0) {
-        _idbounce_entrypoint_6();
+        _idbounce_updateContact();
     }
 }
 
-void func_800EE748(void) {
+void idBounce_updateSecond(void) {
     if (D_80135483 != 0) {
-        _idbounce_entrypoint_7();
+        _idbounce_setBounceVelocity();
     }
 }

@@ -31,29 +31,29 @@
 #include "core2/anctrl.h"
 #include "player.h"
 
-// func_80800000_bstntswim
-// func_808000B0_bstntswim
-// func_80800114_bstntswim
-// func_80800174_bstntswim
-// func_808001CC_bstntswim
-// func_80800200_bstntswim
-// func_808002D0_bstntswim
-// bstntswim_entrypoint_0
-// func_8080042C_bstntswim
-// func_8080049C_bstntswim
-void func_808005FC_bstntswim(PlayerState* arg0);
-// bstntswim_entrypoint_1
-// func_80800630_bstntswim
-// func_808006E4_bstntswim
-void func_80800830_bstntswim(PlayerState* arg0);
-// bstntswim_entrypoint_2
-void func_80800864_bstntswim(PlayerState* arg0);
-void func_8080088C_bstntswim(PlayerState* arg0);
-// func_808008B4_bstntswim
-// bstntswim_entrypoint_3
-void func_8080090C_bstntswim(PlayerState* arg0);
-void func_80800934_bstntswim(PlayerState* arg0);
-void func_8080095C_bstntswim(PlayerState* arg0);
-// bstntswim_entrypoint_4
+// bstntswim_spawnBubbles
+// bstntswim_setSpeedFromStick
+// bstntswim_enter
+// bstntswim_exit
+// bstntswim_resetPhysics
+// bstntswim_enterFall
+// bstntswim_updateFall
+// bstntswim_state111_getScript
+// bstntswim_enterIdle
+// bstntswim_updateIdle
+void bstntswim_state10F_end(PlayerState* arg0);
+// bstntswim_state10F_getScript
+// bstntswim_enterPaddle
+// bstntswim_updatePaddle
+void bstntswim_state110_end(PlayerState* arg0);
+// bstntswim_state110_getScript
+void bstntswim_state64_end(PlayerState* arg0);
+void bstntswim_state64_init(PlayerState* arg0);
+// bstntswim_updateRest
+// bstntswim_state64_getScript
+void bstntswim_startDroneMode(PlayerState* arg0);
+void bstntswim_updateDroneMode(PlayerState* arg0);
+void bstntswim_endDroneMode(PlayerState* arg0);
+// bstntswim_state63_getScript
 
 #endif // __BS_TNTSWIM__

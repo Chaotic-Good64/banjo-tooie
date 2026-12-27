@@ -24,7 +24,7 @@ eggStruct D_80800200_gcegg[] = {
     {0x0271,0x0071,0x015F,0x0004,0x07,0x40,0x3C,0x01,0x05,0x00} //Golden
 };
 
-s32 gcegg_entrypoint_0(s32 arg0)
+s32 gcegg_getTypeFromPropId(s32 arg0)
 {
     s32 eggType;
     for (eggType = 0; eggType < 8; eggType++)
@@ -55,12 +55,12 @@ s32 egg_getSwapSound(s32 eggType)
     return D_80800200_gcegg[eggType].swapSound;
 }
 
-s32 gcegg_entrypoint_3(s32 eggType)
+s32 gcegg_getEffectSound(s32 eggType)
 {
     return D_80800200_gcegg[eggType].unk6;
 }
 
-s32 gcegg_entrypoint_4(s32 eggType)
+s32 gcegg_getEffectParticle(s32 eggType)
 {
     return D_80800200_gcegg[eggType].unkC;
 }
@@ -77,7 +77,7 @@ int egg_hasAbility(s32 eggType)
     return  returnValue == 0x3C || ability_getValue(returnValue);
 }
 
-int gcegg_entrypoint_7(s32 arg0)
+int gcegg_getDamage(s32 arg0)
 {
     s32 returnValue;
     if (!game_isMultiplayer())

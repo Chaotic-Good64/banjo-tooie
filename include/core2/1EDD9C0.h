@@ -19,7 +19,7 @@ typedef struct {
 } unkStructD_80136D88;
 
 
-unkStruct800DFAD0* func_801040D0(void);
-void* func_80104130();
+unkStruct800DFAD0* subaddietaxi_newBoneTransform(void);
+void* refPoints_getBuffer();
 
 #endif // __CORE2_1EDD9C0_H__

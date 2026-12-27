@@ -14,16 +14,18 @@ typedef enum {
 } DemoState;
 
 
-void func_800A9924(s16, u8);
-void func_800A9998(void);
-void func_800A9A14();
-void func_800A9AA4(GraphicsBuffers*);
-void func_800A9AF8(void);
+void game_saveProgress(s16, u8);
+void game_initAttractMode(void);
+void game_updateAttractMode();
+#ifndef MERGE_OWN_func_800A9AA4
+void bsDroneGoTo_update(GraphicsBuffers*);
+#endif
+void game_restoreProgress(void);
 void func_800A9B84(void);
-void func_800A9B8C(s32, s32);
+void demo_setReturnMap(s32, s32);
 void demo_playDemo(DemoState, MapId, s32);
-void func_800A9C50();
-s32 func_800A9C98();
+void game_returnToTargetMap();
+s32 game_isDemoActive();
 void func_800A9D00(void);
 
 #endif

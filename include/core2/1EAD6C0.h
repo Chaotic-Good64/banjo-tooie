@@ -27,17 +27,17 @@ s32 cheat_isTypeable(s32);
 s32 cheat_isAvailable(s32);
 //Is Cheat Active
 s32 cheat_isActive(u32);
-s32 func_800D3E6C(s32);
+s32 cheat_isUnavailable(s32);
 s32 cheat_isLocked(s32);
 void cheat_setTypeable(s32);
 void cheat_setAvailable(s32);
 void cheat_setActiveValue(s32, s32);
-u16 func_800D3FC0(s32);
-void func_800D3FD4(u32);
-AbilityId func_800D41D8(InventoryId);
-void func_800D4298(InventoryId, s32);
-void func_800D42E8(InventoryId, s32);
-void func_800D433C(InventoryId, s32);
-void func_800D4398(InventoryId, s32);
+u16 cheat_getUnlockFlag(s32);
+void cheat_applyAmmoCapacities(u32);
+AbilityId cheat_getAmmoAbility(InventoryId);
+void cheat_refreshAmmoDisplay(InventoryId, s32);
+void cheat_setAmmoUnlimited(InventoryId, s32);
+void cheat_setAmmoDefaultCapacity(InventoryId, s32);
+void cheat_setAmmoDoubleCapacity(InventoryId, s32);
 
 #endif

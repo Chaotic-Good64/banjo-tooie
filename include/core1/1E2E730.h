@@ -3,9 +3,9 @@
 
 #include "common.h"
 
-void func_800172D4(u8, s32);
-void func_80017404(u8, s16);
-s32 func_80017764(s32);
+void musicTrack_playSong(u8, s32);
+void musicTrack_setVolume(u8, s16);
+s32 music_getDefaultVolume(s32);
 void func_80017840(void);
 
 #endif

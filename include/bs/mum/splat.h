@@ -21,7 +21,7 @@
 #include "bs.h"
 extern s32 D_808001E0_bsmumsplat[];
 
-BsScript _bsmumsplat_entrypoint_0(BsScriptType);
+BsScript _bsmumsplat_getScript(BsScriptType);
 
 
 #endif // __BS_MUM_SPLAT_H__

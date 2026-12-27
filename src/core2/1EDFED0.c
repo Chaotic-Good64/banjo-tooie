@@ -106,7 +106,7 @@ Actor* actorList_getNext(s32* currentIndex)
     }
 }
 
-Actor* func_801068A8(s32* index)
+Actor* actorList_getAtWrappedIndex(s32* index)
 {
 	s32 numActors;
 
@@ -126,7 +126,7 @@ Actor* func_801068A8(s32* index)
 	return NULL;
 }
 
-void* func_80106920(s32* arg0)
+void* actorList_getPrevWrapped(s32* arg0)
 {
 	s32 numActors;
 
@@ -147,7 +147,7 @@ void* func_80106920(s32* arg0)
 	return NULL;
 }
 
-s32 func_801069A4(ActorMarker* arg0)
+s32 actorList_isMarkerValid(ActorMarker* arg0)
 {
 	s32 isActorOutsideActorArrayBounds;
 	if (D_80136EE0 == NULL)

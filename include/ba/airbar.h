@@ -9,6 +9,6 @@
 #include "core2/1EA78C0.h"
 #include "core2/1ECE0B0.h"
 
-void _baairbar_entrypoint_0(PlayerState*, s32);
+void _baairbar_updateDrain(PlayerState*, s32);
 
 #endif

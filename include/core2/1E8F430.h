@@ -14,16 +14,16 @@
 #include "fx/rain.h"
 #include "vector.h"
 
-void func_800B4428();
-void func_800B43E0();
-void func_800B5B40();
-void func_800B5B88();
+void dustEmitter_freeAll();
+void dustEmitter_init();
+void graphics_freeWeatherEmitters();
+void graphics_initWeatherEmitters();
 void func_800B5DF4();
-void func_800B5E3C(void);
-s32 func_800B5BE4(s32);
-void func_800B7448(GraphicsBuffers*);
+void graphics_defragSimpleText(void);
+s32 graphics_getWeatherEmitter(s32);
+void graphics_drawText(GraphicsBuffers*);
 void graphics_setSimpleTextKern(s32);
 void graphics_setSimpleTextScale(f32);
-void func_800B7BB0();
+void graphics_drawWeather();
 
 #endif // __CORE2_1E8F430_H__

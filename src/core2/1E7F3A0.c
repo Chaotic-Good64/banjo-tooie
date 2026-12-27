@@ -5,7 +5,7 @@ extern UNKD_8011A1BC D_8011A1BC[];
 extern unkD_80127100* D_80127100;
 extern u8 D_8012762C;
 
-void func_800A5AB0(void)
+void midiSoundPlayer_getState(void)
 {
     s32 index;
     s32 var_a0 = D_8012762C;

@@ -7,16 +7,18 @@
 #include "core2/1EA1270.h"
 #include "core2/1EC8070.h"
 
-s32 func_800FAB50(f32[3], f32[3], f32[3], s32, f32);
-s32 func_800FABF4(f32[3], f32[3], f32[3], s32, f32, f32);
-void func_800FACA0(f32[3], f32, s32);
-void func_800FAD68(f32[3], f32, f32, s32, s32);
-void func_800FAF78(f32[3], f32[3], f32[3], f32[3], f32[3]);
+s32 collision_moveAlongSegment(f32[3], f32[3], f32[3], s32, f32);
+s32 collision_moveAlongOffsetSegment(f32[3], f32[3], f32[3], s32, f32, f32);
+void collision_snapDown(f32[3], f32, s32);
+void collision_resolveSphereHit(f32[3], f32, f32, s32, s32);
+void collision_resolveEdge(f32[3], f32[3], f32[3], f32[3], f32[3]);
 void func_800FB040(f32[3], f32[3], f32[3], f32[3], f32[3], s32);
-s32 func_800FB1B0(f32[3], f32[3], s32);
-f32 func_800FB1EC(f32[3], f32, f32[3], s32);
-s32 func_800FB2AC(f32[3], f32);
+s32 collision_isSegmentBlocked(f32[3], f32[3], s32);
+f32 collision_findClearScale(f32[3], f32, f32[3], s32);
+s32 collision_snapToFloor(f32[3], f32);
 s32 func_800FB338(f32*, s32, s32*, f32*);
-void func_800FB508(u8*, s32);
+#ifndef MERGE_OWN_func_800FB508
+void collision_copyTriangle(u8*, s32);
+#endif
 
 #endif

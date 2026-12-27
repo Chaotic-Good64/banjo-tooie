@@ -3,6 +3,6 @@
 
 #include "common.h"
 
-void _idworldmake_entrypoint_1(s32, s32, s32, s32);
+void _idworldmake_replaceId(s32, s32, s32, s32);
 
 #endif

@@ -10,19 +10,19 @@ void* D_8007C6F4;
 // did_defrag
 s32 D_8007C6F8;
 
-void func_8001B840(void) {
+void defrag_resetState(void) {
     D_8007C6F0 = 0;
 }
 
-void func_8001B84C(void) {
+void defrag_resetActive(void) {
     D_8007C6F8 = FALSE;
 }
 
-s32 func_8001B858(void) {
+s32 defrag_isActive(void) {
     return D_8007C6F8;
 }
 
-void func_8001B864(void* mem) {
+void defrag_setCurrentAllocation(void* mem) {
     D_8007C6F4 = mem;
 }
 

@@ -17,17 +17,17 @@
 #include "gc/egg.h"
 #include "memory.h"
 
-void _badeathmatch_entrypoint_0(PlayerState*);
-void _badeathmatch_entrypoint_1(PlayerState*);
-void _badeathmatch_entrypoint_2(PlayerState*); 
-void _badeathmatch_entrypoint_3(PlayerState*);
-// badeathmatch_entrypoint_4
-// badeathmatch_entrypoint_5
-s32 _badeathmatch_entrypoint_6(PlayerState*);
-// badeathmatch_entrypoint_7
-// badeathmatch_entrypoint_8
-s32 _badeathmatch_entrypoint_9(PlayerState*, s32);
-// badeathmatch_entrypoint_10
+void _badeathmatch_selectEggType(PlayerState*);
+void _badeathmatch_init(PlayerState*);
+void _badeathmatch_free(PlayerState*); 
+void _badeathmatch_update(PlayerState*);
+// badeathmatch_getInterruptItem
+// badeathmatch_updateInventory
+s32 _badeathmatch_getEggType(PlayerState*);
+// badeathmatch_setEggType
+// badeathmatch_setTimer
+s32 _badeathmatch_getCount(PlayerState*, s32);
+// badeathmatch_setCapacity
 // badeathmatch_entrypoint_11
 
 #endif // __BA_DEATHMATCH__

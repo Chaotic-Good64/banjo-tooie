@@ -5,7 +5,7 @@ f32 D_80800C0C_gccollectDll[3] = { 0,0,0};
 PropId D_80800C18_gccollectDll[0x9] = { PROP_1F4_JINJO_REAL,PROP_21F_JIGGY_REAL,PROP_220_HONEYCOMB_REAL,PROP_21B_GLOWBO_REAL,PROP_136_CHEATOPAGE_REAL,0x0,0x0,PROP_4E5_DOUBLOON_REAL,PROP_3C6_TICKET_REAL };
 extern u8 D_8012762C;
 
-s32 func_80800000_gccollectDll(void)
+s32 gccollectDll_findLevelJiggyStart(void)
 {
     s32 var_s0;
     u32 temp_s1;
@@ -23,7 +23,7 @@ s32 func_80800000_gccollectDll(void)
         //Loop through all Jiggies
         do
         {
-            if (func_800D06D4(var_s0, TYPE_1_JIGGY) == temp_s1) //Return the index of the first jiggy found associated with the level
+            if (collectable_getItemFlag(var_s0, TYPE_1_JIGGY) == temp_s1) //Return the index of the first jiggy found associated with the level
             {
                 return var_s0;
             }
@@ -33,7 +33,7 @@ s32 func_80800000_gccollectDll(void)
     return -1;
 }
 
-void gccollectDll_entrypoint_0(CollectableId arg0) 
+void gccollectDll_clearTypeFlags(CollectableId arg0) 
 {
     s32 temp_v0;
     s32 temp_v0_2;
@@ -58,59 +58,59 @@ void gccollectDll_entrypoint_0(CollectableId arg0)
     }
 }
 
-void gccollectDll_entrypoint_1(void)
+void gccollectDll_clearAllFlags(void)
 {
     s32 var_s0;
 
     var_s0 = 0;
     do {
-        gccollectDll_entrypoint_0(var_s0);
+        gccollectDll_clearTypeFlags(var_s0);
         var_s0 += 1;
     } while (var_s0 != 9);
 }
 
-void gccollectDll_entrypoint_2(void)
+void gccollectDll_resetFlags(void)
 {
-    gccollectDll_entrypoint_1();
+    gccollectDll_clearAllFlags();
 }
 
 void gccollectDll_entrypoint_3(void) {
 }
 
-void gccollectDll_entrypoint_4(void)
+void gccollectDll_initLevelJiggies(void)
 {
     s32 pad1;
     s32 pad2;
     s32 sp2C;
     s32 var_s0;
     //Get First Jiggy Index for current level
-    s32 temp_v0 = func_80800000_gccollectDll();
+    s32 temp_v0 = gccollectDll_findLevelJiggyStart();
     s32 iterator;
 
     //Store Jiggy Index in 8011AE60
-    func_800CF870(temp_v0);
+    collectable_setLevelIndexStart(temp_v0);
     if (temp_v0 != -1) //If we found a jiggy
     {
         sp2C = collectable_setJinjoPattern();
         for (iterator = temp_v0; iterator < temp_v0 + 0xA; iterator++)
         {
-            func_800D0778(iterator, 1, D_80800C0C_gccollectDll);
+            collectable_setCoordsForJiggy(iterator, 1, D_80800C0C_gccollectDll);
             collectable_setMarkerForJiggy(iterator, TYPE_1_JIGGY, NULL);
             collectable_setMapForJiggy(iterator, TYPE_1_JIGGY, 0);
         }
         //If we are not in a cutscene
         if (func_800DB9B0() == 0)
         {
-            _gcgamefix_entrypoint_1(sp2C);
+            _gcgamefix_awardJinjoFamilies(sp2C);
         }
     }
 }
 
-void gccollectDll_entrypoint_5(void)
+void gccollectDll_clearPendingSpawns(void)
 {
     u32 var_s0 = 0;
 
-    if (func_800CF87C() != -1)
+    if (collectable_getLevelIndexStart() != -1)
     {
         //Iterate through the list of collectables that are virtual objects e.g. they do not exist in the map file
         for (var_s0 = 0; var_s0 < 0x16; var_s0 += 2)
@@ -126,7 +126,7 @@ void gccollectDll_entrypoint_5(void)
 }
 
 //Is the given item a virtual object (it is only spawned through code and does not exist in the map file)
-s32 func_808002C4_gccollectDll(s32 arg0, s32 arg1)
+s32 gccollectDll_isSpecialJiggy(s32 arg0, s32 arg1)
 {
     u32 var_s0;
     for (var_s0 = 0; var_s0 < 0x16; var_s0 += 2)
@@ -139,7 +139,7 @@ s32 func_808002C4_gccollectDll(s32 arg0, s32 arg1)
     return 0;
 }
 
-s32 func_808003E0_gccollectDll(s32* arg0, s32* arg1)
+s32 gccollectDll_saveJiggies(s32* arg0, s32* arg1)
 {
     s32 foundSpawnFlag2;
     u32 size;
@@ -154,7 +154,7 @@ s32 func_808003E0_gccollectDll(s32* arg0, s32* arg1)
 
     activeJiggiesInCurrentMap = 0;
     //Gets the starting index for whatever the current level's jiggy index is so 0x1 for MT and 0xB for GGM
-    levelIndexStart = func_800CF87C();
+    levelIndexStart = collectable_getLevelIndexStart();
     itemIndex = levelIndexStart;
     for (itemIndex = levelIndexStart; itemIndex < (levelIndexStart + 0xA); itemIndex++)
     {
@@ -166,9 +166,9 @@ s32 func_808003E0_gccollectDll(s32* arg0, s32* arg1)
             if (foundSpawnFlag != FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG)
             {
                 //Check if the current item index fits within the range allocated for the current level
-                jiggyMap = func_800D0684(itemIndex, TYPE_1_JIGGY);
+                jiggyMap = collectable_getSpawnMapForJiggy(itemIndex, TYPE_1_JIGGY);
                 //If we have a matching map, the item isn't a virtual object, and it has been spawned
-                if ((map_getCurrent() == jiggyMap) && (func_808002C4_gccollectDll(itemIndex, TYPE_1_JIGGY) == 0) && (flag_getValue(foundSpawnFlag) != 0))
+                if ((map_getCurrent() == jiggyMap) && (gccollectDll_isSpecialJiggy(itemIndex, TYPE_1_JIGGY) == 0) && (flag_getValue(foundSpawnFlag) != 0))
                 {
                     activeJiggiesInCurrentMap += 1;
                 }
@@ -196,9 +196,9 @@ s32 func_808003E0_gccollectDll(s32* arg0, s32* arg1)
             if (foundSpawnFlag2 != FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG)
             {
                 //Get the map at current item index fits within the range allocated for the current level
-                jiggyMap = func_800D0684(itemIndex, TYPE_1_JIGGY);
+                jiggyMap = collectable_getSpawnMapForJiggy(itemIndex, TYPE_1_JIGGY);
                 //If we have a matching map, the item isn't a virtual object, and it has been spawned
-                if ((map_getCurrent() == jiggyMap) && (func_808002C4_gccollectDll(itemIndex, TYPE_1_JIGGY) == 0) && (flag_getValue(foundSpawnFlag2) != 0))
+                if ((map_getCurrent() == jiggyMap) && (gccollectDll_isSpecialJiggy(itemIndex, TYPE_1_JIGGY) == 0) && (flag_getValue(foundSpawnFlag2) != 0))
                 {
                     var_s2[0] = activeJiggiesInCurrentMap;
                     var_s2++;
@@ -217,7 +217,7 @@ s32 func_808003E0_gccollectDll(s32* arg0, s32* arg1)
     return sp64;
 }
 
-void func_808005BC_gccollectDll(u32 arg0, Prop* arg1)
+void gccollectDll_spawnJiggy(u32 arg0, Prop* arg1)
 {
     Actor* sp24;
     s32 sp18[3];
@@ -225,17 +225,17 @@ void func_808005BC_gccollectDll(u32 arg0, Prop* arg1)
     sp18[0] = (s32)arg1->position[0];
     sp18[1] = (s32)arg1->position[1];
     sp18[2] = (s32)arg1->position[2];
-    sp24 = func_80108C90(PROP_21F_JIGGY_REAL, sp18, 0U, NULL);
-    func_800D053C(arg0, 1);
+    sp24 = actor_spawn(PROP_21F_JIGGY_REAL, sp18, 0U, NULL);
+    collectable_setSpawnMapForJiggy(arg0, 1);
     collectable_setMarkerForJiggy((s32)arg0, 1, sp24->marker);
-    func_800CFBC8(sp24, arg0, TYPE_1_JIGGY, 0);
+    collectable_sendSpawnEvents(sp24, arg0, TYPE_1_JIGGY, 0);
     if ((_glreflight_entrypoint_0() & 0xFF) != 0xFE) 
     {
         actor_disableCollision(sp24);
     }
 }
 
-s32 func_80800660_gccollectDll(s16* arg0, s32* arg1)
+s32 gccollectDll_loadJiggies(s16* arg0, s32* arg1)
 {
     Prop* temp_s0_2;
     s16 temp_s2;
@@ -254,11 +254,11 @@ s32 func_80800660_gccollectDll(s16* arg0, s32* arg1)
         temp_s2 = *temp_s0;
         temp_s0++;
         //Gets the starting index for the current level's jiggy index flag block
-        temp_a0 = func_800CF87C() + temp_s2;
+        temp_a0 = collectable_getLevelIndexStart() + temp_s2;
         //If Item is spawned but not collected
         if ((collectable_isSpawned(temp_a0, 1U) != 0) && (collectable_isCollected(temp_a0, 1U) == 0))
         {
-            func_808005BC_gccollectDll(temp_a0, temp_s0);
+            gccollectDll_spawnJiggy(temp_a0, temp_s0);
         }
         temp_s0 = temp_s0 + 3;
     }
@@ -266,45 +266,45 @@ s32 func_80800660_gccollectDll(s16* arg0, s32* arg1)
     return arg0;
 }
 
-s32 gccollectDll_entrypoint_6(void* arg0, void* arg1)
+s32 gccollectDll_saveSectionJiggies(void* arg0, void* arg1)
 {
-    if (func_800CF87C() == -1)
+    if (collectable_getLevelIndexStart() == -1)
     {
         return arg0;
     }
-    if (func_800CF87C() == 0x5B)
+    if (collectable_getLevelIndexStart() == 0x5B)
     {
         return arg0;
     }
-    return func_808003E0_gccollectDll(arg0, arg1);
+    return gccollectDll_saveJiggies(arg0, arg1);
 }
 
-s32 gccollectDll_entrypoint_7(s16* arg0, s32* arg1) {
-    if (func_800CF87C() == -1) 
+s32 gccollectDll_loadSection(s16* arg0, s32* arg1) {
+    if (collectable_getLevelIndexStart() == -1) 
     {
         return arg0;
     }
-    if (func_800CF87C() == 0x5B) 
+    if (collectable_getLevelIndexStart() == 0x5B) 
     {
         return arg0;
     }
-    return func_80800660_gccollectDll(arg0, arg1);
+    return gccollectDll_loadJiggies(arg0, arg1);
 }
 
-void func_808007D8_gccollectDll(Prop* arg0) 
+void gccollectDll_updateJiggyProp(Prop* arg0) 
 {
     f32 sp24[3];
 
     if ((collectable_isSpawned((u32)arg0->FlagOrRotation, 1U) != 0) && (collectable_isCollected((u32)arg0->FlagOrRotation, 1U) == 0) && (collectable_getMarkerForJiggy((u32)arg0->FlagOrRotation, 1) == 0))
     {
-        func_808005BC_gccollectDll((u32)arg0->FlagOrRotation, arg0);
+        gccollectDll_spawnJiggy((u32)arg0->FlagOrRotation, arg0);
         return;
     }
     ml_vec3s_to_vec3f(sp24, arg0->position);
-    func_800D0778(arg0->FlagOrRotation, 1, &sp24);
+    collectable_setCoordsForJiggy(arg0->FlagOrRotation, 1, &sp24);
 }
 
-Actor* func_80800890_gccollectDll(Prop* arg0, CollectableId arg1)
+Actor* gccollectDll_spawnCollectable(Prop* arg0, CollectableId arg1)
 {
     s32 sp1C[3];
     s32 sp18;
@@ -314,7 +314,7 @@ Actor* func_80800890_gccollectDll(Prop* arg0, CollectableId arg1)
         sp1C[0] = (s32)arg0->position[0];
         sp1C[1] = (s32)arg0->position[1];
         sp1C[2] = (s32)arg0->position[2];
-        sp18 = func_80108C90(D_80800C18_gccollectDll[arg1], sp1C, arg0->FlagOrRotation, arg0);
+        sp18 = actor_spawn(D_80800C18_gccollectDll[arg1], sp1C, arg0->FlagOrRotation, arg0);
         if ((_glreflight_entrypoint_0() & 0xFF) != 0xFE) 
         {
             actor_disableCollision(sp18);
@@ -324,7 +324,7 @@ Actor* func_80800890_gccollectDll(Prop* arg0, CollectableId arg1)
     return 0;
 }
 
-void gccollectDll_entrypoint_8(s16* arg0)
+void gccollectDll_processCubeProps(s16* arg0)
 {
     u32 sp34 = D_8012762C;
     Prop* var_s1;
@@ -333,10 +333,10 @@ void gccollectDll_entrypoint_8(s16* arg0)
     u32 temp_v0_2;
     Actor* var_s2;
 
-    if ((func_800CF87C() != -1) && (arg0 != 0) && (func_800E9DC4(arg0) != 0))
+    if ((collectable_getLevelIndexStart() != -1) && (arg0 != 0) && (cube_getNodePropCount(arg0) != 0))
     {
-        var_s1 = func_800E9D68(arg0);
-        temp_v0 = func_800E9D90(arg0);
+        var_s1 = cube_getNodeProps(arg0);
+        temp_v0 = cube_getNodePropsEnd(arg0);
         for (var_s1; var_s1 < temp_v0; var_s1++)
         {
             if (var_s1->unk6_1 == 6)
@@ -370,18 +370,18 @@ void gccollectDll_entrypoint_8(s16* arg0)
                     continue;
                 }
 
-                if (func_800CFFBC(var_s1->FlagOrRotation, var_s0) != 0)
+                if (collectable_isValidIdx(var_s1->FlagOrRotation, var_s0) != 0)
                 {
-                    temp_v0_2 = func_800D06D4(var_s1->FlagOrRotation, var_s0);
+                    temp_v0_2 = collectable_getItemFlag(var_s1->FlagOrRotation, var_s0);
                     if (temp_v0_2 == sp34 || temp_v0_2 == -1)
                     {
                         switch (var_s0)
                         {
                         case TYPE_1_JIGGY:
-                            func_808007D8_gccollectDll(var_s1);
+                            gccollectDll_updateJiggyProp(var_s1);
                             break;
                         case TYPE_3_GLOWBO:
-                            var_s2 = func_80800890_gccollectDll(var_s1, var_s0);
+                            var_s2 = gccollectDll_spawnCollectable(var_s1, var_s0);
                             if (var_s2 != NULL)
                             {
                                 var_s2->unk74_7 = var_s1->unk6_7;
@@ -392,12 +392,12 @@ void gccollectDll_entrypoint_8(s16* arg0)
                         case TYPE_4_CHEATO:
                         case TYPE_7_DOUBLOON:
                         case TYPE_8_TICKET:
-                            var_s2 = func_80800890_gccollectDll(var_s1, var_s0);
+                            var_s2 = gccollectDll_spawnCollectable(var_s1, var_s0);
                             break;
                         }
                         if (var_s2 != NULL)
                         {
-                            func_800CFBC8(var_s2, var_s1->FlagOrRotation, var_s0, 0);
+                            collectable_sendSpawnEvents(var_s2, var_s1->FlagOrRotation, var_s0, 0);
                         }
                     }
                 }

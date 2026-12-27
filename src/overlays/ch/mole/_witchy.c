@@ -2,7 +2,7 @@
 
 
 void chmole_witchy_eventHandler(Actor*, s32, s32);
-void func_80800024_chmole_witchy(Actor*);
+void chmole_witchy_init(Actor*);
 void chmole_witchy_update(Actor*);
 
 MoveData D_808000C0_chmole_witchy[] = 
@@ -32,7 +32,7 @@ ActorData D_808000F0_chmole_witchy =
 	/*0x2C*/ 0x00000000,
 	/*0x30*/ 0x0000,
 	/*0x32*/ 0x0000,
-	/*0x34*/ func_80800024_chmole_witchy,
+	/*0x34*/ chmole_witchy_init,
 	/*0x38*/ func_80107C2C,
 	/*0x3C*/ 0x8000,
 	/*0x3E*/ 0x2202,
@@ -46,19 +46,19 @@ void chmole_witchy_eventHandler(Actor* a0, s32 a1, s32 a2)
 	_sumole_eventHandler(a0, a1, a2, D_808000C0_chmole_witchy);
 }
 
-void func_80800024_chmole_witchy(Actor* a0)
+void chmole_witchy_init(Actor* a0)
 {
-	_sumole_entrypoint_0(a0, 0);
+	_sumole_init(a0, 0);
 	a0->unk74_7 = a0->unk74_7 - 0x32;
 	a0->unk54 = a0->unk74_7;
 }
 
 void chmole_witchy_update(Actor* a0)
 {
-	_sumole_entrypoint_4(a0, D_808000C0_chmole_witchy);
+	_sumole_update(a0, D_808000C0_chmole_witchy);
 }
 
-ActorData* chmole_witchy_entrypoint_0()
+ActorData* chmole_witchy_getActorData()
 {
 	return &D_808000F0_chmole_witchy;
 }

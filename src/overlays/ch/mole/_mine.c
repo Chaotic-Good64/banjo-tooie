@@ -1,7 +1,7 @@
 #include "ch/mole.h"
 
 void chmole_mine_eventHandler(Actor*, s32, s32);
-void func_80800024_chmole_mine(Actor*);
+void chmole_mine_init(Actor*);
 void chmole_maya_update(Actor*);
 
 extern MoveData D_808000C0_chmole_mine[] =
@@ -31,7 +31,7 @@ ActorData D_808000E0_chmole_mine =
 	/*0x2C*/ 0,
 	/*0x30*/ 0,
 	/*0x32*/ 0,
-	/*0x34*/ func_80800024_chmole_mine,
+	/*0x34*/ chmole_mine_init,
 	/*0x38*/ func_80107C2C,
 	/*0x3C*/ 0x8000,
 	/*0x3E*/ 0x2202,
@@ -45,19 +45,19 @@ void chmole_mine_eventHandler(Actor* a0, s32 a1, s32 a2)
 	_sumole_eventHandler(a0, a1, a2, D_808000C0_chmole_mine);
 }
 
-void func_80800024_chmole_mine(Actor* a0)
+void chmole_mine_init(Actor* a0)
 {
-	_sumole_entrypoint_0(a0, 0);
+	_sumole_init(a0, 0);
 	a0->unk74_7 = a0->unk74_7 - 0x32;
 	a0->unk54 = a0->unk74_7;
 }
 
 void chmole_maya_update(Actor* a0)
 {
-	_sumole_entrypoint_4(a0, D_808000C0_chmole_mine);
+	_sumole_update(a0, D_808000C0_chmole_mine);
 }
 
-ActorData* chmole_mine_entrypoint_0()
+ActorData* chmole_mine_getActorData()
 {
 	return &D_808000E0_chmole_mine;
 }

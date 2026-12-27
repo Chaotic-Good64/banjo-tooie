@@ -8,6 +8,6 @@
 
 #include "maps.h"
 
-void _surestart_entrypoint_0(s32 arg0);
+void _surestart_setRespawn(s32 arg0);
 
 #endif

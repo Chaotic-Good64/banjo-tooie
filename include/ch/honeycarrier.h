@@ -31,9 +31,9 @@
 
 #include "gameflags.h"
 
-void func_80800000_chhoneycarrier(Actor* arg0, ActorMarker* arg1);
+void chhoneycarrier_collect(Actor* arg0, ActorMarker* arg1);
 s32 chhoneycarrier_eventHandler(Actor*, s32, s32);
-void func_80800210_chhoneycarrier(Actor*);
+void chhoneycarrier_init(Actor*);
 void chhoneycarrier_update(Actor*);
-void func_80800380_chhoneycarrier(Actor*, GraphicsBuffers*);
+void chhoneycarrier_draw(Actor*, GraphicsBuffers*);
 #endif

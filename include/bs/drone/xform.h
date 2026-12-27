@@ -5,26 +5,26 @@
 #include <ultra64.h>
 #include "common.h"
 
-// func_80800000_bsdronexform
-// func_80800050_bsdronexform
-// func_808000E4_bsdronexform
-// func_808002CC_bsdronexform
-// func_80800304_bsdronexform
-// func_808003BC_bsdronexform
-// func_808003CC_bsdronexform
-// func_808003DC_bsdronexform
-// func_808003EC_bsdronexform
-// func_8080051C_bsdronexform
-// bsdronexform_entrypoint_0
-void func_8080069C_bsdronexform(s32 arg0);
-// func_808006BC_bsdronexform
-// func_80800704_bsdronexform
-// func_80800714_bsdronexform
-// func_80800724_bsdronexform
-// func_80800758_bsdronexform
-// bsdronexform_entrypoint_1
-// bsdronexform_entrypoint_2
-// func_80800B5C_bsdronexform
-// bsdronexform_entrypoint_3
+// bsdronexform_configureEmitter
+// bsdronexform_setEmitterVelocity
+// bsdronexform_emitOrbitParticles
+// bsdronexform_freeEmitters
+// bsdronexform_initEmitters
+// bsdronexform_setPhaseSpeed
+// bsdronexform_setRadius
+// bsdronexform_setParticleScale
+// bsdronexform_spawnBurst
+// bsdronexform_updateEmitters
+// bsdronexform_updateWobble
+void bsdronexform_clearAnimationCallback(s32 arg0);
+// bsdronexform_initWobble
+// bsdronexform_setWobbleAmount
+// bsdronexform_setWobbleScale
+// bsdronexform_updateWobbleTime
+// bsdronexform_setState
+// bsdronexform_exit
+// bsdronexform_enter
+// bsdronexform_mapTimer
+// bsdronexform_update
 
 #endif // __BS_DRONE_XFORM__

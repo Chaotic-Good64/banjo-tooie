@@ -24,7 +24,7 @@
 #include "core2/1ECD070.h"
 #include "core2/1ECD170.h"
 #include "player.h"
-extern BsScript _bskazwingwhack_entrypoint_0(BsScriptType);
+extern BsScript _bskazwingwhack_stateC4_getScript(BsScriptType);
 extern BsScript _bskazwingwhack_entrypoint_1(BsScriptType);
 
 #endif // __BS_KAZ_WINGWHACK__

@@ -15,28 +15,28 @@ extern s32 D_808005BC_chboggykidshome;
 extern s32 D_808005CC_chboggykidshome;
 extern s32 D_808005E8_chboggykidshome;
 
-void func_80800214_chboggykidshome(Actor*);
-s32 func_808002C0_chboggykidshome(Actor*);
-void func_80800300_chboggykidshome(Actor*);
+void chboggykidshome_updateDialogue(Actor*);
+s32 chboggykidshome_getExpressionId(Actor*);
+void chboggykidshome_updateAnimationSounds(Actor*);
 
 extern ActorData D_80800468_chboggykidshome;
-ActorData* chboggykidshome_entrypoint_0()
+ActorData* chboggykidshome_actor41D_getActorData()
 {
     return &D_80800468_chboggykidshome;
 }
 extern ActorData D_808004B0_chboggykidshome;
-ActorData* chboggykidshome_entrypoint_1()
+ActorData* chboggykidshome_actor3E4_getActorData()
 {
     return &D_808004B0_chboggykidshome;
 }
 extern ActorData D_808004F8_chboggykidshome;
-ActorData* chboggykidshome_entrypoint_2()
+ActorData* chboggykidshome_actor34E_getActorData()
 {
     return &D_808004F8_chboggykidshome;
 }
-void func_80800024_chboggykidshome(Actor* arg0)
+void chboggykidshome_removeIfInactive(Actor* arg0)
 {
-	if ((flag_getValue(FLAG_1CD_UNK) == 0) && (_glcutDll_entrypoint_20() == 0))
+	if ((flag_getValue(FLAG_1CD_UNK) == 0) && (_glcutDll_isSpecialCutsceneActive() == 0))
 	{
 		actor_mark_delete(arg0);
 	}
@@ -46,16 +46,16 @@ void chboggykidshome_update(Actor* arg0)
 {
 	if ((arg0->unk70_10) == 1)
 	{
-		func_80800214_chboggykidshome(arg0);
+		chboggykidshome_updateDialogue(arg0);
 	}
-	_sudeflect_entrypoint_0(arg0->position, 100.0f, 50.0f, 0xA);
-	_suexpression_entrypoint_10(_suexpression_entrypoint_20(arg0), arg0->marker, 0U);
-	func_80800300_chboggykidshome(arg0);
+	_sudeflect_updateSphereCollisions(arg0->position, 100.0f, 50.0f, 0xA);
+	_suexpression_update(_suexpression_get(arg0), arg0->marker, 0U);
+	chboggykidshome_updateAnimationSounds(arg0);
 }
 
-void func_808000DC_chboggykidshome(Actor* arg0) 
+void chboggykidshome_resetExpression(Actor* arg0) 
 {
-    _suexpression_entrypoint_8(arg0, 1);
+    _suexpression_free(arg0, 1);
 }
 
 s32 chboggykidshome_eventHandler(Actor* arg0, s32 eventType, s32 arg2)
@@ -69,21 +69,21 @@ s32 chboggykidshome_eventHandler(Actor* arg0, s32 eventType, s32 arg2)
 			func_80102424(arg0, 1);
 			break;
 		case EVENT_95_ACTOR_SPAWNED:
-			sp1C = _suexpression_entrypoint_7(arg0, 1U, func_808002C0_chboggykidshome(arg0));
-			_suexpression_entrypoint_12(sp1C, 60.0f, 20.0f);
-			_suexpression_entrypoint_17(sp1C, 0x3E8);
+			sp1C = _suexpression_initActorData(arg0, 1U, chboggykidshome_getExpressionId(arg0));
+			_suexpression_setGazeAngleLimits(sp1C, 60.0f, 20.0f);
+			_suexpression_setGazeRange(sp1C, 0x3E8);
 			break;
 		case 0x52:
 			switch (arg0->unk6C_9)
 			{
 				case 0x41D:
-					_gcdialogcamera_entrypoint_3(&D_80800540_chboggykidshome, arg0->scale);
+					_gcdialogcamera_setScaledView(&D_80800540_chboggykidshome, arg0->scale);
 					break;
 				case 0x3E4:
-					_gcdialogcamera_entrypoint_3(&D_80800550_chboggykidshome, arg0->scale);
+					_gcdialogcamera_setScaledView(&D_80800550_chboggykidshome, arg0->scale);
 					break;
 				case 0x34E:
-					_gcdialogcamera_entrypoint_3(&D_80800560_chboggykidshome, arg0->scale);
+					_gcdialogcamera_setScaledView(&D_80800560_chboggykidshome, arg0->scale);
 					break;
 			}
 			break;
@@ -93,23 +93,23 @@ s32 chboggykidshome_eventHandler(Actor* arg0, s32 eventType, s32 arg2)
 	return 1;
 }
 
-void func_80800214_chboggykidshome(Actor* arg0)
+void chboggykidshome_updateDialogue(Actor* arg0)
 {
 	switch (arg0->unk6C_9)
 	{
 		case 0x41D:
-			_subaddiedialog_entrypoint_8(arg0, arg0->position, &D_80800570_chboggykidshome, &D_808003C0_chboggykidshome, 5);
+			_subaddiedialog_tryStartDialogSet(arg0, arg0->position, &D_80800570_chboggykidshome, &D_808003C0_chboggykidshome, 5);
 			break;
 		case 0x3E4:
-			_subaddiedialog_entrypoint_8(arg0, arg0->position, &D_80800580_chboggykidshome, &D_808003E8_chboggykidshome, 4);
+			_subaddiedialog_tryStartDialogSet(arg0, arg0->position, &D_80800580_chboggykidshome, &D_808003E8_chboggykidshome, 4);
 			break;
 		case 0x34E:
-			_subaddiedialog_entrypoint_8(arg0, arg0->position, &D_80800590_chboggykidshome, &D_80800408_chboggykidshome, 3);
+			_subaddiedialog_tryStartDialogSet(arg0, arg0->position, &D_80800590_chboggykidshome, &D_80800408_chboggykidshome, 3);
 			break;
 	}
 }
 
-s32 func_808002C0_chboggykidshome(Actor* arg0) 
+s32 chboggykidshome_getExpressionId(Actor* arg0) 
 {
 	if (arg0->unk6C_9 == 0x41D)
 	{
@@ -125,22 +125,22 @@ s32 func_808002C0_chboggykidshome(Actor* arg0)
 	}
 }
 
-void func_80800300_chboggykidshome(Actor* arg0)
+void chboggykidshome_updateAnimationSounds(Actor* arg0)
 {
-	if (func_801022E4(arg0) == 0x246)
+	if (actor_getAnimIndex(arg0) == 0x246)
 	{
-		if (func_80101E14(arg0, 0.0f) != 0)
+		if (actor_isAnimAt(arg0, 0.0f) != 0)
 		{
-			func_800C4B7C(D_808005A0_chboggykidshome[rand_iBounded(0, 5)]);
-			_subaddieaudioquick_entrypoint_2(arg0, arg0->position, &D_808005BC_chboggykidshome);
+			sfxsource_setSoundId(D_808005A0_chboggykidshome[rand_iBounded(0, 5)]);
+			_subaddieaudioquick_playSound(arg0, arg0->position, &D_808005BC_chboggykidshome);
 		}
-		if (func_80101E14(arg0, 0.5f) != 0)
+		if (actor_isAnimAt(arg0, 0.5f) != 0)
 		{
-			_subaddieaudioquick_entrypoint_2(arg0, arg0->position, &D_808005CC_chboggykidshome);
+			_subaddieaudioquick_playSound(arg0, arg0->position, &D_808005CC_chboggykidshome);
 		}
-		if (func_80101E4C(arg0, &D_808005AC_chboggykidshome) != 0)
+		if (actor_findReachedAnimTime(arg0, &D_808005AC_chboggykidshome) != 0)
 		{
-			_subaddieaudioquick_entrypoint_2(arg0, arg0->position, &D_808005E8_chboggykidshome);
+			_subaddieaudioquick_playSound(arg0, arg0->position, &D_808005E8_chboggykidshome);
 		}
 	}
 }

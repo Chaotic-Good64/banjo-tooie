@@ -153,7 +153,40 @@ typedef struct {
     s16 unk4C;
 } unkStruct800EE100;
 
-f32 func_800ED964(f32, f32);
-void func_800EE040(unkStruct800EE040* arg0, s32 arg1, f32 arg2, f32 arg3);      
+/* moving map part / sub-addie (BK Struct6Ds, core2/code_C62B0.c) */
+typedef struct subaddie_s {
+    u8 unk0; /* sfx source index */
+    f32 unk4;
+    f32 unk8;
+    void (*unkC)(struct subaddie_s *);
+    void (*unk10)(struct subaddie_s *);
+    s16 unk14[3]; /* mesh min */
+    s16 unk1A[3]; /* mesh max */
+    f32 unk20;
+    f32 unk24;
+    u8 unk28;
+    u8 unk29; /* motion type */
+    u8 pad2A[2];
+    f32 unk2C[3];
+    f32 unk38[3];
+    f32 unk44;
+    f32 unk48;
+    s16 unk4C;
+    s16 unk4E;
+    f32 unk50[4];
+    f32 unk60[4];
+    f32 unk70;
+    f32 unk74;
+    f32 unk78[3];
+    f32 unk84;
+    f32 unk88[3];
+    f32 unk94;
+    f32 unk98;
+    f32 unk9C;
+} Subaddie;
+
+void func_800ED964(Subaddie *);
+void setStruct6DsOpacity_setHeightTransition(Subaddie *, f32, f32, f32, s32);
+void setStruct6DsOpacity_playTransitionSound(unkStruct800EE040* arg0, s32 arg1, f32 arg2, f32 arg3);      
 
 #endif

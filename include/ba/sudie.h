@@ -26,18 +26,18 @@
 #include "nc/ba/die.h"
 #include "player.h"
 
-void _basudie_entrypoint_0(PlayerState* );
-void _basudie_entrypoint_1(PlayerState* );
-void _basudie_entrypoint_2(PlayerState* , f32 , f32 , f32 );
-void _basudie_entrypoint_3(PlayerState* , f32 , f32 , f32 , f32 );
-void _basudie_entrypoint_4(PlayerState* , f32 , f32 , f32 , f32 , f32 );
-void _basudie_entrypoint_5(PlayerState* );
-void _basudie_entrypoint_6(PlayerState* );
-int _basudie_entrypoint_7(PlayerState* );
-void _basudie_entrypoint_8(PlayerState* );
-void _basudie_entrypoint_9(PlayerState* , f32 );
-void _basudie_entrypoint_10(PlayerState* );
-void _basudie_entrypoint_11(PlayerState* );
-void _basudie_entrypoint_12(PlayerState* );
+void _basudie_updateControlMode(PlayerState* );
+void _basudie_startGlobalDeath(PlayerState* );
+void _basudie_startFall(PlayerState* , f32 , f32 , f32 );
+void _basudie_startCustomFall(PlayerState* , f32 , f32 , f32 , f32 );
+void _basudie_startDeath(PlayerState* , f32 , f32 , f32 , f32 , f32 );
+void _basudie_updateDeath(PlayerState* );
+void _basudie_endDeath(PlayerState* );
+int _basudie_isUnderwaterDeath(PlayerState* );
+void _basudie_clearDeathCamera(PlayerState* );
+void _basudie_startExplosiveDeath(PlayerState* , f32 );
+void _basudie_updateExplosiveDeath(PlayerState* );
+void _basudie_respondToInterrupt(PlayerState* );
+void _basudie_updateTerminalVelocity(PlayerState* );
 
 #endif // __BA_SUDIE_H__

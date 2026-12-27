@@ -28,21 +28,21 @@
 #include "core2/1E78BF0.h"
 #include "core2/1EA0690.h"
 
-extern void _bskazjump_entrypoint_0(PlayerState *self);
-extern void _bskazjump_entrypoint_1(PlayerState *self);
-extern void _bskazjump_entrypoint_2(PlayerState *self);
-BsScript _bskazjump_entrypoint_3(BsScriptType);
-extern void _bskazjump_entrypoint_4(PlayerState *self);
-extern void _bskazjump_entrypoint_5(PlayerState *self);
-extern void _bskazjump_entrypoint_6(PlayerState *self);
-BsScript _bskazjump_entrypoint_7(BsScriptType);
-extern void _bskazjump_entrypoint_8(PlayerState *self);
-extern void _bskazjump_entrypoint_9(PlayerState *self);
-extern void _bskazjump_entrypoint_10(PlayerState *self);
-BsScript _bskazjump_entrypoint_11(BsScriptType);
-extern void _bskazjump_entrypoint_12(PlayerState *self);
-extern void _bskazjump_entrypoint_13(PlayerState *self);
-extern void _bskazjump_entrypoint_14(PlayerState *self);
-BsScript _bskazjump_entrypoint_15(BsScriptType);
+extern void _bskazjump_startJump(PlayerState *self);
+extern void _bskazjump_updateJump(PlayerState *self);
+extern void _bskazjump_resetJump(PlayerState *self);
+BsScript _bskazjump_stateBD_getScript(BsScriptType);
+extern void _bskazjump_stateDF_end(PlayerState *self);
+extern void _bskazjump_startLanding(PlayerState *self);
+extern void _bskazjump_updateLanding(PlayerState *self);
+BsScript _bskazjump_stateDF_getScript(BsScriptType);
+extern void _bskazjump_startFall(PlayerState *self);
+extern void _bskazjump_updateFall(PlayerState *self);
+extern void _bskazjump_exit(PlayerState *self);
+BsScript _bskazjump_stateE1_getScript(BsScriptType);
+extern void _bskazjump_resetTilt(PlayerState *self);
+extern void _bskazjump_stateE0_init(PlayerState *self);
+extern void _bskazjump_stateE0_update(PlayerState *self);
+BsScript _bskazjump_stateE0_getScript(BsScriptType);
 
 #endif // __BS_KAZ_JUMP_H__

@@ -15,11 +15,11 @@ typedef struct ba_boost_s {
 } BaBoost;
 
 // Code
-s32 baboost_entrypoint_0(void);
-s32 _baboost_entrypoint_1(PlayerState*);
-s32 _baboost_entrypoint_2(PlayerState*, f32);
-void _baboost_entrypoint_3(PlayerState*);
-void _baboost_entrypoint_4(PlayerState*, s32);
-void _baboost_entrypoint_5(PlayerState*);
+s32 baboost_getStructSize(void);
+s32 _baboost_countActiveBoosts(PlayerState*);
+s32 _baboost_addBoost(PlayerState*, f32);
+void _baboost_reset(PlayerState*);
+void _baboost_setEnabled(PlayerState*, s32);
+void _baboost_updateTimers(PlayerState*);
 
 #endif // __BA_BOOST_H__

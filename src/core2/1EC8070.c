@@ -128,19 +128,19 @@ void ml_vec3f_getVecFromYaw(f32* dst, f32 yaw, f32 dist)
     dst[2] = ml_cos2f() * dist;
 }
 
-void func_800EEBF0(f32 dst[3], f32 arg1[2], f32 dist)
+void ml_getOffsetFromRotation(f32 dst[3], f32 arg1[2], f32 dist)
 {
     ml_vec3f_clear(dst);
     ml_translateAngleDist_3D(dst, arg1[0], arg1[1], dist);
 }
 
-void func_800EEC30(f32 dst[3], f32 pitch, f32 yaw, f32 dist)
+void ml_getOffsetFromPitchYaw(f32 dst[3], f32 pitch, f32 yaw, f32 dist)
 {
     ml_vec3f_clear(dst);
     ml_translateAngleDist_3D(dst, pitch, yaw, dist);
 }
 
-void func_800EEC70(f32* arg0, f32 arg1, f32 arg2, f32 arg3)
+void ml_setVectorFromAngles(f32* arg0, f32 arg1, f32 arg2, f32 arg3)
 {
     f32 sp1C;
 
@@ -318,7 +318,7 @@ void ml_vec3f_normalizeAngles_f(f32* arg0)
 }
 
 
-void func_800EF4E4(f32 arg0[3], f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5)
+void ml_rotateOffsetPitchYaw(f32 arg0[3], f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5)
 {
     f32 cosf;
     f32 sinf;
@@ -334,7 +334,7 @@ void func_800EF4E4(f32 arg0[3], f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5
     arg0[2] = (sp24 * cosf) - (arg3 * sinf);
 }
 
-void func_800EF5A0(f32 arg0[3], f32 arg1[3], f32 arg2, f32 arg3, f32 arg4)
+void ml_rotateOffsetByRotation(f32 arg0[3], f32 arg1[3], f32 arg2, f32 arg3, f32 arg4)
 {
     f32 cosf;
     f32 pad;
@@ -358,7 +358,7 @@ void func_800EF5A0(f32 arg0[3], f32 arg1[3], f32 arg2, f32 arg3, f32 arg4)
     arg0[0] = temp_f14;
 }
 
-void func_800EF6A8(f32 arg0[3], f32 arg1[3], f32 arg2, f32 arg3, f32 arg4)
+void ml_rotateOffsetRollPitchYaw(f32 arg0[3], f32 arg1[3], f32 arg2, f32 arg3, f32 arg4)
 {
     f32 cosf;
     f32 sinf;
@@ -382,7 +382,7 @@ void func_800EF6A8(f32 arg0[3], f32 arg1[3], f32 arg2, f32 arg3, f32 arg4)
     arg0[0] = (f32)((temp_f2_2 * cosf) + (sp2C * sinf));
 }
 
-void func_800EF7B0(f32 arg0[3], f32 arg1[3], f32 arg2, f32 arg3, f32 arg4)
+void ml_rotateOffsetYawPitchRoll(f32 arg0[3], f32 arg1[3], f32 arg2, f32 arg3, f32 arg4)
 {
     f32 sinf;
     f32 cosf;
@@ -406,7 +406,7 @@ void func_800EF7B0(f32 arg0[3], f32 arg1[3], f32 arg2, f32 arg3, f32 arg4)
     arg0[0] = temp_fv1;
 }
 
-void func_800EF8BC(f32 arg0[3], f32 arg1[3], f32 arg2)
+void ml_vec3f_rotate_pitch(f32 arg0[3], f32 arg1[3], f32 arg2)
 {
     f32 cosf;
     f32 sinf;
@@ -421,7 +421,7 @@ void func_800EF8BC(f32 arg0[3], f32 arg1[3], f32 arg2)
     arg0[1] = temp_fa1;
 }
 
-void func_800EF934(f32* arg0, f32* arg1, f32 arg2)
+void ml_vec3f_rotate_yaw(f32* arg0, f32* arg1, f32 arg2)
 {
     f32 cosf;
     f32 sinf;
@@ -434,7 +434,7 @@ void func_800EF934(f32* arg0, f32* arg1, f32 arg2)
     arg0[0] = val;
 }
 
-void func_800EF9A8(f32* arg0, f32* arg1, f32 arg2)
+void ml_vec3f_rotate_roll(f32* arg0, f32* arg1, f32 arg2)
 {
     f32 cosf;
     f32 sinf;
@@ -523,7 +523,7 @@ f32 ml_get_dist_horiz_vec3f(f32* arg0, f32* arg1)
     return 0.0f;
 }
 
-f32 func_800EFBFC(f32 arg0[3], f32 arg1[3]) {
+f32 ml_approxHorizontalDistance(f32 arg0[3], f32 arg1[3]) {
     f32 sp1C;
     f32 temp_f0;
     f32 var_f12;
@@ -555,7 +555,7 @@ f32 ml_get_dist_sq_horiz_vec3f(f32* arg0, f32* arg1)
     return 0;
 }
 
-void func_800EFCD8(f32 arg0[3], f32 arg1, f32 arg2)
+void ml_getHorizontalOffsetByYaw(f32 arg0[3], f32 arg1, f32 arg2)
 {
     arg0[0] = ml_sin2f(arg1) * arg2;
     arg0[2] = ml_cos2f() * arg2;
@@ -592,7 +592,7 @@ void func_800EFD60(f32 arg0[3], f32 arg1[3], f32 arg2)
     arg0[2] = (f32)((temp_f12 * sp1C) + (temp_f2 * temp_f0));
 }
 
-void func_800EFDE8(f32 arg0[3], f32 arg1[3], f32 arg2[3])
+void ml_vec3f_reflect(f32 arg0[3], f32 arg1[3], f32 arg2[3])
 {
     f32 sp1C[3];
 

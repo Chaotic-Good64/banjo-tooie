@@ -3,6 +3,6 @@
 
 #include "common.h"
 
-void _chjigsawcollect_entrypoint_1(Actor**, s32, s32);
+void _chjigsawcollect_spawn(Actor**, s32, s32);
 
 #endif

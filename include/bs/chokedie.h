@@ -19,6 +19,6 @@
 #include "core2/1E7D460.h"
 #include "nc/ba/die.h"
 #include "bs.h"
-BsScript _bschokedie_entrypoint_3(BsScriptType);
+BsScript _bschokedie_getScript(BsScriptType);
 
 #endif // __BS_CHOKEDIE__

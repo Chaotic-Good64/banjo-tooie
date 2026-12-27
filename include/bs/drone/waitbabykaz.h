@@ -7,7 +7,7 @@
 
 void bsdronewaitbabykaz_entrypoint_0(s32 arg0);
 // bsdronewaitbabykaz_entrypoint_1
-// bsdronewaitbabykaz_entrypoint_2
-// bsdronewaitbabykaz_entrypoint_3
+// bsdronewaitbabykaz_updateInterruptResponse
+// bsdronewaitbabykaz_updateWait
 
 #endif // __BS_DRONE_WAITBABYKAZ__

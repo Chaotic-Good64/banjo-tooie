@@ -31,8 +31,13 @@ typedef struct {
     /* 0x24 */ s32 unk24;
     /* 0x28 */ s32 unk28;
     /* 0x2C */ s32 unk2C;
-    /* 0x2C */ u8 pad30[0x38 - 0x30];
+    /* 0x30 */ s32 unk30;
+    /* 0x34 */ s32 unk34;
     /* 0x38 */ s32 unk38;
+    /* 0x3C */ s32 unk3C;
+    /* 0x40 */ s32 unk40;
+    /* 0x44 */ u8 pad44[4];
+    /* 0x48 */ f32 unk48;
 } ModelBin; /* Size: 0x50 */
 
 typedef struct {

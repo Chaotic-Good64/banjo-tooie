@@ -27,6 +27,6 @@
 extern s32 D_808006F0_bsmumattack[];
 extern s32 D_80800700_bsmumattack[];
 
-BsScript _bsmumattack_entrypoint_0(BsScriptType);
+BsScript _bsmumattack_getScript(BsScriptType);
 
 #endif // __BS_MUM_ATTACK_H__

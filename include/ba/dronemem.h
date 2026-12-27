@@ -7,8 +7,8 @@
 #include "ba/playerstate.h"
 #include "core1/heap.h"
 
-// badronemem_entrypoint_0
-// badronemem_entrypoint_1
+// badronemem_init
+// badronemem_free
 void _badronemem_entrypoint_2(PlayerState*);
 void _badronemem_entrypoint_3(PlayerState*);
 

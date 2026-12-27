@@ -1,24 +1,24 @@
 #include "ch/bobpanel.h"
 
-void func_80800000_chbobpanel(Actor* arg0)
+void chbobpanel_update(Actor* arg0)
 {
-    _sudeflect_entrypoint_1(arg0->position, func_80103EF4(arg0), 0.0f, func_80103EAC(arg0), 0x1E);
+    _sudeflect_updateCylinderCollisions(arg0->position, actor_getModelHeight(arg0), 0.0f, actor_getModelRadius(arg0), 0x1E);
 }
 
-s32 func_8080004C_chbobpanel(Actor* arg0, s32 arg1, s32 arg2)
+s32 chbobpanel_eventHandler(Actor* arg0, s32 arg1, s32 arg2)
 {
     if (arg1 == 0x1F)
     {
-        func_801015D0(arg0);
-        func_800DF744(2, 3);
-        func_800DF744(3, 1);
-        func_800DF744(4, 1);
+        actor_preDraw(arg0);
+        modelRender_setAppendageVisibility(2, 3);
+        modelRender_setAppendageVisibility(3, 1);
+        modelRender_setAppendageVisibility(4, 1);
         return 1;
     }
     return 0;
 }
 extern ActorData D_808000C0_chbobpanel;
-ActorData* chbobpanel_entrypoint_0()
+ActorData* chbobpanel_getActorData()
 {
     return &D_808000C0_chbobpanel;
 }

@@ -13,13 +13,13 @@
 #include "core2/1EBA250.h"
 #include "core2/1ECA640.h"
 
-s32 basquash_entrypoint_0();
-// func_80800008_basquash
+s32 basquash_getStructSize();
+// basquash_setState
 void _basquash_entrypoint_1(PlayerState*);
 void _basquash_entrypoint_2(PlayerState*);
-// basquash_entrypoint_3
-// func_80800140_basquash
-// func_80800260_basquash
-void _basquash_entrypoint_4(PlayerState*);
+// basquash_start
+// basquash_updateSound
+// basquash_updateScale
+void _basquash_update(PlayerState*);
 
 #endif // __BA_SQUASH__

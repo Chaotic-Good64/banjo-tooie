@@ -14,7 +14,7 @@
 #include "core2/1EDFED0.h"
 #include "db/skeleton.h"
 
-s32 _subaddieskeleton_entrypoint_0(Actor*, s32, f32[3]);
-s32 _subaddieskeleton_entrypoint_2(ActorMarker*, s32, f32[3]);
-void _subaddieskeleton_entrypoint_3(ActorMarker*, s32, f32[3]);
+s32 _subaddieskeleton_getBonePosition(Actor*, s32, f32[3]);
+s32 _subaddieskeleton_tryGetReferencePosition(ActorMarker*, s32, f32[3]);
+void _subaddieskeleton_getReferenceOrActorPosition(ActorMarker*, s32, f32[3]);
 #endif

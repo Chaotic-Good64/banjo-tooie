@@ -20,7 +20,7 @@ typedef struct {
 	u8 unkC; //0xC
 	s8 ActivePauseMenuVariant;//0xD
 	u8 unkE;
-	s8 SoundEffectTimerPageOpen;
+	u8 SoundEffectTimerPageOpen;
 	u8 ConfirmTextStart;
 	u8 unk11;
 	u8 ConfirmTextEnd;
@@ -100,57 +100,57 @@ typedef struct unk80802190 {
 	s16 unk4;
 } unk80802190;
 
-PauseState* gcnewpause_entrypoint_0(u32 arg0);
-PauseState* _gcnewpause_entrypoint_0(u32 arg0);
-void gcnewpause_entrypoint_1(PauseState* a0);
-void _gcnewpause_entrypoint_1(PauseState* a0);
-u32 gcnewpause_entrypoint_2(PauseState* a0);
-u32 _gcnewpause_entrypoint_2(PauseState* a0);
-void gcnewpause_entrypoint_3(GraphicsBuffers* arg0, PauseState* pauseMenu);
-void _gcnewpause_entrypoint_3(GraphicsBuffers* arg0, PauseState* pauseMenu);
-void gcnewpause_entrypoint_4(u32 arg0, OptionState* arg1, u32 arg2, u32 arg3);
-void _gcnewpause_entrypoint_4(u32 arg0, OptionState* arg1, u32 arg2, u32 arg3);
+PauseState* gcnewpause_create(u32 arg0);
+PauseState* _gcnewpause_create(u32 arg0);
+void gcnewpause_free(PauseState* a0);
+void _gcnewpause_free(PauseState* a0);
+u32 gcnewpause_update(PauseState* a0);
+u32 _gcnewpause_update(PauseState* a0);
+void gcnewpause_draw(GraphicsBuffers* arg0, PauseState* pauseMenu);
+void _gcnewpause_draw(GraphicsBuffers* arg0, PauseState* pauseMenu);
+void gcnewpause_selectOption(u32 arg0, OptionState* arg1, u32 arg2, u32 arg3);
+void _gcnewpause_selectOption(u32 arg0, OptionState* arg1, u32 arg2, u32 arg3);
 
-void func_80800534_gcnewpause(PauseState* a0, u32 a1);
-void func_80800A08_gcnewpause(PauseState*);
-void func_80800C54_gcnewpause(PauseState* arg0, OptionState* arg1);
-void func_80800CE4_gcnewpause(PauseState* pauseMenu, OptionState *arg1, s32 selectedOption);
-void func_80800DE0_gcnewpause(f32 a0);
-void func_80800E10_gcnewpause(PauseState* a0, u32 a1);
-s32 func_80800EA8_gcnewpause(PauseState* arg1, u32);
-s32 func_80800F2C_gcnewpause(PauseState* arg1, u32 arg2, u32 arg3);
-s32 func_80800FA8_gcnewpause(u32);
-s32 func_8080105C_gcnewpause(s32 a0, s32 a1, u32 a2, u32 a3);
-u32 func_808011BC_gcnewpause(void);
-u8 func_80801248_gcnewpause(s16* a0, u8* a1, u32 a2);
+void gcnewpause_setPage(PauseState* a0, u32 a1);
+void gcnewpause_setupOptions(PauseState*);
+void gcnewpause_selectOptionAction(PauseState* arg0, OptionState* arg1);
+void gcnewpause_dispatchMainOption(PauseState* pauseMenu, OptionState *arg1, s32 selectedOption);
+void gcnewpause_updateHudItems(f32 a0);
+void gcnewpause_drawItemCount(PauseState* a0, u32 a1);
+s32 gcnewpause_drawInventorySummary(PauseState* arg1, u32);
+s32 gcnewpause_drawCollectables(PauseState* arg1, u32 arg2, u32 arg3);
+s32 gcnewpause_drawJinjoCounts(u32);
+s32 gcnewpause_drawInventoryItems(s32 a0, s32 a1, u32 a2, u32 a3);
+u32 gcnewpause_findCurrentSubPage(void);
+u8 gcnewpause_stepSlideOffset(s16* a0, u8* a1, u32 a2);
 
-void func_808012CC_gcnewpause(PauseState* a0, GraphicsBuffers* a1);
-u8 func_80801330_gcnewpause(PauseState* a0, u32 a1, u32 a2);
-void func_8080136C_gcnewpause(PauseState* pauseMenu);
-void func_80801410_gcnewpause(PauseState* pauseMenu, GraphicsBuffers* arg1);
-void func_8080152C_gcnewpause(PauseState* pauseMenu);
-void func_80801580_gcnewpause(PauseState* pauseMenu);
+void gcnewpause_drawPageHeader(PauseState* a0, GraphicsBuffers* a1);
+u8 gcnewpause_updatePageHeader(PauseState* a0, u32 a1, u32 a2);
+void gcnewpause_createIndicators(PauseState* pauseMenu);
+void gcnewpause_drawIndicators(PauseState* pauseMenu, GraphicsBuffers* arg1);
+void gcnewpause_freeIndicators(PauseState* pauseMenu);
+void gcnewpause_updateIndicators(PauseState* pauseMenu);
 void func_808015F8_gcnewpause(PauseState* pauseMenu, u32 a1);
-void func_8080162C_gcnewpause(PauseState* a0, u32 a1);
-void func_80801660_gcnewpause(PauseState* pauseMenu);
-s32 func_808016A4_gcnewpause(s32 a0);
-s32 func_808016F0_gcnewpause(s32 a0);
-s32 func_80801718_gcnewpause(s32, s32);
-void func_808017C8_gcnewpause(PauseState* pauseMenu, u32 arg1);
-s32 func_80801844_gcnewpause(u32 arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4, u32 arg5);
-s32 func_8080190C_gcnewpause(u32 arg0, s32 arg1, s32 arg2, u32 arg3, u32 arg4);
-s32 func_808019A4_gcnewpause(u32 arg0, u32 arg1);
-s32 func_80801AF8_gcnewpause(u32 arg0);
-u32 func_80801BF0_gcnewpause(u32 a0);
-s32 func_80801C3C_gcnewpause(s32 a0);
-void func_80801CCC_gcnewpause(PauseState* a0);
-void func_80801CDC_gcnewpause(PauseState* a0);
-void func_80801DA0_gcnewpause(PauseState* pauseMenu, u32 a1);
-void func_80801E08_gcnewpause(PauseState* a0, OptionState* a1);
-s32 func_80801E80_gcnewpause(s32 a0, s32 a1);
-s32 func_80801EF0_gcnewpause(s32 a0);
+void gcnewpause_beginPageMovement(PauseState* a0, u32 a1);
+void gcnewpause_loadPageTitle(PauseState* pauseMenu);
+s32 gcnewpause_getLevelForSubPage(s32 a0);
+s32 gcnewpause_isSubPageUnlocked(s32 a0);
+s32 gcnewpause_findUnlockedSubPage(s32, s32);
+void gcnewpause_setSubPage(PauseState* pauseMenu, u32 arg1);
+s32 gcnewpause_animateCollectableCount(u32 arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4, u32 arg5);
+s32 gcnewpause_animateIconCount(u32 arg0, s32 arg1, s32 arg2, u32 arg3, u32 arg4);
+s32 gcnewpause_drawLevelTotals(u32 arg0, u32 arg1);
+s32 gcnewpause_drawInventoryTotals(u32 arg0);
+u32 gcnewpause_countMoves(u32 a0);
+s32 gcnewpause_countUnlockedAbilities(s32 a0);
+void gcnewpause_startGameOverFade(PauseState* a0);
+void gcnewpause_updateGameOverFade(PauseState* a0);
+void gcnewpause_drawGameOver(PauseState* pauseMenu, u32 a1);
+void gcnewpause_advanceConfirmText(PauseState* a0, OptionState* a1);
+s32 gcnewpause_hasInventoryItems(s32 a0, s32 a1);
+s32 gcnewpause_hasPauseInventory(s32 a0);
 
-u32 func_80801F18_gcnewpause(u32 a0);
+u32 gcnewpause_hasCollectedJinjo(u32 a0);
 
 
 

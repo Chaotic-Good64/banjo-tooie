@@ -6,24 +6,24 @@
 #include "core2/1E7BFA0.h"
 #include "core2/1EB5980.h"
 
-s32 bacough_entrypoint_0(void) {
+s32 bacough_getStructSize(void) {
     return sizeof(BaCough);
 }
 
-s32 bacough_entrypoint_1(PlayerState *self) {
+s32 bacough_getMode(PlayerState *self) {
     return self->cough->unk0;
 }
 
-void bacough_entrypoint_2(PlayerState *self) {
-    bacough_entrypoint_4(self, 0);
+void bacough_reset(PlayerState *self) {
+    bacough_setMode(self, 0);
 }
 
-void bacough_entrypoint_3(PlayerState *self) {
+void bacough_init(PlayerState *self) {
     self->cough->unk0 = 0;
-    bacough_entrypoint_4(self, 1);
+    bacough_setMode(self, 1);
 }
 
-void bacough_entrypoint_4(PlayerState *self, s32 arg1) {
+void bacough_setMode(PlayerState *self, s32 arg1) {
     switch (arg1) {
         case 1:
             func_8009ADF0(self, 9, 0);
@@ -37,13 +37,13 @@ void bacough_entrypoint_4(PlayerState *self, s32 arg1) {
     self->cough->unk0 = arg1;
 }
 
-void bacough_entrypoint_5(PlayerState *self) {
+void bacough_update(PlayerState *self) {
     s32 sp24;
     f32 sp20;
     f32 sp1C;
 
     if ((self->cough->unk0 == 2)
-        && func_800F424C(self)
+        && player_canReadInput(self)
         && timer_reachedZero(&self->cough->unk4)
     ){
         sp20 = rand_f();
@@ -81,7 +81,7 @@ void bacough_entrypoint_5(PlayerState *self) {
         }
 
         if (sp24 != 0) {
-            func_8009DB04(self, sp24, sp1C, 24000);
+            basfx_playWorldSound(self, sp24, sp1C, 24000);
         }
         
         if (rand_percentChance(0.1f)) {

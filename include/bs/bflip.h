@@ -24,11 +24,11 @@
 #include "core2/1EC8070.h"
 #include "core2/1ECA640.h"
 
-void func_80800000_bsbflip(PlayerState *self);
-void func_80800064_bsbflip(PlayerState *self, s32 substate);
+void bsbflip_updateSpeed(PlayerState *self);
+void bsbflip_setSubstate(PlayerState *self, s32 substate);
 void bsbflip_end(PlayerState *self);
 void bsbflip_init(PlayerState *self);
 void bsbflip_update(PlayerState *self);
-BsScript bsbflip_entrypoint_3(BsScriptType type);
-void (*_bsbflip_entrypoint_3(BsScriptType))(PlayerState*);
+BsScript bsbflip_getScript(BsScriptType type);
+void (*_bsbflip_getScript(BsScriptType))(PlayerState*);
 #endif // __BS_BFLIP__

@@ -32,11 +32,11 @@
 #include "player.h"
 
 #include "bs/ban/snooze.h"
-BsScript _bsbansnooze_entrypoint_0(BsScriptType);
-BsScript _bsbansnooze_entrypoint_1(BsScriptType);
-BsScript _bsbansnooze_entrypoint_2(BsScriptType);
-BsScript _bsbansnooze_entrypoint_3(BsScriptType);
-BsScript _bsbansnooze_entrypoint_4(BsScriptType);
+BsScript _bsbansnooze_snoozeEnter_getScript(BsScriptType);
+BsScript _bsbansnooze_snoozeExit_getScript(BsScriptType);
+BsScript _bsbansnooze_snoozeIdle2_getScript(BsScriptType);
+BsScript _bsbansnooze_state60_getScript(BsScriptType);
+BsScript _bsbansnooze_state61_getScript(BsScriptType);
 BsScript _bsbansnooze_entrypoint_5(BsScriptType);
 
 #endif // __BS_BAN_SNOOZE__

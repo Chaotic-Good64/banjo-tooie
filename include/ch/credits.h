@@ -3,6 +3,6 @@
 
 #include "common.h"
 
-s32 _chcredits_entrypoint_1();
+s32 _chcredits_getCurrentTextId();
 
 #endif

@@ -1,9 +1,9 @@
-#include "common.h"
+#include "core1/n_synth.h"
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core1/1E3DBE0/func_800260B0.s")
-
-void func_800260EC(void) {
-}
-
-void func_800260F4(void) {
+// alCSPGetTempo
+s32 seqPlayer_getTempo(N_ALCSPlayer *seqp) {
+    if (!seqp->target) {
+        return 0;
+    }
+    return (s32) ((f32) seqp->uspt / seqp->target->qnpt);
 }

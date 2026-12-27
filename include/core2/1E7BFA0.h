@@ -38,41 +38,41 @@
 #include "fx/splash.h"
 #include "player.h"
 
-void func_800A2CE8(PlayerState *, f32, s32);
-void func_800A2D2C(PlayerState *, f32, s32);
-void func_800A2D70(PlayerState*);
-void func_800A2D94(PlayerState*);
-void func_800A2E18(PlayerState*);
-void func_800A2EAC(PlayerState*);
+void player_playStepAtAnimTime(PlayerState *, f32, s32);
+void player_setStepFxTypeAtTime(PlayerState *, f32, s32);
+void player_freeStepEffects(PlayerState*);
+void player_initStepFx(PlayerState*);
+void player_updateStepFx(PlayerState*);
+void player_resetStepFx(PlayerState*);
 void func_800A2EDC(PlayerState*, f32);
-void func_800A2EEC(PlayerState*, s32);
-void func_800A2FCC(PlayerState*, s32);
-void func_800A300C(PlayerState*);
+void player_playFootstep(PlayerState*, s32);
+void player_setStepFxType(PlayerState*, s32);
+void player_defragStepFx(PlayerState*);
 f32 player_getSpeedModifier(PlayerState*);
-void func_800A3148(PlayerState*, f32*, f32*, f32*);
+void player_getCylinderSize(PlayerState*, f32*, f32*, f32*);
 TransformationId player_getTransformation(PlayerState *);
-s32 func_800A3280();
+s32 player_getFirstPersonType();
 f32 func_800A328C(PlayerState*);
-f32 func_800A3298(PlayerState *);
+f32 player_getPeakHeightAboveWater(PlayerState *);
 void func_800A32C4(PlayerState *, f32[3]);
 s32 func_800A32EC(PlayerState*);
-ActorMarker* func_800A32F8(PlayerState*);
+ActorMarker* player_getJigsawDanceMarker(PlayerState*);
 s32 bs_isBKTogether(PlayerState*);
 f32 bs_get_slope_tolerance(PlayerState*);
-f32 func_800A3394(PlayerState *);
+f32 player_getLongLegDuration(PlayerState *);
 void func_800A33A0(PlayerState*, f32*);
 void func_800A33CC(PlayerState*, f32*);
 void player_setTransformation(PlayerState *, TransformationId);
 void func_800A34AC(PlayerState *, f32[3]);
-void func_800A34D8(PlayerState*, s32);
+void player_setJigsawDanceMarker(PlayerState*, s32);
 void func_800A34E4(PlayerState*, s32);
-void func_800A3538(PlayerState*,s32);
-void func_800A3544(PlayerState*, s32);
-void func_800A380C(PlayerState*);
-void func_800A3820(PlayerState*);
+void player_setRequestedTransformation(PlayerState*,s32);
+void player_setFirstPersonActive(PlayerState*, s32);
+void player_primeSlopeSlide(PlayerState*);
+void player_initState(PlayerState*);
 void func_800A38F0(PlayerState *, s32, s32);
 void func_800A3904(PlayerState *, s32);
-void func_800A3A80(PlayerState*);
-s32 func_8009FA20(PlayerState*, f32*, f32, f32, f32);
+void player_updateMovementEnvironment(PlayerState*);
+s32 player_pushOutOfSphere(PlayerState*, f32*, f32, f32, f32);
 
 #endif // __CORE2_1E7BFA0_H__

@@ -7,7 +7,7 @@ extern f32 D_80125D14;
 extern f32 D_80125D18;
 extern f32 D_80125D1C;
 
-void func_800D8F50(f32 arg0)
+void time_setDelta(f32 arg0)
 {
     if (arg0 < 0.050000004f)
     {
@@ -17,18 +17,18 @@ void func_800D8F50(f32 arg0)
     D_8012C760 = 0.050000004f;
 }
 
-void func_800D8F84(void) {
+void timer_initFrameTiming(void) {
     D_8012C760 = 0.01f;
     D_8012C764 = 0;
 }
 
-void func_800D8FA0(s32 arg0)
+void time_setFrameCount(s32 arg0)
 {
     D_8012C764 = ml_clamp_i(arg0, 1, 15);
-    func_800D8F50((s32)D_8012C764 * 0.016666668f);
+    time_setDelta((s32)D_8012C764 * 0.016666668f);
 }
 
-s32 func_800D8FEC()
+s32 time_getFrameCount()
 {
 	return D_8012C764;
 }
@@ -38,16 +38,16 @@ f32 time_getDelta()
 	return D_8012C760;
 }
 
-f32 func_800D9004(void)
+f32 time_getUnclampedDelta(void)
 {
     return (s32)D_8012C764 * 0.016666668f;
 }
 
-f32 func_800D902C(void) {
+f32 timer_getFrameDelta(void) {
     return time_getDelta() * 30.0f;
 }
 
-s32 func_800D9058(f32 arg0)
+s32 timer_secondsToTicks(f32 arg0)
 {
     return (s32)(arg0 * 30.0f);
 }
@@ -78,7 +78,7 @@ s32 timer_reachedValueDec(f32* timer, f32 arg1)
     return FALSE;
 }
 
-s32 func_800D9154(f32* timer, f32 arg1)
+s32 timer_countDownRepeating(f32* timer, f32 arg1)
 {
 
     *timer -= time_getDelta();

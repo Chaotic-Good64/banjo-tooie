@@ -3,7 +3,7 @@
 
 #include "common.h"
 
-void func_800BFD6C(GraphicsBuffers*, s32);
-void func_800BFFF4(void);
+void sky_draw(GraphicsBuffers*, s32);
+void gcdialog_defrag(void);
 
 #endif

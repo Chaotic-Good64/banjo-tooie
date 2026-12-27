@@ -2,23 +2,23 @@
 #define __SU_EGG_H__
 
 #include "common.h"
-void* _suegg_entrypoint_0();
-void _suegg_entrypoint_1(Actor*, f32);
-void _suegg_entrypoint_2(Actor*);
-void _suegg_entrypoint_3(Actor*);
-void _suegg_entrypoint_4(Actor*, s32);
-void _suegg_entrypoint_5();
-s32 _suegg_entrypoint_8(Actor*);
-s32 _suegg_entrypoint_9(Actor*, s32);
-Actor* _suegg_entrypoint_11(s32, s32, s32);
-s32 _suegg_entrypoint_12(Actor*);
-s32 _suegg_entrypoint_13(Actor*);
-s32 _suegg_entrypoint_14(Actor*);
-void _suegg_entrypoint_16(Actor*);
-void* _suegg_entrypoint_17(Actor*, s32, s32);
+void* _suegg_getActorData();
+void _suegg_setAnimationSpeed(Actor*, f32);
+void _suegg_free(Actor*);
+void _suegg_destroy(Actor*);
+void _suegg_removeActor(Actor*, s32);
+void _suegg_init();
+s32 _suegg_updateCollisionWithHits(Actor*);
+s32 _suegg_updateCollision(Actor*, s32);
+Actor* _suegg_spawn(s32, s32, s32);
+s32 _suegg_isNearPlayerAbove(Actor*);
+s32 _suegg_isFuseExpired(Actor*);
+s32 _suegg_isEggTimedOut(Actor*);
+void _suegg_update(Actor*);
+void* _suegg_eventHandler(Actor*, s32, s32);
 
-void _suegg_entrypoint_20(Actor*, s32*);
-void _suegg_entrypoint_21(Actor*, s32*);
-void _suegg_entrypoint_23(Actor*);
+void _suegg_getPosition(Actor*, s32*);
+void _suegg_createLight(Actor*, s32*);
+void _suegg_playSound(Actor*);
 
 #endif

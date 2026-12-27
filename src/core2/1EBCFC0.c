@@ -18,8 +18,25 @@ extern Mtx* D_8012D554;
 extern Mtx* D_8012D558;
 
 
+s32 camera_moveForward(f32 *, f32);
 
-s32 func_800E36D0(s32 min[3], s32 max[3], f32 position[3], f32 direction[3]) {
+s32 camera_getPointDepth(f32 *, s32, s32);
+
+s32 camera_getTransform(f32 *, s32, s32);
+
+s32 camera_getPitchYawRoll(f32 *, s32, s32, s32);
+
+void camera_setPosition(void *, f32, f32, f32);
+
+void camera_setRotation(void *, f32, f32, f32);
+
+
+s32 func_800CA6D4(f32 *, s32, s32);
+
+
+
+
+s32 coords_getBoxForwardExtent(s32 min[3], s32 max[3], f32 position[3], f32 direction[3]) {
     f32 corner[3];
     f32 dot_product;
     f32 result;
@@ -48,7 +65,7 @@ s32 func_800E36D0(s32 min[3], s32 max[3], f32 position[3], f32 direction[3]) {
     return (s32)result;
 }
 
-void func_800E37E8(s32 min[3], s32 max[3], s32 ratio) {
+void coords_scale(s32 min[3], s32 max[3], s32 ratio) {
     int i;
 
     for (i = 0; i < 3; i++) {
@@ -56,37 +73,55 @@ void func_800E37E8(s32 min[3], s32 max[3], s32 ratio) {
         max[i] = (max[i] >= 0) ? max[i] / ratio : max[i] / ratio - 1;
     }
 }
+                        /* extern */
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EBCFC0/func_800E3900.s")
+void coords_setCameraDistance(f32 arg0) {
+    camera_moveForward(D_8012D500, arg0);
+}
+                     /* extern */
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EBCFC0/func_800E3928.s")
+void coords_getPointDepth(s32 arg0, s32 arg1) {
+    camera_getPointDepth(D_8012D500, arg0, arg1);
+}
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EBCFC0/func_800E3958.s")
+void coords_getCameraRotation(f32 *arg0) {
+    camera_getRotation(D_8012D500, arg0);
+}
 
 void camera_getCoords(f32 dst[3])
 {
     ml_vec3f_copy_reversed(D_8012D500, dst);
 }
+                     /* extern */
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EBCFC0/func_800E39A8.s")
+void coords_setView(s32 arg0, s32 arg1) {
+    camera_getTransform(D_8012D500, arg0, arg1);
+}
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EBCFC0/func_800E39D8.s")
+void coords_setCameraTransform(s32 *arg0, s32 *arg1) {
+    camera_setTransform(D_8012D500, arg0, arg1);
+}
 
-void func_800E3A08(s32 dst[3])
+void coords_getRoundedIntegerPosition(s32 dst[3])
 {
-    func_800CA810(D_8012D500, dst);
+    camera_roundPosition(D_8012D500, dst);
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EBCFC0/func_800E3A30.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EBCFC0/func_800E3A58.s")
-
-f32 func_800E3A80(void) {
-    return func_800CAA1C(D_8012D500);
+void coords_getRoundedPosition(s32 arg0) {
+    camera_getRoundedPosition(D_8012D500, arg0);
 }
 
-s32 func_800E3AA4(f32 x) {
-    f32 val = (s32)(func_800E3A80() - x);
+void coords_setTargetRotation(Vec3f *arg0) {
+    camera_getTargetRotation(D_8012D500, (s32 *) arg0);
+}
+
+f32 coords_getYaw(void) {
+    return camera_getYaw(D_8012D500);
+}
+
+s32 ml_getViewportYawWithOffset(f32 x) {
+    f32 val = (s32)(coords_getYaw() - x);
 
     while (val < 0)
         val += 360;
@@ -96,98 +131,239 @@ s32 func_800E3AA4(f32 x) {
 
     return val;
 }
+                /* extern */
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EBCFC0/func_800E3B50.s")
+void coords_getPitchYawRoll(s32 arg0, s32 arg1, s32 arg2) {
+    camera_getPitchYawRoll(D_8012D500, arg0, arg1, arg2);
+}
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EBCFC0/func_800E3B88.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EBCFC0/func_800E3BAC.s")
+void coords_initCamera(void) {
+    camera_init(D_8012D500);
+}
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EBCFC0/func_800E3BD4.s")
+void coords_setPosition(f32 *arg0) {
+    ml_vec3f_copy_dupe(D_8012D500, arg0);
+}
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EBCFC0/func_800E3BFC.s")
+void coords_setIntegerPosition(s32 *arg0) {
+    ml_vec3i_to_vec3f_dupe(D_8012D500, arg0);
+}
+void coords_setPositionComponents(f32 arg0, f32 arg1, f32 arg2) {
+    camera_setPosition(D_8012D500, arg0, arg1, arg2);
+}
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EBCFC0/func_800E3C30.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EBCFC0/func_800E3C58.s")
+void coords_setRotation(s32 arg0) {
+    camera_setRotationVector(D_8012D500, arg0);
+}
+void coords_setPitchYawRoll(f32 arg0, f32 arg1, f32 arg2) {
+    camera_setRotation(D_8012D500, arg0, arg1, arg2);
+}
+                   /* extern */
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EBCFC0/func_800E3C8C.s")
+void coords_setClipPlanes(f32 arg0, f32 arg1) {
+    camera_setClipPlanes(D_8012D500, arg0, arg1);
+}
+                     /* extern */
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EBCFC0/func_800E3CB8.s")
+void coords_getClipPlanes(s32 arg0, s32 arg1) {
+    func_800CA6D4(D_8012D500, arg0, arg1);
+}
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EBCFC0/func_800E3CE8.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EBCFC0/func_800E3D0C.s")
+void coords_update(void) {
+    camera_updateFrustum(D_8012D500);
+}
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EBCFC0/func_800E3DC0.s")
+s32 camera_isBoxVisible(unkStruct800CA334 *, f32 *, f32 *);
+s32 mapMirror_isReflectionVisible(void);
+void mapMirror_transformPoint(f32 *, s32);
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EBCFC0/func_800E3E8C.s")
+s32 coords_isBoxVisible(f32 *arg0, f32 *arg1) {
+    s32 r;
+    s32 pad;
+    f32 a[3];
+    f32 b[3];
+    s32 i;
+    f32 t;
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EBCFC0/func_800E3EFC.s")
+    r = camera_isBoxVisible(D_8012D500, arg0, arg1);
+    if (mapMirror_isReflectionVisible() && !r) {
+        mapMirror_transformPoint(a, (s32)arg0);
+        mapMirror_transformPoint(b, (s32)arg1);
+        for (i = 0; i < 3; i++) {
+            if (b[i] < a[i]) {
+                t = a[i];
+                a[i] = b[i];
+                b[i] = t;
+            }
+        }
+        r = camera_isBoxVisible(D_8012D500, a, b);
+    }
+    return r;
+}
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EBCFC0/func_800E3F8C.s")
+s32 func_800CAB70(unkStruct800CA334 *, s16 *, s16 *);
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EBCFC0/func_800E401C.s")
+s32 coords_isShortBoxVisibleWithMirror(s16 *arg0, s16 *arg1) {
+    s32 r;
+    s32 pad;
+    f32 a[3];
+    f32 b[3];
+    s32 i;
+    f32 t;
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EBCFC0/func_800E4040.s")
+    r = func_800CAB70(D_8012D500, arg0, arg1);
+    if (mapMirror_isReflectionVisible() && !r) {
+        ml_vec3s_to_vec3f(a, arg0);
+        ml_vec3s_to_vec3f(b, arg1);
+        mapMirror_transformPoint(a, (s32)a);
+        mapMirror_transformPoint(b, (s32)b);
+        for (i = 0; i < 3; i++) {
+            if (b[i] < a[i]) {
+                t = a[i];
+                a[i] = b[i];
+                b[i] = t;
+            }
+        }
+        r = camera_isBoxVisible(D_8012D500, a, b);
+    }
+    return r;
+}
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EBCFC0/func_800E4064.s")
+s32 camera_isSphereVisible(unkStruct800CA334 *, s32, f32);
+s32 mapMirror_isReflectionVisible(void);
+void mapMirror_transformPoint(f32 *, s32);
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EBCFC0/func_800E4088.s")
+s32 coords_isSphereVisible(s32 arg0, f32 arg1) {
+    s32 r;
+    f32 tmp[3];
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EBCFC0/func_800E40AC.s")
+    r = camera_isSphereVisible(D_8012D500, arg0, arg1);
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EBCFC0/func_800E40DC.s")
+    if (mapMirror_isReflectionVisible() && (r == 0)) {
+        mapMirror_transformPoint(tmp, arg0);
+        r = camera_isSphereVisible(D_8012D500, (s32)tmp, arg1);
+    }
+    return r;
+}
 
-int func_800E4140(s32 arg0, s32 arg1) {
+s32 camera_isPointVisible(void *, f32, f32, f32);
+
+s32 func_800E3EFC(f32 x, f32 y, f32 z) {
+    s32 v;
+    f32 out[3];
+    f32 in[3];
+
+    v = camera_isPointVisible(D_8012D500, x, y, z);
+
+    if (mapMirror_isReflectionVisible() && (v == 0)) {
+        ml_vec3f_assign_value(in, x, y, z);
+        mapMirror_transformPoint(out, (s32)in);
+        v = camera_isPointVisible(D_8012D500, out[0], out[1], out[2]);
+    }
+    return v;
+}
+
+s32 camera_isPointInsideNearPlane(void *, f32, f32, f32);
+
+s32 coords_isPointVisibleWithMirror(f32 x, f32 y, f32 z) {
+    s32 v;
+    f32 out[3];
+    f32 in[3];
+
+    v = camera_isPointInsideNearPlane(D_8012D500, x, y, z);
+
+    if (mapMirror_isReflectionVisible() && (v == 0)) {
+        ml_vec3f_assign_value(in, x, y, z);
+        mapMirror_transformPoint(out, (s32)in);
+        v = camera_isPointInsideNearPlane(D_8012D500, out[0], out[1], out[2]);
+    }
+    return v;
+}
+
+
+void coords_getModelViewMatrix(void) {
+    camera_getModelViewMatrix(D_8012D500);
+}
+
+void coords_getProjectionMatrix(void) {
+    camera_getProjectionMatrix((s32) D_8012D500);
+}
+
+
+void coords_getAspectRatio(void) {
+    camera_getAspectRatio(D_8012D500);
+}
+
+
+void coords_getNearClip(void) {
+    camera_getNearClip(D_8012D500);
+}
+
+void func_800E40AC(s32 arg0, f32 arg1) {
+    camera_getYawWithOffset(D_8012D500, arg1);
+}
+
+f32 coords_unprojectScreenPoint(f32 arg0, f32 arg1, f32 *arg2, s32 *arg3) {
+    f32 sp1C[3];
+
+    camera_getTargetRotation(D_8012D500, arg3);
+    ml_vec3f_assign_value(sp1C, arg0, arg1, 200.0f);
+    camera_unprojectPoint(map_getActiveViewport(), sp1C, arg2);
+    return 1.0f;
+}
+
+int coords_isOnScreen(s32 arg0, s32 arg1) {
     int temp_t6;
     s32 sp20;
     int var_v0;
 
-    temp_t6 = func_800C4C34(func_800A89F8(), arg0, arg1, &sp20);
+    temp_t6 = camera_projectPoint(map_getActiveViewport(), arg0, arg1, &sp20);
     return temp_t6 && sp20;
 }
 
-void func_800E4190(s32 arg0, s32 arg1, s32* arg2) {
-    func_800C4C34(func_800A89F8(), arg0, arg1, arg2);
+void coords_getScreenVisibility(s32 arg0, s32 arg1, s32* arg2) {
+    camera_projectPoint(map_getActiveViewport(), arg0, arg1, arg2);
 }
 
-void func_800E41CC() {
-    D_8012D504 = func_800CA334();
-    func_800CA314(D_8012D504, D_8012D500);
+void coords_startView() {
+    D_8012D504 = camera_newView();
+    camera_copy(D_8012D504, D_8012D500);
 }
 
-void func_800E4208() {
-    func_800CA314(D_8012D500, D_8012D504);
-    func_800CA364(D_8012D504);
+void coords_endView() {
+    camera_copy(D_8012D500, D_8012D504);
+    camera_freeView(D_8012D504);
     D_8012D504 = 0;
 }
 
-void func_800E4244(f32* arg0, f32 arg1) {
-    func_800CA3F4(D_8012D500->unk0, arg0, arg1);
+void coords_moveCameraTowardPoint(f32* arg0, f32 arg1) {
+    camera_moveTowardPoint(D_8012D500->unk0, arg0, arg1);
 }
 
-void func_800E4278() {
+void coords_initCameraState() {
     D_8012D500 = D_8012D504 = 0;
 }
 
-void func_800E4290() {
+void coords_resetCameraState() {
     D_8012D500 = D_8012D504 = 0;
 }
 
-unkStruct800CA334* func_800E42A8() {
+unkStruct800CA334* coords_getCamera() {
     return D_8012D500;
 }
 
-void func_800E42B4(unkStruct800CA334* arg0) {
+void coords_setCamera(unkStruct800CA334* arg0) {
     D_8012D500 = arg0;
 }
 
-f32 func_800E42C0() {
-    return func_800CA6E8(D_8012D500);
+f32 coords_getScale() {
+    return camera_getProjectionScale(D_8012D500);
 }
 
-void func_800E42E4(s32 arg0) {
+void coords_setMirrorMode(s32 arg0) {
     D_8012D508 = arg0;
 }
 
@@ -197,7 +373,7 @@ void func_800E42E4(s32 arg0) {
  * @param arg0 The graphics context to apply the matrices to.
  * @param use_widescreen Determines whether to adjust the resulting matrix for anamorphic widescreen if widescreen is enabled.
  */
-void func_800E42F0(GraphicsBuffers* arg0, s32 use_widescreen) {
+void coords_initOrthoProjection(GraphicsBuffers* arg0, s32 use_widescreen) {
     Gfx* cur_gfx;
     Mtx* cur_mtx;
     cur_gfx = arg0->gfx;
@@ -243,16 +419,16 @@ void func_800E42F0(GraphicsBuffers* arg0, s32 use_widescreen) {
  * @param translation The translation that will be inverted and applied.
  * @param scale The scale that will be inveterd and applied.
  */
-void func_800E443C(MtxF* base_matrix, f32* translation, f32 scale) {
+void coords_setProjectionTransform(MtxF* base_matrix, f32* translation, f32 scale) {
     f32 inv_scale;
     MtxF mat;
 
     // Load the provided matrix into the matrix stack.
     mlMtxSet(base_matrix);
 
-    // TODO figure out what D_8012D500 is and what the matrix returned by func_800CA7AC is.
+    // TODO figure out what D_8012D500 is and what the matrix returned by camera_getProjectionMatrix is.
     // Multiplies that matrix into the stack.
-    func_80018C50(func_800CA7AC(D_8012D500));
+    mlMtx_multiply(camera_getProjectionMatrix(D_8012D500));
     
     // Build a translate and scale matrix with the inverse of the provided translation and scale values.
     inv_scale = 1.0f / scale;
@@ -268,7 +444,7 @@ void func_800E443C(MtxF* base_matrix, f32* translation, f32 scale) {
     mat.m[3][3] = 1.0f;
     
     // Multiply the scale and translation matrix into the matrix stack.
-    func_80018C50(&mat);
+    mlMtx_multiply(&mat);
 }
 
 /**
@@ -276,7 +452,7 @@ void func_800E443C(MtxF* base_matrix, f32* translation, f32 scale) {
  * 
  * @param arg0 The graphics context to apply the matrices to.
  */
-void func_800E44FC(GraphicsBuffers* buf) {
+void coords_setProjection(GraphicsBuffers* buf) {
     u16 persp_norm;
     MtxF proj;
     f32 translation[3];
@@ -291,16 +467,16 @@ void func_800E44FC(GraphicsBuffers* buf) {
     ml_vec3f_copy_reversed(D_8012D500, translation);
 
     // Build the projection matrix and load its perspnorm value.
-    persp_norm = func_800CB124(D_8012D500, &proj);
+    persp_norm = camera_makeProjectionMatrix(D_8012D500, &proj);
     gSPPerspNormalize(buf->gfx++, persp_norm);
 
     // Build the viewproj matrix from the projection matrix, translation, and world scale.
-    func_800E443C(&proj, translation, func_800CA6E8(D_8012D500));
+    coords_setProjectionTransform(&proj, translation, camera_getProjectionScale(D_8012D500));
 
     // Check if the current matrix is out of the range that can fit in a fixed-point matrix.
-    if (func_80018BC4()) {
+    if (mlMtx_isTranslationOutOfRange()) {
         // If so, recreate the matrix but with half the scale.
-        func_800E443C(&proj, translation, 2.0f * func_800CA6E8(D_8012D500));
+        coords_setProjectionTransform(&proj, translation, 2.0f * camera_getProjectionScale(D_8012D500));
     }
 
     // Convert the matrix stack into fixed point and load it as the viewproj matrix.
@@ -315,11 +491,11 @@ void func_800E44FC(GraphicsBuffers* buf) {
     gSPMatrix(buf->gfx++, OS_K0_TO_PHYSICAL(buf->mtx++), G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
 }
 
-void func_800E4628() {
+void coords_resetProjection() {
     D_8012D558 = D_8012D554 = NULL;
 }
 
-void func_800E4640(GraphicsBuffers* buf) {
+void coords_applyProjection(GraphicsBuffers* buf) {
     if (D_8012D508 != 0) {
         gSPDisplayList((buf->gfx)++, 0x08000000);
         return;
@@ -327,15 +503,15 @@ void func_800E4640(GraphicsBuffers* buf) {
     gSPMatrix((buf->gfx)++, OS_K0_TO_PHYSICAL(D_8012D558), G_MTX_PROJECTION | G_MTX_LOAD | G_MTX_NOPUSH);
 }
 
-void func_800E46A4(f32 out[4], f32 in[4]) {
-    func_800F2D34(&D_8012D510, out, in);
+void coords_transformVector(f32 out[4], f32 in[4]) {
+    ml_transformVector4(&D_8012D510, out, in);
 }
 
 u16 func_800E46D4() {
     return D_8012D550;
 }
 
-void func_800E46E0(Gfx** gfx, void* addr) {
+void coords_setDisplayListSegment(Gfx** gfx, void* addr) {
     // TODO figure out what segment 8 is.
     gSPSegment((*gfx)++, 0x08, osVirtualToPhysical(addr));
 }

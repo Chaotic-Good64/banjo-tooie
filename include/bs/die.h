@@ -24,18 +24,18 @@
 #include "core2/anctrl.h"
 #include "player.h"
 #include "bs.h"
-void bsdie_entrypoint_0(PlayerState* self);
-void bsdie_entrypoint_1(PlayerState* self);
-void bsdie_entrypoint_2(PlayerState* self);
-BsScript _bsdie_entrypoint_3(BsScriptType);
-void bsdie_entrypoint_4(PlayerState* self);
-void bsdie_entrypoint_5(PlayerState* self);
-void bsdie_entrypoint_6(PlayerState* self);
-BsScript _bsdie_entrypoint_7(BsScriptType);
-void bsdie_entrypoint_8(PlayerState* self);
-void bsdie_entrypoint_9(PlayerState* self);
-void bsdie_entrypoint_10(PlayerState* self);
-BsScript _bsdie_entrypoint_11(BsScriptType);
+void bsdie_enterFall(PlayerState* self);
+void bsdie_updateFall(PlayerState* self);
+void bsdie_exit(PlayerState* self);
+BsScript _bsdie_fallDeath_getScript(BsScriptType);
+void bsdie_startDeath(PlayerState* self);
+void bsdie_updateDeath(PlayerState* self);
+void bsdie_exitDeath(PlayerState* self);
+BsScript _bsdie_state102_getScript(BsScriptType);
+void bsdie_state103_init(PlayerState* self);
+void bsdie_state103_update(PlayerState* self);
+void bsdie_state103_end(PlayerState* self);
+BsScript _bsdie_state103_getScript(BsScriptType);
 
 
 #endif // __BS_DIE__

@@ -30,6 +30,8 @@ s32 D_80117C7C[7] = { //bottles bonus modification
     BAANIM_WISHYWASHY
 };
 
+void player_updateModelPose(PlayerState *, s32);
+
 s32 baanim_get_size(void) {
     return sizeof(BaAnim);
 }
@@ -50,7 +52,7 @@ void __baanim_update_scaleToHorizontalVelocity(PlayerState * self) {
     );
     sp2C = ml_clamp_f(sp30, self->anim->duration_min, self->anim->duration_max);
     anctrl_setDuration(self->anim->anctrl, sp2C);
-    func_8008ADE4(self->anim->anctrl);
+    anctrl_update(self->anim->anctrl);
 }
 
 void __baanim_update_scaleToVerticalVelocity(PlayerState *self) {
@@ -65,7 +67,7 @@ void __baanim_update_scaleToVerticalVelocity(PlayerState *self) {
     );
     sp1C = ml_clamp_f(sp20, self->anim->duration_min, self->anim->duration_max);
     anctrl_setDuration(self->anim->anctrl, sp1C);
-    func_8008ADE4(self->anim->anctrl);
+    anctrl_update(self->anim->anctrl);
 }
 
 void __baanim_oscillateScale(f32 dst[3], f32 x, f32 min, f32 osc_size) {
@@ -76,85 +78,86 @@ void __baanim_oscillateScale(f32 dst[3], f32 x, f32 min, f32 osc_size) {
     };
 }
 
-#ifndef NONMATCHING
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/baanim/__baanim_applyBottlesBonus.s")
-#else
+#define OSCILLATE_SCALE(dst, x, min, size) \
+    do { \
+        __baanim_oscillateScale(dst, x, min, size); \
+    } while (0)
+
 void __baanim_applyBottlesBonus(s32 arg0, s32 arg1) {
-    PlayerState *self = character_getPlayerState(arg1);
-    f32 sp2C[3];
-    f32 sp28;
+    f32 scale[3];
+    f32 time;
+    PlayerState *self;
     static s32 D_80126CD0;
-    
-    func_80098218(self, arg0);
-    func_800DFC20(arg0, self->anim->unkE, self->anim->unk10);
+
+    self = character_getPlayerState(arg1);
+    player_updateModelPose(self, arg0);
+    boneTransformList_getScale(arg0, self->anim->unkE, self->anim->unk10);
     if (self->anim->unkC) {
-        ml_vec3f_clear(sp2C);
-        func_800DFFA0(arg0, self->anim->unkE, sp2C);
+        ml_vec3f_clear(scale);
+        boneTransformList_setScale(arg0, self->anim->unkE, scale);
     }
-    sp28 = func_800A8258();
+    time = map_getElapsedTime();
 
     if (D_80126CD0 & 1) {
-        __baanim_oscillateScale(sp2C, sp28, 2.0f, 1.0f);
-        func_800DFF64(arg0, 0x6, sp2C);
-        func_800DFF64(arg0, 0x14, sp2C);
+        OSCILLATE_SCALE(scale, time, 2.0f, 1.0f);
+        boneTransformList_setTranslation(arg0, 0x6, scale);
+        boneTransformList_setTranslation(arg0, 0x14, scale);
     }
     if (D_80126CD0 & 2) {
-        __baanim_oscillateScale(sp2C, sp28, 2.0f, 1.0f);
-        func_800DFF64(arg0, 0x10, sp2C);
-        func_800DFF64(arg0, 0x1E, sp2C);
+        OSCILLATE_SCALE(scale, time, 2.0f, 1.0f);
+        boneTransformList_setTranslation(arg0, 0x10, scale);
+        boneTransformList_setTranslation(arg0, 0x1E, scale);
     }
     if (D_80126CD0 & BAANIM_BIGHEAD) {
-        __baanim_oscillateScale(sp2C, sp28, 2.0f, 1.0f);
-        func_800DFF64(arg0, 0x12, sp2C);
+        OSCILLATE_SCALE(scale, time, 2.0f, 1.0f);
+        boneTransformList_setTranslation(arg0, 0x12, scale);
     }
     if (D_80126CD0 & BAANIM_SMALLHEAD) {
-        __baanim_oscillateScale(sp2C, sp28, 0.2f, 0.5f);
-        func_800DFF64(arg0, 0x12, sp2C);
+        OSCILLATE_SCALE(scale, time, 0.2f, 0.5f);
+        boneTransformList_setTranslation(arg0, 0x12, scale);
     }
     if (D_80126CD0 & BAANIM_LONGBODY) {
-        func_800DFFA0(arg0, 1, D_80117C70);
+        boneTransformList_setScale(arg0, 1, D_80117C70);
     }
     if (D_80126CD0 & BAANIM_BIGKAZOOIEHEAD) {
-        __baanim_oscillateScale(sp2C, sp28, 2.0f, 1.0f);
-        func_800DFF64(arg0, 0x6C, sp2C);
+        OSCILLATE_SCALE(scale, time, 2.0f, 1.0f);
+        boneTransformList_setTranslation(arg0, 0x6C, scale);
     }
     if (D_80126CD0 & BAANIM_BIGWINGS) {
-        __baanim_oscillateScale(sp2C, sp28, 2.0f, 1.0f);
-        func_800DFF64(arg0, 0x64, sp2C);
-        func_800DFF64(arg0, 0x67, sp2C);
+        OSCILLATE_SCALE(scale, time, 2.0f, 1.0f);
+        boneTransformList_setTranslation(arg0, 0x64, scale);
+        boneTransformList_setTranslation(arg0, 0x67, scale);
     }
-    if (func_8010FFD8(func_800A4C88(self))) {
-        __baanim_oscillateScale(sp2C, sp28, 0.9f, 0.2f);
-        func_800DFF64(arg0, self->anim->unkE, sp2C);
+    if (camera_getFogIndex(bacamctrl_getBoundCamera(self))) {
+        OSCILLATE_SCALE(scale, time, 0.9f, 0.2f);
+        boneTransformList_setTranslation(arg0, self->anim->unkE, scale);
     }
     if (self->anim->unk4 != NULL) {
         self->anim->unk4(arg0, arg1);
     }
-
 }
-#endif
 
 void baanim_init(PlayerState *self) {
     self->anim->unk3C = NULL;
-    self->anim->anctrl = func_8008AD80(1);
+    self->anim->anctrl = anctrl_new(1);
     anctrl_setSmoothTransition(self->anim->anctrl, 0);
     self->anim->unk4 = NULL;
-    func_8008B304(self->anim->anctrl);
-    func_8008AEE4(self->anim->anctrl, __baanim_applyBottlesBonus);
-    func_8008AF04(self->anim->anctrl, self->unk184);
+    anctrl_updateAnimation(self->anim->anctrl);
+    anctrl_setCallback(self->anim->anctrl, __baanim_applyBottlesBonus);
+    anctrl_setPlaybackSpeed(self->anim->anctrl, self->unk184);
     self->anim->state = 0;
-    func_8008CA4C(self, 1);
+    baanim_setUpdateType(self, 1);
     baanim_setDurationRange(self, 0.01f, 100.0f);
-    func_8008C9F0(self, 0.0f, 1000.0f, 0.1f, 10.0f);
-    func_8008C9E4(self, 0);
-    func_8008C984(self, 3);
+    baanim_setSpeedDurationRange(self, 0.0f, 1000.0f, 0.1f, 10.0f);
+    baanim_setTranslationBoneHidden(self, 0);
+    baanim_setTranslationBone(self, 3);
     self->anim->scalable_duration = 0;
     self->anim->duration_scale = 1.0f;
 }
 
 void baanim_free(PlayerState *self) {
-    func_8008ADBC(self->anim->anctrl);
-    func_8008CFF0(self);
+    anctrl_free(self->anim->anctrl);
+    baanim_freeViewModelAnimCtrl(self);
 }
 
 void baanim_update(PlayerState *self) {
@@ -168,12 +171,12 @@ void baanim_update(PlayerState *self) {
             break;
 
         case BAANIM_UPDATE_1_NORMAL:
-            func_8008ADE4(self->anim->anctrl);
+            anctrl_update(self->anim->anctrl);
             break;
 
         case BAANIM_UPDATE_4_UNKOWN:
-            func_8008ADE4(self->anim->anctrl);
-            func_8008ADE4(self->anim->unk3C);
+            anctrl_update(self->anim->anctrl);
+            anctrl_update(self->anim->unk3C);
             break;
 
         case BAANIM_UPDATE_0_NONE:
@@ -182,19 +185,19 @@ void baanim_update(PlayerState *self) {
 }
 
 void baanim_defrag(PlayerState *self) {
-    self->anim->anctrl = func_8008AEB4(self->anim->anctrl);
+    self->anim->anctrl = anctrl_defrag(self->anim->anctrl);
 }
 
-void func_8008C958(PlayerState *self, f32 arg1[3]) {
+void baanim_getTranslationBoneScale(PlayerState *self, f32 arg1[3]) {
     ml_vec3f_copy(arg1, self->anim->unk10);
 }
 
-void func_8008C984(PlayerState *self, s32 arg1) {
+void baanim_setTranslationBone(PlayerState *self, s32 arg1) {
     self->anim->unkE = arg1;
 }
 
-void func_8008C990(PlayerState *self, f32 arg1) {
-    func_8008B10C(self->anim->anctrl, arg1);
+void baanim_setAnimTimer(PlayerState *self, f32 arg1) {
+    anctrl_setAnimTimer(self->anim->anctrl, arg1);
 }
 
 void baanim_setDurationRange(PlayerState *self, f32 min, f32 max) {
@@ -202,15 +205,15 @@ void baanim_setDurationRange(PlayerState *self, f32 min, f32 max) {
     self->anim->duration_max = max;
 }
 
-void func_8008C9D8(PlayerState *self, void (*arg1)(s32, s32)) {
+void baanim_setCallback(PlayerState *self, void (*arg1)(s32, s32)) {
     self->anim->unk4 = arg1;
 }
 
-void func_8008C9E4(PlayerState *self, s32 arg1) {
+void baanim_setTranslationBoneHidden(PlayerState *self, s32 arg1) {
     self->anim->unkC = arg1;
 }
 
-void func_8008C9F0(PlayerState *self, f32 speed_min, f32 speed_max, f32 duration_min, f32 duration_max) {
+void baanim_setSpeedDurationRange(PlayerState *self, f32 speed_min, f32 speed_max, f32 duration_min, f32 duration_max) {
     self->anim->speed_min = speed_min;
     self->anim->speed_max = speed_max;
     self->anim->duration_relative_min = duration_min;
@@ -218,12 +221,12 @@ void func_8008C9F0(PlayerState *self, f32 speed_min, f32 speed_max, f32 duration
     self->anim->scalable_duration = 0;
 }
 
-void func_8008CA30(PlayerState *self, f32 scale) {
+void baanim_setDurationScale(PlayerState *self, f32 scale) {
     self->anim->duration_scale = scale;
     self->anim->scalable_duration = 1;
 }
 
-void func_8008CA4C(PlayerState *self, BaAnimUpdateType arg1) {
+void baanim_setUpdateType(PlayerState *self, BaAnimUpdateType arg1) {
     if ((self->anim->unk3C != NULL) && (arg1 == 1)) {
         arg1 = BAANIM_UPDATE_4_UNKOWN;
     }
@@ -234,8 +237,8 @@ s32 func_8008CA74(PlayerState *self) {
     return func_8008B4D4(self->anim->anctrl);
 }
 
-void func_8008CA98(PlayerState *self) {
-    func_8008B304(self->anim->anctrl);
+void baanim_updateAnimation(PlayerState *self) {
+    anctrl_updateAnimation(self->anim->anctrl);
 }
 
 AnimCtrl *baanim_getAnimCtrlPtr(PlayerState *self) {
@@ -327,20 +330,20 @@ void baanim_setEndAndDuration(PlayerState *self, f32 end_position, f32 duration)
     anctrl_setPlaybackType(self->anim->anctrl, 1);
 }
 
-void func_8008CF7C(PlayerState *self) {
+void baanim_initViewModelAnimCtrl(PlayerState *self) {
     if (self->anim->unk3C != NULL) {
         return;
     }
-    self->anim->unk3C = func_8008AD80(1);
+    self->anim->unk3C = anctrl_new(1);
     anctrl_setSmoothTransition(self->anim->unk3C, 0);
     if (self->anim->state == BAANIM_UPDATE_1_NORMAL) {
         self->anim->state = BAANIM_UPDATE_4_UNKOWN;
     }
 }
 
-void func_8008CFF0(PlayerState *self) {
+void baanim_freeViewModelAnimCtrl(PlayerState *self) {
     if (self->anim->unk3C != NULL) {
-        func_8008ADBC(self->anim->unk3C);
+        anctrl_free(self->anim->unk3C);
     }
     self->anim->unk3C = NULL;
     if (self->anim->state == BAANIM_UPDATE_4_UNKOWN) {
@@ -348,11 +351,11 @@ void func_8008CFF0(PlayerState *self) {
     }
 }
 
-AnimCtrl *func_8008D04C(PlayerState *self) {
+AnimCtrl *baanim_getViewModelAnimCtrl(PlayerState *self) {
     return self->anim->unk3C;
 }
 
 void func_8008D058(PlayerState *self) {
-    func_8008B304(self->anim->unk3C);
+    anctrl_updateAnimation(self->anim->unk3C);
     func_800DF41C(func_8008B4D4(self->anim->unk3C));
 }

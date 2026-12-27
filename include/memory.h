@@ -13,7 +13,9 @@ void aligned4_memmove(void* dst, void* src, int length);
 
 void rare_memset(void* dst, u8 value, int length);
 void aligned8_memset(void* dst, u32 value, int size);
+#ifndef MERGE_OWN_defrag
 void* defrag(void* mem);
+#endif
 
 
 #endif

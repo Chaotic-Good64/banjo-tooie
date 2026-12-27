@@ -2,7 +2,7 @@
 
 s32 D_808002F0_bsthrow[];
 
-void bsthrow_entrypoint_0(PlayerState* self) {
+void bsthrow_startThrow(PlayerState* self) {
     AnimCtrl* temp_v0;
 
     temp_v0 = baanim_getAnimCtrlPtr(self);
@@ -11,16 +11,16 @@ void bsthrow_entrypoint_0(PlayerState* self) {
     anctrl_setDuration(temp_v0, 1.0f);
     anctrl_setPlaybackType(temp_v0, 1);
     anctrl_start(temp_v0);
-    func_8008CA4C(self, BAANIM_UPDATE_1_NORMAL);
+    baanim_setUpdateType(self, BAANIM_UPDATE_1_NORMAL);
     yaw_setUpdateType(self, YAW_TYPE_1_DEFAULT);
-    func_8009D2D8(self, 3);
+    yaw_setStickMode(self, 3);
     baphysics_set_type(self, BA_PHYSICS_3_LOCKED_ROTATION);
     baphysics_set_target_horizontal_velocity(self, 0.0f);
-    func_8009BA9C(self, NULL);
+    baphysics_set_velocity(self, NULL);
     self->unk15C.word = 0;
 }
 
-void bsthrow_entrypoint_1(PlayerState* self) {
+void bsthrow_updateThrow(PlayerState* self) {
     BanjoStateId nextState;
     AnimCtrl* sp48;
     f32 sp3C[3];
@@ -31,14 +31,14 @@ void bsthrow_entrypoint_1(PlayerState* self) {
 
     nextState = BS_STATE_0_INVALID;
     sp48 = baanim_getAnimCtrlPtr(self);
-    temp_v0 = _bahold_entrypoint_5(self);
+    temp_v0 = _bahold_getMarker(self);
     if ((self->unk15C.word == 0) && (temp_v0 != 0))
     {
-        _bahold_entrypoint_6(self, temp_v0);
+        _bahold_attach(self, temp_v0);
     }
     player_getCoords(self, sp30);
     func_800A33CC(self, sp3C);
-    func_800F1E6C(sp30, sp3C, &sp2C);
+    ml_getYawBetweenIfDistinct(sp30, sp3C, &sp2C);
     yaw_setIdeal(self, sp2C);
     if ((anctrl_isAt(sp48, 0.35f) != 0) && (temp_v0 != 0))
     {
@@ -53,7 +53,7 @@ void bsthrow_entrypoint_1(PlayerState* self) {
     bs_setState(self, nextState);
 }
 
-void bsthrow_entrypoint_2(PlayerState* self)
+void bsthrow_resetThrow(PlayerState* self)
 {
     self->unk15C.word = 0;
     if (bs_getNextState(self) == BS_STATE_1_IDLE) 
@@ -63,31 +63,31 @@ void bsthrow_entrypoint_2(PlayerState* self)
     }
 }
 
-s32 bsthrow_entrypoint_3(s32 arg0) {
+s32 bsthrow_getScript(s32 arg0) {
     return D_808002F0_bsthrow[arg0];
 }
 
-void bsthrow_entrypoint_4(PlayerState* self)
+void bsthrow_updateInterruptResponse(PlayerState* self)
 {
-    switch (func_8009E6EC(self))
+    switch (bs_getInterruptType(self))
     {
     case 18:
         if (self->unk15C.word == 0) 
         {
-            func_8008F6B8(self, func_8008E9AC(self));
+            player_throwHeldActor(self, player_getHeldProp(self));
             return;
         }
-        func_8009E830(self, 1);
+        bs_setInterruptResponse(self, 1);
         return;
     case 21:
     case 28:
     case 29:
     case 30:
     case 37:
-        func_8009E830(self, 1);
+        bs_setInterruptResponse(self, 1);
         return;
     default:
-        func_80099B94(self);
+        bainterrupt_applyDefaultReaction(self);
         return;
     }
 }

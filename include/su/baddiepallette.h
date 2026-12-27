@@ -3,10 +3,10 @@
 
 #include "common.h"
 
-void _subaddiepalette_entrypoint_0(Actor*, void*, s32);
-void _subaddiepalette_entrypoint_1(Actor*, void*);
-void _subaddiepalette_entrypoint_2(Actor*, void*, s32, s32);
-void _subaddiepalette_entrypoint_3(Actor*, void*, s32);
-void _subaddiepalette_entrypoint_4(Actor*, void*);
+void _subaddiepalette_setModelPalette(Actor*, void*, s32);
+void _subaddiepalette_updateBlend(Actor*, void*);
+void _subaddiepalette_startBlend(Actor*, void*, s32, s32);
+void _subaddiepalette_apply(Actor*, void*, s32);
+void _subaddiepalette_setTimer(Actor*, void*);
 
 #endif

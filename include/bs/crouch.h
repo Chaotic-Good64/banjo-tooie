@@ -39,7 +39,7 @@
 void _bscrouch_init(PlayerState*);
 void _bscrouch_update(PlayerState*);
 void _bscrouch_end(PlayerState*);
-BsScript _bscrouch_entrypoint_3(BsScriptType);
-BanjoStateId _bscrouch_entrypoint_4(PlayerState*, BanjoStateId);
+BsScript _bscrouch_getScript(BsScriptType);
+BanjoStateId _bscrouch_getNextState(PlayerState*, BanjoStateId);
 
 #endif // __BS_CROUCH__

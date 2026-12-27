@@ -23,16 +23,16 @@
 #include "core2/1ED37B0.h"
 #include "core2/1ED4E30.h"
 
-void func_800A1294(s32);
-void func_800A1364();
-void func_800A13A0();
-void func_800A13B0(s32);
-void func_800A1658(s32);
+void player_refreshHealthHud(s32);
+void player_resetHealthState();
+void player_initHealthState();
+void player_initSectionHealthState(s32);
+void player_requestHealthHudSwitch(s32);
 void func_800A1694();
-void func_800A16BC(s32);
-void func_800A16F4(PlayerState*);
+void player_setHealthHudHidden(s32);
+void player_startHealthRegenTimer(PlayerState*);
 s32 player_getCurrentHealth(PlayerState *);
 s32 player_getMaxHealth(PlayerState*);
 void player_affectCurrentHealth(PlayerState *, s32);
-void func_800A18E8(PlayerState*);
+void player_updateHealthRegen(PlayerState*);
 #endif // __CORE2_1E7AB30_H__

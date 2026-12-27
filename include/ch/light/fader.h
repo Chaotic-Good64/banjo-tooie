@@ -3,7 +3,7 @@
 
 #include "common.h"
 
-s32 _chlightfader_entrypoint_1(s32, f32, s32);
+s32 _chlightfader_updateLight(s32, f32, s32);
 
 
 #endif

@@ -2,35 +2,35 @@
 
 extern s32 D_808002B0_bssplat[];
 
-void bssplat_entrypoint_0(PlayerState* self)
+void bssplat_applyImpact(PlayerState* self)
 {
     s32 sp24;
 
-    func_800954E8(self, &sp24);
+    player_getCurrentFallResponse(self, &sp24);
     player_affectCurrentHealth(self, -sp24);
-    if (func_80096694(self) == 3)
+    if (player_getFloorSurfaceType(self) == 3)
     {
-        func_8009DB04(self, 0x417, 0.8f, 0x7FFF);
+        basfx_playWorldSound(self, 0x417, 0.8f, 0x7FFF);
     }
     else
     {
-        func_8009DB04(self, 0x417, 0.8f, 0x7FFF);
+        basfx_playWorldSound(self, 0x417, 0.8f, 0x7FFF);
     }
-    _badust_entrypoint_8(self);
-    _bashake_entrypoint_0(self, 3, 2);
+    _badust_emitDustRing(self);
+    _bashake_playAtPlayer(self, 3, 2);
 }
 
-void func_8080009C_bssplat(PlayerState* self)
+void bssplat_enterSplat(PlayerState* self)
 {
     baanim_playForDuration_once(self, 0x46, 1.1f);
-    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_3_LOCKED_ROTATION);
-    bssplat_entrypoint_0(self);
-    func_8009DF18(self, 0x427, 1.0f, 0x6D60);
+    player_setUpdateTypes(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_3_LOCKED_ROTATION);
+    bssplat_applyImpact(self);
+    basfx_playWithVolume(self, 0x427, 1.0f, 0x6D60);
     self->unk15C.word = 0;
-    func_8008E944(self);
+    player_disableCollision(self);
 }
 
-void func_80800114_bssplat(PlayerState* self)
+void bssplat_updateSplat(PlayerState* self)
 {
     BanjoStateId nextState;
     AnimCtrl* sp20;
@@ -42,9 +42,9 @@ void func_80800114_bssplat(PlayerState* self)
     {
     case 0:
         if (baphysics_get_target_horizontal_velocity(self) > 140.0f) {
-            _badust_entrypoint_9(self);
+            _badust_emitDirectionalDust(self);
         }
-        if (func_8008DD04(self) != 0) {
+        if (player_shouldFall(self) != 0) {
             nextState = BS_STATE_2F_FALL;
         }
         if (anctrl_isStopped(sp20) != 0) {
@@ -59,7 +59,7 @@ void func_80800114_bssplat(PlayerState* self)
         if (anctrl_isStopped(sp20) != 0) {
             nextState = BS_STATE_1_IDLE;
         }
-        if (func_8008DD04(self) != 0) {
+        if (player_shouldFall(self) != 0) {
             nextState = BS_STATE_2F_FALL;
         }
         break;
@@ -74,11 +74,11 @@ void func_80800114_bssplat(PlayerState* self)
 }
 
 
-void func_80800274_bssplat(PlayerState* self)
+void bssplat_end(PlayerState* self)
 {
-    func_8008E95C(self);
-    func_8009BD88(self);
+    player_enableCollision(self);
+    player_startDamageTimer(self);
 }
-s32 bssplat_entrypoint_1(s32 arg0) {
+s32 bssplat_getScript(s32 arg0) {
     return D_808002B0_bssplat[arg0];
 }

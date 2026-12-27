@@ -7,34 +7,47 @@
 
 #include "ba/playerstate.h"
 
-typedef struct ba_unknown_C0_s {
+// data of an event the player has to react to
+typedef struct {
     f32 unk0;
     f32 unk4;
-    u8 pad8[0xC];
+    f32 position[3];
     ActorMarker* unk14;
     s32 unk18;
     s32 unk1C;
     s32 unk20;
-    u8 pad24[0xCC];
+    s32 event;
+} BaUnknownC0_Event;
+
+typedef struct ba_unknown_C0_s {
+    f32 unk0;
+    f32 unk4;
+    f32 position[3];
+    ActorMarker* unk14;
+    s32 unk18;
+    s32 unk1C;
+    s32 unk20;
+    s32 unk24;
+    BaUnknownC0_Event queue[5];
 } BaUnknownC0;
 
-void func_800995B8(PlayerState *, s32);
-void func_80099970(PlayerState*);
-f32 func_80099A34(PlayerState *);
-f32 func_80099A40(PlayerState *);
-ActorMarker* func_80099A4C(PlayerState*);
-s32 func_80099A58(PlayerState *);
-void func_80099A7C(PlayerState *, f32[3]);
-void func_80099AA8(PlayerState*);
-void func_80099B94(PlayerState *);
-void func_8009AB78(PlayerState *);
-void func_8009AC6C(PlayerState*);
-void func_8009ACF4(PlayerState*, f32);
-void func_8009AD04(PlayerState*, f32);
-void func_8009AD14(PlayerState*, ActorMarker*);
-void func_8009AD20(PlayerState*, s32);
-void func_8009AD2C(PlayerState*, s32);
+void bainterrupt_setPositionFromSource(PlayerState *, s32);
+void bainterrupt_updatePending(PlayerState*);
+f32 bainterrupt_getFloatValue(PlayerState *);
+f32 bainterrupt_getSecondFloat(PlayerState *);
+ActorMarker* bainterrupt_getMarker(PlayerState*);
+s32 bainterrupt_getValue(PlayerState *);
+void bainterrupt_getPosition(PlayerState *, f32[3]);
+void bainterrupt_handleInterrupt(PlayerState*);
+void bainterrupt_applyDefaultReaction(PlayerState *);
+void bainterrupt_updateHeldActorResponse(PlayerState *);
+void bainterrupt_reset(PlayerState*);
+void bainterrupt_setFloatValue(PlayerState*, f32);
+void bainterrupt_setSecondFloat(PlayerState*, f32);
+void bainterrupt_setMarker(PlayerState*, ActorMarker*);
+void bainterrupt_setValue(PlayerState*, s32);
+void bainterrupt_setSecondValue(PlayerState*, s32);
 void func_8009AD38(PlayerState*, s32);
-s32 func_8009AD44(PlayerState*, f32[3]);
+void bainterrupt_setPosition(PlayerState*, f32[3]);
 
 #endif // __CORE2_1E72EA0_H__

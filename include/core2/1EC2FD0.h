@@ -5,11 +5,11 @@
 #include "core2/1E7F4D0.h"
 #include "core2/1EC3810.h"
 
-void func_800E96E0();
-void func_800E97C0(void);
-void func_800E9AC0(s32, ActorMarker_2*);
-Prop* func_800E9D68(s16*);
-u32 func_800E9D90(s16*);
-s32 func_800E9DC4(s16*);
+void cube_clearPlatformRiders();
+void map_updatePlatformRiders(void);
+s32 cube_removeProp(s32 arg0, ActorMarker_2 *arg1);
+Prop* cube_getNodeProps(s16*);
+u32 cube_getNodePropsEnd(s16*);
+s32 cube_getNodePropCount(s16*);
 
 #endif

@@ -1,16 +1,16 @@
 #include "ba/move/goto.h"
 
-void func_80800000_bamovegoto(PlayerState* self, s32 arg1)
+void bamovegoto_setState(PlayerState* self, s32 arg1)
 {
     if ((arg1 == 0) || (arg1 == 6))
     {
         baphysics_set_target_horizontal_velocity(self, 0.0f);
-        func_8009BA9C(self, NULL);
+        baphysics_set_velocity(self, NULL);
     }
     self->unkC8->unk54 = arg1;
 }
 
-void bamovegoto_entrypoint_0(PlayerState* self) {
+void bamovegoto_init(PlayerState* self) {
     self->unkC8->unk80 = 0;
     self->unkC8->unk7C = 0;
     self->unkC8->unk78 = 0;
@@ -23,71 +23,71 @@ void bamovegoto_entrypoint_0(PlayerState* self) {
     ml_vec3f_clear(self->unkC8->unk64);
 }
 
-void bamovegoto_entrypoint_1(PlayerState* self)
+void bamovegoto_teleportToTarget(PlayerState* self)
 {
     ml_vec3f_copy(self->unkC8->targetPos, self->unkC8->unk64);
     player_setCoords(self, self->unkC8->unk64);
-    func_80800000_bamovegoto(self, 6);
+    bamovegoto_setState(self, 6);
 }
 
-f32 bamovegoto_entrypoint_2(PlayerState* self) {
+f32 bamovegoto_getElapsedTime(PlayerState* self) {
     return self->unkC8->unk74;
 }
 
-void bamovegoto_entrypoint_3(PlayerState* self) {
+void bamovegoto_getTargetDistance(PlayerState* self) {
     ml_vec3f_distance(self->unkC8->unk58, self->unkC8->unk64);
 }
 
-s32 bamovegoto_entrypoint_4(PlayerState* self) {
+s32 bamovegoto_isFinished(PlayerState* self) {
     return self->unkC8->unk54 == 6;
 }
 
-void bamovegoto_entrypoint_5(PlayerState* self)
+void bamovegoto_start(PlayerState* self)
 {
-    func_80800000_bamovegoto(self,0);
+    bamovegoto_setState(self,0);
 }
 
-void bamovegoto_entrypoint_6(PlayerState* self) {
+void bamovegoto_resetState(PlayerState* self) {
     self->unkC8->unk54 = 0;
 }
 
-void bamovegoto_entrypoint_7(PlayerState* self, f32 arg1) {
+void bamovegoto_setDuration(PlayerState* self, f32 arg1) {
     self->unkC8->unk70 = arg1;
 }
 
-void bamovegoto_entrypoint_8(PlayerState* self, f32 arg1) {
+void bamovegoto_setSpeed(PlayerState* self, f32 arg1) {
     self->unkC8->unk78 = arg1;
 }
 
-void bamovegoto_entrypoint_9(PlayerState* self, s32 arg1) {
+void bamovegoto_setMovementMode(PlayerState* self, s32 arg1) {
     self->unkC8->unk55 = arg1;
 }
 
-void bamovegoto_entrypoint_10(PlayerState* self, s32 arg1) {
+void bamovegoto_setGravityEnabled(PlayerState* self, s32 arg1) {
     self->unkC8->unk56 = arg1;
 }
 
-void bamovegoto_entrypoint_11(PlayerState* self, s32 arg1, s32 arg2) {
+void bamovegoto_setMovementCallbacks(PlayerState* self, s32 arg1, s32 arg2) {
     self->unkC8->unk80 = arg1;
     self->unkC8->unk7C = arg2;
 }
 
-void bamovegoto_entrypoint_12(PlayerState* self, f32* arg1) {
+void bamovegoto_setTargetPosition(PlayerState* self, f32* arg1) {
     ml_vec3f_copy(self->unkC8->unk64, arg1);
 }
 
-void bamovegoto_entrypoint_13(PlayerState* self)
+void bamovegoto_startMovement(PlayerState* self)
 {
     baphysics_set_type(self, BA_PHYSICS_C_GOTO);
     if (self->unkC8->unk55 == 1)
     {
-        func_80800000_bamovegoto(self, 2);
+        bamovegoto_setState(self, 2);
         return;
     }
-    func_80800000_bamovegoto(self, 4);
+    bamovegoto_setState(self, 4);
 }
 
-void bamovegoto_entrypoint_14(PlayerState* self)
+void bamovegoto_update(PlayerState* self)
 {
     f32 sp64;
     f32 sp60;
@@ -106,9 +106,9 @@ void bamovegoto_entrypoint_14(PlayerState* self)
             self->unkC8->unk70 = ml_vec2f_magnitude(sp54) / self->unkC8->unk78;
         }
         self->unkC8->unk74 = 0.0f;
-        func_8009BA9C(self, NULL);
+        baphysics_set_velocity(self, NULL);
         baphysics_set_target_horizontal_velocity(self, 0/*.0f*/);
-        func_80800000_bamovegoto(self, 3);
+        bamovegoto_setState(self, 3);
         break;
     case 3:
         self->unkC8->unk74 += time_getDelta();
@@ -134,12 +134,12 @@ void bamovegoto_entrypoint_14(PlayerState* self)
         baphysics_set_target_horizontal_velocity(self, ml_vec3f_magnitude(self->unkC8->velocity));
         if (sp64 == 1.0f)
         {
-            func_80800000_bamovegoto(self, 6);
+            bamovegoto_setState(self, 6);
         }
         break;
     case 4:
         player_getCoords(self, self->unkC8->unk58);
-        func_80800000_bamovegoto(self, 5);
+        bamovegoto_setState(self, 5);
         break;
     case 5:
         sp44 = time_getDelta();
@@ -147,7 +147,7 @@ void bamovegoto_entrypoint_14(PlayerState* self)
         sp38[1] = 0/*.0f*/;
         if (ml_vec2f_magnitude(sp38) <= (self->unkC8->unk78 * sp44))
         {
-            func_80800000_bamovegoto(self, 6);
+            bamovegoto_setState(self, 6);
         }
         else
         {

@@ -25,7 +25,7 @@
 void bsbegghead_init(PlayerState* player);
 void bsbegghead_update(PlayerState* player);
 void bsbegghead_end(PlayerState* player);
-BsScript bsbegghead_entrypoint_3(s32 arg0);
-BsScript _bsbegghead_entrypoint_3(BsScriptType);
+BsScript bsbegghead_getScript(s32 arg0);
+BsScript _bsbegghead_getScript(BsScriptType);
 
 #endif // __BS_BEGGHEAD__

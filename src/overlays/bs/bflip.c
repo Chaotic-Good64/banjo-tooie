@@ -1,6 +1,6 @@
 #include "bs/bflip.h"
 
-void func_80800000_bsbflip(PlayerState *self) {
+void bsbflip_updateSpeed(PlayerState *self) {
     f32 sp1C = bastick_getZonePosition(self);
     if (!bastick_getZone(self)) {
         baphysics_set_target_horizontal_velocity(self, 0.0f);
@@ -9,13 +9,13 @@ void func_80800000_bsbflip(PlayerState *self) {
     }
 }
 
-void func_80800064_bsbflip(PlayerState *self, s32 substate) {
+void bsbflip_setSubstate(PlayerState *self, s32 substate) {
     AnimCtrl *anctrl = baanim_getAnimCtrlPtr(self);
     f32 sp30[3];
 
     switch(substate){
         case 0:
-            func_800C6DA0(0x3E);
+            ability_markFirstUse(0x3E);
             baphysics_reset_gravity(self);
             baphysics_reset_terminal_velocity(self);
             func_800A0D44(self, 0);
@@ -31,7 +31,7 @@ void func_80800064_bsbflip(PlayerState *self, s32 substate) {
             anctrl_setStart(anctrl, 0);
             anctrl_setPlaybackType(anctrl, 1);
             anctrl_start(anctrl);
-            func_8009FFD8(self, 1, 1, 2, 3);
+            player_setUpdateTypes(self, 1, 1, 2, 3);
             bastick_setZoneMax(self, 0, 0.03f);
             bastick_setZoneMax(self, 1, 1.0f);
             func_800A0CF4(self, 1);
@@ -41,7 +41,7 @@ void func_80800064_bsbflip(PlayerState *self, s32 substate) {
         case 2:
             if (bastick_distance(self) != 0.0f) {
                 yaw_setUpdateType(self, YAW_TYPE_2_UNBOUNDED);
-                func_8009D2D8(self, 3);
+                yaw_setStickMode(self, 3);
                 if (bastick_distance){
                     yaw_setIdeal(self, bastick_getAngleRelativeToBanjo(self));
                 }
@@ -59,7 +59,7 @@ void func_80800064_bsbflip(PlayerState *self, s32 substate) {
             baphysics_set_gravity(self, -1200.0f);
             baphysics_set_terminal_velocity(self, -533.3f);
             anctrl_setDuration(anctrl, 1.9f);
-            func_8009DE38(self, 0x5A6, 1.0f);
+            basfx_play(self, 0x5A6, 1.0f);
             break;
 
         case 3:
@@ -81,8 +81,8 @@ void func_80800064_bsbflip(PlayerState *self, s32 substate) {
             baphysics_set_type(self, 3);
             baphysics_set_target_horizontal_velocity(self, 0.0f);
             ml_vec3f_clear(sp30);
-            func_8009BA9C(self, sp30);
-            func_8009FE58(self);
+            baphysics_set_velocity(self, sp30);
+            player_updateStepEffects(self);
             func_800A0CF4(self, 0);
             break;
             
@@ -91,12 +91,12 @@ void func_80800064_bsbflip(PlayerState *self, s32 substate) {
 }
 
 void bsbflip_end(PlayerState *self) {
-    func_80800064_bsbflip(self, 0);
+    bsbflip_setSubstate(self, 0);
 }
 
 void bsbflip_init(PlayerState *self) {
     self->unk15C.word = 0;
-    func_80800064_bsbflip(self, 1);
+    bsbflip_setSubstate(self, 1);
 }
 
 void bsbflip_update(PlayerState *self) {
@@ -106,19 +106,19 @@ void bsbflip_update(PlayerState *self) {
         && (anctrl_getPlaybackType(anctrl) != 2)
         && (anctrl_getIndex(anctrl) == ASSET_4B_ANIM_BSBFLIP_ENTER)
     ){
-        func_8009DF94(self, 0x3FF, 0.558f, 22000);
+        basfx_playSecondWithVolume(self, 0x3FF, 0.558f, 22000);
     }
     switch(self->unk15C.word) {
         case 1:
             if (anctrl_isAt(anctrl, 0.1837f)){
-                func_80800064_bsbflip(self, 2);
+                bsbflip_setSubstate(self, 2);
             }
             break;
 
         case 2:
-            func_80800000_bsbflip(self);
+            bsbflip_updateSpeed(self);
             if (anctrl_isStopped(anctrl)) {
-               func_80800064_bsbflip(self, 3); 
+               bsbflip_setSubstate(self, 3); 
             }
             if (bainput_should_beak_bust(self)) {
                 next_state = BS_STATE_F_BBUSTER;
@@ -136,8 +136,8 @@ void bsbflip_update(PlayerState *self) {
                 next_state = BS_STATE_2F_FALL;
             }
             if (player_isStable(self)) {
-                next_state = func_800A01F8(self, next_state);
-                func_80800064_bsbflip(self, 4);
+                next_state = bs_getStateFromInput(self, next_state);
+                bsbflip_setSubstate(self, 4);
                 break;
             } 
 
@@ -154,7 +154,7 @@ void bsbflip_update(PlayerState *self) {
             if (anctrl_isStopped(anctrl)) {
                 next_state = BS_STATE_2_SLOW_WALK;
             }
-            next_state = func_800A01F8(self, next_state);
+            next_state = bs_getStateFromInput(self, next_state);
             break;
 
     }
@@ -167,9 +167,9 @@ void bsbflip_update(PlayerState *self) {
 extern void _bsbflip_init(PlayerState *self);
 extern void _bsbflip_update(PlayerState *self);
 extern void _bsbflip_end(PlayerState *self);
-BsScript D_80800620_bsbflip[4] = {_bsbflip_end, _bsbflip_init, _bsbflip_update, func_80099B94};
+BsScript D_80800620_bsbflip[4] = {_bsbflip_end, _bsbflip_init, _bsbflip_update, bainterrupt_applyDefaultReaction};
 
 
-BsScript bsbflip_entrypoint_3(BsScriptType type) {
+BsScript bsbflip_getScript(BsScriptType type) {
     return D_80800620_bsbflip[type];
 }

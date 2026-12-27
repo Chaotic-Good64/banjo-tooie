@@ -3,7 +3,7 @@
 
 #include "common.h"
 
-void func_800A54F8(s32);
-void func_800A5524(void);
+void camera_setFixedPosition(s32);
+void camera_clearFixedPositionMode(void);
 
 #endif

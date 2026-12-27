@@ -10,7 +10,7 @@
 #include "core2/1EBAA10.h"
 #include "core2/1ECD170.h"
 
-void _bashake_entrypoint_0(PlayerState*, s32, s32);
-void _bashake_entrypoint_1(PlayerState*, s32, s32);
+void _bashake_playAtPlayer(PlayerState*, s32, s32);
+void _bashake_playCameraAtPlayer(PlayerState*, s32, s32);
 
 #endif // __BA_SHAKE__

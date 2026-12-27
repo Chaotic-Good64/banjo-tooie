@@ -12,14 +12,14 @@ typedef struct ba_unknown_20_s {
 } BaUnknown20;
 
 s32 func_800908A0(void);
-f32* func_800908A8(s32);
-void func_800908F0(PlayerState*, s32);
-void func_80090938(PlayerState*);
-void func_8009097C(PlayerState*, s32 );
-void func_800909CC(PlayerState* );
-void func_800909EC(PlayerState* );
-void func_80090A0C(PlayerState* );
-void func_80090A2C(PlayerState* );
-void func_80090A4C(PlayerState*);
+f32* bablink_getSequence(s32);
+void bablink_setMode(PlayerState*, s32);
+void bablink_reset(PlayerState*);
+void bablink_startSequence(PlayerState*, s32 );
+void bablink_startDefaultSequence(PlayerState* );
+void bablink_startIdleSequence(PlayerState* );
+void bablink_startDeathSequence(PlayerState* );
+void bablink_stop(PlayerState* );
+void bablink_update(PlayerState*);
 
 #endif // __CORE2_1E6A190_H__

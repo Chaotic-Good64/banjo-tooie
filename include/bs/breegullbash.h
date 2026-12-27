@@ -21,7 +21,7 @@
 #include "core2/1EC8070.h"
 #include "player.h"
 #include "bs.h"
-BsScript _bsbreegullbash_entrypoint_3(BsScriptType);
+BsScript _bsbreegullbash_getScript(BsScriptType);
 
 
 #endif // __BS_BREEGULLBASH__

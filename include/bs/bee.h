@@ -16,8 +16,8 @@
 #include "core2/1E77A20.h"
 
 // Code
-void bsbee_entrypoint_0(PlayerState*);
-void bsbee_entrypoint_1(PlayerState*);
-void _bsbee_entrypoint_2(PlayerState*);
+void bsbee_exit(PlayerState*);
+void bsbee_enter(PlayerState*);
+void _bsbee_end(PlayerState*);
 
 #endif // __BS_BEE_H__

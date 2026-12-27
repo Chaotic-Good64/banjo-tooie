@@ -9,7 +9,7 @@ typedef struct {
 
 extern RestartData D_808000D0_surestart[];
 
-void surestart_entrypoint_0(s32 arg0)
+void surestart_setRespawn(s32 arg0)
 {
     s32 transformationHome;
     s32 currentMap;
@@ -19,7 +19,7 @@ void surestart_entrypoint_0(s32 arg0)
     currentMap = map_getCurrent();
     if (arg0 == 1)
     {
-        func_8009EBD0();
+        bs_removeReturnLocation();
         return;
     }
     for (i = 0; i < 20; i++)
@@ -35,7 +35,7 @@ void surestart_entrypoint_0(s32 arg0)
                     entranceId = 9;
                 }
             }
-            func_8009EB24(mapId, entranceId);
+            bs_addReturnLocation(mapId, entranceId);
             return;
         }
     }

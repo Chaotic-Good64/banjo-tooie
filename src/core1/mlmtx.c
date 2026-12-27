@@ -27,11 +27,11 @@ MtxF *mlMtx_get_stack_pointer(void){
     return s_mtx_stack;
 }
 
-MtxF *func_80018BB4(void){
+MtxF *mlMtx_getPrevious(void){
     return s_mtx_stack - 1;
 }
 
-s32 func_80018BC4(void) {
+s32 mlMtx_isTranslationOutOfRange(void) {
     f32 temp_f0;
     s32 var_v1;
 
@@ -48,7 +48,7 @@ void mlMtxApply(Mtx *mPtr){
     guMtxF2L(s_mtx_stack->m, mPtr);
 }
 
-void func_80018C50(MtxF *arg0) {
+void mlMtx_multiply(MtxF *arg0) {
     s32 row;
     s32 col;
     s32 i;
@@ -241,13 +241,13 @@ void mlMtxScale(f32 scale){
     }
 }
 
-void func_800191F8(f32 x, f32 y, f32 z){
+void mlMtx_setTranslation(f32 x, f32 y, f32 z){
     s_mtx_stack->m[3][0] = x;
     s_mtx_stack->m[3][1] = y;
     s_mtx_stack->m[3][2] = z;
 }
 
-void func_80019224(f32 arg0[3], f32 arg1[3]) {
+void mlMtx_apply_vec3f(f32 arg0[3], f32 arg1[3]) {
     s32 i;
     f32 sp0[3];
 
@@ -263,7 +263,7 @@ void func_80019224(f32 arg0[3], f32 arg1[3]) {
     }
 }
 
-void func_800192FC(f32 arg0[3], f32 arg1[3]) {
+void mlMtx_transformDirection(f32 arg0[3], f32 arg1[3]) {
     s32 i;
     f32 sp0[3];
 
@@ -278,7 +278,7 @@ void func_800192FC(f32 arg0[3], f32 arg1[3]) {
     }
 }
 
-void func_800193C4(f32 arg0[3], f32 arg1[3]) {
+void mlMtx_apply_vec3f_restricted(f32 arg0[3], f32 arg1[3]) {
     s32 i;
     
     for(i = 0; i < 3; i++){
@@ -289,7 +289,7 @@ void func_800193C4(f32 arg0[3], f32 arg1[3]) {
     }
 }
 
-void func_80019480(f32 arg0[3], f32 x, f32 y, f32 z) {
+void mlMtx_apply_xyz(f32 arg0[3], f32 x, f32 y, f32 z) {
     s32 var_v1;
 
     for(var_v1 = 0; var_v1 < 3; var_v1++){
@@ -301,7 +301,7 @@ void func_80019480(f32 arg0[3], f32 x, f32 y, f32 z) {
     }
 }
 
-void func_8001953C(s32 arg0[3], s32 arg1[3], s32 arg2[3], s32 arg3[3]) {
+void mlMtx_transformBounds(s32 arg0[3], s32 arg1[3], s32 arg2[3], s32 arg3[3]) {
 	s32 var_t0;
 	s32 j;
     f32 sp48[8][3];
@@ -315,7 +315,7 @@ void func_8001953C(s32 arg0[3], s32 arg1[3], s32 arg2[3], s32 arg3[3]) {
     }
 
     for(var_t0 = 0; var_t0 < 8; var_t0++) {
-        func_80019224(sp48[var_t0], sp48[var_t0]);
+        mlMtx_apply_vec3f(sp48[var_t0], sp48[var_t0]);
     }
 
     for(var_t0 = 0; var_t0< 3; var_t0++) {
@@ -333,7 +333,7 @@ void func_8001953C(s32 arg0[3], s32 arg1[3], s32 arg2[3], s32 arg3[3]) {
     }
 }
 
-void func_80019750(f32 arg0[3], f32 rotation[3], f32 scale, f32 arg3[3]) {
+void mlMtx_applyTransform(f32 arg0[3], f32 rotation[3], f32 scale, f32 arg3[3]) {
     if(arg0 != NULL) {
         mlMtxTranslate(arg0[0], arg0[1], arg0[2]);
     }
@@ -353,7 +353,7 @@ void func_80019750(f32 arg0[3], f32 rotation[3], f32 scale, f32 arg3[3]) {
     }
 }
 
-void func_8001980C(f32 position[3], f32 rotation[3], f32 scale, f32 arg3[3]) {
+void mlMtx_applyInverseTransform(f32 position[3], f32 rotation[3], f32 scale, f32 arg3[3]) {
     if(arg3 != NULL) {
         mlMtxTranslate(arg3[0], arg3[1], arg3[2]);
     }
@@ -373,21 +373,21 @@ void func_8001980C(f32 position[3], f32 rotation[3], f32 scale, f32 arg3[3]) {
     }
 }
 
-void func_800198D4(f32 position[3], f32 rotation[3]) {
+void mlMtx_setTransform(f32 position[3], f32 rotation[3]) {
     mlMtxTranslate(position[0], position[1], position[2]);
     mlMtxRotRoll(rotation[2]);
     mlMtxRotPitch(rotation[0]);
     mlMtxRotYaw(rotation[1]);   
 }
 
-void func_80019924(f32 position[3], f32 rotation[3]) {
+void mlMtx_setInverseTransform(f32 position[3], f32 rotation[3]) {
     mlMtxRotYaw(-rotation[1]);
     mlMtxRotPitch(-rotation[0]);
     mlMtxRotRoll(-rotation[2]);
     mlMtxTranslate(-position[0], -position[1], -position[2]);
 }
 
-void func_80019994(f32 position[3], f32 rotation[3]) {
+void mlMtx_rotateRPYAroundPoint(f32 position[3], f32 rotation[3]) {
     mlMtxTranslate(position[0], position[1], position[2]);
     mlMtxRotRoll(rotation[2]);
     mlMtxRotPitch(rotation[0]);
@@ -395,7 +395,7 @@ void func_80019994(f32 position[3], f32 rotation[3]) {
     mlMtxTranslate(-position[0], -position[1], -position[2]);
 }
 
-void func_80019A10(f32 position[3], f32 rotation[3]) {
+void mlMtx_inverseRotateRPYAroundPoint(f32 position[3], f32 rotation[3]) {
     mlMtxTranslate(position[0], position[1], position[2]);
     mlMtxRotYaw(-rotation[1]);
     mlMtxRotPitch(-rotation[0]);

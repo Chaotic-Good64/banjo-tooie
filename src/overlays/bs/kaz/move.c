@@ -2,8 +2,8 @@
 
 #include "bs/kaz/move.h"
 
-void func_80800000_bskazmove(PlayerState *self, f32 *arg1, f32 *arg2) {
-    switch ( _bashoes_entrypoint_1(self)) {
+void bskazmove_getSpeedBounds(PlayerState *self, f32 *arg1, f32 *arg2) {
+    switch ( _bashoes_getType(self)) {
         case 3:
             *arg1 = 250.0f;
             *arg2 = 1200.0f;
@@ -19,7 +19,7 @@ void func_80800000_bskazmove(PlayerState *self, f32 *arg1, f32 *arg2) {
     }
 }
 
-void bskazmove_entrypoint_0(PlayerState *self) {
+void bskazmove_updateSpeed(PlayerState *self) {
     s32 temp_v0;
     f32 value;
     f32 max;
@@ -32,7 +32,7 @@ void bskazmove_entrypoint_0(PlayerState *self) {
 
     value = bastick_getZonePosition(self); 
     zone = bastick_getZone(self);
-    temp_v0 = func_8008E39C(self);
+    temp_v0 = player_isWearingSpecialShoes(self);
     switch (zone) {
         case BS_STICK_ZONE_ID_0:
             value = 0;
@@ -42,7 +42,7 @@ void bskazmove_entrypoint_0(PlayerState *self) {
 
         case BS_STICK_ZONE_ID_1:
             if (temp_v0 != 0) {
-                func_80800000_bskazmove(self, &min, &max);
+                bskazmove_getSpeedBounds(self, &min, &max);
                 value = value * 0.5f;
             } else {
                 min = 80;
@@ -52,7 +52,7 @@ void bskazmove_entrypoint_0(PlayerState *self) {
 
         case BS_STICK_ZONE_ID_2:
             if (temp_v0 != 0) {
-                func_80800000_bskazmove(self, &min, &max);
+                bskazmove_getSpeedBounds(self, &min, &max);
                 value = (value * 0.5f) + 0.5f;
             } else {
                 min = 250;
@@ -64,8 +64,8 @@ void bskazmove_entrypoint_0(PlayerState *self) {
     baphysics_set_target_horizontal_velocity(self, ml_mapNormal_f(value, min, max));
 }
 
-BanjoStateId func_808001C4_bskazmove(PlayerState *self, BanjoStateId nextState) {
-    if (func_8008E39C(self) != 0) {
+BanjoStateId bskazmove_checkMoveTransition(PlayerState *self, BanjoStateId nextState) {
+    if (player_isWearingSpecialShoes(self) != 0) {
         return nextState;
     } 
 
@@ -74,27 +74,27 @@ BanjoStateId func_808001C4_bskazmove(PlayerState *self, BanjoStateId nextState) 
             nextState = BS_STATE_C4;
         }
     } else if (bainput_func_80097FB8(self) != 0) {
-        nextState = _bskaz_entrypoint_4(self);
+        nextState = _bskaz_getAttackState(self);
     }
     return nextState;
 }
 
-void func_8080025C_bskazmove(PlayerState *self) {
+void bskazmove_useShoeAbility(PlayerState *self) {
     if (bakey_pressed(self, BUTTON_B) != 0) {
-        _bashoes_entrypoint_6(self, 2);
+        _bashoes_setState(self, 2);
     }
 }
 
-void bskazmove_entrypoint_1(PlayerState *self) {
-    _bskaz_entrypoint_2(self);
+void bskazmove_end(PlayerState *self) {
+    _bskaz_end(self);
 }
 
-void bskazmove_entrypoint_2(PlayerState *self) {
+void bskazmove_initAnimation(PlayerState *self) {
     AnimCtrl *animCtrl;
     f32 animTimer;
 
     animCtrl = baanim_getAnimCtrlPtr(self);
-    _bskaz_entrypoint_1(self);
+    _bskaz_init(self);
     if (bs_getPreviousState(self) == 0xC7) {
         animTimer = baanim_getTimer(self);
     } else {
@@ -106,13 +106,13 @@ void bskazmove_entrypoint_2(PlayerState *self) {
     anctrl_setStart(animCtrl, animTimer);
     anctrl_setPlaybackType(animCtrl, 2);
     anctrl_start(animCtrl);
-    func_8009FFD8(self, 2, 1, 1, 2);
+    player_setUpdateTypes(self, 2, 1, 1, 2);
     baanim_setDurationRange(self, 0.3, 1.5);
-    func_8008C9F0(self, 80, 250, 1.3, 0.45f);
-    func_8008CA30(self, 1);
+    baanim_setSpeedDurationRange(self, 80, 250, 1.3, 0.45f);
+    baanim_setDurationScale(self, 1);
 }
 
-void bskazmove_entrypoint_3(PlayerState *self) {
+void bskazmove_update(PlayerState *self) {
     BanjoStateId next_state;
     s32 temp_v0;
 
@@ -120,12 +120,12 @@ void bskazmove_entrypoint_3(PlayerState *self) {
     if (bastick_distance(self) == 0.0f) {
         yaw_setIdeal(self, yaw_get(self));
     }
-    func_800A2CE8(self, 0.47, 4);
-    func_800A2CE8(self, 0.97, 3);
-    bskazmove_entrypoint_0(self);
+    player_playStepAtAnimTime(self, 0.47, 4);
+    player_playStepAtAnimTime(self, 0.97, 3);
+    bskazmove_updateSpeed(self);
     switch (bastick_getZone(self)) {
         case BS_STICK_ZONE_ID_0:
-            if (func_8009BCD4(self, 3) != 0) {
+            if (baphysics_is_horizontal_speed_within(self, 3) != 0) {
                 next_state = BS_STATE_BB;
             }
             break;
@@ -134,28 +134,28 @@ void bskazmove_entrypoint_3(PlayerState *self) {
             break;
     }
 
-    if (func_8008E39C(self) != 0) {
+    if (player_isWearingSpecialShoes(self) != 0) {
         next_state = BS_STATE_C7;
     }
 
-    if (func_8008DD04(self) != 0) {
+    if (player_shouldFall(self) != 0) {
         next_state = BS_STATE_DF;
     }
 
-    if ((bakey_held(self, BUTTON_Z) != 0) && (func_8008E39C(self) == 0)) {
+    if ((bakey_held(self, BUTTON_Z) != 0) && (player_isWearingSpecialShoes(self) == 0)) {
         next_state = BS_STATE_DD;
     }
 
-    if (func_8008E39C(self) != 0) {
-        func_8080025C_bskazmove(self);
+    if (player_isWearingSpecialShoes(self) != 0) {
+        bskazmove_useShoeAbility(self);
     } else {
-        next_state = func_808001C4_bskazmove(self, next_state);
+        next_state = bskazmove_checkMoveTransition(self, next_state);
     }
 
     if (bakey_pressed(self, BUTTON_A) != 0) {
-        next_state = _bskaz_entrypoint_3(self);
+        next_state = _bskaz_getJumpState(self);
         if ((baphysics_get_target_horizontal_velocity(self) == 0.0f) && (player_canSwap(self) != 0)) {
-            _baduo_entrypoint_12(self);
+            _baduo_swapCharacters(self);
             return;
         }
     }
@@ -168,14 +168,14 @@ void bskazmove_entrypoint_3(PlayerState *self) {
         next_state = BS_STATE_15D;
     }
 
-    bs_setState(self, func_800A02DC(self, next_state));
+    bs_setState(self, bs_getStateFromPendingFlags(self, next_state));
 }
 
-s32 bskazmove_entrypoint_4(s32 idx) {
+s32 bskazmove_stateBC_getScript(s32 idx) {
     return D_80800C70_bskazmove[idx];
 }
 
-void bskazmove_entrypoint_5(PlayerState *self, s32 arg1) {
+void bskazmove_setShoeAnimation(PlayerState *self, s32 arg1) {
     s32 animIndex;
     s32 pad0;
     f32 animTimer;
@@ -187,44 +187,44 @@ void bskazmove_entrypoint_5(PlayerState *self, s32 arg1) {
     switch (arg1) {
         case 3:
             animIndex = ASSET_A6_ANIM_BSKAZMOVE_UNKNOWN;
-            func_8008C9F0(self, 250.0f, 1200.0f, 0.54, 0.35f);
+            baanim_setSpeedDurationRange(self, 250.0f, 1200.0f, 0.54, 0.35f);
             break;
         case 4:
             animIndex = ASSET_24F_ANIM_BSKAZMOVE_UNKNOWN;
-            func_8008C9F0(self, 250.0f, 800.0f, 0.8, 0.4f);
+            baanim_setSpeedDurationRange(self, 250.0f, 800.0f, 0.8, 0.4f);
             break;
         case 5:
             animIndex = ASSET_24D_ANIM_BSKAZMOVE_UNKNOWN;
-            func_8008C9F0(self, 250.0f, 800.0f, 1.1, 0.7f);
+            baanim_setSpeedDurationRange(self, 250.0f, 800.0f, 1.1, 0.7f);
             break;
         default:
             animIndex = ASSET_A6_ANIM_BSKAZMOVE_UNKNOWN;
-            func_8008C9F0(self, 250.0f, 800.0f, 0.54, 0.35f);
+            baanim_setSpeedDurationRange(self, 250.0f, 800.0f, 0.54, 0.35f);
             break;
     }
 
     anctrl_reset(animCtrl);
     anctrl_setIndex(animCtrl, animIndex);
     anctrl_setDuration(animCtrl, 1);
-    func_8008B1C8(animCtrl, 0.1);
+    anctrl_setTransitionDuration(animCtrl, 0.1);
     anctrl_setStart(animCtrl, animTimer);
     anctrl_setPlaybackType(animCtrl, 2);
     anctrl_start(animCtrl);
-    func_8008CA30(self, 1);
+    baanim_setDurationScale(self, 1);
     baanim_setDurationRange(self, 0.3, 1.5);
 }
 
-void func_80800754_bskazmove(PlayerState *self) {
+void bskazmove_updateShoeAnimation(PlayerState *self) {
     s32 temp_v0;
 
-    temp_v0 = _bashoes_entrypoint_1(self);
+    temp_v0 = _bashoes_getType(self);
     if (temp_v0 != self->unk15C.word) {
         self->unk15C.word = temp_v0;
-        bskazmove_entrypoint_5(self, temp_v0);
+        bskazmove_setShoeAnimation(self, temp_v0);
     }
 }
 
-void bskazmove_entrypoint_6(PlayerState *self) {
+void bskazmove_playFootsteps(PlayerState *self) {
     AnimCtrl *animCtrl;
     f32 sp28;
     f32 sp24;
@@ -235,9 +235,9 @@ void bskazmove_entrypoint_6(PlayerState *self) {
     sp20 = 1;
     sp28 = 0.7781f;
     sp24 = 0.2781f;
-    switch (_bashoes_entrypoint_1(self)) {
+    switch (_bashoes_getType(self)) {
         case 3:
-            _bashoes_entrypoint_20(self);
+            _bashoes_spawnShoeDust(self);
             break;
         case 4:
             sp20 = 0;
@@ -254,80 +254,80 @@ void bskazmove_entrypoint_6(PlayerState *self) {
             break;
         default:
             if ((anctrl_isAt(animCtrl, 0.2115f) != 0) || (anctrl_isAt(animCtrl, 0.7115f) != 0)) {
-                _badust_entrypoint_1(self);
+                _badust_updateRunningDust(self);
             }
             break;
     }
 
     if (sp20 != 0) {
-        func_800A2CE8(self, sp24, 4);
-        func_800A2CE8(self, sp28, 3);
+        player_playStepAtAnimTime(self, sp24, 4);
+        player_playStepAtAnimTime(self, sp28, 3);
         return;
     }
 
-    func_800A2D2C(self, sp24, 4);
-    func_800A2D2C(self, sp28, 3);
+    player_setStepFxTypeAtTime(self, sp24, 4);
+    player_setStepFxTypeAtTime(self, sp28, 3);
 }
 
-void bskazmove_entrypoint_7(PlayerState *self) {
+void bskazmove_resetTilt(PlayerState *self) {
     bapitch_setIdeal(self, 0);
     baroll_setIdeal(self, 0);
-    _bskaz_entrypoint_2(self);
+    _bskaz_end(self);
 }
 
-void bskazmove_entrypoint_8(PlayerState *self) {
-    _bskaz_entrypoint_1(self);
+void bskazmove_init(PlayerState *self) {
+    _bskaz_init(self);
     if ((bs_getPreviousState(self) == 0xBC) && (baphysics_get_horizontal_velocity(self) < 200.0f)) {
-        _badust_entrypoint_3(self, 0.0f, 0.0f);
+        _badust_emitForwardDust(self, 0.0f, 0.0f);
     }
     self->unk15C.word = 0;
-    func_80800754_bskazmove(self);
-    func_8009FFD8(self, BAANIM_UPDATE_2_SCALE_HORZ, YAW_TYPE_1_DEFAULT, 1, BA_PHYSICS_2_NORMAL);
+    bskazmove_updateShoeAnimation(self);
+    player_setUpdateTypes(self, BAANIM_UPDATE_2_SCALE_HORZ, YAW_TYPE_1_DEFAULT, 1, BA_PHYSICS_2_NORMAL);
     bapitch_setAngularVelocity(self, 1000, 12);
     baroll_setAngularVelocity(self, 1000, 12);
 }
 
-void bskazmove_entrypoint_9(PlayerState *self) {
+void bskazmove_updateShoeMovement(PlayerState *self) {
     BanjoStateId next_state;
     s32 sp20;
 
     next_state = BS_STATE_0_INVALID;
-    sp20 = func_8008E39C(self);
-    func_80800754_bskazmove(self);
-    bskazmove_entrypoint_6(self);
-    func_8009D2F0(self, 0, 0.5);
-    bskazmove_entrypoint_0(self);
+    sp20 = player_isWearingSpecialShoes(self);
+    bskazmove_updateShoeAnimation(self);
+    bskazmove_playFootsteps(self);
+    player_tiltToFloorSlope(self, 0, 0.5);
+    bskazmove_updateSpeed(self);
     switch (bastick_getZone(self)) {
         case BS_STICK_ZONE_ID_0:
-            if (func_8009BCD4(self, 18) != 0) {
+            if (baphysics_is_horizontal_speed_within(self, 18) != 0) {
                 next_state = BS_STATE_BB;
             }
             break;
         case BS_STICK_ZONE_ID_1:
-            if ((sp20 == 0) && (func_8009BCD4(self, 250) != 0)) {
+            if ((sp20 == 0) && (baphysics_is_horizontal_speed_within(self, 250) != 0)) {
                 next_state = BS_STATE_BC;
             }
             break;
     }
 
-    if (func_8008DD04(self) != 0) {
+    if (player_shouldFall(self) != 0) {
         next_state = BS_STATE_DF;
     }
 
-    if ((bakey_held(self, BUTTON_Z) != 0) && (func_8008E39C(self) == 0)) {
+    if ((bakey_held(self, BUTTON_Z) != 0) && (player_isWearingSpecialShoes(self) == 0)) {
         next_state = BS_STATE_DD;
     }
 
     if (sp20 != 0) {
-        func_8080025C_bskazmove(self);
+        bskazmove_useShoeAbility(self);
     } else {
-        next_state = func_808001C4_bskazmove(self, next_state);
+        next_state = bskazmove_checkMoveTransition(self, next_state);
     }
 
     if (bakey_pressed(self, BUTTON_A) != 0) {
-        next_state = _bskaz_entrypoint_3(self);
+        next_state = _bskaz_getJumpState(self);
         if ((baphysics_get_target_horizontal_velocity(self) == 0.0f) && (player_canSwap(self) != 0)) {
-            _baduo_entrypoint_12(self);
+            _baduo_swapCharacters(self);
             return;
         }
     }
@@ -340,17 +340,17 @@ void bskazmove_entrypoint_9(PlayerState *self) {
         next_state = BS_STATE_15D;
     }
 
-    bs_setState(self, func_800A02DC(self, next_state));
+    bs_setState(self, bs_getStateFromPendingFlags(self, next_state));
 }
 
-s32 bskazmove_entrypoint_10(s32 idx) {
+s32 bskazmove_stateC7_getScript(s32 idx) {
     return D_80800C80_bskazmove[idx];
 }
 
-void bskazmove_entrypoint_11(PlayerState *self, s32 arg1) {
+void bskazmove_updateShoeEffect(PlayerState *self, s32 arg1) {
     if ((arg1 == 3) && (bastick_getZone(self) == BS_STICK_ZONE_ID_2) && (bastick_getZonePosition(self) > 0.8f)) {
-        func_800962B0(self, 1);
+        player_setGroundStateFlag(self, 1);
         return;
     }
-    func_800962B0(self, 0);
+    player_setGroundStateFlag(self, 0);
 }

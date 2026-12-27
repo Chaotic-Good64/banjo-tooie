@@ -3,6 +3,6 @@
 
 #include "common.h"
 
-void _suautobaddies_entrypoint_3();
+void _suautobaddies_spawnJiggyGame();
 
 #endif

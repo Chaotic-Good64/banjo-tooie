@@ -10,6 +10,6 @@
 #include "core2/1EC3810.h"
 #include "assets.h"
 
-void _bapreload_entrypoint_0(PlayerState*, TransformationId, s16*, s16*);
+void _bapreload_getTransformationModel(PlayerState*, TransformationId, s16*, s16*);
 
 #endif

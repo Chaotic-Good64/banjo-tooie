@@ -3,6 +3,6 @@
 
 #include "common.h"
 
-s32 _gcmapsects_entrypoint_4(f32*);
+s32 _gcmapsects_findByBounds(f32*);
 
 #endif

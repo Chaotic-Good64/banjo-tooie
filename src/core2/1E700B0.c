@@ -11,12 +11,17 @@ typedef struct {
 
 extern Unk80126E30 D_80126E30[];
 
-s32 func_800967C0()
+typedef struct {
+    s16 vertices[3][3];
+} Struct_80126D20;
+extern Struct_80126D20 D_80126D20[];
+
+s32 player_getLedgeDataSize()
 {
     return 0x28;
 }
 
-void func_800967C8(f32* arg0, f32* arg1, f32* arg2, f32* arg3) {
+void player_testWallEdge(f32* arg0, f32* arg1, f32* arg2, f32* arg3) {
     f32 sp94;
     s32 pad2[2];
     f32 temp_f2;
@@ -64,7 +69,7 @@ void func_800967C8(f32* arg0, f32* arg1, f32* arg2, f32* arg3) {
         return;
     }
 
-    if (func_800BEE40(arg0, arg1, sp60, 0.028f) == 0) {
+    if (mapModel_checkSphereCollision(arg0, arg1, sp60, 0.028f) == 0) {
         return;
     }
 
@@ -85,21 +90,72 @@ void func_800967C8(f32* arg0, f32* arg1, f32* arg2, f32* arg3) {
     D_80126E30[0].unk0 = (s32)(D_80126E30[0].unk0 + 1);
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1E700B0/func_80096ACC.s")
+// Finds the ledge edge nearest to arg0 on the way to arg1: the point in arg2, the edge's normal in arg3.
+s32 player_findWallCrossing(f32 arg0[3], f32 arg1[3], f32 arg2[3], f32 arg3[3]) {
+    s32 i;
+    Struct_80126D20 *corners;
+    Struct_80126D20 *cornersEnd;
+    Struct_80126D20 *first;
+    f32 min[3];
+    f32 max[3];
+    f32 direction[3];
+    f32 triangle[3][3];
+    s32 j;
+    s32 pad;
+    f32 distanceX;
 
-s32 func_80096DD4(f32 arg0[3], f32 arg1[3], f32 arg2[3], f32 arg3[3]) {
+    ml_getdiff_vec3f(direction, arg1, arg0);
+    for (i = 0; i < 3; i++) {
+        min[i] = (arg0[i] < arg1[i]) ? arg0[i] : arg1[i];
+    }
+    for (i = 0; i < 3; i++) {
+        max[i] = (arg0[i] > arg1[i]) ? arg0[i] : arg1[i];
+    }
+    max[1] += 100.0f;
+    first = D_80126D20;
+    cornersEnd = first;
+    if (mapModel_getTrianglesInBounds(min, max, (s16 **) &cornersEnd, 0xF, 0.98f) == 0) {
+        return 0;
+    }
+    do {
+        D_80126E30[0].unk0 = 0;
+        D_80126E30[0].unk4 = 100000.0f;
+    } while (0);
+    for (corners = first; corners < cornersEnd; corners++) {
+        for (j = 0; j < 3; j++) {
+            ml_vec3s_to_vec3f(triangle[j], corners->vertices[j]);
+        }
+        player_testWallEdge(triangle[0], triangle[1], arg0, direction);
+        player_testWallEdge(triangle[1], triangle[2], arg0, direction);
+        player_testWallEdge(triangle[2], triangle[0], arg0, direction);
+    }
+    if (D_80126E30[0].unk4 == 100000.0f) {
+        return 0;
+    }
+    ml_vec3f_copy(arg2, D_80126E30[0].unk2C);
+    ml_vec3f_copy(arg3, D_80126E30[0].unk20);
+    distanceX = mlAbsF(D_80126E30[0].unk8[0] - D_80126E30[0].unk14[0]);
+    if (mlAbsF(D_80126E30[0].unk8[2] - D_80126E30[0].unk14[2]) < distanceX) {
+        arg2[1] = ml_map_f(arg2[0], D_80126E30[0].unk8[0], D_80126E30[0].unk14[0], D_80126E30[0].unk8[1], D_80126E30[0].unk14[1]);
+    } else {
+        arg2[1] = ml_map_f(arg2[2], D_80126E30[0].unk8[2], D_80126E30[0].unk14[2], D_80126E30[0].unk8[1], D_80126E30[0].unk14[1]);
+    }
+    return 1;
+}
+
+s32 player_hasWallCrossing(f32 arg0[3], f32 arg1[3], f32 arg2[3], f32 arg3[3]) {
     f32 sp24[3];
     f32 sp18[3];
 
     ml_vec3f_copy(sp24, arg2);
     ml_vec3f_copy(sp18, arg3);
-    if (func_80096ACC(sp24, sp18, arg0, arg1) == 0) {
+    if (player_findWallCrossing(sp24, sp18, arg0, arg1) == 0) {
         return 0;
     }
     return 1;
 }
 
-s32 func_80096E30(ba_unknown_98_s* arg0, f32* arg1, f32* arg2, f32 arg3, f32 arg4, f32 arg5) {
+s32 player_checkLedge(ba_unknown_98_s* arg0, f32* arg1, f32* arg2, f32 arg3, f32 arg4, f32 arg5) {
     s32 var_v1;
     f32 spB8[3];
     f32 spAC[3];
@@ -119,8 +175,8 @@ s32 func_80096E30(ba_unknown_98_s* arg0, f32* arg1, f32* arg2, f32 arg3, f32 arg
     ml_getScaledVec3f(sp28, arg0->unk0, arg4);
     ml_vec3f_sum(sp1C, arg2, sp28);
     ml_getScaledVec3f(sp28, arg0->unk0, arg3);
-    func_800EF934(sp7C, sp28, -arg5);
-    func_800EF934(sp34, sp28, arg5);
+    ml_vec3f_rotate_yaw(sp7C, sp28, -arg5);
+    ml_vec3f_rotate_yaw(sp34, sp28, arg5);
     ml_vec3f_assign_value(sp88, sp28[2], sp28[1], -sp28[0]);
     ml_vec3f_assign_value(sp40, -sp28[2], sp28[1], sp28[0]);
     ml_vec3f_set_length(sp88, 30.0f);
@@ -129,16 +185,16 @@ s32 func_80096E30(ba_unknown_98_s* arg0, f32* arg1, f32* arg2, f32 arg3, f32 arg
     ml_vec3f_sum(sp4C, sp1C, sp40);
     ml_vec3f_sum(spB8, sp94, sp7C);
     ml_vec3f_sum(sp70, sp4C, sp34);
-    if (func_80096DD4(spA0, spAC, sp94, spB8) == 0) {
+    if (player_hasWallCrossing(spA0, spAC, sp94, spB8) == 0) {
         return 0;
     }
-    if (func_80096DD4(sp58, sp64, sp4C, sp70) == 0) {
+    if (player_hasWallCrossing(sp58, sp64, sp4C, sp70) == 0) {
         return 1;
     }
     if (ml_vec3f_dot_product(spAC, sp64) <= 0.1000000015f) {
         return 4;
     }
-    func_800EFE50(arg1, spA0, sp58, 0.5f);
+    ml_vec3f_interpolate(arg1, spA0, sp58, 0.5f);
     ml_vec3f_sum(arg0->unk0, spAC, sp64);
     ml_vec3f_apply_scale(arg0->unk0, -0.5f);
     ml_vec3f_normalizeMagnitude(arg0->unk0);
@@ -151,25 +207,25 @@ s32 func_80096E30(ba_unknown_98_s* arg0, f32* arg1, f32* arg2, f32 arg3, f32 arg
     return var_v1;
 }
 
-s32 func_8009700C(PlayerState* arg0, f32* arg1, f32* arg2, f32 arg3, f32 arg4) {
+s32 player_hasVerticalCollision(PlayerState* arg0, f32* arg1, f32* arg2, f32 arg3, f32 arg4) {
     f32 sp2C[3];
     f32 sp20[3];
 
     ml_vec3f_assign_value(sp20, arg2[0], arg2[1] + arg3, arg2[2]);
     ml_vec3f_assign_value(sp2C, arg2[0], arg2[1] + arg4, arg2[2]);
-    if (func_800C6A7C(sp20, sp2C, arg1, 0x420025) != 0) {
+    if (collision_findLineHit(sp20, sp2C, arg1, 0x420025) != 0) {
         return 1;
     }
     return 0;
 }
 
-s32 func_800970A4(f32* arg0, f32* arg1, f32 arg2) {
+s32 player_hasSideCollision(f32* arg0, f32* arg1, f32 arg2) {
     s32 var_v1;
     f32 sp28[3];
     f32 sp1C[3];
 
     ml_vec3f_scaled_sum(sp28, arg0, arg1, arg2);
-    if (func_800C6A7C(arg0, sp28, sp1C, 0x420025) != 0) {
+    if (collision_findLineHit(arg0, sp28, sp1C, 0x420025) != 0) {
         var_v1 = 1;
     }
     else {
@@ -178,7 +234,7 @@ s32 func_800970A4(f32* arg0, f32* arg1, f32 arg2) {
     return var_v1;
 }
 
-s32 func_80097104(PlayerState* arg0, f32* arg1, f32 arg2) {
+s32 player_checkSideClearance(PlayerState* arg0, f32* arg1, f32 arg2) {
     f32 sp6C[3];
     f32 sp60[3];
     f32 sp54[3];
@@ -201,26 +257,26 @@ s32 func_80097104(PlayerState* arg0, f32* arg1, f32 arg2) {
     ml_vec3f_assign_value(sp54, sp60[0], sp60[1] - 50.0f, sp60[2]);
     if (0.0f < sp28) {
         sp18 = arg2 + 4.0f;
-        if (func_800970A4(sp60, sp3C, sp18) != 0) {
+        if (player_hasSideCollision(sp60, sp3C, sp18) != 0) {
             return 0;
         }
-        if (func_800970A4(sp54, sp3C, sp18) != 0) {
+        if (player_hasSideCollision(sp54, sp3C, sp18) != 0) {
             return 0;
         }
     }
     if (sp28 < 0.0f) {
         sp18 = -(arg2 + 4.0f);
-        if (func_800970A4(sp60, sp3C, sp18) != 0) {
+        if (player_hasSideCollision(sp60, sp3C, sp18) != 0) {
             return 0;
         }
-        if (func_800970A4(sp54, sp3C, sp18) != 0) {
+        if (player_hasSideCollision(sp54, sp3C, sp18) != 0) {
             return 0;
         }
     }
     return 1;
 }
 
-s32 func_800972BC(PlayerState* arg0, f32* arg1) {
+s32 player_updateLedgeCollision(PlayerState* arg0, f32* arg1) {
     f32 temp_f0;
     f32 sp60;
     f32 sp5C;
@@ -230,7 +286,7 @@ s32 func_800972BC(PlayerState* arg0, f32* arg1) {
     f32 sp2C[3];
 
     ml_vec3f_copy(sp50, arg1);
-    func_80095870(arg0, &sp5C, &sp60);
+    player_getBodySize(arg0, &sp5C, &sp60);
     sp50[1] = sp50[1] + (sp5C - sp60);
     if (arg0->unk98->unk24 != 0) {
         temp_f0 = 15.0f;
@@ -238,7 +294,7 @@ s32 func_800972BC(PlayerState* arg0, f32* arg1) {
     else {
         temp_f0 = 0.0f;
     }
-    switch (func_80096E30(arg0->unk98, sp44, sp50, sp60 + 30.0f, -sp60 * 0.5f, temp_f0)) {
+    switch (player_checkLedge(arg0->unk98, sp44, sp50, sp60 + 30.0f, -sp60 * 0.5f, temp_f0)) {
     case 0:
         arg0->unk98->unk25 = 2;
         return 0;
@@ -256,13 +312,13 @@ s32 func_800972BC(PlayerState* arg0, f32* arg1) {
         break;
     }
     ml_vec3f_copy(arg0->unk98->unkC, sp44);
-    if (func_80097104(arg0, sp44, sp60) == 0) {
+    if (player_checkSideClearance(arg0, sp44, sp60) == 0) {
         return 0;
     }
     ml_getScaledVec3f(sp2C, arg0->unk98->unk0, sp60 + -18.0f);
     ml_getdiff_vec3f(sp50, sp44, sp2C);
     sp50[1] = (sp44[1] - sp5C) + -43.0f;
-    if (func_8009700C(arg0, sp38, sp50, sp60 * 0.75f + sp5C, -50.0f) != 0) {
+    if (player_hasVerticalCollision(arg0, sp38, sp50, sp60 * 0.75f + sp5C, -50.0f) != 0) {
         if (0.0f < sp38[1]) {
             arg0->unk98->unk25 = 4;
         }
@@ -277,10 +333,10 @@ s32 func_800972BC(PlayerState* arg0, f32* arg1) {
 }
 
 
-f32 func_800974FC(PlayerState* arg0) {
+f32 player_getCollisionYaw(PlayerState* arg0) {
     f32 sp1C;
 
-    func_800F1EA4((f32*)arg0->unk98, &sp1C);
+    ml_getYawFromVector((f32*)arg0->unk98, &sp1C);
     return sp1C;
 }
 
@@ -288,7 +344,7 @@ u8 func_80097524(PlayerState* arg0) {
     return arg0->unk98->unk25;
 }
 
-s32 func_80097530(PlayerState* arg0) {
+s32 player_hasClimbClearance(PlayerState* arg0) {
     f32 sp54;
     f32 sp50;
     f32 sp44[3];
@@ -296,26 +352,26 @@ s32 func_80097530(PlayerState* arg0) {
     f32 sp2C[3];
     f32 sp20[3];
 
-    func_80095870(arg0, &sp50, &sp54);
+    player_getBodySize(arg0, &sp50, &sp54);
     ml_getScaledVec3f(sp2C, arg0->unk98->unk0, 25.0f);
     ml_vec3f_add(sp2C, arg0->unk98->unkC);
     ml_vec3f_assign_value(sp44, sp2C[0], sp2C[1] + 6.0f, sp2C[2]);
     ml_vec3f_assign_value(sp38, sp2C[0], sp2C[1] + sp50 + sp54 + 5.0f, sp2C[2]);
-    if (func_800C6A7C(sp44, sp38, sp20, 0x420025) != 0) {
+    if (collision_findLineHit(sp44, sp38, sp20, 0x420025) != 0) {
         return 0;
     }
     ml_vec3f_assign_value(sp44, sp2C[0], sp2C[1] + sp50, sp2C[2]);
-    if (func_800C6C94(sp44, sp54 + 5.0f, sp20, 0x420025) != 0) {
+    if (collision_findSphereHit(sp44, sp54 + 5.0f, sp20, 0x420025) != 0) {
         return 0;
     }
     ml_vec3f_assign_value(sp44, sp2C[0], (sp2C[1] + sp50) - (sp54 * 0.75f), sp2C[2]);
-    if (func_800C6C94(sp44, sp54 + 5.0f, sp20, 0x420025) != 0) {
+    if (collision_findSphereHit(sp44, sp54 + 5.0f, sp20, 0x420025) != 0) {
         return 0;
     }
     return 1;
 }
 
-s32 func_800976DC(PlayerState* arg0) {
+s32 player_checkGripGrabCollision(PlayerState* arg0) {
     f32 sp74;
     f32 sp70;
     f32 sp64[3];
@@ -337,10 +393,10 @@ s32 func_800976DC(PlayerState* arg0) {
         return 0;
     }
     player_getCoords(arg0, sp64);
-    func_80095870(arg0, &sp70, &sp74);
+    player_getBodySize(arg0, &sp70, &sp74);
     sp64[1] = sp64[1] + sp70;
     player_getWallTouchVertices(arg0, vertices);
-    func_800F0410(sp4C, vertices, sp64);
+    ml_getClosestPointOnTriangleEdges(sp4C, vertices, sp64);
     ml_getdiff_vec3f(arg0->unk98->unk0, sp4C, sp64);
     arg0->unk98->unk0[1] = 0.0f;
     ml_vec3f_normalizeMagnitude(arg0->unk98->unk0);
@@ -350,23 +406,23 @@ s32 func_800976DC(PlayerState* arg0) {
     }
     temp_v0->unk24 = 1;
     player_getCoords(arg0, sp64);
-    if (func_800972BC(arg0, sp64) == 0) {
+    if (player_updateLedgeCollision(arg0, sp64) == 0) {
         return 0;
     }
-    return func_800972BC(arg0, arg0->unk98->unk18);
+    return player_updateLedgeCollision(arg0, arg0->unk98->unk18);
 }
 
-void func_80097858(PlayerState* arg0) {
+void player_startGripCooldown(PlayerState* arg0) {
     arg0->unk98->unk24 = 1;
     bastatetimer_set(arg0, 7, 0.2f);
 }
 
-void func_8009788C(PlayerState* arg0) {
+void player_startGripCollision(PlayerState* arg0) {
     arg0->unk98->unk24 = 1;
     arg0->unk98->unk26 = 1;
 }
 
-void func_800978A4(PlayerState* arg0) {
+void player_updateGripCollision(PlayerState* arg0) {
     f32 sp3C[3];
     f32 sp30[3];
     f32 sp24[3];
@@ -380,7 +436,7 @@ void func_800978A4(PlayerState* arg0) {
         player_getCoords(arg0, sp30);
     }
     ml_vec3f_copy(sp24, arg0->unk98->unk0);
-    if (func_800972BC(arg0, sp30) != 0) {
+    if (player_updateLedgeCollision(arg0, sp30) != 0) {
         ml_vec3f_copy(sp30, arg0->unk98->unk18);
         baphysics_set_vertical_velocity(arg0, 1.0f);
     }

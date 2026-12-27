@@ -12,9 +12,9 @@ typedef enum {
 
 typedef void (*BsScript)(PlayerState *);
 
-BsScript bsbanbflip_entrypoint_3(BsScriptType type);
-BsScript bsbbarge_entrypoint_0(BsScriptType type);
-BsScript bsbbuster_entrypoint_0(BsScriptType type);
-BsScript bstwirl_entrypoint_0(BsScriptType type);
+BsScript bsbanbflip_getScript(BsScriptType type);
+BsScript bsbbarge_getScript(BsScriptType type);
+BsScript bsbbuster_getScript(BsScriptType type);
+BsScript bstwirl_getScript(BsScriptType type);
 
 #endif // __BS_H__

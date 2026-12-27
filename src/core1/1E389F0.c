@@ -1,8 +1,25 @@
-#include "common.h"
+#include "core1/n_synth.h"
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core1/1E389F0/func_80020EC0.s")
+#define AL_CACHE_ALIGN 15
 
-void func_80020EDC(void) {
+// alHeapInit
+void midiHeap_init(ALHeap *hp, u8 *base, s32 len) {
+    hp->base = base;
+    hp->len = len;
+    hp->cur = hp->base;
+    hp->count = 0;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core1/1E389F0/func_80020EE4.s")
+// alHeapDBAlloc
+void *midiHeap_alloc(u8 *file, s32 line, ALHeap *hp, s32 num, s32 size) {
+    s32 asize;
+    u8 *ptr = 0;
+
+    asize = (num * size + AL_CACHE_ALIGN) & ~AL_CACHE_ALIGN;
+    if (hp->cur + asize <= hp->base + hp->len) {
+        ptr = hp->cur;
+        hp->cur += asize;
+    } else {
+    }
+    return ptr;
+}

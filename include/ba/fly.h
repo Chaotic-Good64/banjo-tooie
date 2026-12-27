@@ -53,26 +53,26 @@
 #include "core2/1EE9AB0.h"
 
 // Code
-void _bafly_entrypoint_1(PlayerState*, f32 *, f32 *, f32);
-s32 _bafly_entrypoint_2(PlayerState*);
+void _bafly_getAimRay(PlayerState*, f32 *, f32 *, f32);
+s32 _bafly_canStart(PlayerState*);
 u8 bafly_entrypoint_3(PlayerState*);
-void _bafly_entrypoint_4(PlayerState*);
-void _bafly_entrypoint_5(PlayerState*);
-void _bafly_entrypoint_6(PlayerState*, f32);
-void _bafly_entrypoint_7(PlayerState*, s32);
-void _bafly_entrypoint_8(PlayerState*, f32, f32, f32, f32, f32, f32, f32);
-void _bafly_entrypoint_9(PlayerState*);
-void _bafly_entrypoint_10(PlayerState*, f32, f32);
-void _bafly_entrypoint_11(PlayerState*);
-s32 _bafly_entrypoint_12(PlayerState*);
-void _bafly_entrypoint_13(PlayerState*, s32, enum asset_e, f32);
-void bafly_entrypoint_14(PlayerState* arg0, BanjoStateId, BanjoStateId);
-void _bafly_entrypoint_15(PlayerState*);
-void _bafly_entrypoint_16(PlayerState*, s32, f32);
-void _bafly_entrypoint_17(PlayerState*, s32, s32, u8 *);
-void _bafly_entrypoint_18(PlayerState*);
-void _bafly_entrypoint_19(PlayerState*);
-void _bafly_entrypoint_20(PlayerState*);
-void _bafly_entrypoint_21(PlayerState*);
+void _bafly_freeSound(PlayerState*);
+void _bafly_init(PlayerState*);
+void _bafly_setSoundPitchOffset(PlayerState*, f32);
+void _bafly_setSoundMode(PlayerState*, s32);
+void _bafly_updatePhysics(PlayerState*, f32, f32, f32, f32, f32, f32, f32);
+void _bafly_updateYawRoll(PlayerState*);
+void _bafly_updatePitchFromStick(PlayerState*, f32, f32);
+void _bafly_updateSound(PlayerState*);
+s32 _bafly_hasFlightAbility(PlayerState*);
+void _bafly_startDive(PlayerState*, s32, enum asset_e, f32);
+void bafly_selectLandingState(PlayerState* arg0, BanjoStateId, BanjoStateId);
+void _bafly_resetFlight(PlayerState*);
+void _bafly_startFlight(PlayerState*, s32, f32);
+void _bafly_selectFlightEndState(PlayerState*, s32, s32, u8 *);
+void _bafly_resetGravity(PlayerState*);
+void _bafly_setFlightView(PlayerState*);
+void _bafly_updateTurnSpeed(PlayerState*);
+void _bafly_updateFastTurnSpeed(PlayerState*);
 
 #endif // __BY_FLY_H__

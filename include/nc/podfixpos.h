@@ -3,11 +3,11 @@
 
 #include "common.h"
 
-s32 _ncpodfixpos_entrypoint_0();
-void _ncpodfixpos_entrypoint_1(s32);
-s32 _ncpodfixpos_entrypoint_2(s32);
-void _ncpodfixpos_entrypoint_3(s32, s32, s32);
-void _ncpodfixpos_entrypoint_4(s32, s32);
-void _ncpodfixpos_entrypoint_5(s32, s32);
-s32 _ncpodfixpos_entrypoint_6(s32, s32);
+s32 _ncpodfixpos_new();
+void _ncpodfixpos_free(s32);
+s32 _ncpodfixpos_getPointer(s32);
+void _ncpodfixpos_setActor(s32, s32, s32);
+void _ncpodfixpos_setTarget(s32, s32);
+void _ncpodfixpos_setFlags(s32, s32);
+s32 _ncpodfixpos_updateCamera(s32, s32);
 #endif

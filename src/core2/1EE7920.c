@@ -2,7 +2,7 @@
 
 extern void* D_80127614;
 
-void func_8010E030(void)
+void map_defragState(void)
 {
     if (D_80127614 != NULL)
     {

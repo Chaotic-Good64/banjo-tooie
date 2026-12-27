@@ -3,8 +3,8 @@
 
 #include "common.h"
 
-void func_8001B840(void);
-void func_8001B84C(void);
-s32 func_8001B858(void);
+void defrag_resetState(void);
+void defrag_resetActive(void);
+s32 defrag_isActive(void);
 
 #endif

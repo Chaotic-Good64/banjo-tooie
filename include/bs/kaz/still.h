@@ -23,17 +23,17 @@
 #include "core2/1E78BF0.h"
 #include "player.h"
 #include "bs.h"
-extern void _bskazstill_entrypoint_0(PlayerState *self);
-extern void _bskazstill_entrypoint_1(PlayerState *self);
-extern void _bskazstill_entrypoint_2(PlayerState *self);
-extern BsScript _bskazstill_entrypoint_3(BsScriptType);
+extern void _bskazstill_exit(PlayerState *self);
+extern void _bskazstill_enter(PlayerState *self);
+extern void _bskazstill_update(PlayerState *self);
+extern BsScript _bskazstill_stateBB_getScript(BsScriptType);
 extern BanjoStateId _bskazstill_entrypoint_4(PlayerState *self, BanjoStateId arg1);
-extern void _bskazstill_entrypoint_5(PlayerState *self);
-extern void _bskazstill_entrypoint_6(PlayerState *self);
-extern void _bskazstill_entrypoint_7(PlayerState *self);
-extern BsScript _bskazstill_entrypoint_8(BsScriptType);
+extern void _bskazstill_stateDE_end(PlayerState *self);
+extern void _bskazstill_stateDE_init(PlayerState *self);
+extern void _bskazstill_stateDE_update(PlayerState *self);
+extern BsScript _bskazstill_stateDE_getScript(BsScriptType);
 
-BsScript _bskazstill_entrypoint_9(BsScriptType);
+BsScript _bskazstill_state93_getScript(BsScriptType);
 BsScript _bskazstill_entrypoint_10(BsScriptType);
 
 #endif // __BS_KAZ_STLL_H__

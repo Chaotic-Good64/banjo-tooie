@@ -8,18 +8,18 @@ typedef struct ba_cough_s {
     f32 unk4;
 } BaCough;
 
-s32 bacough_entrypoint_0(void);
-s32 bacough_entrypoint_1(PlayerState *self);
-void bacough_entrypoint_2(PlayerState *self);
-void bacough_entrypoint_3(PlayerState *self);
-void bacough_entrypoint_4(PlayerState *self, s32 arg1);
-void bacough_entrypoint_5(PlayerState *self);
+s32 bacough_getStructSize(void);
+s32 bacough_getMode(PlayerState *self);
+void bacough_reset(PlayerState *self);
+void bacough_init(PlayerState *self);
+void bacough_setMode(PlayerState *self, s32 arg1);
+void bacough_update(PlayerState *self);
 
-s32 _bacough_entrypoint_0(void);
-s32 _bacough_entrypoint_1(PlayerState *self);
-void _bacough_entrypoint_2(PlayerState *self);
-void _bacough_entrypoint_3(PlayerState *self);
-void _bacough_entrypoint_4(PlayerState *self, s32 arg1);
-void _bacough_entrypoint_5(PlayerState *self);
+s32 _bacough_getStructSize(void);
+s32 _bacough_getMode(PlayerState *self);
+void _bacough_reset(PlayerState *self);
+void _bacough_init(PlayerState *self);
+void _bacough_setMode(PlayerState *self, s32 arg1);
+void _bacough_update(PlayerState *self);
 
 #endif // __BA_COUGH_H__

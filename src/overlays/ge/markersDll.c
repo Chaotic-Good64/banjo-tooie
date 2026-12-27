@@ -2,779 +2,779 @@
 
 typedef ActorData*(*GetActorData)();
 
-ActorData* _chjamjarsdummy_entrypoint_0();
-ActorData* _chjadesnake_entrypoint_0();
-ActorData* _chgoldsnakehead_entrypoint_0();
-ActorData* _chgoldsnakehead_entrypoint_1();
-ActorData* _chbilldrillboulder_entrypoint_0();
-ActorData* _chcoderoomdoor_entrypoint_0();
-ActorData* _chwallsnakebaddy_entrypoint_0();
-ActorData* _chwarriorbaddy_entrypoint_0();
-ActorData* _chstonedartgunhead_entrypoint_0();
+ActorData* _chjamjarsdummy_getActorData();
+ActorData* _chjadesnake_getActorData();
+ActorData* _chgoldsnakehead_actor10D_getActorData();
+ActorData* _chgoldsnakehead_actor10E_getActorData();
+ActorData* _chbilldrillboulder_actor10F_getActorData();
+ActorData* _chcoderoomdoor_getActorData();
+ActorData* _chwallsnakebaddy_getActorData();
+ActorData* _chwarriorbaddy_getActorData();
+ActorData* _chstonedartgunhead_actor113_getActorData();
 ActorData* _chfriendlystonehead_entrypoint_0();
-ActorData* _chamazongoldhordeofficial_entrypoint_0();
-ActorData* _chamazonstadiumguard_entrypoint_0();
-ActorData* _chprisonbits_entrypoint_4();
-ActorData* _chboilerboss_entrypoint_0();
+ActorData* _chamazongoldhordeofficial_getActorData();
+ActorData* _chamazonstadiumguard_getActorData();
+ActorData* _chprisonbits_actor117_getActorData();
+ActorData* _chboilerboss_actor118_getActorData();
 ActorData* _chtntbox_entrypoint_0();
-ActorData* _chnewshovel_entrypoint_0();
-ActorData* _chwaterfallgrill_entrypoint_1();
-ActorData* _chwaterfallgrillswitch_entrypoint_0();
-ActorData* _chprisonbits_entrypoint_0();
-ActorData* _chprisonbits_entrypoint_1();
-ActorData* _chprisonbits_entrypoint_2();
-ActorData* _chprisonbits_entrypoint_3();
-ActorData* _chstonedartgunhead_entrypoint_1();
-ActorData* _chweldarbossfireball_entrypoint_0();
-ActorData* _chgate1doors_entrypoint_0();
-ActorData* _chgate1doors_entrypoint_1();
-ActorData* _chtemplebrokendoorpiece_entrypoint_0();
-ActorData* _chcrackarchwall_entrypoint_0();
-ActorData* _chlightdemon_entrypoint_0();
-ActorData* _chstonepillar_entrypoint_0();
-ActorData* _chstonepillar_entrypoint_1();
-ActorData* _chdinoswitches_entrypoint_0();
-ActorData* _chdiggerground_entrypoint_0();
-ActorData* _chdiggergroundgen_entrypoint_0();
-ActorData* _chdiggerfly_entrypoint_0();
-ActorData* _chdiggerfly_entrypoint_1();
-ActorData* _chcheato_entrypoint_0();
-ActorData* _chcheatopage_entrypoint_0();
-ActorData* _chgobiwitchy_entrypoint_0();
-ActorData* _chbabydino_entrypoint_0();
-ActorData* _chcactusofstrength_entrypoint_0();
-ActorData* _chcactusofstrength_entrypoint_2();
-ActorData* _chcactusofstrength_entrypoint_1();
-ActorData* _chinflatableboss_entrypoint_0();
-ActorData* _chballoonbomb_entrypoint_0();
-ActorData* _chboxingglove_entrypoint_0();
-ActorData* _chmrsboggy_entrypoint_0();
-ActorData* _chboggyboy_entrypoint_0();
-ActorData* _chboggygirl_entrypoint_0();
-ActorData* _chboggyfatboy_entrypoint_1();
-ActorData* _chmineprospector_entrypoint_0();
+ActorData* _chnewshovel_getActorData();
+ActorData* _chwaterfallgrill_getActorData();
+ActorData* _chwaterfallgrillswitch_getActorData();
+ActorData* _chprisonbits_actor11E_getActorData();
+ActorData* _chprisonbits_actor11F_getActorData();
+ActorData* _chprisonbits_actor120_getActorData();
+ActorData* _chprisonbits_actor121_getActorData();
+ActorData* _chstonedartgunhead_actor123_getActorData();
+ActorData* _chweldarbossfireball_getActorData();
+ActorData* _chgate1doors_actor128_getActorData();
+ActorData* _chgate1doors_actor129_getActorData();
+ActorData* _chtemplebrokendoorpiece_getActorData();
+ActorData* _chcrackarchwall_getActorData();
+ActorData* _chlightdemon_actor12D_getActorData();
+ActorData* _chstonepillar_actor12E_getActorData();
+ActorData* _chstonepillar_actor12F_getActorData();
+ActorData* _chdinoswitches_actor130_getActorData();
+ActorData* _chdiggerground_getActorData();
+ActorData* _chdiggergroundgen_getActorData();
+ActorData* _chdiggerfly_actor133_getActorData();
+ActorData* _chdiggerfly_actor134_getActorData();
+ActorData* _chcheato_getActorData();
+ActorData* _chcheatopage_getActorData();
+ActorData* _chgobiwitchy_getActorData();
+ActorData* _chbabydino_getActorData();
+ActorData* _chcactusofstrength_actor139_getActorData();
+ActorData* _chcactusofstrength_actor13A_getActorData();
+ActorData* _chcactusofstrength_actor13B_getActorData();
+ActorData* _chinflatableboss_getActorData();
+ActorData* _chballoonbomb_getActorData();
+ActorData* _chboxingglove_actor13E_getActorData();
+ActorData* _chmrsboggy_getActorData();
+ActorData* _chboggyboy_getActorData();
+ActorData* _chboggygirl_getActorData();
+ActorData* _chboggyfatboy_getActorData();
+ActorData* _chmineprospector_actor143_getActorData();
 ActorData* _chonearmbandit_entrypoint_0();
-ActorData* _chtntblockage_entrypoint_0();
-ActorData* _chweldarhead_entrypoint_0();
-ActorData* _chkingjinjo_entrypoint_1();
-ActorData* _chcamerawibble_entrypoint_0();
-ActorData* _chtntdetonator_entrypoint_0();
-ActorData* _chtnthut_entrypoint_0();
-ActorData* _chtntminecelldoor_entrypoint_0();
-ActorData* _chcaveofhorrorsdoors_entrypoint_0();
-ActorData* _chbanjoctrl_entrypoint_0();
-ActorData* _chscorepoints_entrypoint_0();
-ActorData* _chmadamegrunty_entrypoint_0();
-ActorData* _chhillbilly_entrypoint_0();
-ActorData* _chmineprospector_entrypoint_1();
-ActorData* _chmineprospector_entrypoint_2();
-ActorData* _chevilspirit_entrypoint_0();
-ActorData* _chstoneballcontrol_entrypoint_2();
-ActorData* _chpodiumbankaz_entrypoint_1();
-ActorData* _chpodiumbankaz_entrypoint_0();
-ActorData* _chswappy_entrypoint_1();
-ActorData* _cheggnormal_entrypoint_0();
-ActorData* _cheggfire_entrypoint_0();
-ActorData* _cheggice_entrypoint_0();
-ActorData* _chegggrenade_entrypoint_1();
-ActorData* _cheggclockwork_entrypoint_0();
-ActorData* _chegggolden_entrypoint_0();
-ActorData* _cheggproximity_entrypoint_0();
-ActorData* _chlaundry_entrypoint_0();
-ActorData* _chgoldstatue_entrypoint_0();
-ActorData* _chwandglow_entrypoint_3();
-ActorData* _chfaircoinbox_entrypoint_2();
-ActorData* _chfaircoin_entrypoint_1();
-ActorData* _chtorpedo_entrypoint_1();
-ActorData* _chping_entrypoint_1();
-ActorData* _chfootwear_entrypoint_3();
-ActorData* _chclimbbase_entrypoint_1();
-ActorData* _chstinger_entrypoint_1();
-ActorData* _chfactoryworkerdirty_entrypoint_0();
-ActorData* _chclockworkmouse_entrypoint_0();
-ActorData* _chstadiumdoors_entrypoint_0();
-ActorData* _chstoneballcoach_entrypoint_0();
-ActorData* _chcredits_entrypoint_2();
-ActorData* _chsounder_entrypoint_0();
-ActorData* _chcanarymarycage_entrypoint_0();
-ActorData* _chfog_entrypoint_0();
-ActorData* _chcrusher_entrypoint_0();
-ActorData* _chcrusher_entrypoint_2();
-ActorData* _chcrusher_entrypoint_1();
-ActorData* _chcrusher_entrypoint_3();
-ActorData* _chcrusherboulder_entrypoint_0();
-ActorData* _chjigsawbitcont_entrypoint_1();
-ActorData* _chjigsawbitcont_entrypoint_0();
-ActorData* _chmole_witchy_entrypoint_0();
-ActorData* _chmole_hailfire_entrypoint_0();
-ActorData* _chmole_factory_entrypoint_0();
-ActorData* _chmole_prehist_entrypoint_0();
-ActorData* _chcheatomenu_entrypoint_0();
-ActorData* _chmoley_entrypoint_2();
-ActorData* _chnewmumbo_entrypoint_1();
-ActorData* _chhoney_entrypoint_1();
-ActorData* _chhoney_entrypoint_2();
-ActorData* _chsignpost_entrypoint_0();
-ActorData* _chbadbeehive_entrypoint_0();
-ActorData* _chmayafarmer_entrypoint_0();
-ActorData* _chbadjinjo_entrypoint_0();
-ActorData* _chsilo_entrypoint_0();
-ActorData* _chcollballcontrol_entrypoint_0();
-ActorData* _chcollballcontrol_entrypoint_5();
-ActorData* _chintrocam_entrypoint_0();
-ActorData* _chcollballcontrol_entrypoint_2();
-ActorData* _chcollballcontrol_entrypoint_4();
-ActorData* _chcollballcontrol_entrypoint_3();
-ActorData* _chcolldoors_entrypoint_0();
-ActorData* _chmusicmenu_entrypoint_0();
-ActorData* _chmole_maya_entrypoint_0();
-ActorData* _chmole_mine_entrypoint_0();
-ActorData* _chmole_training_entrypoint_1();
-ActorData* _chfiregen_entrypoint_0();
-ActorData* _chfiregen_entrypoint_6();
-ActorData* _chfiregen_entrypoint_1();
-ActorData* _chfiregen_entrypoint_7();
-ActorData* _chfiregen_entrypoint_2();
-ActorData* _chfiregen_entrypoint_8();
-ActorData* _chfiregen_entrypoint_3();
-ActorData* _chfiregen_entrypoint_9();
-ActorData* _chfiregen_entrypoint_4();
-ActorData* _chfiregen_entrypoint_10();
-ActorData* _chfiregen_entrypoint_5();
-ActorData* _chfiregen_entrypoint_11();
-ActorData* _chstoneballcontrol_entrypoint_5();
-ActorData* _chstoneballcontrol_entrypoint_0();
-ActorData* _chstoneballcontrol_entrypoint_3();
-ActorData* _chwaterfallfx_entrypoint_0();
-ActorData* _chidgoldhorde_entrypoint_0();
-ActorData* _chfishshootgame_entrypoint_0();
-ActorData* _chfishshootgame_entrypoint_1();
-ActorData* _chlagoonufoext_entrypoint_0();
-ActorData* _chlagoonufoint_entrypoint_1();
-ActorData* _chlagoonufoint_entrypoint_4();
-ActorData* _chlagoonufoint_entrypoint_0();
-ActorData* _chlagoonufoint_entrypoint_2();
-ActorData* _chlagoonufoint_entrypoint_3();
-ActorData* _chnests_entrypoint_0();
-ActorData* _chnests_entrypoint_1();
-ActorData* _chnests_entrypoint_2();
-ActorData* _chnests_entrypoint_3();
-ActorData* _chnests_entrypoint_4();
-ActorData* _chnests_entrypoint_5();
-ActorData* _chnests_entrypoint_7();
-ActorData* _chnests_entrypoint_8();
-ActorData* _chfishshootgame_entrypoint_2();
-ActorData* _chbanjocurrent_entrypoint_0();
-ActorData* _chbanjocurrent_entrypoint_1();
-ActorData* _chnests_entrypoint_9();
-ActorData* _chnests_entrypoint_10();
-ActorData* _chpickups_entrypoint_0();
-ActorData* _chnastycavemen_entrypoint_0();
-ActorData* _chnastycavemen_entrypoint_1();
-ActorData* _chcamwaypoint_entrypoint_0();
-ActorData* _chjiggygamenew_entrypoint_4();
-ActorData* _chjiggygamenew_entrypoint_0();
-ActorData* _chlightdemon_entrypoint_1();
-ActorData* _chmasterjiggy_entrypoint_0();
-ActorData* _chjiggygamenew_entrypoint_3();
-ActorData* _chwaspnestgame_entrypoint_0();
-ActorData* _chwaspnestgame_entrypoint_1();
-ActorData* _chwarppad_entrypoint_0();
-ActorData* _chjiggytemple_entrypoint_0();
-ActorData* _chjiggytemple_entrypoint_1();
-ActorData* _chscreenadjust_entrypoint_0();
-ActorData* _chnests_entrypoint_11();
-ActorData* _chquicksandbaddy_entrypoint_1();
-ActorData* _chcrate_entrypoint_0();
-ActorData* _chjinjo_entrypoint_5();
-ActorData* _chclimbbase_entrypoint_0();
-ActorData* _chsabreman_entrypoint_3();
-ActorData* _chexploder_entrypoint_0();
-ActorData* _chtntbox_entrypoint_1();
-ActorData* _chmumbopadstatue_entrypoint_0();
-ActorData* _chdiggerboss_entrypoint_1();
-ActorData* _chweather_entrypoint_0();
-ActorData* _chweather_entrypoint_1();
-ActorData* _chweather_entrypoint_2();
-ActorData* _chweather_entrypoint_3();
-ActorData* _chweather_entrypoint_4();
-ActorData* _chweather_entrypoint_5();
-ActorData* _chweather_entrypoint_6();
-ActorData* _chweather_entrypoint_7();
+ActorData* _chtntblockage_getActorData();
+ActorData* _chweldarhead_getActorData();
+ActorData* _chkingjinjo_actor147_getActorData();
+ActorData* _chcamerawibble_getActorData();
+ActorData* _chtntdetonator_getActorData();
+ActorData* _chtnthut_getActorData();
+ActorData* _chtntminecelldoor_getActorData();
+ActorData* _chcaveofhorrorsdoors_getActorData();
+ActorData* _chbanjoctrl_getActorData();
+ActorData* _chscorepoints_getActorData();
+ActorData* _chmadamegrunty_actor14F_getActorData();
+ActorData* _chhillbilly_getActorData();
+ActorData* _chmineprospector_actor151_getActorData();
+ActorData* _chmineprospector_actor152_getActorData();
+ActorData* _chevilspirit_getActorData();
+ActorData* _chstoneballcontrol_actor155_getActorData();
+ActorData* _chpodiumbankaz_actor156_getActorData();
+ActorData* _chpodiumbankaz_actor157_getActorData();
+ActorData* _chswappy_getActorData();
+ActorData* _cheggnormal_getActorData();
+ActorData* _cheggfire_getActorData();
+ActorData* _cheggice_getActorData();
+ActorData* _chegggrenade_getActorData();
+ActorData* _cheggclockwork_getActorData();
+ActorData* _chegggolden_getActorData();
+ActorData* _cheggproximity_getActorData();
+ActorData* _chlaundry_getActorData();
+ActorData* _chgoldstatue_getActorData();
+ActorData* _chwandglow_getActorData();
+ActorData* _chfaircoinbox_getActorData();
+ActorData* _chfaircoin_getActorData();
+ActorData* _chtorpedo_getActorData();
+ActorData* _chping_getActorData();
+ActorData* _chfootwear_actor16A_getActorData();
+ActorData* _chclimbbase_actor16E_getActorData();
+ActorData* _chstinger_getActorData();
+ActorData* _chfactoryworkerdirty_getActorData();
+ActorData* _chclockworkmouse_getActorData();
+ActorData* _chstadiumdoors_getActorData();
+ActorData* _chstoneballcoach_getActorData();
+ActorData* _chcredits_getActorData();
+ActorData* _chsounder_getActorData();
+ActorData* _chcanarymarycage_getActorData();
+ActorData* _chfog_getActorData();
+ActorData* _chcrusher_actor17A_getActorData();
+ActorData* _chcrusher_actor17B_getActorData();
+ActorData* _chcrusher_actor17C_getActorData();
+ActorData* _chcrusher_actor17D_getActorData();
+ActorData* _chcrusherboulder_getActorData();
+ActorData* _chjigsawbitcont_actor17F_getActorData();
+ActorData* _chjigsawbitcont_actor180_getActorData();
+ActorData* _chmole_witchy_getActorData();
+ActorData* _chmole_hailfire_getActorData();
+ActorData* _chmole_factory_getActorData();
+ActorData* _chmole_prehist_getActorData();
+ActorData* _chcheatomenu_getActorData();
+ActorData* _chmoley_getActorData();
+ActorData* _chnewmumbo_getActorData();
+ActorData* _chhoney_actor196_getActorData();
+ActorData* _chhoney_actor197_getActorData();
+ActorData* _chsignpost_getActorData();
+ActorData* _chbadbeehive_getActorData();
+ActorData* _chmayafarmer_actor19B_getActorData();
+ActorData* _chbadjinjo_getActorData();
+ActorData* _chsilo_getActorData();
+ActorData* _chcollballcontrol_actor19E_getActorData();
+ActorData* _chcollballcontrol_actor19F_getActorData();
+ActorData* _chintrocam_getActorData();
+ActorData* _chcollballcontrol_actor1A1_getActorData();
+ActorData* _chcollballcontrol_actor1A2_getActorData();
+ActorData* _chcollballcontrol_actor1A3_getActorData();
+ActorData* _chcolldoors_getActorData();
+ActorData* _chmusicmenu_actor1A5_getActorData();
+ActorData* _chmole_maya_actor1A7_getActorData();
+ActorData* _chmole_mine_getActorData();
+ActorData* _chmole_training_getActorData();
+ActorData* _chfiregen_actor1AA_getActorData();
+ActorData* _chfiregen_actor1AB_getActorData();
+ActorData* _chfiregen_actor1AC_getActorData();
+ActorData* _chfiregen_actor1AD_getActorData();
+ActorData* _chfiregen_actor1AE_getActorData();
+ActorData* _chfiregen_actor1AF_getActorData();
+ActorData* _chfiregen_actor1B0_getActorData();
+ActorData* _chfiregen_actor1B1_getActorData();
+ActorData* _chfiregen_actor1B2_getActorData();
+ActorData* _chfiregen_actor1B3_getActorData();
+ActorData* _chfiregen_actor1B4_getActorData();
+ActorData* _chfiregen_actor1B5_getActorData();
+ActorData* _chstoneballcontrol_actor1B6_getActorData();
+ActorData* _chstoneballcontrol_actor1B7_getActorData();
+ActorData* _chstoneballcontrol_actor1B8_getActorData();
+ActorData* _chwaterfallfx_getActorData();
+ActorData* _chidgoldhorde_getActorData();
+ActorData* _chfishshootgame_actor1BE_getActorData();
+ActorData* _chfishshootgame_actor1BF_getActorData();
+ActorData* _chlagoonufoext_getActorData();
+ActorData* _chlagoonufoint_actor1C3_getActorData();
+ActorData* _chlagoonufoint_actor1C4_getActorData();
+ActorData* _chlagoonufoint_actor1C5_getActorData();
+ActorData* _chlagoonufoint_actor1C6_getActorData();
+ActorData* _chlagoonufoint_actor1C7_getActorData();
+ActorData* _chnests_actor1C8_getActorData();
+ActorData* _chnests_actor1C9_getActorData();
+ActorData* _chnests_actor1CA_getActorData();
+ActorData* _chnests_actor1CB_getActorData();
+ActorData* _chnests_actor1CC_getActorData();
+ActorData* _chnests_actor1CD_getActorData();
+ActorData* _chnests_actor1CE_getActorData();
+ActorData* _chnests_actor1CF_getActorData();
+ActorData* _chfishshootgame_actor1D0_getActorData();
+ActorData* _chbanjocurrent_actor1D1_getActorData();
+ActorData* _chbanjocurrent_actor1D6_getActorData();
+ActorData* _chnests_actor1D7_getActorData();
+ActorData* _chnests_actor1D8_getActorData();
+ActorData* _chpickups_actor1D9_getActorData();
+ActorData* _chnastycavemen_actor1DA_getActorData();
+ActorData* _chnastycavemen_actor1DB_getActorData();
+ActorData* _chcamwaypoint_getActorData();
+ActorData* _chjiggygamenew_actor1DE_getActorData();
+ActorData* _chjiggygamenew_actor1DF_getActorData();
+ActorData* _chlightdemon_actor1E0_getActorData();
+ActorData* _chmasterjiggy_actor1E1_getActorData();
+ActorData* _chjiggygamenew_actor1E2_getActorData();
+ActorData* _chwaspnestgame_actor1E3_getActorData();
+ActorData* _chwaspnestgame_actor1E4_getActorData();
+ActorData* _chwarppad_getActorData();
+ActorData* _chjiggytemple_actor1E6_getActorData();
+ActorData* _chjiggytemple_actor1E7_getActorData();
+ActorData* _chscreenadjust_getActorData();
+ActorData* _chnests_actor1E9_getActorData();
+ActorData* _chquicksandbaddy_getActorData();
+ActorData* _chcrate_actor1F0_getActorData();
+ActorData* _chjinjo_getActorData();
+ActorData* _chclimbbase_actor1F9_getActorData();
+ActorData* _chsabreman_actor1FE_getActorData();
+ActorData* _chexploder_getActorData();
+ActorData* _chtntbox_getActorData();
+ActorData* _chmumbopadstatue_getActorData();
+ActorData* _chdiggerboss_getActorData();
+ActorData* _chweather_actor204_getActorData();
+ActorData* _chweather_actor205_getActorData();
+ActorData* _chweather_actor206_getActorData();
+ActorData* _chweather_actor207_getActorData();
+ActorData* _chweather_actor208_getActorData();
+ActorData* _chweather_actor209_getActorData();
+ActorData* _chweather_actor20A_getActorData();
+ActorData* _chweather_actor20B_getActorData();
 ActorData* _chshockjump_entrypoint_0();
-ActorData* _chbeehive_entrypoint_0();
-ActorData* _chzubba_entrypoint_0();
+ActorData* _chbeehive_getActorData();
+ActorData* _chzubba_getActorData();
 ActorData* func_800A7168();
-ActorData* _chquizremotectrl_entrypoint_0();
-ActorData* _chfootwear_entrypoint_0();
-ActorData* _chglowbo_entrypoint_0();
-ActorData* _chjigsaw_entrypoint_0();
-ActorData* _chhoneycarrier_entrypoint_0();
-ActorData* _chboilerboss_entrypoint_1();
-ActorData* _chboilerboss_entrypoint_2();
-ActorData* _chboilerboss_entrypoint_3();
-ActorData* _chhoney_entrypoint_0();
-ActorData* _chjigsawdance_entrypoint_2();
-ActorData* _chfootwear_entrypoint_1();
+ActorData* _chquizremotectrl_getActorData();
+ActorData* _chfootwear_actor21A_getActorData();
+ActorData* _chglowbo_actor21B_getActorData();
+ActorData* _chjigsaw_actor21F_getActorData();
+ActorData* _chhoneycarrier_getActorData();
+ActorData* _chboilerboss_actor223_getActorData();
+ActorData* _chboilerboss_actor224_getActorData();
+ActorData* _chboilerboss_actor225_getActorData();
+ActorData* _chhoney_actor229_getActorData();
+ActorData* _chjigsawdance_getActorData();
+ActorData* _chfootwear_actor22E_getActorData();
 ActorData* _chshockjump_entrypoint_1();
-ActorData* _chfactoryworkerwear_entrypoint_0();
-ActorData* _chbadshad_entrypoint_0();
-ActorData* _chlavaslabswitch_entrypoint_0();
-ActorData* _chmolehill_entrypoint_6();
-ActorData* _chmineproplight_entrypoint_0();
-ActorData* _chlavaslab_entrypoint_0();
-ActorData* _chusefeather_entrypoint_2();
-ActorData* _chusefeather_entrypoint_3();
-ActorData* _chlavacolumnswitch_entrypoint_0();
-ActorData* _chlavacolumns_entrypoint_0();
+ActorData* _chfactoryworkerwear_getActorData();
+ActorData* _chbadshad_getActorData();
+ActorData* _chlavaslabswitch_getActorData();
+ActorData* _chmolehill_getActorData();
+ActorData* _chmineproplight_getActorData();
+ActorData* _chlavaslab_getActorData();
+ActorData* _chusefeather_actor26A_getActorData();
+ActorData* _chusefeather_actor26B_getActorData();
+ActorData* _chlavacolumnswitch_getActorData();
+ActorData* _chlavacolumns_getActorData();
 ActorData* _chmumboskullfakearchpanellava_entrypoint_0();
-ActorData* _chlavatraindoor_entrypoint_0();
-ActorData* _chlavatraindoorswitch_entrypoint_0();
-ActorData* _chlavaarchgrillswitch_entrypoint_0();
-ActorData* _chlavaarchgrill_entrypoint_0();
-ActorData* _chfirefx_entrypoint_1();
-ActorData* _chfactoryroofbits_entrypoint_0();
+ActorData* _chlavatraindoor_getActorData();
+ActorData* _chlavatraindoorswitch_getActorData();
+ActorData* _chlavaarchgrillswitch_getActorData();
+ActorData* _chlavaarchgrill_getActorData();
+ActorData* _chfirefx_actor289_getActorData();
+ActorData* _chfactoryroofbits_actor28B_getActorData();
 ActorData* _chfactorybattery_entrypoint_1();
-ActorData* _chwumbawigwam_entrypoint_0();
-ActorData* _chswampplatform_entrypoint_0();
-ActorData* _chsmalltrexdoor_entrypoint_0();
-ActorData* _chdinofamilymother_entrypoint_0();
-ActorData* _chdinofamilysick_entrypoint_1();
-ActorData* _chdinofamilysmall_entrypoint_0();
-ActorData* _chdinofamilymissing_entrypoint_0();
-ActorData* _chcaptainblubber_entrypoint_0();
-ActorData* _chtransparentfish_entrypoint_0();
-ActorData* _chsunlightspell_entrypoint_0();
-ActorData* _chdummyjigsaw_entrypoint_0();
-ActorData* _chpufferfish_entrypoint_0();
-ActorData* _chlinkpipefan_entrypoint_1();
-ActorData* _chstoneballcontrol_entrypoint_4();
-ActorData* _chglowbo_entrypoint_1();
-ActorData* _chglowbo_entrypoint_3();
-ActorData* _chhumba_entrypoint_0();
-ActorData* _chflysaucer_entrypoint_1();
-ActorData* _chflysaucercrate_entrypoint_0();
-ActorData* _chflysaucer_entrypoint_2();
-ActorData* _chchuffy_entrypoint_0();
-ActorData* _chchuffycont_entrypoint_2();
-ActorData* _chfiregen_entrypoint_12();
-ActorData* _chfiregen_entrypoint_13();
-ActorData* _chfiregen_entrypoint_14();
-ActorData* _chfiregen_entrypoint_15();
-ActorData* _chfiregen_entrypoint_16();
-ActorData* _chfiregen_entrypoint_17();
-ActorData* _chstatictorch_entrypoint_0();
-ActorData* _chfloorbubbles_entrypoint_0();
-ActorData* _chmumbopad_entrypoint_1();
-ActorData* _cheggsplode_entrypoint_0();
-ActorData* _chjadestatue_entrypoint_0();
-ActorData* _chtemplebossdoor_entrypoint_0();
-ActorData* _chtemplelobbydoor_entrypoint_0();
-ActorData* _chtempleinternaldoor_entrypoint_0();
-ActorData* _chnests_entrypoint_6();
-ActorData* _chminelobbydoor_entrypoint_0();
-ActorData* _chtransparencypot_entrypoint_0();
-ActorData* _chtntmineshoot_entrypoint_1();
-ActorData* _chtntmineshoot_entrypoint_2();
-ActorData* _chtntmineshoot_entrypoint_0();
-ActorData* _chclinker_entrypoint_1();
-ActorData* _chclinker_entrypoint_2();
-ActorData* _chclinker_entrypoint_0();
-ActorData* _chfactorylobbydoor_entrypoint_0();
-ActorData* _chtntmineshoot_entrypoint_3();
-ActorData* _chfpsgame_entrypoint_0();
-ActorData* _ch1pfreeze_entrypoint_0();
-ActorData* _chmayafarmer_entrypoint_1();
-ActorData* _chjujubagfx_entrypoint_0();
-ActorData* _chpiranha_entrypoint_0();
-ActorData* _chpiranha_entrypoint_1();
-ActorData* _chpiranha_entrypoint_2();
-ActorData* _chnewfreezy_entrypoint_1();
-ActorData* _chlakemonster_entrypoint_0();
-ActorData* _chlakemonster_entrypoint_4();
-ActorData* _chminelightswitch_entrypoint_0();
-ActorData* _chminelight_entrypoint_0();
-ActorData* _chskeletonexplode_entrypoint_9();
-ActorData* _chdodgemcontrol_entrypoint_2();
-ActorData* _chdodgemcontrol_entrypoint_0();
-ActorData* _chdodgemdoors_entrypoint_0();
-ActorData* _chmole_maya_entrypoint_1();
-ActorData* _chflysaucerdoor_entrypoint_0();
-ActorData* _chflysaucerdoor_entrypoint_1();
-ActorData* _chchuffyglow_entrypoint_1();
-ActorData* _chtoothyfish_entrypoint_0();
-ActorData* _chtoothyfish_entrypoint_1();
-ActorData* _chmole_overworld_entrypoint_0();
-ActorData* _chmole_lagoon_entrypoint_0();
-ActorData* _chchuffy_entrypoint_2();
-ActorData* _chintrochar_entrypoint_0();
-ActorData* _chblackeye_entrypoint_0();
-ActorData* _cheel_entrypoint_0();
-ActorData* _chlagoonfish_entrypoint_0();
-ActorData* _chboilerid_entrypoint_0();
-ActorData* _chbilldrillboulder_entrypoint_1();
-ActorData* _chklungoleave_entrypoint_0();
-ActorData* _chhotfloorsmoke_entrypoint_0();
-ActorData* _chfairgroundworker_entrypoint_0();
-ActorData* _chfairgroundworker_entrypoint_1();
-ActorData* _chfairgroundworker_entrypoint_2();
-ActorData* _chfairgroundworker_entrypoint_3();
-ActorData* _chburgerstand_entrypoint_0();
-ActorData* _chburgerstand_entrypoint_1();
-ActorData* _chfriesstand_entrypoint_0();
-ActorData* _chfriesstand_entrypoint_1();
-ActorData* _chburgerstand_entrypoint_2();
-ActorData* _chburgerstand_entrypoint_3();
-ActorData* _chfriesstand_entrypoint_2();
-ActorData* _chfriesstand_entrypoint_3();
-ActorData* _chconga_entrypoint_0();
-ActorData* _chstarspinnerplanet_entrypoint_0();
-ActorData* _chstarspinnerplanet_entrypoint_1();
-ActorData* _chstarspinnerstar_entrypoint_0();
-ActorData* _chstarspinnerctrl_entrypoint_0();
-ActorData* _chstarspinnerctrl_entrypoint_1();
-ActorData* _chhellterskelter_entrypoint_0();
-ActorData* _chhellterskelter_entrypoint_2();
-ActorData* _chhellterskelter_entrypoint_1();
-ActorData* _chlightfader_entrypoint_0();
-ActorData* _chcablespark_entrypoint_0();
-ActorData* _chcablecar_entrypoint_0();
-ActorData* _chcablecar_entrypoint_1();
-ActorData* _chhellterskeltermouth_entrypoint_0();
-ActorData* _chweldarbossdoors_entrypoint_0();
-ActorData* _charea51gate_entrypoint_0();
+ActorData* _chwumbawigwam_getActorData();
+ActorData* _chswampplatform_getActorData();
+ActorData* _chsmalltrexdoor_getActorData();
+ActorData* _chdinofamilymother_getActorData();
+ActorData* _chdinofamilysick_actor291_getActorData();
+ActorData* _chdinofamilysmall_getActorData();
+ActorData* _chdinofamilymissing_getActorData();
+ActorData* _chcaptainblubber_getActorData();
+ActorData* _chtransparentfish_getActorData();
+ActorData* _chsunlightspell_getActorData();
+ActorData* _chdummyjigsaw_getActorData();
+ActorData* _chpufferfish_getActorData();
+ActorData* _chlinkpipefan_getActorData();
+ActorData* _chstoneballcontrol_actor29E_getActorData();
+ActorData* _chglowbo_actor29F_getActorData();
+ActorData* _chglowbo_actor2A0_getActorData();
+ActorData* _chhumba_actor2A1_getActorData();
+ActorData* _chflysaucer_actor2A2_getActorData();
+ActorData* _chflysaucercrate_getActorData();
+ActorData* _chflysaucer_actor2A4_getActorData();
+ActorData* _chchuffy_getIslandActorData();
+ActorData* _chchuffycont_getActorData();
+ActorData* _chfiregen_actor2A7_getActorData();
+ActorData* _chfiregen_actor2A8_getActorData();
+ActorData* _chfiregen_actor2A9_getActorData();
+ActorData* _chfiregen_actor2AA_getActorData();
+ActorData* _chfiregen_actor2AB_getActorData();
+ActorData* _chfiregen_actor2AC_getActorData();
+ActorData* _chstatictorch_getActorData();
+ActorData* _chfloorbubbles_getActorData();
+ActorData* _chmumbopad_getActorData();
+ActorData* _cheggsplode_getActorData();
+ActorData* _chjadestatue_actor2B3_getActorData();
+ActorData* _chtemplebossdoor_getActorData();
+ActorData* _chtemplelobbydoor_getActorData();
+ActorData* _chtempleinternaldoor_getActorData();
+ActorData* _chnests_actor2B8_getActorData();
+ActorData* _chminelobbydoor_getActorData();
+ActorData* _chtransparencypot_getActorData();
+ActorData* _chtntmineshoot_actor2BC_getActorData();
+ActorData* _chtntmineshoot_actor2BD_getActorData();
+ActorData* _chtntmineshoot_actor2BE_getActorData();
+ActorData* _chclinker_actor2BF_getActorData();
+ActorData* _chclinker_actor2C0_getActorData();
+ActorData* _chclinker_actor2C1_getActorData();
+ActorData* _chfactorylobbydoor_getActorData();
+ActorData* _chtntmineshoot_actor2C3_getActorData();
+ActorData* _chfpsgame_getActorData();
+ActorData* _ch1pfreeze_getActorData();
+ActorData* _chmayafarmer_actor2F8_getActorData();
+ActorData* _chjujubagfx_getActorData();
+ActorData* _chpiranha_actor2FC_getActorData();
+ActorData* _chpiranha_actor2FD_getActorData();
+ActorData* _chpiranha_getActorData3();
+ActorData* _chnewfreezy_getActorData();
+ActorData* _chlakemonster_actor300_getActorData();
+ActorData* _chlakemonster_actor301_getActorData();
+ActorData* _chminelightswitch_getActorData();
+ActorData* _chminelight_getActorData();
+ActorData* _chskeletonexplode_getActorData();
+ActorData* _chdodgemcontrol_actor305_getActorData();
+ActorData* _chdodgemcontrol_actor306_getActorData();
+ActorData* _chdodgemdoors_getActorData();
+ActorData* _chmole_maya_actor30B_getActorData();
+ActorData* _chflysaucerdoor_actor30C_getActorData();
+ActorData* _chflysaucerdoor_actor30D_getActorData();
+ActorData* _chchuffyglow_getActorData();
+ActorData* _chtoothyfish_actor30F_getActorData();
+ActorData* _chtoothyfish_actor310_getActorData();
+ActorData* _chmole_overworld_getActorData();
+ActorData* _chmole_lagoon_getActorData();
+ActorData* _chchuffy_getMagicActorData();
+ActorData* _gctransitionDll_getActorData();
+ActorData* _chblackeye_getActorData();
+ActorData* _cheel_getActorData();
+ActorData* _chlagoonfish_getActorData();
+ActorData* _chboilerid_getActorData();
+ActorData* _chbilldrillboulder_actor322_getActorData();
+ActorData* _chklungoleave_getActorData();
+ActorData* _chhotfloorsmoke_getActorData();
+ActorData* _chfairgroundworker_actor327_getActorData();
+ActorData* _chfairgroundworker_actor328_getActorData();
+ActorData* _chfairgroundworker_actor329_getActorData();
+ActorData* _chfairgroundworker_actor32A_getActorData();
+ActorData* _chburgerstand_actor32B_getActorData();
+ActorData* _chburgerstand_actor32C_getActorData();
+ActorData* _chfriesstand_actor32D_getActorData();
+ActorData* _chfriesstand_actor32E_getActorData();
+ActorData* _chburgerstand_actor32F_getActorData();
+ActorData* _chburgerstand_actor330_getActorData();
+ActorData* _chfriesstand_actor331_getActorData();
+ActorData* _chfriesstand_actor332_getActorData();
+ActorData* _chconga_getActorData();
+ActorData* _chstarspinnerplanet_actor334_getActorData();
+ActorData* _chstarspinnerplanet_actor335_getActorData();
+ActorData* _chstarspinnerstar_getActorData();
+ActorData* _chstarspinnerctrl_actor337_getActorData();
+ActorData* _chstarspinnerctrl_actor338_getActorData();
+ActorData* _chhellterskelter_actor339_getActorData();
+ActorData* _chhellterskelter_actor33A_getActorData();
+ActorData* _chhellterskelter_actor33B_getActorData();
+ActorData* _chlightfader_getActorData();
+ActorData* _chcablespark_getActorData();
+ActorData* _chcablecar_actor33E_getActorData();
+ActorData* _chcablecar_actor33F_getActorData();
+ActorData* _chhellterskeltermouth_getActorData();
+ActorData* _chweldarbossdoors_actor341_getActorData();
+ActorData* _charea51gate_getActorData();
 ActorData* _chdiggerboss_entrypoint_0();
-ActorData* _chghostdoor_entrypoint_0();
-ActorData* _chweldarbossfusebox_entrypoint_0();
-ActorData* _chsabreman_entrypoint_1();
-ActorData* _chsabreman_entrypoint_2();
-ActorData* _chghostdoor_entrypoint_1();
-ActorData* _chfloater_entrypoint_0();
-ActorData* _chpumproomgrill_entrypoint_0();
-ActorData* _chpumproomswitch_entrypoint_0();
-ActorData* _chbouncycastle_entrypoint_0();
-ActorData* _chspotlight_entrypoint_0();
-ActorData* _chboggykidshome_entrypoint_2();
-ActorData* _chballoonburst_entrypoint_0();
-ActorData* _chballoonburst_entrypoint_2();
-ActorData* _chbouncycastle_entrypoint_1();
-ActorData* _chpawnbroker_entrypoint_0();
-ActorData* _chpawnbroker_entrypoint_1();
-ActorData* _chpawnbroker_entrypoint_2();
-ActorData* _chhoopswoop_entrypoint_0();
-ActorData* _chhoopswoop_entrypoint_2();
-ActorData* _chtiptup_entrypoint_0();
-ActorData* _chtiptup_entrypoint_1();
-ActorData* _chtiptup_entrypoint_2();
-ActorData* _chonearmbandit_entrypoint_1();
-ActorData* _chseaweedbaddy_entrypoint_0();
-ActorData* _chseaweedbaddy_entrypoint_1();
-ActorData* _choctopus_entrypoint_0();
-ActorData* _chanemone_entrypoint_0();
-ActorData* _chjollyroger_entrypoint_0();
-ActorData* _chjollyroger_entrypoint_1();
-ActorData* _chdinofoot_entrypoint_0();
-ActorData* _chfreezy_entrypoint_0();
-ActorData* _chdinoswitches_entrypoint_3();
-ActorData* _chbigterrysbits_entrypoint_1();
-ActorData* _chlagoonbits_entrypoint_0();
-ActorData* _chlagoonbits_entrypoint_1();
-ActorData* _chlagoonbits_entrypoint_2();
-ActorData* _chlagoonbits_entrypoint_3();
-ActorData* _chjollyroger_entrypoint_2();
-ActorData* _chlagoonbilldrillcover_entrypoint_0();
-ActorData* _chlagoonbits_entrypoint_4();
-ActorData* _chlagoonbits_entrypoint_5();
-ActorData* _chboxingglove_entrypoint_1();
-ActorData* _chdinoboss_entrypoint_0();
-ActorData* _chlakemonster_entrypoint_5();
-ActorData* _chdrips_entrypoint_0();
-ActorData* _chintroticker_entrypoint_0();
-ActorData* _chmole_cuckoo_entrypoint_0();
-ActorData* _chdragonbrothers_entrypoint_0();
-ActorData* _chdragonbrothers_entrypoint_1();
-ActorData* _chdragonbrothers_entrypoint_2();
-ActorData* _chdragonbrothers_entrypoint_3();
-ActorData* _chdragonbrothers_entrypoint_4();
-ActorData* _chevilmumbo_entrypoint_0();
-ActorData* _chevilmumbo_entrypoint_1();
-ActorData* _chevilmumbo_entrypoint_2();
-ActorData* _chdodgemcontrol_entrypoint_1();
-ActorData* _chevilmumbo_entrypoint_3();
-ActorData* _chhumba_entrypoint_1();
-ActorData* _chtimetable_entrypoint_0();
-ActorData* _chclockworkmouse_entrypoint_1();
-ActorData* _chcrusher_entrypoint_4();
-ActorData* _chhandcart_entrypoint_0();
-ActorData* _chgruntylairexttowerwindow_entrypoint_0();
-ActorData* _chhagstraindoor_entrypoint_0();
-ActorData* _chhagstraindoorswitch_entrypoint_0();
-ActorData* _chlavaentrancebridge_entrypoint_0();
-ActorData* _chlavaentrancebridgeswitch_entrypoint_0();
-ActorData* _chmayaentrydoor_entrypoint_0();
-ActorData* _chlagoonentrygate_entrypoint_0();
-ActorData* _chmineentrygrille_entrypoint_0();
-ActorData* _chlavaentrydoor_entrypoint_0();
-ActorData* _chcauldronentrydoor_entrypoint_1();
-ActorData* _chterryteeth_entrypoint_0();
-ActorData* _chphlegm_entrypoint_0();
-ActorData* _chphlegm_entrypoint_1();
-ActorData* _chlilterry_entrypoint_0();
-ActorData* _chdinocoaster_entrypoint_0();
-ActorData* _chpowerhutwitchy_entrypoint_0();
-ActorData* _chpowerhutwitchy_entrypoint_1();
-ActorData* _chpowerhutwitchy_entrypoint_2();
-ActorData* _chpowerhutwitchy_entrypoint_3();
-ActorData* _chphlegm_entrypoint_2();
-ActorData* _chflamer_entrypoint_0();
-ActorData* _chpoolkids_entrypoint_0();
-ActorData* _chpoolkids_entrypoint_1();
-ActorData* _chnicecavemenguard_entrypoint_0();
-ActorData* _chnicecavemen_entrypoint_0();
-ActorData* _chfactorylight_entrypoint_0();
-ActorData* _chnicecavemen_entrypoint_3();
-ActorData* _chbonfirecavern_entrypoint_0();
-ActorData* _chterryegg_entrypoint_1();
-ActorData* _charmouredcaveman_entrypoint_0();
-ActorData* _chfirefx_entrypoint_0();
-ActorData* _chweldarbossfusebox_entrypoint_1();
-ActorData* _chicywind_entrypoint_0();
-ActorData* _chintrotext_entrypoint_0();
-ActorData* _chfactoryprop_entrypoint_0();
-ActorData* _chfactoryprop_entrypoint_1();
-ActorData* _chtrashcompactor_entrypoint_0();
-ActorData* _chtrashcompactor_entrypoint_1();
-ActorData* _chtrashcompactor_entrypoint_2();
-ActorData* _chtrashcompactor_entrypoint_3();
-ActorData* _chfactoryliftdoor_entrypoint_0();
-ActorData* _chfactoryliftdoor_entrypoint_1();
-ActorData* _chfactorycrusher_entrypoint_0();
-ActorData* _chfactorycrusher_entrypoint_1();
-ActorData* _chcrate_entrypoint_1();
-ActorData* _chfactoryrobot_entrypoint_0();
-ActorData* _chfactoryrobot_entrypoint_1();
-ActorData* _chfactoryrobot_entrypoint_2();
-ActorData* _chmermaidstatue_entrypoint_0();
-ActorData* _chmermaidstatue_entrypoint_1();
-ActorData* _chcrate_entrypoint_2();
-ActorData* _chfactorygoblin_entrypoint_0();
-ActorData* _chfactorytoxicpools_entrypoint_0();
-ActorData* _chfactorytoxicpools_entrypoint_1();
-ActorData* _chbigtopticket_entrypoint_0();
-ActorData* _chbouncycastle_entrypoint_2();
-ActorData* _chbouncycastle_entrypoint_3();
-ActorData* _chlagoonpirate_entrypoint_0();
-ActorData* _chpickups_entrypoint_1();
-ActorData* _chpickups_entrypoint_2();
-ActorData* _chvandoor_entrypoint_0();
-ActorData* _chpoolkids_entrypoint_2();
-ActorData* _chcoderoombits_entrypoint_0();
-ActorData* _chbilldrillboulder_entrypoint_2();
-ActorData* _chdingpot_entrypoint_0();
-ActorData* _chpumproomswitch_entrypoint_1();
-ActorData* _chelectricfence_entrypoint_0();
-ActorData* _chmadamegrunty_entrypoint_1();
-ActorData* _chfactorysmoke_entrypoint_0();
-ActorData* _chterryegg_entrypoint_2();
-ActorData* _chterryegg_entrypoint_3();
-ActorData* _chdinoboss_entrypoint_1();
-ActorData* _chappearfx_entrypoint_0();
-ActorData* _chfootwear_entrypoint_2();
-ActorData* _chbilldrillplate_entrypoint_0();
-ActorData* _chbilldrillplate_entrypoint_1();
-ActorData* _chbilldrillplate_entrypoint_2();
-ActorData* _chrainripples_entrypoint_0();
-ActorData* _chdumbwaiterlift_entrypoint_0();
-ActorData* _chmrsicecube_entrypoint_0();
-ActorData* _chmrsicecube_entrypoint_1();
-ActorData* _chgobihailfire_entrypoint_0();
-ActorData* _chboggykidshome_entrypoint_1();
-ActorData* _chbigfoot_entrypoint_0();
-ActorData* _chbiggafoot_entrypoint_0();
-ActorData* _chmricecube_entrypoint_0();
-ActorData* _chfactorylinkgrill_entrypoint_0();
+ActorData* _chghostdoor_actor344_getActorData();
+ActorData* _chweldarbossfusebox_actor345_getActorData();
+ActorData* _chsabreman_actor346_getActorData();
+ActorData* _chsabreman_actor347_getActorData();
+ActorData* _chghostdoor_actor348_getActorData();
+ActorData* _chfloater_getActorData();
+ActorData* _chpumproomgrill_getActorData();
+ActorData* _chpumproomswitch_actor34B_getActorData();
+ActorData* _chbouncycastle_actor34C_getActorData();
+ActorData* _chspotlight_getActorData();
+ActorData* _chboggykidshome_actor34E_getActorData();
+ActorData* _chballoonburst_actor34F_getActorData();
+ActorData* _chballoonburst_actor350_getActorData();
+ActorData* _chbouncycastle_actor351_getActorData();
+ActorData* _chpawnbroker_getActorData();
+ActorData* _chpawnbroker_actor353_getActorData();
+ActorData* _chpawnbroker_actor354_getActorData();
+ActorData* _chhoopswoop_actor355_getActorData();
+ActorData* _chhoopswoop_actor356_getActorData();
+ActorData* _chtiptup_actor358_getActorData();
+ActorData* _chtiptup_actor359_getActorData();
+ActorData* _chtiptup_actor35A_getActorData();
+ActorData* _chonearmbandit_getActorData();
+ActorData* _chseaweedbaddy_getActorData2();
+ActorData* _chseaweedbaddy_getActorData();
+ActorData* _choctopus_getActorData();
+ActorData* _chanemone_getActorData();
+ActorData* _chjollyroger_actor360_getActorData();
+ActorData* _chjollyroger_actor361_getActorData();
+ActorData* _chdinofoot_getActorData();
+ActorData* _chfreezy_getActorData();
+ActorData* _chdinoswitches_actor364_getActorData();
+ActorData* _chbigterrysbits_actor365_getActorData();
+ActorData* _chlagoonbits_actor366_getActorData();
+ActorData* _chlagoonbits_actor367_getActorData();
+ActorData* _chlagoonbits_actor368_getActorData();
+ActorData* _chlagoonbits_actor369_getActorData();
+ActorData* _chjollyroger_actor36A_getActorData();
+ActorData* _chlagoonbilldrillcover_getActorData();
+ActorData* _chlagoonbits_actor36C_getActorData();
+ActorData* _chlagoonbits_actor36D_getActorData();
+ActorData* _chboxingglove_actor36E_getActorData();
+ActorData* _chdinoboss_actor36F_getActorData();
+ActorData* _chlakemonster_actor370_getActorData();
+ActorData* _chdrips_getActorData();
+ActorData* _chintroticker_getActorData();
+ActorData* _chmole_cuckoo_getActorData();
+ActorData* _chdragonbrothers_actor377_getActorData();
+ActorData* _chdragonbrothers_actor378_getActorData();
+ActorData* _chdragonbrothers_actor379_getActorData();
+ActorData* _chdragonbrothers_actor37A_getActorData();
+ActorData* _chdragonbrothers_actor37B_getActorData();
+ActorData* _chevilmumbo_actor37C_getActorData();
+ActorData* _chevilmumbo_actor37D_getActorData();
+ActorData* _chevilmumbo_actor37E_getActorData();
+ActorData* _chdodgemcontrol_actor37F_getActorData();
+ActorData* _chevilmumbo_actor380_getActorData();
+ActorData* _chhumba_actor381_getActorData();
+ActorData* _chtimetable_getActorData();
+ActorData* _chclockworkmouse_getPartnerActorData();
+ActorData* _chcrusher_actor386_getActorData();
+ActorData* _chhandcart_getActorData();
+ActorData* _chgruntylairexttowerwindow_getActorData();
+ActorData* _chhagstraindoor_getActorData();
+ActorData* _chhagstraindoorswitch_getActorData();
+ActorData* _chlavaentrancebridge_getActorData();
+ActorData* _chlavaentrancebridgeswitch_getActorData();
+ActorData* _chmayaentrydoor_getActorData();
+ActorData* _chlagoonentrygate_getActorData();
+ActorData* _chmineentrygrille_getActorData();
+ActorData* _chlavaentrydoor_getActorData();
+ActorData* _chcauldronentrydoor_actor395_getActorData();
+ActorData* _chterryteeth_getActorData();
+ActorData* _chphlegm_actor398_getActorData();
+ActorData* _chphlegm_actor399_getActorData();
+ActorData* _chlilterry_getActorData();
+ActorData* _chdinocoaster_getActorData();
+ActorData* _chpowerhutwitchy_actor39C_getActorData();
+ActorData* _chpowerhutwitchy_actor39D_getActorData();
+ActorData* _chpowerhutwitchy_actor39E_getActorData();
+ActorData* _chpowerhutwitchy_actor39F_getActorData();
+ActorData* _chphlegm_actor3A0_getActorData();
+ActorData* _chflamer_getActorData();
+ActorData* _chpoolkids_actor3A3_getActorData();
+ActorData* _chpoolkids_actor3A4_getActorData();
+ActorData* _chnicecavemenguard_getActorData();
+ActorData* _chnicecavemen_actor3A6_getActorData();
+ActorData* _chfactorylight_getActorData();
+ActorData* _chnicecavemen_actor3A8_getActorData();
+ActorData* _chbonfirecavern_getActorData();
+ActorData* _chterryegg_actor3AA_getActorData();
+ActorData* _charmouredcaveman_getActorData();
+ActorData* _chfirefx_actor3AC_getActorData();
+ActorData* _chweldarbossfusebox_actor3AE_getActorData();
+ActorData* _chicywind_getActorData();
+ActorData* _chintrotext_getActorData();
+ActorData* _chfactoryprop_actor3B2_getActorData();
+ActorData* _chfactoryprop_actor3B3_getActorData();
+ActorData* _chtrashcompactor_actor3B4_getActorData();
+ActorData* _chtrashcompactor_actor3B5_getActorData();
+ActorData* _chtrashcompactor_actor3B6_getActorData();
+ActorData* _chtrashcompactor_actor3B7_getActorData();
+ActorData* _chfactoryliftdoor_actor3B8_getActorData();
+ActorData* _chfactoryliftdoor_actor3B9_getActorData();
+ActorData* _chfactorycrusher_actor3BA_getActorData();
+ActorData* _chfactorycrusher_actor3BB_getActorData();
+ActorData* _chcrate_actor3BC_getActorData();
+ActorData* _chfactoryrobot_actor3BD_getActorData();
+ActorData* _chfactoryrobot_actor3BE_getActorData();
+ActorData* _chfactoryrobot_actor3BF_getActorData();
+ActorData* _chmermaidstatue_actor3C0_getActorData();
+ActorData* _chmermaidstatue_actor3C1_getActorData();
+ActorData* _chcrate_actor3C2_getActorData();
+ActorData* _chfactorygoblin_getActorData();
+ActorData* _chfactorytoxicpools_actor3C4_getActorData();
+ActorData* _chfactorytoxicpools_actor3C5_getActorData();
+ActorData* _chbigtopticket_getActorData();
+ActorData* _chbouncycastle_actor3C7_getActorData();
+ActorData* _chbouncycastle_actor3C8_getActorData();
+ActorData* _chlagoonpirate_getActorData();
+ActorData* _chpickups_actor3CA_getActorData();
+ActorData* _chpickups_actor3CB_getActorData();
+ActorData* _chvandoor_getActorData();
+ActorData* _chpoolkids_actor3CD_getActorData();
+ActorData* _chcoderoombits_getActorData();
+ActorData* _chbilldrillboulder_actor3CF_getActorData();
+ActorData* _chdingpot_getActorData();
+ActorData* _chpumproomswitch_actor3D2_getActorData();
+ActorData* _chelectricfence_getActorData();
+ActorData* _chmadamegrunty_actor3D4_getActorData();
+ActorData* _chfactorysmoke_getActorData();
+ActorData* _chterryegg_actor3D6_getActorData();
+ActorData* _chterryegg_actor3D7_getActorData();
+ActorData* _chdinoboss_actor3D8_getActorData();
+ActorData* _chappearfx_getActorData();
+ActorData* _chfootwear_actor3DB_getActorData();
+ActorData* _chbilldrillplate_actor3DC_getActorData();
+ActorData* _chbilldrillplate_actor3DD_getActorData();
+ActorData* _chbilldrillplate_actor3DE_getActorData();
+ActorData* _chrainripples_getActorData();
+ActorData* _chdumbwaiterlift_getActorData();
+ActorData* _chmrsicecube_getActorData();
+ActorData* _chmrsicecube_getActorData2();
+ActorData* _chgobihailfire_actor3E3_getActorData();
+ActorData* _chboggykidshome_actor3E4_getActorData();
+ActorData* _chbigfoot_getActorData();
+ActorData* _chbiggafoot_actor3E6_getActorData();
+ActorData* _chmricecube_getActorData();
+ActorData* _chfactorylinkgrill_actor3E8_getActorData();
 ActorData* _chlavahand_entrypoint_0();
-ActorData* _chtoxicroombits_entrypoint_0();
-ActorData* _chtoxicroombits_entrypoint_1();
-ActorData* _chtoxicroomprops_entrypoint_0();
-ActorData* _chfactorysparkroom_entrypoint_1();
-ActorData* _chfactoryempspell_entrypoint_1();
-ActorData* _chgoldfish_entrypoint_0();
-ActorData* _chfactorydrums_entrypoint_2();
-ActorData* _chfactorylinkgrill_entrypoint_1();
-ActorData* _chfactoryroofbits_entrypoint_1();
-ActorData* _chfactoryroofbits_entrypoint_2();
-ActorData* _chfactoryroofbits_entrypoint_3();
-ActorData* _chfactorymagnet_entrypoint_1();
-ActorData* _chfactorymagnet_entrypoint_2();
-ActorData* _chfactorybtwmdoor_entrypoint_0();
-ActorData* _chfactorymaindoor_entrypoint_0();
-ActorData* _chfactorymaindoor_entrypoint_1();
-ActorData* _chfactorylinkgrill_entrypoint_2();
-ActorData* _chfactorybattery_entrypoint_2();
-ActorData* _chbosskogsdoor_entrypoint_1();
-ActorData* _chbosskogsdoor_entrypoint_0();
-ActorData* _chlensflare_entrypoint_1();
-ActorData* _chfactorytoxiccloud_entrypoint_0();
-ActorData* _chlavahand_entrypoint_1();
+ActorData* _chtoxicroombits_actor3EA_getActorData();
+ActorData* _chtoxicroombits_actor3EB_getActorData();
+ActorData* _chtoxicroomprops_actor3EC_getActorData();
+ActorData* _chfactorysparkroom_actor3ED_getActorData();
+ActorData* _chfactoryempspell_getActorData();
+ActorData* _chgoldfish_getActorData();
+ActorData* _chfactorydrums_getActorData();
+ActorData* _chfactorylinkgrill_actor3F1_getActorData();
+ActorData* _chfactoryroofbits_actor3F2_getActorData();
+ActorData* _chfactoryroofbits_actor3F3_getActorData();
+ActorData* _chfactoryroofbits_actor3F4_getActorData();
+ActorData* _chfactorymagnet_actor3F5_getActorData();
+ActorData* _chfactorymagnet_actor3F6_getActorData();
+ActorData* _chfactorybtwmdoor_getActorData();
+ActorData* _chfactorymaindoor_actor3F8_getActorData();
+ActorData* _chfactorymaindoor_actor3F9_getActorData();
+ActorData* _chfactorylinkgrill_actor3FA_getActorData();
+ActorData* _chfactorybattery_getActorData();
+ActorData* _chbosskogsdoor_actor3FC_getActorData();
+ActorData* _chbosskogsdoor_actor3FD_getActorData();
+ActorData* _chlensflare_getActorData();
+ActorData* _chfactorytoxiccloud_getActorData();
+ActorData* _chlavahand_getActorData();
 ActorData* _chlavagargoyle_entrypoint_0();
-ActorData* _chlavagargoyle_entrypoint_2();
-ActorData* _chfactorytrashbelt_entrypoint_0();
-ActorData* _chpotogoldgame_entrypoint_4();
-ActorData* _chfactorystationdoors_entrypoint_0();
-ActorData* _chpotogoldbits_entrypoint_0();
-ActorData* _chpotogoldbits_entrypoint_2();
-ActorData* _chpotogoldbits_entrypoint_3();
-ActorData* _chfantasydrillfield_entrypoint_0();
-ActorData* _chfantasytrashcanbits_entrypoint_1();
-ActorData* _chfantasytrashcanbits_entrypoint_0();
-ActorData* _chbeanstalkseed_entrypoint_0();
-ActorData* _chrainbow_entrypoint_1();
-ActorData* _chwaspstatue_entrypoint_1();
-ActorData* _chwaspstatue_entrypoint_2();
-ActorData* _chbubbleelevator_entrypoint_0();
-ActorData* _chfactorysparkroom_entrypoint_0();
-ActorData* _chfantasylakebits_entrypoint_2();
-ActorData* _chfantasylakebits_entrypoint_1();
-ActorData* _chtoxicroomprops_entrypoint_2();
-ActorData* _chfantasysafe_entrypoint_0();
-ActorData* _chfantasysafeswitch_entrypoint_0();
-ActorData* _chicestationbits_entrypoint_0();
-ActorData* _chicestationbits_entrypoint_1();
-ActorData* _chiciclebits_entrypoint_0();
-ActorData* _chboggykidshome_entrypoint_0();
-ActorData* _chklungo_entrypoint_0();
-ActorData* _chklungodoors_entrypoint_0();
-ActorData* _chklungodoors_entrypoint_1();
-ActorData* _chklungoforcefield_entrypoint_0();
-ActorData* _chklungophial_entrypoint_0();
-ActorData* _chklungophial_entrypoint_1();
-ActorData* _chvolcanobits_entrypoint_0();
-ActorData* _chvolcanobits_entrypoint_1();
-ActorData* _chcrystalbaddie_entrypoint_0();
-ActorData* _chhotwaterpoolbits_entrypoint_0();
-ActorData* _chhotwaterpoolbits_entrypoint_1();
-ActorData* _chvolcanobits_entrypoint_2();
-ActorData* _chvolcanobits_entrypoint_3();
-ActorData* _chnicecavemen_entrypoint_1();
-ActorData* _chnicecavemen_entrypoint_2();
-ActorData* _chdippy_entrypoint_0();
-ActorData* _chfactoryflypad_entrypoint_0();
-ActorData* _chfactoryflypad_entrypoint_1();
-ActorData* _chmrsboggyhome_entrypoint_0();
-ActorData* _chweldarbossdoors_entrypoint_1();
-ActorData* _chfactorytoxicpools_entrypoint_2();
-ActorData* _chdinoswitches_entrypoint_1();
-ActorData* _chdinoswitches_entrypoint_2();
-ActorData* _chloggo_entrypoint_0();
-ActorData* _chloggo_entrypoint_1();
-ActorData* _chkingjinjo_entrypoint_0();
-ActorData* _chhotwaterpoolbits_entrypoint_2();
-ActorData* _chhotwaterpoolbits_entrypoint_3();
-ActorData* _chbottlesfamily_entrypoint_0();
-ActorData* _chbottlesfamily_entrypoint_1();
-ActorData* _chbottlesfamily_entrypoint_2();
+ActorData* _chlavagargoyle_getActorData();
+ActorData* _chfactorytrashbelt_getActorData();
+ActorData* _chpotogoldgame_getActorData();
+ActorData* _chfactorystationdoors_getActorData();
+ActorData* _chpotogoldbits_actor407_getActorData();
+ActorData* _chpotogoldbits_actor408_getActorData();
+ActorData* _chpotogoldbits_actor409_getActorData();
+ActorData* _chfantasydrillfield_getActorData();
+ActorData* _chfantasytrashcanbits_actor40B_getActorData();
+ActorData* _chfantasytrashcanbits_actor40C_getActorData();
+ActorData* _chbeanstalkseed_actor40D_getActorData();
+ActorData* _chrainbow_getActorData();
+ActorData* _chwaspstatue_actor40F_getActorData();
+ActorData* _chwaspstatue_actor411_getActorData();
+ActorData* _chbubbleelevator_getActorData();
+ActorData* _chfactorysparkroom_actor413_getActorData();
+ActorData* _chfantasylakebits_actor414_getActorData();
+ActorData* _chfantasylakebits_actor415_getActorData();
+ActorData* _chtoxicroomprops_actor416_getActorData();
+ActorData* _chfantasysafe_actor417_getActorData();
+ActorData* _chfantasysafeswitch_getActorData();
+ActorData* _chicestationbits_actor41A_getActorData();
+ActorData* _chicestationbits_actor41B_getActorData();
+ActorData* _chiciclebits_getActorData();
+ActorData* _chboggykidshome_actor41D_getActorData();
+ActorData* _chklungo_getActorData();
+ActorData* _chklungodoors_actor41F_getActorData();
+ActorData* _chklungodoors_actor420_getActorData();
+ActorData* _chklungoforcefield_getActorData();
+ActorData* _chklungophial_actor422_getActorData();
+ActorData* _chklungophial_actor423_getActorData();
+ActorData* _chvolcanobits_actor424_getActorData();
+ActorData* _chvolcanobits_actor425_getActorData();
+ActorData* _chcrystalbaddie_getActorData();
+ActorData* _chhotwaterpoolbits_actor427_getActorData();
+ActorData* _chhotwaterpoolbits_actor428_getActorData();
+ActorData* _chvolcanobits_actor429_getActorData();
+ActorData* _chvolcanobits_actor42A_getActorData();
+ActorData* _chnicecavemen_actor42B_getActorData();
+ActorData* _chnicecavemen_actor42C_getActorData();
+ActorData* _chdippy_actor42D_getActorData();
+ActorData* _chfactoryflypad_actor42E_getActorData();
+ActorData* _chfactoryflypad_actor42F_getActorData();
+ActorData* _chmrsboggyhome_getActorData();
+ActorData* _chweldarbossdoors_actor431_getActorData();
+ActorData* _chfactorytoxicpools_actor432_getActorData();
+ActorData* _chdinoswitches_actor433_getActorData();
+ActorData* _chdinoswitches_actor434_getActorData();
+ActorData* _chloggo_actor435_getActorData();
+ActorData* _chloggo_actor436_getActorData();
+ActorData* _chkingjinjo_actor438_getActorData();
+ActorData* _chhotwaterpoolbits_actor439_getActorData();
+ActorData* _chhotwaterpoolbits_actor43A_getActorData();
+ActorData* _chbottlesfamily_actor43B_getActorData();
+ActorData* _chbottlesfamily_actor43C_getActorData();
+ActorData* _chbottlesfamily_actor43D_getActorData();
 ActorData* _chnutsnbolts_entrypoint_0();
 ActorData* _chnutsnbolts_entrypoint_1();
 ActorData* _chnutsnbolts_entrypoint_2();
-ActorData* _chdippy_entrypoint_1();
-ActorData* _chfactorytwinklies_entrypoint_0();
-ActorData* _chfactorytwinklies_entrypoint_3();
-ActorData* _chfactorytwinklies_entrypoint_4();
-ActorData* _chfactorytwinklies_entrypoint_5();
-ActorData* _chfactorytwinklies_entrypoint_2();
-ActorData* _chstatueboss_entrypoint_0();
-ActorData* _chstatuebossbits_entrypoint_0();
-ActorData* _chstatuebossbits_entrypoint_1();
-ActorData* _chhoopswoop_entrypoint_1();
-ActorData* _chproplighter_entrypoint_0();
-ActorData* _chballoonburst_entrypoint_1();
-ActorData* _chfactorytwinklies_entrypoint_1();
-ActorData* _chbiggafoot_entrypoint_1();
-ActorData* _chstatuebossbits_entrypoint_3();
-ActorData* _chstatuebossbits_entrypoint_2();
-ActorData* _chmonsterinterior_entrypoint_0();
-ActorData* _chmonsterinterior_entrypoint_2();
-ActorData* _chmonsterinterior_entrypoint_3();
-ActorData* _chmonsterinterior_entrypoint_4();
-ActorData* _chmonsterinterior_entrypoint_1();
-ActorData* _chalienkids_entrypoint_0();
-ActorData* _chalienkids_entrypoint_1();
-ActorData* _chalienkids_entrypoint_2();
-ActorData* _chalienkids_entrypoint_3();
-ActorData* _chaliendad_entrypoint_0();
-ActorData* _chaliendad_entrypoint_2();
-ActorData* _chlifeforcespell_entrypoint_0();
-ActorData* _changlerboss_entrypoint_0();
-ActorData* _changlerboss_entrypoint_1();
-ActorData* _changlerbossflare_entrypoint_0();
-ActorData* _changlerbossbubble_entrypoint_0();
-ActorData* _chbigterrysbits_entrypoint_0();
-ActorData* _chfireimp_entrypoint_0();
-ActorData* _chmumboskulls_entrypoint_0();
-ActorData* _ch2dbaddy_entrypoint_0();
-ActorData* _chweldarboss_entrypoint_0();
-ActorData* _chalienbeam_entrypoint_0();
-ActorData* _chaliendad_entrypoint_1();
-ActorData* _chweldarboss_entrypoint_1();
-ActorData* _chbigterrysbits_entrypoint_2();
-ActorData* _chweldarbossfusebox_entrypoint_2();
-ActorData* _chflowerbaddie_entrypoint_0();
-ActorData* _changlerbossdoor_entrypoint_0();
-ActorData* _chboilerbossdoor_entrypoint_0();
-ActorData* _chinflatablebossdoor_entrypoint_0();
-ActorData* _chhotwatersteam_entrypoint_0();
-ActorData* _chcastleshockpadswitch_entrypoint_0();
-ActorData* _chfootwear_entrypoint_4();
-ActorData* _chtalontorpedoboulder_entrypoint_0();
-ActorData* _chexplodingchainlinks_entrypoint_0();
-ActorData* _chfactoryroofbits_entrypoint_4();
-ActorData* _chtrashcangame_entrypoint_0();
-ActorData* _chtrashcangame_entrypoint_2();
-ActorData* _chfantasyathlete_entrypoint_0();
-ActorData* _chtoxicroomprops_entrypoint_1();
-ActorData* _chfantasycannon_entrypoint_0();
-ActorData* _chfantasycannon_entrypoint_1();
-ActorData* _chfantasyonion_entrypoint_0();
-ActorData* _chbeanstalkseed_entrypoint_1();
-ActorData* _chpickups_entrypoint_3();
-ActorData* _chfantasyeyeball_entrypoint_0();
-ActorData* _chfantasyeyeball_entrypoint_1();
-ActorData* _choildrill_entrypoint_1();
-ActorData* _choildrill_entrypoint_2();
-ActorData* _chfloaty_entrypoint_1();
-ActorData* _chLagoonInnBlockedWall_entrypoint_0();
-ActorData* _chwitchyentrygates_entrypoint_0();
-ActorData* _chfactoryentrydoors_entrypoint_0();
-ActorData* _chcauldronenergybars_entrypoint_0();
-ActorData* _chjinjovillagecamera1_entrypoint_0();
-ActorData* _chjinjo_entrypoint_6();
+ActorData* _chdippy_actor441_getActorData();
+ActorData* _chfactorytwinklies_actor442_getActorData();
+ActorData* _chfactorytwinklies_actor443_getActorData();
+ActorData* _chfactorytwinklies_actor444_getActorData();
+ActorData* _chfactorytwinklies_actor445_getActorData();
+ActorData* _chfactorytwinklies_actor446_getActorData();
+ActorData* _chstatueboss_getActorData();
+ActorData* _chstatuebossbits_actor448_getActorData();
+ActorData* _chstatuebossbits_actor449_getActorData();
+ActorData* _chhoopswoop_actor44A_getActorData();
+ActorData* _chproplighter_getActorData();
+ActorData* _chballoonburst_actor44C_getActorData();
+ActorData* _chfactorytwinklies_actor44D_getActorData();
+ActorData* _chbiggafoot_actor44E_getActorData();
+ActorData* _chstatuebossbits_actor44F_getActorData();
+ActorData* _chstatuebossbits_actor450_getActorData();
+ActorData* _chmonsterinterior_actor451_getActorData();
+ActorData* _chmonsterinterior_actor452_getActorData();
+ActorData* _chmonsterinterior_actor453_getActorData();
+ActorData* _chmonsterinterior_actor454_getActorData();
+ActorData* _chmonsterinterior_actor455_getActorData();
+ActorData* _chalienkids_actor456_getActorData();
+ActorData* _chalienkids_actor457_getActorData();
+ActorData* _chalienkids_actor458_getActorData();
+ActorData* _chalienkids_actor459_getActorData();
+ActorData* _chaliendad_actor45A_getActorData();
+ActorData* _chaliendad_actor45B_getActorData();
+ActorData* _chlifeforcespell_getActorData();
+ActorData* _changlerboss_actor45D_getActorData();
+ActorData* _changlerboss_actor45E_getActorData();
+ActorData* _changlerbossflare_getActorData();
+ActorData* _changlerbossbubble_getActorData();
+ActorData* _chbigterrysbits_actor461_getActorData();
+ActorData* _chfireimp_getActorData();
+ActorData* _chmumboskulls_getActorData();
+ActorData* _ch2dbaddy_getActorData();
+ActorData* _chweldarboss_actor465_getActorData();
+ActorData* _chalienbeam_getActorData();
+ActorData* _chaliendad_actor467_getActorData();
+ActorData* _chweldarboss_actor468_getActorData();
+ActorData* _chbigterrysbits_actor469_getActorData();
+ActorData* _chweldarbossfusebox_actor46A_getActorData();
+ActorData* _chflowerbaddie_getActorData();
+ActorData* _changlerbossdoor_getActorData();
+ActorData* _chboilerbossdoor_getActorData();
+ActorData* _chinflatablebossdoor_getActorData();
+ActorData* _chhotwatersteam_getActorData();
+ActorData* _chcastleshockpadswitch_getActorData();
+ActorData* _chfootwear_actor471_getActorData();
+ActorData* _chtalontorpedoboulder_getActorData();
+ActorData* _chexplodingchainlinks_getActorData();
+ActorData* _chfactoryroofbits_actor474_getActorData();
+ActorData* _chtrashcangame_actor475_getActorData();
+ActorData* _chtrashcangame_actor476_getActorData();
+ActorData* _chfantasyathlete_getActorData();
+ActorData* _chtoxicroomprops_actor47C_getActorData();
+ActorData* _chfantasycannon_actor47D_getActorData();
+ActorData* _chfantasycannon_actor47E_getActorData();
+ActorData* _chfantasyonion_getActorData();
+ActorData* _chbeanstalkseed_actor480_getActorData();
+ActorData* _chpickups_actor481_getActorData();
+ActorData* _chfantasyeyeball_getActorData();
+ActorData* _chfantasyeyeball_getProjectileData();
+ActorData* _choildrill_actor484_getActorData();
+ActorData* _choildrill_actor485_getActorData();
+ActorData* _chfloaty_getActorData();
+ActorData* _chLagoonInnBlockedWall_getActorData();
+ActorData* _chwitchyentrygates_getActorData();
+ActorData* _chfactoryentrydoors_actor48B_getActorData();
+ActorData* _chcauldronenergybars_getActorData();
+ActorData* _chjinjovillagecamera1_getActorData();
+ActorData* _chjinjo_getActorData2();
 ActorData* _chLagoonInnBlockedWall_entrypoint_1();
-ActorData* _chlavaarchgrill3switches_entrypoint_0();
-ActorData* _chlavaarchgrill3switches_entrypoint_1();
-ActorData* _chlavaarchgrill3switches_entrypoint_2();
+ActorData* _chlavaarchgrill3switches_actor492_getActorData();
+ActorData* _chlavaarchgrill3switches_actor493_getActorData();
+ActorData* _chlavaarchgrill3switches_actor494_getActorData();
 ActorData* _chmumboskullfakearchpanellava_entrypoint_1();
-ActorData* _chlagoonlockerdoorhits_entrypoint_0();
-ActorData* _chTalTorpWall_entrypoint_0();
-ActorData* _chufoextdoor_entrypoint_0();
-ActorData* _chdinotraindoor_entrypoint_0();
-ActorData* _chdinotraindoorswitch_entrypoint_0();
-ActorData* _chminegrill2switches_entrypoint_0();
-ActorData* _chminegrill2switches_entrypoint_1();
-ActorData* _chcauldronentrydoor_entrypoint_2();
-ActorData* _chdrawbridgeswitches_entrypoint_0();
-ActorData* _chdrawbridgeswitches_entrypoint_1();
-ActorData* _chdinoroargrill_entrypoint_0();
-ActorData* _chlavaexplodbuild_entrypoint_0();
-ActorData* _chboggy_entrypoint_0();
-ActorData* _chnests_entrypoint_12();
-ActorData* _chgameselect_entrypoint_0();
-ActorData* _chgameselect_entrypoint_2();
-ActorData* _chgameselect_entrypoint_3();
-ActorData* _chgameselect_entrypoint_4();
-ActorData* _chgameselect_entrypoint_1();
-ActorData* _chgameselect_entrypoint_5();
+ActorData* _chlagoonlockerdoorhits_getActorData();
+ActorData* _chTalTorpWall_getActorData();
+ActorData* _chufoextdoor_getActorData();
+ActorData* _chdinotraindoor_getActorData();
+ActorData* _chdinotraindoorswitch_getActorData();
+ActorData* _chminegrill2switches_actor49D_getActorData();
+ActorData* _chminegrill2switches_actor49E_getActorData();
+ActorData* _chcauldronentrydoor_actor49F_getActorData();
+ActorData* _chdrawbridgeswitches_actor4A0_getActorData();
+ActorData* _chdrawbridgeswitches_actor4A1_getActorData();
+ActorData* _chdinoroargrill_getActorData();
+ActorData* _chlavaexplodbuild_getActorData();
+ActorData* _chboggy_actor4A5_getActorData();
+ActorData* _chnests_actor4A6_getActorData();
+ActorData* _chgameselect_actor4A7_getActorData();
+ActorData* _chgameselect_actor4A8_getActorData();
+ActorData* _chgameselect_actor4A9_getActorData();
+ActorData* _chgameselect_actor4AA_getActorData();
+ActorData* _chgameselect_actor4AB_getActorData();
+ActorData* _chgameselect_actor4AC_getActorData();
 ActorData* _chminisubgame_entrypoint_0();
 ActorData* _chminisubgame_entrypoint_1();
-ActorData* _chjiggypost_entrypoint_0();
-ActorData* _chhoneyb_entrypoint_0();
-ActorData* _chmasterjiggy_entrypoint_1();
-ActorData* _chjiggytemple_entrypoint_2();
-ActorData* _chjiggybeam_entrypoint_0();
-ActorData* _chattract_entrypoint_0();
-ActorData* _chgameselect_entrypoint_6();
-ActorData* _chpickups_entrypoint_10();
-ActorData* _chhoneyb_entrypoint_1();
-ActorData* _chgameselect_entrypoint_7();
-ActorData* _chboggyfish_entrypoint_0();
-ActorData* _chbottlesdead_entrypoint_0();
-ActorData* _chjrinnlight_entrypoint_0();
-ActorData* _chfoodwarn_entrypoint_0();
-ActorData* _chperspexbox_entrypoint_0();
-ActorData* _chperspexboxswitch_entrypoint_0();
-ActorData* _chminegrilldoor_entrypoint_0();
-ActorData* _chwitchytents_entrypoint_0();
-ActorData* _chwitchytents_entrypoint_1();
-ActorData* _chfantasybounce_entrypoint_0();
-ActorData* _chfantasybounce_entrypoint_1();
-ActorData* _chgoldsnakehead_entrypoint_2();
-ActorData* _chquizexitdoor_entrypoint_0();
-ActorData* _chsparkle_entrypoint_0();
-ActorData* _chpickups_entrypoint_7();
-ActorData* _chmumbohealspell_entrypoint_0();
-ActorData* _chfactoryroofbits_entrypoint_5();
-ActorData* _chfactorymaindoor_entrypoint_2();
-ActorData* _chfactoryentrydoors_entrypoint_1();
-ActorData* _chpickups_entrypoint_4();
-ActorData* _chpickups_entrypoint_5();
-ActorData* _chpickups_entrypoint_6();
-ActorData* _chdoubloon_entrypoint_2();
-ActorData* _chwitchyshockpadswitch_entrypoint_0();
-ActorData* _chsquits_entrypoint_0();
-ActorData* _chbottlesplantgrill_entrypoint_0();
-ActorData* _chkingjinjobits_entrypoint_0();
-ActorData* _chklungospiral_entrypoint_0();
-ActorData* _chfactoryposter_entrypoint_0();
-ActorData* _chjigsawcollect_entrypoint_0();
-ActorData* _chdiggerbossdoor_entrypoint_0();
-ActorData* _chgruntyfireball_entrypoint_0();
-ActorData* _chdiggerbossshell_entrypoint_0();
-ActorData* _chdiggerbossshell_entrypoint_1();
-ActorData* _chdiggerbossbattery_entrypoint_0();
-ActorData* _chgruntyfireballbig_entrypoint_0();
-ActorData* _chdiggerbossinterior_entrypoint_0();
-ActorData* _chbottlesparty_entrypoint_0();
-ActorData* _chbottlesparty_entrypoint_1();
-ActorData* _chspiralgrill_entrypoint_0();
-ActorData* _chfireicestorm_entrypoint_0();
-ActorData* _chfireicestorm_entrypoint_1();
-ActorData* _chfactoryprop_entrypoint_2();
-ActorData* _chdiggerbossdeflect_entrypoint_0();
-ActorData* _chgobihailfire_entrypoint_1();
-ActorData* _chchompaslunch_entrypoint_0();
-ActorData* _chlavafall_entrypoint_0();
-ActorData* _chlighthalo_entrypoint_0();
-ActorData* _chcrashmat_entrypoint_0();
-ActorData* _chjellycastle_entrypoint_0();
-ActorData* _chfantasysafe_entrypoint_1();
-ActorData* _chtrashcangame_entrypoint_3();
-ActorData* _chfactorymagnet_entrypoint_3();
-ActorData* _chicekeydoor_entrypoint_0();
-ActorData* _chicekey_entrypoint_0();
-ActorData* _chheggy_entrypoint_0();
-ActorData* _chpickups_entrypoint_8();
-ActorData* _chpickups_entrypoint_9();
-ActorData* _chsecreteggs_entrypoint_0();
-ActorData* _chplatuegrill_entrypoint_0();
-ActorData* _chplatuegrill_entrypoint_1();
-ActorData* _chbkcart_entrypoint_0();
-ActorData* _chworlddoors_entrypoint_0();
-ActorData* _chtrashcangame_entrypoint_1();
-ActorData* _chhandcart_entrypoint_2();
-ActorData* _chglowbo_entrypoint_2();
-ActorData* _chjigsaw_entrypoint_1();
-ActorData* _chquiz_entrypoint_4();
-ActorData* _chquiz_entrypoint_1();
-ActorData* _chheggy_entrypoint_1();
-ActorData* _chquiz_entrypoint_2();
-ActorData* _chquiz_entrypoint_0();
-ActorData* _chdinofamilysick_entrypoint_2();
-ActorData* _chquiz_entrypoint_3();
-ActorData* _chfactorymagnet_entrypoint_4();
-ActorData* _chboggy_entrypoint_1();
-ActorData* _chmusicmenu_entrypoint_1();
-ActorData* _chbobpanel_entrypoint_0();
-ActorData* _chtrashcangame_entrypoint_4();
-ActorData* _chmusicmenu_entrypoint_2();
-ActorData* _chdeflect_entrypoint_0();
-ActorData* _chjadestatue_entrypoint_1();
-ActorData* _chdrawbridgeswitches_entrypoint_2();
+ActorData* _chjiggypost_getActorData();
+ActorData* _chhoneyb_getActorData();
+ActorData* _chmasterjiggy_actor4B1_getActorData();
+ActorData* _chjiggytemple_actor4B2_getActorData();
+ActorData* _chjiggybeam_getActorData();
+ActorData* _chattract_getActorData();
+ActorData* _chgameselect_actor4B6_getActorData();
+ActorData* _chpickups_actor4B7_getActorData();
+ActorData* _chhoneyb_getActorData2();
+ActorData* _chgameselect_actor4B9_getActorData();
+ActorData* _chboggyfish_getActorData();
+ActorData* _chbottlesdead_getActorData();
+ActorData* _chjrinnlight_getActorData();
+ActorData* _chfoodwarn_getActorData();
+ActorData* _chperspexbox_getActorData();
+ActorData* _chperspexboxswitch_getActorData();
+ActorData* _chminegrilldoor_getActorData();
+ActorData* _chwitchytents_actor4C4_getActorData();
+ActorData* _chwitchytents_actor4C5_getActorData();
+ActorData* _chfantasybounce_actor4C6_getActorData();
+ActorData* _chfantasybounce_actor4C7_getActorData();
+ActorData* _chgoldsnakehead_actor4C9_getActorData();
+ActorData* _chquizexitdoor_getActorData();
+ActorData* _chsparkle_getActorData();
+ActorData* _chpickups_actor4D7_getActorData();
+ActorData* _chmumbohealspell_getActorData();
+ActorData* _chfactoryroofbits_actor4D9_getActorData();
+ActorData* _chfactorymaindoor_actor4DA_getActorData();
+ActorData* _chfactoryentrydoors_actor4DB_getActorData();
+ActorData* _chpickups_actor4E2_getActorData();
+ActorData* _chpickups_actor4E3_getActorData();
+ActorData* _chpickups_actor4E4_getActorData();
+ActorData* _chdoubloon_getActorData();
+ActorData* _chwitchyshockpadswitch_getActorData();
+ActorData* _chsquits_getActorData();
+ActorData* _chbottlesplantgrill_getActorData();
+ActorData* _chkingjinjobits_getActorData();
+ActorData* _chklungospiral_getActorData();
+ActorData* _chfactoryposter_getActorData();
+ActorData* _chjigsawcollect_getActorData();
+ActorData* _chdiggerbossdoor_getActorData();
+ActorData* _chgruntyfireball_getActorData();
+ActorData* _chdiggerbossshell_actor4F3_getActorData();
+ActorData* _chdiggerbossshell_actor4F4_getActorData();
+ActorData* _chdiggerbossbattery_getActorData();
+ActorData* _chgruntyfireballbig_getActorData();
+ActorData* _chdiggerbossinterior_getActorData();
+ActorData* _chbottlesparty_actor4F8_getActorData();
+ActorData* _chbottlesparty_actor4F9_getActorData();
+ActorData* _chspiralgrill_getActorData();
+ActorData* _chfireicestorm_actor4FC_getActorData();
+ActorData* _chfireicestorm_actor4FD_getActorData();
+ActorData* _chfactoryprop_actor4FE_getActorData();
+ActorData* _chdiggerbossdeflect_getActorData();
+ActorData* _chgobihailfire_actor500_getActorData();
+ActorData* _chchompaslunch_getActorData();
+ActorData* _chlavafall_getActorData();
+ActorData* _chlighthalo_getActorData();
+ActorData* _chcrashmat_getActorData();
+ActorData* _chjellycastle_getActorData();
+ActorData* _chfantasysafe_actor50D_getActorData();
+ActorData* _chtrashcangame_actor50E_getActorData();
+ActorData* _chfactorymagnet_actor50F_getActorData();
+ActorData* _chicekeydoor_getActorData();
+ActorData* _chicekey_getActorData();
+ActorData* _chheggy_actor514_getActorData();
+ActorData* _chpickups_actor515_getActorData();
+ActorData* _chpickups_actor516_getActorData();
+ActorData* _chsecreteggs_getActorData();
+ActorData* _chplatuegrill_actor518_getActorData();
+ActorData* _chplatuegrill_actor519_getActorData();
+ActorData* _chbkcart_getActorData();
+ActorData* _chworlddoors_getActorData();
+ActorData* _chtrashcangame_actor51C_getActorData();
+ActorData* _chhandcart_getActorData2();
+ActorData* _chglowbo_actor523_getActorData();
+ActorData* _chjigsaw_actor524_getActorData();
+ActorData* _chquiz_actor528_getActorData();
+ActorData* _chquiz_actor529_getActorData();
+ActorData* _chheggy_actor52A_getActorData();
+ActorData* _chquiz_actor52B_getActorData();
+ActorData* _chquiz_actor52C_getActorData();
+ActorData* _chdinofamilysick_actor52D_getActorData();
+ActorData* _chquiz_actor52E_getActorData();
+ActorData* _chfactorymagnet_actor52F_getActorData();
+ActorData* _chboggy_actor530_getActorData();
+ActorData* _chmusicmenu_actor531_getActorData();
+ActorData* _chbobpanel_getActorData();
+ActorData* _chtrashcangame_actor533_getActorData();
+ActorData* _chmusicmenu_actor534_getActorData();
+ActorData* _chdeflect_getActorData();
+ActorData* _chjadestatue_actor53C_getActorData();
+ActorData* _chdrawbridgeswitches_actor53D_getActorData();
 ActorData* _chtestnpc_entrypoint_0();
 
 GetActorData D_80800090_gemarkersDll[] =
 {
 	/*0xb6*/ 0x00000000,
-	/*0xb7*/ _chjamjarsdummy_entrypoint_0,
+	/*0xb7*/ _chjamjarsdummy_getActorData,
 	/*0xb8*/ 0x00000000,
 	/*0xb9*/ 0x00000000,
 	/*0xba*/ 0x00000000,
@@ -859,297 +859,297 @@ GetActorData D_80800090_gemarkersDll[] =
 	/*0x109*/ 0x00000000,
 	/*0x10a*/ 0x00000000,
 	/*0x10b*/ 0x00000000,
-	/*0x10c*/ _chjadesnake_entrypoint_0,
-	/*0x10d*/ _chgoldsnakehead_entrypoint_0,
-	/*0x10e*/ _chgoldsnakehead_entrypoint_1,
-	/*0x10f*/ _chbilldrillboulder_entrypoint_0,
-	/*0x110*/ _chcoderoomdoor_entrypoint_0,
-	/*0x111*/ _chwallsnakebaddy_entrypoint_0,
-	/*0x112*/ _chwarriorbaddy_entrypoint_0,
-	/*0x113*/ _chstonedartgunhead_entrypoint_0,
+	/*0x10c*/ _chjadesnake_getActorData,
+	/*0x10d*/ _chgoldsnakehead_actor10D_getActorData,
+	/*0x10e*/ _chgoldsnakehead_actor10E_getActorData,
+	/*0x10f*/ _chbilldrillboulder_actor10F_getActorData,
+	/*0x110*/ _chcoderoomdoor_getActorData,
+	/*0x111*/ _chwallsnakebaddy_getActorData,
+	/*0x112*/ _chwarriorbaddy_getActorData,
+	/*0x113*/ _chstonedartgunhead_actor113_getActorData,
 	/*0x114*/ _chfriendlystonehead_entrypoint_0,
-	/*0x115*/ _chamazongoldhordeofficial_entrypoint_0,
-	/*0x116*/ _chamazonstadiumguard_entrypoint_0,
-	/*0x117*/ _chprisonbits_entrypoint_4,
-	/*0x118*/ _chboilerboss_entrypoint_0,
+	/*0x115*/ _chamazongoldhordeofficial_getActorData,
+	/*0x116*/ _chamazonstadiumguard_getActorData,
+	/*0x117*/ _chprisonbits_actor117_getActorData,
+	/*0x118*/ _chboilerboss_actor118_getActorData,
 	/*0x119*/ _chtntbox_entrypoint_0,
-	/*0x11a*/ _chnewshovel_entrypoint_0,
-	/*0x11b*/ _chwaterfallgrill_entrypoint_1,
-	/*0x11c*/ _chwaterfallgrillswitch_entrypoint_0,
+	/*0x11a*/ _chnewshovel_getActorData,
+	/*0x11b*/ _chwaterfallgrill_getActorData,
+	/*0x11c*/ _chwaterfallgrillswitch_getActorData,
 	/*0x11d*/ 0x00000000,
-	/*0x11e*/ _chprisonbits_entrypoint_0,
-	/*0x11f*/ _chprisonbits_entrypoint_1,
-	/*0x120*/ _chprisonbits_entrypoint_2,
-	/*0x121*/ _chprisonbits_entrypoint_3,
+	/*0x11e*/ _chprisonbits_actor11E_getActorData,
+	/*0x11f*/ _chprisonbits_actor11F_getActorData,
+	/*0x120*/ _chprisonbits_actor120_getActorData,
+	/*0x121*/ _chprisonbits_actor121_getActorData,
 	/*0x122*/ 0x00000000,
-	/*0x123*/ _chstonedartgunhead_entrypoint_1,
-	/*0x124*/ _chweldarbossfireball_entrypoint_0,
+	/*0x123*/ _chstonedartgunhead_actor123_getActorData,
+	/*0x124*/ _chweldarbossfireball_getActorData,
 	/*0x125*/ 0x00000000,
 	/*0x126*/ 0x00000000,
 	/*0x127*/ 0x00000000,
-	/*0x128*/ _chgate1doors_entrypoint_0,
-	/*0x129*/ _chgate1doors_entrypoint_1,
-	/*0x12a*/ _chtemplebrokendoorpiece_entrypoint_0,
-	/*0x12b*/ _chcrackarchwall_entrypoint_0,
+	/*0x128*/ _chgate1doors_actor128_getActorData,
+	/*0x129*/ _chgate1doors_actor129_getActorData,
+	/*0x12a*/ _chtemplebrokendoorpiece_getActorData,
+	/*0x12b*/ _chcrackarchwall_getActorData,
 	/*0x12c*/ 0x00000000,
-	/*0x12d*/ _chlightdemon_entrypoint_0,
-	/*0x12e*/ _chstonepillar_entrypoint_0,
-	/*0x12f*/ _chstonepillar_entrypoint_1,
-	/*0x130*/ _chdinoswitches_entrypoint_0,
-	/*0x131*/ _chdiggerground_entrypoint_0,
-	/*0x132*/ _chdiggergroundgen_entrypoint_0,
-	/*0x133*/ _chdiggerfly_entrypoint_0,
-	/*0x134*/ _chdiggerfly_entrypoint_1,
-	/*0x135*/ _chcheato_entrypoint_0,
-	/*0x136*/ _chcheatopage_entrypoint_0,
-	/*0x137*/ _chgobiwitchy_entrypoint_0,
-	/*0x138*/ _chbabydino_entrypoint_0,
-	/*0x139*/ _chcactusofstrength_entrypoint_0,
-	/*0x13a*/ _chcactusofstrength_entrypoint_2,
-	/*0x13b*/ _chcactusofstrength_entrypoint_1,
-	/*0x13c*/ _chinflatableboss_entrypoint_0,
-	/*0x13d*/ _chballoonbomb_entrypoint_0,
-	/*0x13e*/ _chboxingglove_entrypoint_0,
-	/*0x13f*/ _chmrsboggy_entrypoint_0,
-	/*0x140*/ _chboggyboy_entrypoint_0,
-	/*0x141*/ _chboggygirl_entrypoint_0,
-	/*0x142*/ _chboggyfatboy_entrypoint_1,
-	/*0x143*/ _chmineprospector_entrypoint_0,
+	/*0x12d*/ _chlightdemon_actor12D_getActorData,
+	/*0x12e*/ _chstonepillar_actor12E_getActorData,
+	/*0x12f*/ _chstonepillar_actor12F_getActorData,
+	/*0x130*/ _chdinoswitches_actor130_getActorData,
+	/*0x131*/ _chdiggerground_getActorData,
+	/*0x132*/ _chdiggergroundgen_getActorData,
+	/*0x133*/ _chdiggerfly_actor133_getActorData,
+	/*0x134*/ _chdiggerfly_actor134_getActorData,
+	/*0x135*/ _chcheato_getActorData,
+	/*0x136*/ _chcheatopage_getActorData,
+	/*0x137*/ _chgobiwitchy_getActorData,
+	/*0x138*/ _chbabydino_getActorData,
+	/*0x139*/ _chcactusofstrength_actor139_getActorData,
+	/*0x13a*/ _chcactusofstrength_actor13A_getActorData,
+	/*0x13b*/ _chcactusofstrength_actor13B_getActorData,
+	/*0x13c*/ _chinflatableboss_getActorData,
+	/*0x13d*/ _chballoonbomb_getActorData,
+	/*0x13e*/ _chboxingglove_actor13E_getActorData,
+	/*0x13f*/ _chmrsboggy_getActorData,
+	/*0x140*/ _chboggyboy_getActorData,
+	/*0x141*/ _chboggygirl_getActorData,
+	/*0x142*/ _chboggyfatboy_getActorData,
+	/*0x143*/ _chmineprospector_actor143_getActorData,
 	/*0x144*/ _chonearmbandit_entrypoint_0,
-	/*0x145*/ _chtntblockage_entrypoint_0,
-	/*0x146*/ _chweldarhead_entrypoint_0,
-	/*0x147*/ _chkingjinjo_entrypoint_1,
-	/*0x148*/ _chcamerawibble_entrypoint_0,
-	/*0x149*/ _chtntdetonator_entrypoint_0,
-	/*0x14a*/ _chtnthut_entrypoint_0,
-	/*0x14b*/ _chtntminecelldoor_entrypoint_0,
-	/*0x14c*/ _chcaveofhorrorsdoors_entrypoint_0,
-	/*0x14d*/ _chbanjoctrl_entrypoint_0,
-	/*0x14e*/ _chscorepoints_entrypoint_0,
-	/*0x14f*/ _chmadamegrunty_entrypoint_0,
-	/*0x150*/ _chhillbilly_entrypoint_0,
-	/*0x151*/ _chmineprospector_entrypoint_1,
-	/*0x152*/ _chmineprospector_entrypoint_2,
-	/*0x153*/ _chevilspirit_entrypoint_0,
+	/*0x145*/ _chtntblockage_getActorData,
+	/*0x146*/ _chweldarhead_getActorData,
+	/*0x147*/ _chkingjinjo_actor147_getActorData,
+	/*0x148*/ _chcamerawibble_getActorData,
+	/*0x149*/ _chtntdetonator_getActorData,
+	/*0x14a*/ _chtnthut_getActorData,
+	/*0x14b*/ _chtntminecelldoor_getActorData,
+	/*0x14c*/ _chcaveofhorrorsdoors_getActorData,
+	/*0x14d*/ _chbanjoctrl_getActorData,
+	/*0x14e*/ _chscorepoints_getActorData,
+	/*0x14f*/ _chmadamegrunty_actor14F_getActorData,
+	/*0x150*/ _chhillbilly_getActorData,
+	/*0x151*/ _chmineprospector_actor151_getActorData,
+	/*0x152*/ _chmineprospector_actor152_getActorData,
+	/*0x153*/ _chevilspirit_getActorData,
 	/*0x154*/ 0x00000000,
-	/*0x155*/ _chstoneballcontrol_entrypoint_2,
-	/*0x156*/ _chpodiumbankaz_entrypoint_1,
-	/*0x157*/ _chpodiumbankaz_entrypoint_0,
-	/*0x158*/ _chswappy_entrypoint_1,
+	/*0x155*/ _chstoneballcontrol_actor155_getActorData,
+	/*0x156*/ _chpodiumbankaz_actor156_getActorData,
+	/*0x157*/ _chpodiumbankaz_actor157_getActorData,
+	/*0x158*/ _chswappy_getActorData,
 	/*0x159*/ 0x00000000,
-	/*0x15a*/ _cheggnormal_entrypoint_0,
-	/*0x15b*/ _cheggfire_entrypoint_0,
-	/*0x15c*/ _cheggice_entrypoint_0,
-	/*0x15d*/ _chegggrenade_entrypoint_1,
-	/*0x15e*/ _cheggclockwork_entrypoint_0,
-	/*0x15f*/ _chegggolden_entrypoint_0,
-	/*0x160*/ _cheggproximity_entrypoint_0,
+	/*0x15a*/ _cheggnormal_getActorData,
+	/*0x15b*/ _cheggfire_getActorData,
+	/*0x15c*/ _cheggice_getActorData,
+	/*0x15d*/ _chegggrenade_getActorData,
+	/*0x15e*/ _cheggclockwork_getActorData,
+	/*0x15f*/ _chegggolden_getActorData,
+	/*0x160*/ _cheggproximity_getActorData,
 	/*0x161*/ 0x00000000,
-	/*0x162*/ _chlaundry_entrypoint_0,
-	/*0x163*/ _chgoldstatue_entrypoint_0,
-	/*0x164*/ _chwandglow_entrypoint_3,
-	/*0x165*/ _chfaircoinbox_entrypoint_2,
-	/*0x166*/ _chfaircoin_entrypoint_1,
+	/*0x162*/ _chlaundry_getActorData,
+	/*0x163*/ _chgoldstatue_getActorData,
+	/*0x164*/ _chwandglow_getActorData,
+	/*0x165*/ _chfaircoinbox_getActorData,
+	/*0x166*/ _chfaircoin_getActorData,
 	/*0x167*/ 0x00000000,
-	/*0x168*/ _chtorpedo_entrypoint_1,
-	/*0x169*/ _chping_entrypoint_1,
-	/*0x16a*/ _chfootwear_entrypoint_3,
+	/*0x168*/ _chtorpedo_getActorData,
+	/*0x169*/ _chping_getActorData,
+	/*0x16a*/ _chfootwear_actor16A_getActorData,
 	/*0x16b*/ 0x00000000,
 	/*0x16c*/ 0x00000000,
 	/*0x16d*/ 0x00000000,
-	/*0x16e*/ _chclimbbase_entrypoint_1,
-	/*0x16f*/ _chstinger_entrypoint_1,
-	/*0x170*/ _chfactoryworkerdirty_entrypoint_0,
-	/*0x171*/ _chclockworkmouse_entrypoint_0,
-	/*0x172*/ _chstadiumdoors_entrypoint_0,
-	/*0x173*/ _chstoneballcoach_entrypoint_0,
-	/*0x174*/ _chcredits_entrypoint_2,
-	/*0x175*/ _chsounder_entrypoint_0,
-	/*0x176*/ _chcanarymarycage_entrypoint_0,
+	/*0x16e*/ _chclimbbase_actor16E_getActorData,
+	/*0x16f*/ _chstinger_getActorData,
+	/*0x170*/ _chfactoryworkerdirty_getActorData,
+	/*0x171*/ _chclockworkmouse_getActorData,
+	/*0x172*/ _chstadiumdoors_getActorData,
+	/*0x173*/ _chstoneballcoach_getActorData,
+	/*0x174*/ _chcredits_getActorData,
+	/*0x175*/ _chsounder_getActorData,
+	/*0x176*/ _chcanarymarycage_getActorData,
 	/*0x177*/ 0x00000000,
-	/*0x178*/ _chfog_entrypoint_0,
+	/*0x178*/ _chfog_getActorData,
 	/*0x179*/ 0x00000000,
-	/*0x17a*/ _chcrusher_entrypoint_0,
-	/*0x17b*/ _chcrusher_entrypoint_2,
-	/*0x17c*/ _chcrusher_entrypoint_1,
-	/*0x17d*/ _chcrusher_entrypoint_3,
-	/*0x17e*/ _chcrusherboulder_entrypoint_0,
-	/*0x17f*/ _chjigsawbitcont_entrypoint_1,
-	/*0x180*/ _chjigsawbitcont_entrypoint_0,
+	/*0x17a*/ _chcrusher_actor17A_getActorData,
+	/*0x17b*/ _chcrusher_actor17B_getActorData,
+	/*0x17c*/ _chcrusher_actor17C_getActorData,
+	/*0x17d*/ _chcrusher_actor17D_getActorData,
+	/*0x17e*/ _chcrusherboulder_getActorData,
+	/*0x17f*/ _chjigsawbitcont_actor17F_getActorData,
+	/*0x180*/ _chjigsawbitcont_actor180_getActorData,
 	/*0x181*/ 0x00000000,
-	/*0x182*/ _chmole_witchy_entrypoint_0,
+	/*0x182*/ _chmole_witchy_getActorData,
 	/*0x183*/ 0x00000000,
-	/*0x184*/ _chmole_hailfire_entrypoint_0,
-	/*0x185*/ _chmole_factory_entrypoint_0,
-	/*0x186*/ _chmole_prehist_entrypoint_0,
+	/*0x184*/ _chmole_hailfire_getActorData,
+	/*0x185*/ _chmole_factory_getActorData,
+	/*0x186*/ _chmole_prehist_getActorData,
 	/*0x187*/ 0x00000000,
 	/*0x188*/ 0x00000000,
 	/*0x189*/ 0x00000000,
-	/*0x18a*/ _chcheatomenu_entrypoint_0,
+	/*0x18a*/ _chcheatomenu_getActorData,
 	/*0x18b*/ 0x00000000,
 	/*0x18c*/ 0x00000000,
 	/*0x18d*/ 0x00000000,
 	/*0x18e*/ 0x00000000,
-	/*0x18f*/ _chmoley_entrypoint_2,
-	/*0x190*/ _chnewmumbo_entrypoint_1,
+	/*0x18f*/ _chmoley_getActorData,
+	/*0x190*/ _chnewmumbo_getActorData,
 	/*0x191*/ 0x00000000,
 	/*0x192*/ 0x00000000,
 	/*0x193*/ 0x00000000,
 	/*0x194*/ 0x00000000,
 	/*0x195*/ 0x00000000,
-	/*0x196*/ _chhoney_entrypoint_1,
-	/*0x197*/ _chhoney_entrypoint_2,
-	/*0x198*/ _chsignpost_entrypoint_0,
+	/*0x196*/ _chhoney_actor196_getActorData,
+	/*0x197*/ _chhoney_actor197_getActorData,
+	/*0x198*/ _chsignpost_getActorData,
 	/*0x199*/ 0x00000000,
-	/*0x19a*/ _chbadbeehive_entrypoint_0,
-	/*0x19b*/ _chmayafarmer_entrypoint_0,
-	/*0x19c*/ _chbadjinjo_entrypoint_0,
-	/*0x19d*/ _chsilo_entrypoint_0,
-	/*0x19e*/ _chcollballcontrol_entrypoint_0,
-	/*0x19f*/ _chcollballcontrol_entrypoint_5,
-	/*0x1a0*/ _chintrocam_entrypoint_0,
-	/*0x1a1*/ _chcollballcontrol_entrypoint_2,
-	/*0x1a2*/ _chcollballcontrol_entrypoint_4,
-	/*0x1a3*/ _chcollballcontrol_entrypoint_3,
-	/*0x1a4*/ _chcolldoors_entrypoint_0,
-	/*0x1a5*/ _chmusicmenu_entrypoint_0,
+	/*0x19a*/ _chbadbeehive_getActorData,
+	/*0x19b*/ _chmayafarmer_actor19B_getActorData,
+	/*0x19c*/ _chbadjinjo_getActorData,
+	/*0x19d*/ _chsilo_getActorData,
+	/*0x19e*/ _chcollballcontrol_actor19E_getActorData,
+	/*0x19f*/ _chcollballcontrol_actor19F_getActorData,
+	/*0x1a0*/ _chintrocam_getActorData,
+	/*0x1a1*/ _chcollballcontrol_actor1A1_getActorData,
+	/*0x1a2*/ _chcollballcontrol_actor1A2_getActorData,
+	/*0x1a3*/ _chcollballcontrol_actor1A3_getActorData,
+	/*0x1a4*/ _chcolldoors_getActorData,
+	/*0x1a5*/ _chmusicmenu_actor1A5_getActorData,
 	/*0x1a6*/ 0x00000000,
-	/*0x1a7*/ _chmole_maya_entrypoint_0,
-	/*0x1a8*/ _chmole_mine_entrypoint_0,
-	/*0x1a9*/ _chmole_training_entrypoint_1,
-	/*0x1aa*/ _chfiregen_entrypoint_0,
-	/*0x1ab*/ _chfiregen_entrypoint_6,
-	/*0x1ac*/ _chfiregen_entrypoint_1,
-	/*0x1ad*/ _chfiregen_entrypoint_7,
-	/*0x1ae*/ _chfiregen_entrypoint_2,
-	/*0x1af*/ _chfiregen_entrypoint_8,
-	/*0x1b0*/ _chfiregen_entrypoint_3,
-	/*0x1b1*/ _chfiregen_entrypoint_9,
-	/*0x1b2*/ _chfiregen_entrypoint_4,
-	/*0x1b3*/ _chfiregen_entrypoint_10,
-	/*0x1b4*/ _chfiregen_entrypoint_5,
-	/*0x1b5*/ _chfiregen_entrypoint_11,
-	/*0x1b6*/ _chstoneballcontrol_entrypoint_5,
-	/*0x1b7*/ _chstoneballcontrol_entrypoint_0,
-	/*0x1b8*/ _chstoneballcontrol_entrypoint_3,
+	/*0x1a7*/ _chmole_maya_actor1A7_getActorData,
+	/*0x1a8*/ _chmole_mine_getActorData,
+	/*0x1a9*/ _chmole_training_getActorData,
+	/*0x1aa*/ _chfiregen_actor1AA_getActorData,
+	/*0x1ab*/ _chfiregen_actor1AB_getActorData,
+	/*0x1ac*/ _chfiregen_actor1AC_getActorData,
+	/*0x1ad*/ _chfiregen_actor1AD_getActorData,
+	/*0x1ae*/ _chfiregen_actor1AE_getActorData,
+	/*0x1af*/ _chfiregen_actor1AF_getActorData,
+	/*0x1b0*/ _chfiregen_actor1B0_getActorData,
+	/*0x1b1*/ _chfiregen_actor1B1_getActorData,
+	/*0x1b2*/ _chfiregen_actor1B2_getActorData,
+	/*0x1b3*/ _chfiregen_actor1B3_getActorData,
+	/*0x1b4*/ _chfiregen_actor1B4_getActorData,
+	/*0x1b5*/ _chfiregen_actor1B5_getActorData,
+	/*0x1b6*/ _chstoneballcontrol_actor1B6_getActorData,
+	/*0x1b7*/ _chstoneballcontrol_actor1B7_getActorData,
+	/*0x1b8*/ _chstoneballcontrol_actor1B8_getActorData,
 	/*0x1b9*/ 0x00000000,
 	/*0x1ba*/ 0x00000000,
-	/*0x1bb*/ _chwaterfallfx_entrypoint_0,
+	/*0x1bb*/ _chwaterfallfx_getActorData,
 	/*0x1bc*/ 0x00000000,
-	/*0x1bd*/ _chidgoldhorde_entrypoint_0,
-	/*0x1be*/ _chfishshootgame_entrypoint_0,
-	/*0x1bf*/ _chfishshootgame_entrypoint_1,
+	/*0x1bd*/ _chidgoldhorde_getActorData,
+	/*0x1be*/ _chfishshootgame_actor1BE_getActorData,
+	/*0x1bf*/ _chfishshootgame_actor1BF_getActorData,
 	/*0x1c0*/ 0x00000000,
 	/*0x1c1*/ 0x00000000,
-	/*0x1c2*/ _chlagoonufoext_entrypoint_0,
-	/*0x1c3*/ _chlagoonufoint_entrypoint_1,
-	/*0x1c4*/ _chlagoonufoint_entrypoint_4,
-	/*0x1c5*/ _chlagoonufoint_entrypoint_0,
-	/*0x1c6*/ _chlagoonufoint_entrypoint_2,
-	/*0x1c7*/ _chlagoonufoint_entrypoint_3,
-	/*0x1c8*/ _chnests_entrypoint_0,
-	/*0x1c9*/ _chnests_entrypoint_1,
-	/*0x1ca*/ _chnests_entrypoint_2,
-	/*0x1cb*/ _chnests_entrypoint_3,
-	/*0x1cc*/ _chnests_entrypoint_4,
-	/*0x1cd*/ _chnests_entrypoint_5,
-	/*0x1ce*/ _chnests_entrypoint_7,
-	/*0x1cf*/ _chnests_entrypoint_8,
-	/*0x1d0*/ _chfishshootgame_entrypoint_2,
-	/*0x1d1*/ _chbanjocurrent_entrypoint_0,
+	/*0x1c2*/ _chlagoonufoext_getActorData,
+	/*0x1c3*/ _chlagoonufoint_actor1C3_getActorData,
+	/*0x1c4*/ _chlagoonufoint_actor1C4_getActorData,
+	/*0x1c5*/ _chlagoonufoint_actor1C5_getActorData,
+	/*0x1c6*/ _chlagoonufoint_actor1C6_getActorData,
+	/*0x1c7*/ _chlagoonufoint_actor1C7_getActorData,
+	/*0x1c8*/ _chnests_actor1C8_getActorData,
+	/*0x1c9*/ _chnests_actor1C9_getActorData,
+	/*0x1ca*/ _chnests_actor1CA_getActorData,
+	/*0x1cb*/ _chnests_actor1CB_getActorData,
+	/*0x1cc*/ _chnests_actor1CC_getActorData,
+	/*0x1cd*/ _chnests_actor1CD_getActorData,
+	/*0x1ce*/ _chnests_actor1CE_getActorData,
+	/*0x1cf*/ _chnests_actor1CF_getActorData,
+	/*0x1d0*/ _chfishshootgame_actor1D0_getActorData,
+	/*0x1d1*/ _chbanjocurrent_actor1D1_getActorData,
 	/*0x1d2*/ 0x00000000,
 	/*0x1d3*/ 0x00000000,
 	/*0x1d4*/ 0x00000000,
 	/*0x1d5*/ 0x00000000,
-	/*0x1d6*/ _chbanjocurrent_entrypoint_1,
-	/*0x1d7*/ _chnests_entrypoint_9,
-	/*0x1d8*/ _chnests_entrypoint_10,
-	/*0x1d9*/ _chpickups_entrypoint_0,
-	/*0x1da*/ _chnastycavemen_entrypoint_0,
-	/*0x1db*/ _chnastycavemen_entrypoint_1,
+	/*0x1d6*/ _chbanjocurrent_actor1D6_getActorData,
+	/*0x1d7*/ _chnests_actor1D7_getActorData,
+	/*0x1d8*/ _chnests_actor1D8_getActorData,
+	/*0x1d9*/ _chpickups_actor1D9_getActorData,
+	/*0x1da*/ _chnastycavemen_actor1DA_getActorData,
+	/*0x1db*/ _chnastycavemen_actor1DB_getActorData,
 	/*0x1dc*/ 0x00000000,
-	/*0x1dd*/ _chcamwaypoint_entrypoint_0,
-	/*0x1de*/ _chjiggygamenew_entrypoint_4,
-	/*0x1df*/ _chjiggygamenew_entrypoint_0,
-	/*0x1e0*/ _chlightdemon_entrypoint_1,
-	/*0x1e1*/ _chmasterjiggy_entrypoint_0,
-	/*0x1e2*/ _chjiggygamenew_entrypoint_3,
-	/*0x1e3*/ _chwaspnestgame_entrypoint_0,
-	/*0x1e4*/ _chwaspnestgame_entrypoint_1,
-	/*0x1e5*/ _chwarppad_entrypoint_0,
-	/*0x1e6*/ _chjiggytemple_entrypoint_0,
-	/*0x1e7*/ _chjiggytemple_entrypoint_1,
-	/*0x1e8*/ _chscreenadjust_entrypoint_0,
-	/*0x1e9*/ _chnests_entrypoint_11,
+	/*0x1dd*/ _chcamwaypoint_getActorData,
+	/*0x1de*/ _chjiggygamenew_actor1DE_getActorData,
+	/*0x1df*/ _chjiggygamenew_actor1DF_getActorData,
+	/*0x1e0*/ _chlightdemon_actor1E0_getActorData,
+	/*0x1e1*/ _chmasterjiggy_actor1E1_getActorData,
+	/*0x1e2*/ _chjiggygamenew_actor1E2_getActorData,
+	/*0x1e3*/ _chwaspnestgame_actor1E3_getActorData,
+	/*0x1e4*/ _chwaspnestgame_actor1E4_getActorData,
+	/*0x1e5*/ _chwarppad_getActorData,
+	/*0x1e6*/ _chjiggytemple_actor1E6_getActorData,
+	/*0x1e7*/ _chjiggytemple_actor1E7_getActorData,
+	/*0x1e8*/ _chscreenadjust_getActorData,
+	/*0x1e9*/ _chnests_actor1E9_getActorData,
 	/*0x1ea*/ 0x00000000,
 	/*0x1eb*/ 0x00000000,
 	/*0x1ec*/ 0x00000000,
 	/*0x1ed*/ 0x00000000,
 	/*0x1ee*/ 0x00000000,
-	/*0x1ef*/ _chquicksandbaddy_entrypoint_1,
-	/*0x1f0*/ _chcrate_entrypoint_0,
+	/*0x1ef*/ _chquicksandbaddy_getActorData,
+	/*0x1f0*/ _chcrate_actor1F0_getActorData,
 	/*0x1f1*/ 0x00000000,
 	/*0x1f2*/ 0x00000000,
 	/*0x1f3*/ 0x00000000,
-	/*0x1f4*/ _chjinjo_entrypoint_5,
+	/*0x1f4*/ _chjinjo_getActorData,
 	/*0x1f5*/ 0x00000000,
 	/*0x1f6*/ 0x00000000,
 	/*0x1f7*/ 0x00000000,
 	/*0x1f8*/ 0x00000000,
-	/*0x1f9*/ _chclimbbase_entrypoint_0,
+	/*0x1f9*/ _chclimbbase_actor1F9_getActorData,
 	/*0x1fa*/ 0x00000000,
 	/*0x1fb*/ 0x00000000,
 	/*0x1fc*/ 0x00000000,
 	/*0x1fd*/ 0x00000000,
-	/*0x1fe*/ _chsabreman_entrypoint_3,
-	/*0x1ff*/ _chexploder_entrypoint_0,
-	/*0x200*/ _chtntbox_entrypoint_1,
+	/*0x1fe*/ _chsabreman_actor1FE_getActorData,
+	/*0x1ff*/ _chexploder_getActorData,
+	/*0x200*/ _chtntbox_getActorData,
 	/*0x201*/ 0x00000000,
-	/*0x202*/ _chmumbopadstatue_entrypoint_0,
-	/*0x203*/ _chdiggerboss_entrypoint_1,
-	/*0x204*/ _chweather_entrypoint_0,
-	/*0x205*/ _chweather_entrypoint_1,
-	/*0x206*/ _chweather_entrypoint_2,
-	/*0x207*/ _chweather_entrypoint_3,
-	/*0x208*/ _chweather_entrypoint_4,
-	/*0x209*/ _chweather_entrypoint_5,
-	/*0x20a*/ _chweather_entrypoint_6,
-	/*0x20b*/ _chweather_entrypoint_7,
+	/*0x202*/ _chmumbopadstatue_getActorData,
+	/*0x203*/ _chdiggerboss_getActorData,
+	/*0x204*/ _chweather_actor204_getActorData,
+	/*0x205*/ _chweather_actor205_getActorData,
+	/*0x206*/ _chweather_actor206_getActorData,
+	/*0x207*/ _chweather_actor207_getActorData,
+	/*0x208*/ _chweather_actor208_getActorData,
+	/*0x209*/ _chweather_actor209_getActorData,
+	/*0x20a*/ _chweather_actor20A_getActorData,
+	/*0x20b*/ _chweather_actor20B_getActorData,
 	/*0x20c*/ 0x00000000,
 	/*0x20d*/ 0x00000000,
 	/*0x20e*/ 0x00000000,
 	/*0x20f*/ 0x00000000,
 	/*0x210*/ _chshockjump_entrypoint_0,
-	/*0x211*/ _chbeehive_entrypoint_0,
+	/*0x211*/ _chbeehive_getActorData,
 	/*0x212*/ 0x00000000,
-	/*0x213*/ _chzubba_entrypoint_0,
+	/*0x213*/ _chzubba_getActorData,
 	/*0x214*/ 0x00000000,
 	/*0x215*/ func_800A7168,
 	/*0x216*/ 0x00000000,
-	/*0x217*/ _chquizremotectrl_entrypoint_0,
+	/*0x217*/ _chquizremotectrl_getActorData,
 	/*0x218*/ 0x00000000,
 	/*0x219*/ 0x00000000,
-	/*0x21a*/ _chfootwear_entrypoint_0,
-	/*0x21b*/ _chglowbo_entrypoint_0,
+	/*0x21a*/ _chfootwear_actor21A_getActorData,
+	/*0x21b*/ _chglowbo_actor21B_getActorData,
 	/*0x21c*/ 0x00000000,
 	/*0x21d*/ 0x00000000,
 	/*0x21e*/ 0x00000000,
-	/*0x21f*/ _chjigsaw_entrypoint_0,
-	/*0x220*/ _chhoneycarrier_entrypoint_0,
+	/*0x21f*/ _chjigsaw_actor21F_getActorData,
+	/*0x220*/ _chhoneycarrier_getActorData,
 	/*0x221*/ 0x00000000,
 	/*0x222*/ 0x00000000,
-	/*0x223*/ _chboilerboss_entrypoint_1,
-	/*0x224*/ _chboilerboss_entrypoint_2,
-	/*0x225*/ _chboilerboss_entrypoint_3,
+	/*0x223*/ _chboilerboss_actor223_getActorData,
+	/*0x224*/ _chboilerboss_actor224_getActorData,
+	/*0x225*/ _chboilerboss_actor225_getActorData,
 	/*0x226*/ 0x00000000,
 	/*0x227*/ 0x00000000,
 	/*0x228*/ 0x00000000,
-	/*0x229*/ _chhoney_entrypoint_0,
+	/*0x229*/ _chhoney_actor229_getActorData,
 	/*0x22a*/ 0x00000000,
 	/*0x22b*/ 0x00000000,
-	/*0x22c*/ _chjigsawdance_entrypoint_2,
+	/*0x22c*/ _chjigsawdance_getActorData,
 	/*0x22d*/ 0x00000000,
-	/*0x22e*/ _chfootwear_entrypoint_1,
+	/*0x22e*/ _chfootwear_actor22E_getActorData,
 	/*0x22f*/ 0x00000000,
 	/*0x230*/ 0x00000000,
 	/*0x231*/ 0x00000000,
@@ -1160,7 +1160,7 @@ GetActorData D_80800090_gemarkersDll[] =
 	/*0x236*/ 0x00000000,
 	/*0x237*/ 0x00000000,
 	/*0x238*/ 0x00000000,
-	/*0x239*/ _chfactoryworkerwear_entrypoint_0,
+	/*0x239*/ _chfactoryworkerwear_getActorData,
 	/*0x23a*/ 0x00000000,
 	/*0x23b*/ 0x00000000,
 	/*0x23c*/ 0x00000000,
@@ -1170,20 +1170,20 @@ GetActorData D_80800090_gemarkersDll[] =
 	/*0x240*/ 0x00000000,
 	/*0x241*/ 0x00000000,
 	/*0x242*/ 0x00000000,
-	/*0x243*/ _chbadshad_entrypoint_0,
+	/*0x243*/ _chbadshad_getActorData,
 	/*0x244*/ 0x00000000,
 	/*0x245*/ 0x00000000,
-	/*0x246*/ _chlavaslabswitch_entrypoint_0,
-	/*0x247*/ _chmolehill_entrypoint_6,
+	/*0x246*/ _chlavaslabswitch_getActorData,
+	/*0x247*/ _chmolehill_getActorData,
 	/*0x248*/ 0x00000000,
 	/*0x249*/ 0x00000000,
 	/*0x24a*/ 0x00000000,
 	/*0x24b*/ 0x00000000,
-	/*0x24c*/ _chmineproplight_entrypoint_0,
+	/*0x24c*/ _chmineproplight_getActorData,
 	/*0x24d*/ 0x00000000,
 	/*0x24e*/ 0x00000000,
 	/*0x24f*/ 0x00000000,
-	/*0x250*/ _chlavaslab_entrypoint_0,
+	/*0x250*/ _chlavaslab_getActorData,
 	/*0x251*/ 0x00000000,
 	/*0x252*/ 0x00000000,
 	/*0x253*/ 0x00000000,
@@ -1209,8 +1209,8 @@ GetActorData D_80800090_gemarkersDll[] =
 	/*0x267*/ 0x00000000,
 	/*0x268*/ 0x00000000,
 	/*0x269*/ 0x00000000,
-	/*0x26a*/ _chusefeather_entrypoint_2,
-	/*0x26b*/ _chusefeather_entrypoint_3,
+	/*0x26a*/ _chusefeather_actor26A_getActorData,
+	/*0x26b*/ _chusefeather_actor26B_getActorData,
 	/*0x26c*/ 0x00000000,
 	/*0x26d*/ 0x00000000,
 	/*0x26e*/ 0x00000000,
@@ -1229,78 +1229,78 @@ GetActorData D_80800090_gemarkersDll[] =
 	/*0x27b*/ 0x00000000,
 	/*0x27c*/ 0x00000000,
 	/*0x27d*/ 0x00000000,
-	/*0x27e*/ _chlavacolumnswitch_entrypoint_0,
-	/*0x27f*/ _chlavacolumns_entrypoint_0,
+	/*0x27e*/ _chlavacolumnswitch_getActorData,
+	/*0x27f*/ _chlavacolumns_getActorData,
 	/*0x280*/ _chmumboskullfakearchpanellava_entrypoint_0,
-	/*0x281*/ _chlavatraindoor_entrypoint_0,
+	/*0x281*/ _chlavatraindoor_getActorData,
 	/*0x282*/ 0x00000000,
 	/*0x283*/ 0x00000000,
 	/*0x284*/ 0x00000000,
-	/*0x285*/ _chlavatraindoorswitch_entrypoint_0,
+	/*0x285*/ _chlavatraindoorswitch_getActorData,
 	/*0x286*/ 0x00000000,
-	/*0x287*/ _chlavaarchgrillswitch_entrypoint_0,
-	/*0x288*/ _chlavaarchgrill_entrypoint_0,
-	/*0x289*/ _chfirefx_entrypoint_1,
+	/*0x287*/ _chlavaarchgrillswitch_getActorData,
+	/*0x288*/ _chlavaarchgrill_getActorData,
+	/*0x289*/ _chfirefx_actor289_getActorData,
 	/*0x28a*/ 0x00000000,
-	/*0x28b*/ _chfactoryroofbits_entrypoint_0,
+	/*0x28b*/ _chfactoryroofbits_actor28B_getActorData,
 	/*0x28c*/ _chfactorybattery_entrypoint_1,
-	/*0x28d*/ _chwumbawigwam_entrypoint_0,
-	/*0x28e*/ _chswampplatform_entrypoint_0,
-	/*0x28f*/ _chsmalltrexdoor_entrypoint_0,
-	/*0x290*/ _chdinofamilymother_entrypoint_0,
-	/*0x291*/ _chdinofamilysick_entrypoint_1,
-	/*0x292*/ _chdinofamilysmall_entrypoint_0,
-	/*0x293*/ _chdinofamilymissing_entrypoint_0,
-	/*0x294*/ _chcaptainblubber_entrypoint_0,
-	/*0x295*/ _chtransparentfish_entrypoint_0,
+	/*0x28d*/ _chwumbawigwam_getActorData,
+	/*0x28e*/ _chswampplatform_getActorData,
+	/*0x28f*/ _chsmalltrexdoor_getActorData,
+	/*0x290*/ _chdinofamilymother_getActorData,
+	/*0x291*/ _chdinofamilysick_actor291_getActorData,
+	/*0x292*/ _chdinofamilysmall_getActorData,
+	/*0x293*/ _chdinofamilymissing_getActorData,
+	/*0x294*/ _chcaptainblubber_getActorData,
+	/*0x295*/ _chtransparentfish_getActorData,
 	/*0x296*/ 0x00000000,
-	/*0x297*/ _chsunlightspell_entrypoint_0,
-	/*0x298*/ _chdummyjigsaw_entrypoint_0,
+	/*0x297*/ _chsunlightspell_getActorData,
+	/*0x298*/ _chdummyjigsaw_getActorData,
 	/*0x299*/ 0x00000000,
-	/*0x29a*/ _chpufferfish_entrypoint_0,
+	/*0x29a*/ _chpufferfish_getActorData,
 	/*0x29b*/ 0x00000000,
-	/*0x29c*/ _chlinkpipefan_entrypoint_1,
+	/*0x29c*/ _chlinkpipefan_getActorData,
 	/*0x29d*/ 0x00000000,
-	/*0x29e*/ _chstoneballcontrol_entrypoint_4,
-	/*0x29f*/ _chglowbo_entrypoint_1,
-	/*0x2a0*/ _chglowbo_entrypoint_3,
-	/*0x2a1*/ _chhumba_entrypoint_0,
-	/*0x2a2*/ _chflysaucer_entrypoint_1,
-	/*0x2a3*/ _chflysaucercrate_entrypoint_0,
-	/*0x2a4*/ _chflysaucer_entrypoint_2,
-	/*0x2a5*/ _chchuffy_entrypoint_0,
-	/*0x2a6*/ _chchuffycont_entrypoint_2,
-	/*0x2a7*/ _chfiregen_entrypoint_12,
-	/*0x2a8*/ _chfiregen_entrypoint_13,
-	/*0x2a9*/ _chfiregen_entrypoint_14,
-	/*0x2aa*/ _chfiregen_entrypoint_15,
-	/*0x2ab*/ _chfiregen_entrypoint_16,
-	/*0x2ac*/ _chfiregen_entrypoint_17,
+	/*0x29e*/ _chstoneballcontrol_actor29E_getActorData,
+	/*0x29f*/ _chglowbo_actor29F_getActorData,
+	/*0x2a0*/ _chglowbo_actor2A0_getActorData,
+	/*0x2a1*/ _chhumba_actor2A1_getActorData,
+	/*0x2a2*/ _chflysaucer_actor2A2_getActorData,
+	/*0x2a3*/ _chflysaucercrate_getActorData,
+	/*0x2a4*/ _chflysaucer_actor2A4_getActorData,
+	/*0x2a5*/ _chchuffy_getIslandActorData,
+	/*0x2a6*/ _chchuffycont_getActorData,
+	/*0x2a7*/ _chfiregen_actor2A7_getActorData,
+	/*0x2a8*/ _chfiregen_actor2A8_getActorData,
+	/*0x2a9*/ _chfiregen_actor2A9_getActorData,
+	/*0x2aa*/ _chfiregen_actor2AA_getActorData,
+	/*0x2ab*/ _chfiregen_actor2AB_getActorData,
+	/*0x2ac*/ _chfiregen_actor2AC_getActorData,
 	/*0x2ad*/ 0x00000000,
-	/*0x2ae*/ _chstatictorch_entrypoint_0,
-	/*0x2af*/ _chfloorbubbles_entrypoint_0,
-	/*0x2b0*/ _chmumbopad_entrypoint_1,
+	/*0x2ae*/ _chstatictorch_getActorData,
+	/*0x2af*/ _chfloorbubbles_getActorData,
+	/*0x2b0*/ _chmumbopad_getActorData,
 	/*0x2b1*/ 0x00000000,
-	/*0x2b2*/ _cheggsplode_entrypoint_0,
-	/*0x2b3*/ _chjadestatue_entrypoint_0,
-	/*0x2b4*/ _chtemplebossdoor_entrypoint_0,
-	/*0x2b5*/ _chtemplelobbydoor_entrypoint_0,
-	/*0x2b6*/ _chtempleinternaldoor_entrypoint_0,
+	/*0x2b2*/ _cheggsplode_getActorData,
+	/*0x2b3*/ _chjadestatue_actor2B3_getActorData,
+	/*0x2b4*/ _chtemplebossdoor_getActorData,
+	/*0x2b5*/ _chtemplelobbydoor_getActorData,
+	/*0x2b6*/ _chtempleinternaldoor_getActorData,
 	/*0x2b7*/ 0x00000000,
-	/*0x2b8*/ _chnests_entrypoint_6,
-	/*0x2b9*/ _chminelobbydoor_entrypoint_0,
+	/*0x2b8*/ _chnests_actor2B8_getActorData,
+	/*0x2b9*/ _chminelobbydoor_getActorData,
 	/*0x2ba*/ 0x00000000,
-	/*0x2bb*/ _chtransparencypot_entrypoint_0,
-	/*0x2bc*/ _chtntmineshoot_entrypoint_1,
-	/*0x2bd*/ _chtntmineshoot_entrypoint_2,
-	/*0x2be*/ _chtntmineshoot_entrypoint_0,
-	/*0x2bf*/ _chclinker_entrypoint_1,
-	/*0x2c0*/ _chclinker_entrypoint_2,
-	/*0x2c1*/ _chclinker_entrypoint_0,
-	/*0x2c2*/ _chfactorylobbydoor_entrypoint_0,
-	/*0x2c3*/ _chtntmineshoot_entrypoint_3,
-	/*0x2c4*/ _chfpsgame_entrypoint_0,
-	/*0x2c5*/ _ch1pfreeze_entrypoint_0,
+	/*0x2bb*/ _chtransparencypot_getActorData,
+	/*0x2bc*/ _chtntmineshoot_actor2BC_getActorData,
+	/*0x2bd*/ _chtntmineshoot_actor2BD_getActorData,
+	/*0x2be*/ _chtntmineshoot_actor2BE_getActorData,
+	/*0x2bf*/ _chclinker_actor2BF_getActorData,
+	/*0x2c0*/ _chclinker_actor2C0_getActorData,
+	/*0x2c1*/ _chclinker_actor2C1_getActorData,
+	/*0x2c2*/ _chfactorylobbydoor_getActorData,
+	/*0x2c3*/ _chtntmineshoot_actor2C3_getActorData,
+	/*0x2c4*/ _chfpsgame_getActorData,
+	/*0x2c5*/ _ch1pfreeze_getActorData,
 	/*0x2c6*/ 0x00000000,
 	/*0x2c7*/ 0x00000000,
 	/*0x2c8*/ 0x00000000,
@@ -1351,476 +1351,476 @@ GetActorData D_80800090_gemarkersDll[] =
 	/*0x2f5*/ 0x00000000,
 	/*0x2f6*/ 0x00000000,
 	/*0x2f7*/ 0x00000000,
-	/*0x2f8*/ _chmayafarmer_entrypoint_1,
-	/*0x2f9*/ _chjujubagfx_entrypoint_0,
+	/*0x2f8*/ _chmayafarmer_actor2F8_getActorData,
+	/*0x2f9*/ _chjujubagfx_getActorData,
 	/*0x2fa*/ 0x00000000,
 	/*0x2fb*/ 0x00000000,
-	/*0x2fc*/ _chpiranha_entrypoint_0,
-	/*0x2fd*/ _chpiranha_entrypoint_1,
-	/*0x2fe*/ _chpiranha_entrypoint_2,
-	/*0x2ff*/ _chnewfreezy_entrypoint_1,
-	/*0x300*/ _chlakemonster_entrypoint_0,
-	/*0x301*/ _chlakemonster_entrypoint_4,
-	/*0x302*/ _chminelightswitch_entrypoint_0,
-	/*0x303*/ _chminelight_entrypoint_0,
-	/*0x304*/ _chskeletonexplode_entrypoint_9,
-	/*0x305*/ _chdodgemcontrol_entrypoint_2,
-	/*0x306*/ _chdodgemcontrol_entrypoint_0,
-	/*0x307*/ _chdodgemdoors_entrypoint_0,
+	/*0x2fc*/ _chpiranha_actor2FC_getActorData,
+	/*0x2fd*/ _chpiranha_actor2FD_getActorData,
+	/*0x2fe*/ _chpiranha_getActorData3,
+	/*0x2ff*/ _chnewfreezy_getActorData,
+	/*0x300*/ _chlakemonster_actor300_getActorData,
+	/*0x301*/ _chlakemonster_actor301_getActorData,
+	/*0x302*/ _chminelightswitch_getActorData,
+	/*0x303*/ _chminelight_getActorData,
+	/*0x304*/ _chskeletonexplode_getActorData,
+	/*0x305*/ _chdodgemcontrol_actor305_getActorData,
+	/*0x306*/ _chdodgemcontrol_actor306_getActorData,
+	/*0x307*/ _chdodgemdoors_getActorData,
 	/*0x308*/ 0x00000000,
 	/*0x309*/ 0x00000000,
 	/*0x30a*/ 0x00000000,
-	/*0x30b*/ _chmole_maya_entrypoint_1,
-	/*0x30c*/ _chflysaucerdoor_entrypoint_0,
-	/*0x30d*/ _chflysaucerdoor_entrypoint_1,
-	/*0x30e*/ _chchuffyglow_entrypoint_1,
-	/*0x30f*/ _chtoothyfish_entrypoint_0,
-	/*0x310*/ _chtoothyfish_entrypoint_1,
-	/*0x311*/ _chmole_overworld_entrypoint_0,
+	/*0x30b*/ _chmole_maya_actor30B_getActorData,
+	/*0x30c*/ _chflysaucerdoor_actor30C_getActorData,
+	/*0x30d*/ _chflysaucerdoor_actor30D_getActorData,
+	/*0x30e*/ _chchuffyglow_getActorData,
+	/*0x30f*/ _chtoothyfish_actor30F_getActorData,
+	/*0x310*/ _chtoothyfish_actor310_getActorData,
+	/*0x311*/ _chmole_overworld_getActorData,
 	/*0x312*/ 0x00000000,
 	/*0x313*/ 0x00000000,
 	/*0x314*/ 0x00000000,
-	/*0x315*/ _chmole_lagoon_entrypoint_0,
-	/*0x316*/ _chchuffy_entrypoint_2,
-	/*0x317*/ _chintrochar_entrypoint_0,
+	/*0x315*/ _chmole_lagoon_getActorData,
+	/*0x316*/ _chchuffy_getMagicActorData,
+	/*0x317*/ _gctransitionDll_getActorData,
 	/*0x318*/ 0x00000000,
 	/*0x319*/ 0x00000000,
 	/*0x31a*/ 0x00000000,
 	/*0x31b*/ 0x00000000,
 	/*0x31c*/ 0x00000000,
-	/*0x31d*/ _chblackeye_entrypoint_0,
-	/*0x31e*/ _cheel_entrypoint_0,
-	/*0x31f*/ _chlagoonfish_entrypoint_0,
+	/*0x31d*/ _chblackeye_getActorData,
+	/*0x31e*/ _cheel_getActorData,
+	/*0x31f*/ _chlagoonfish_getActorData,
 	/*0x320*/ 0x00000000,
-	/*0x321*/ _chboilerid_entrypoint_0,
-	/*0x322*/ _chbilldrillboulder_entrypoint_1,
-	/*0x323*/ _chklungoleave_entrypoint_0,
+	/*0x321*/ _chboilerid_getActorData,
+	/*0x322*/ _chbilldrillboulder_actor322_getActorData,
+	/*0x323*/ _chklungoleave_getActorData,
 	/*0x324*/ 0x00000000,
 	/*0x325*/ 0x00000000,
-	/*0x326*/ _chhotfloorsmoke_entrypoint_0,
-	/*0x327*/ _chfairgroundworker_entrypoint_0,
-	/*0x328*/ _chfairgroundworker_entrypoint_1,
-	/*0x329*/ _chfairgroundworker_entrypoint_2,
-	/*0x32a*/ _chfairgroundworker_entrypoint_3,
-	/*0x32b*/ _chburgerstand_entrypoint_0,
-	/*0x32c*/ _chburgerstand_entrypoint_1,
-	/*0x32d*/ _chfriesstand_entrypoint_0,
-	/*0x32e*/ _chfriesstand_entrypoint_1,
-	/*0x32f*/ _chburgerstand_entrypoint_2,
-	/*0x330*/ _chburgerstand_entrypoint_3,
-	/*0x331*/ _chfriesstand_entrypoint_2,
-	/*0x332*/ _chfriesstand_entrypoint_3,
-	/*0x333*/ _chconga_entrypoint_0,
-	/*0x334*/ _chstarspinnerplanet_entrypoint_0,
-	/*0x335*/ _chstarspinnerplanet_entrypoint_1,
-	/*0x336*/ _chstarspinnerstar_entrypoint_0,
-	/*0x337*/ _chstarspinnerctrl_entrypoint_0,
-	/*0x338*/ _chstarspinnerctrl_entrypoint_1,
-	/*0x339*/ _chhellterskelter_entrypoint_0,
-	/*0x33a*/ _chhellterskelter_entrypoint_2,
-	/*0x33b*/ _chhellterskelter_entrypoint_1,
-	/*0x33c*/ _chlightfader_entrypoint_0,
-	/*0x33d*/ _chcablespark_entrypoint_0,
-	/*0x33e*/ _chcablecar_entrypoint_0,
-	/*0x33f*/ _chcablecar_entrypoint_1,
-	/*0x340*/ _chhellterskeltermouth_entrypoint_0,
-	/*0x341*/ _chweldarbossdoors_entrypoint_0,
-	/*0x342*/ _charea51gate_entrypoint_0,
+	/*0x326*/ _chhotfloorsmoke_getActorData,
+	/*0x327*/ _chfairgroundworker_actor327_getActorData,
+	/*0x328*/ _chfairgroundworker_actor328_getActorData,
+	/*0x329*/ _chfairgroundworker_actor329_getActorData,
+	/*0x32a*/ _chfairgroundworker_actor32A_getActorData,
+	/*0x32b*/ _chburgerstand_actor32B_getActorData,
+	/*0x32c*/ _chburgerstand_actor32C_getActorData,
+	/*0x32d*/ _chfriesstand_actor32D_getActorData,
+	/*0x32e*/ _chfriesstand_actor32E_getActorData,
+	/*0x32f*/ _chburgerstand_actor32F_getActorData,
+	/*0x330*/ _chburgerstand_actor330_getActorData,
+	/*0x331*/ _chfriesstand_actor331_getActorData,
+	/*0x332*/ _chfriesstand_actor332_getActorData,
+	/*0x333*/ _chconga_getActorData,
+	/*0x334*/ _chstarspinnerplanet_actor334_getActorData,
+	/*0x335*/ _chstarspinnerplanet_actor335_getActorData,
+	/*0x336*/ _chstarspinnerstar_getActorData,
+	/*0x337*/ _chstarspinnerctrl_actor337_getActorData,
+	/*0x338*/ _chstarspinnerctrl_actor338_getActorData,
+	/*0x339*/ _chhellterskelter_actor339_getActorData,
+	/*0x33a*/ _chhellterskelter_actor33A_getActorData,
+	/*0x33b*/ _chhellterskelter_actor33B_getActorData,
+	/*0x33c*/ _chlightfader_getActorData,
+	/*0x33d*/ _chcablespark_getActorData,
+	/*0x33e*/ _chcablecar_actor33E_getActorData,
+	/*0x33f*/ _chcablecar_actor33F_getActorData,
+	/*0x340*/ _chhellterskeltermouth_getActorData,
+	/*0x341*/ _chweldarbossdoors_actor341_getActorData,
+	/*0x342*/ _charea51gate_getActorData,
 	/*0x343*/ _chdiggerboss_entrypoint_0,
-	/*0x344*/ _chghostdoor_entrypoint_0,
-	/*0x345*/ _chweldarbossfusebox_entrypoint_0,
-	/*0x346*/ _chsabreman_entrypoint_1,
-	/*0x347*/ _chsabreman_entrypoint_2,
-	/*0x348*/ _chghostdoor_entrypoint_1,
-	/*0x349*/ _chfloater_entrypoint_0,
-	/*0x34a*/ _chpumproomgrill_entrypoint_0,
-	/*0x34b*/ _chpumproomswitch_entrypoint_0,
-	/*0x34c*/ _chbouncycastle_entrypoint_0,
-	/*0x34d*/ _chspotlight_entrypoint_0,
-	/*0x34e*/ _chboggykidshome_entrypoint_2,
-	/*0x34f*/ _chballoonburst_entrypoint_0,
-	/*0x350*/ _chballoonburst_entrypoint_2,
-	/*0x351*/ _chbouncycastle_entrypoint_1,
-	/*0x352*/ _chpawnbroker_entrypoint_0,
-	/*0x353*/ _chpawnbroker_entrypoint_1,
-	/*0x354*/ _chpawnbroker_entrypoint_2,
-	/*0x355*/ _chhoopswoop_entrypoint_0,
-	/*0x356*/ _chhoopswoop_entrypoint_2,
+	/*0x344*/ _chghostdoor_actor344_getActorData,
+	/*0x345*/ _chweldarbossfusebox_actor345_getActorData,
+	/*0x346*/ _chsabreman_actor346_getActorData,
+	/*0x347*/ _chsabreman_actor347_getActorData,
+	/*0x348*/ _chghostdoor_actor348_getActorData,
+	/*0x349*/ _chfloater_getActorData,
+	/*0x34a*/ _chpumproomgrill_getActorData,
+	/*0x34b*/ _chpumproomswitch_actor34B_getActorData,
+	/*0x34c*/ _chbouncycastle_actor34C_getActorData,
+	/*0x34d*/ _chspotlight_getActorData,
+	/*0x34e*/ _chboggykidshome_actor34E_getActorData,
+	/*0x34f*/ _chballoonburst_actor34F_getActorData,
+	/*0x350*/ _chballoonburst_actor350_getActorData,
+	/*0x351*/ _chbouncycastle_actor351_getActorData,
+	/*0x352*/ _chpawnbroker_getActorData,
+	/*0x353*/ _chpawnbroker_actor353_getActorData,
+	/*0x354*/ _chpawnbroker_actor354_getActorData,
+	/*0x355*/ _chhoopswoop_actor355_getActorData,
+	/*0x356*/ _chhoopswoop_actor356_getActorData,
 	/*0x357*/ 0x00000000,
-	/*0x358*/ _chtiptup_entrypoint_0,
-	/*0x359*/ _chtiptup_entrypoint_1,
-	/*0x35a*/ _chtiptup_entrypoint_2,
-	/*0x35b*/ _chonearmbandit_entrypoint_1,
-	/*0x35c*/ _chseaweedbaddy_entrypoint_0,
-	/*0x35d*/ _chseaweedbaddy_entrypoint_1,
-	/*0x35e*/ _choctopus_entrypoint_0,
-	/*0x35f*/ _chanemone_entrypoint_0,
-	/*0x360*/ _chjollyroger_entrypoint_0,
-	/*0x361*/ _chjollyroger_entrypoint_1,
-	/*0x362*/ _chdinofoot_entrypoint_0,
-	/*0x363*/ _chfreezy_entrypoint_0,
-	/*0x364*/ _chdinoswitches_entrypoint_3,
-	/*0x365*/ _chbigterrysbits_entrypoint_1,
-	/*0x366*/ _chlagoonbits_entrypoint_0,
-	/*0x367*/ _chlagoonbits_entrypoint_1,
-	/*0x368*/ _chlagoonbits_entrypoint_2,
-	/*0x369*/ _chlagoonbits_entrypoint_3,
-	/*0x36a*/ _chjollyroger_entrypoint_2,
-	/*0x36b*/ _chlagoonbilldrillcover_entrypoint_0,
-	/*0x36c*/ _chlagoonbits_entrypoint_4,
-	/*0x36d*/ _chlagoonbits_entrypoint_5,
-	/*0x36e*/ _chboxingglove_entrypoint_1,
-	/*0x36f*/ _chdinoboss_entrypoint_0,
-	/*0x370*/ _chlakemonster_entrypoint_5,
-	/*0x371*/ _chdrips_entrypoint_0,
+	/*0x358*/ _chtiptup_actor358_getActorData,
+	/*0x359*/ _chtiptup_actor359_getActorData,
+	/*0x35a*/ _chtiptup_actor35A_getActorData,
+	/*0x35b*/ _chonearmbandit_getActorData,
+	/*0x35c*/ _chseaweedbaddy_getActorData2,
+	/*0x35d*/ _chseaweedbaddy_getActorData,
+	/*0x35e*/ _choctopus_getActorData,
+	/*0x35f*/ _chanemone_getActorData,
+	/*0x360*/ _chjollyroger_actor360_getActorData,
+	/*0x361*/ _chjollyroger_actor361_getActorData,
+	/*0x362*/ _chdinofoot_getActorData,
+	/*0x363*/ _chfreezy_getActorData,
+	/*0x364*/ _chdinoswitches_actor364_getActorData,
+	/*0x365*/ _chbigterrysbits_actor365_getActorData,
+	/*0x366*/ _chlagoonbits_actor366_getActorData,
+	/*0x367*/ _chlagoonbits_actor367_getActorData,
+	/*0x368*/ _chlagoonbits_actor368_getActorData,
+	/*0x369*/ _chlagoonbits_actor369_getActorData,
+	/*0x36a*/ _chjollyroger_actor36A_getActorData,
+	/*0x36b*/ _chlagoonbilldrillcover_getActorData,
+	/*0x36c*/ _chlagoonbits_actor36C_getActorData,
+	/*0x36d*/ _chlagoonbits_actor36D_getActorData,
+	/*0x36e*/ _chboxingglove_actor36E_getActorData,
+	/*0x36f*/ _chdinoboss_actor36F_getActorData,
+	/*0x370*/ _chlakemonster_actor370_getActorData,
+	/*0x371*/ _chdrips_getActorData,
 	/*0x372*/ 0x00000000,
 	/*0x373*/ 0x00000000,
-	/*0x374*/ _chintroticker_entrypoint_0,
+	/*0x374*/ _chintroticker_getActorData,
 	/*0x375*/ 0x00000000,
-	/*0x376*/ _chmole_cuckoo_entrypoint_0,
-	/*0x377*/ _chdragonbrothers_entrypoint_0,
-	/*0x378*/ _chdragonbrothers_entrypoint_1,
-	/*0x379*/ _chdragonbrothers_entrypoint_2,
-	/*0x37a*/ _chdragonbrothers_entrypoint_3,
-	/*0x37b*/ _chdragonbrothers_entrypoint_4,
-	/*0x37c*/ _chevilmumbo_entrypoint_0,
-	/*0x37d*/ _chevilmumbo_entrypoint_1,
-	/*0x37e*/ _chevilmumbo_entrypoint_2,
-	/*0x37f*/ _chdodgemcontrol_entrypoint_1,
-	/*0x380*/ _chevilmumbo_entrypoint_3,
-	/*0x381*/ _chhumba_entrypoint_1,
-	/*0x382*/ _chtimetable_entrypoint_0,
-	/*0x383*/ _chclockworkmouse_entrypoint_1,
+	/*0x376*/ _chmole_cuckoo_getActorData,
+	/*0x377*/ _chdragonbrothers_actor377_getActorData,
+	/*0x378*/ _chdragonbrothers_actor378_getActorData,
+	/*0x379*/ _chdragonbrothers_actor379_getActorData,
+	/*0x37a*/ _chdragonbrothers_actor37A_getActorData,
+	/*0x37b*/ _chdragonbrothers_actor37B_getActorData,
+	/*0x37c*/ _chevilmumbo_actor37C_getActorData,
+	/*0x37d*/ _chevilmumbo_actor37D_getActorData,
+	/*0x37e*/ _chevilmumbo_actor37E_getActorData,
+	/*0x37f*/ _chdodgemcontrol_actor37F_getActorData,
+	/*0x380*/ _chevilmumbo_actor380_getActorData,
+	/*0x381*/ _chhumba_actor381_getActorData,
+	/*0x382*/ _chtimetable_getActorData,
+	/*0x383*/ _chclockworkmouse_getPartnerActorData,
 	/*0x384*/ 0x00000000,
 	/*0x385*/0x00000000,
-	/*0x386*/ _chcrusher_entrypoint_4,
+	/*0x386*/ _chcrusher_actor386_getActorData,
 	/*0x387*/ 0x00000000,
 	/*0x388*/ 0x00000000,
 	/*0x389*/ 0x00000000,
-	/*0x38a*/ _chhandcart_entrypoint_0,
-	/*0x38b*/ _chgruntylairexttowerwindow_entrypoint_0,
-	/*0x38c*/ _chhagstraindoor_entrypoint_0,
-	/*0x38d*/ _chhagstraindoorswitch_entrypoint_0,
-	/*0x38e*/ _chlavaentrancebridge_entrypoint_0,
-	/*0x38f*/ _chlavaentrancebridgeswitch_entrypoint_0,
+	/*0x38a*/ _chhandcart_getActorData,
+	/*0x38b*/ _chgruntylairexttowerwindow_getActorData,
+	/*0x38c*/ _chhagstraindoor_getActorData,
+	/*0x38d*/ _chhagstraindoorswitch_getActorData,
+	/*0x38e*/ _chlavaentrancebridge_getActorData,
+	/*0x38f*/ _chlavaentrancebridgeswitch_getActorData,
 	/*0x390*/ 0x00000000,
-	/*0x391*/ _chmayaentrydoor_entrypoint_0,
-	/*0x392*/ _chlagoonentrygate_entrypoint_0,
-	/*0x393*/ _chmineentrygrille_entrypoint_0,
-	/*0x394*/ _chlavaentrydoor_entrypoint_0,
-	/*0x395*/ _chcauldronentrydoor_entrypoint_1,
-	/*0x396*/ _chterryteeth_entrypoint_0,
+	/*0x391*/ _chmayaentrydoor_getActorData,
+	/*0x392*/ _chlagoonentrygate_getActorData,
+	/*0x393*/ _chmineentrygrille_getActorData,
+	/*0x394*/ _chlavaentrydoor_getActorData,
+	/*0x395*/ _chcauldronentrydoor_actor395_getActorData,
+	/*0x396*/ _chterryteeth_getActorData,
 	/*0x397*/ 0x00000000,
-	/*0x398*/ _chphlegm_entrypoint_0,
-	/*0x399*/ _chphlegm_entrypoint_1,
-	/*0x39a*/ _chlilterry_entrypoint_0,
-	/*0x39b*/ _chdinocoaster_entrypoint_0,
-	/*0x39c*/ _chpowerhutwitchy_entrypoint_0,
-	/*0x39d*/ _chpowerhutwitchy_entrypoint_1,
-	/*0x39e*/ _chpowerhutwitchy_entrypoint_2,
-	/*0x39f*/ _chpowerhutwitchy_entrypoint_3,
-	/*0x3a0*/ _chphlegm_entrypoint_2,
+	/*0x398*/ _chphlegm_actor398_getActorData,
+	/*0x399*/ _chphlegm_actor399_getActorData,
+	/*0x39a*/ _chlilterry_getActorData,
+	/*0x39b*/ _chdinocoaster_getActorData,
+	/*0x39c*/ _chpowerhutwitchy_actor39C_getActorData,
+	/*0x39d*/ _chpowerhutwitchy_actor39D_getActorData,
+	/*0x39e*/ _chpowerhutwitchy_actor39E_getActorData,
+	/*0x39f*/ _chpowerhutwitchy_actor39F_getActorData,
+	/*0x3a0*/ _chphlegm_actor3A0_getActorData,
 	/*0x3a1*/ 0x00000000,
-	/*0x3a2*/ _chflamer_entrypoint_0,
-	/*0x3a3*/ _chpoolkids_entrypoint_0,
-	/*0x3a4*/ _chpoolkids_entrypoint_1,
-	/*0x3a5*/ _chnicecavemenguard_entrypoint_0,
-	/*0x3a6*/ _chnicecavemen_entrypoint_0,
-	/*0x3a7*/ _chfactorylight_entrypoint_0,
-	/*0x3a8*/ _chnicecavemen_entrypoint_3,
-	/*0x3a9*/ _chbonfirecavern_entrypoint_0,
-	/*0x3aa*/ _chterryegg_entrypoint_1,
-	/*0x3ab*/ _charmouredcaveman_entrypoint_0,
-	/*0x3ac*/ _chfirefx_entrypoint_0,
+	/*0x3a2*/ _chflamer_getActorData,
+	/*0x3a3*/ _chpoolkids_actor3A3_getActorData,
+	/*0x3a4*/ _chpoolkids_actor3A4_getActorData,
+	/*0x3a5*/ _chnicecavemenguard_getActorData,
+	/*0x3a6*/ _chnicecavemen_actor3A6_getActorData,
+	/*0x3a7*/ _chfactorylight_getActorData,
+	/*0x3a8*/ _chnicecavemen_actor3A8_getActorData,
+	/*0x3a9*/ _chbonfirecavern_getActorData,
+	/*0x3aa*/ _chterryegg_actor3AA_getActorData,
+	/*0x3ab*/ _charmouredcaveman_getActorData,
+	/*0x3ac*/ _chfirefx_actor3AC_getActorData,
 	/*0x3ad*/ 0x00000000,
-	/*0x3ae*/ _chweldarbossfusebox_entrypoint_1,
-	/*0x3af*/ _chicywind_entrypoint_0,
-	/*0x3b0*/ _chintrotext_entrypoint_0,
+	/*0x3ae*/ _chweldarbossfusebox_actor3AE_getActorData,
+	/*0x3af*/ _chicywind_getActorData,
+	/*0x3b0*/ _chintrotext_getActorData,
 	/*0x3b1*/ 0x00000000,
-	/*0x3b2*/ _chfactoryprop_entrypoint_0,
-	/*0x3b3*/ _chfactoryprop_entrypoint_1,
-	/*0x3b4*/ _chtrashcompactor_entrypoint_0,
-	/*0x3b5*/ _chtrashcompactor_entrypoint_1,
-	/*0x3b6*/ _chtrashcompactor_entrypoint_2,
-	/*0x3b7*/ _chtrashcompactor_entrypoint_3,
-	/*0x3b8*/ _chfactoryliftdoor_entrypoint_0,
-	/*0x3b9*/ _chfactoryliftdoor_entrypoint_1,
-	/*0x3ba*/ _chfactorycrusher_entrypoint_0,
-	/*0x3bb*/ _chfactorycrusher_entrypoint_1,
-	/*0x3bc*/ _chcrate_entrypoint_1,
-	/*0x3bd*/ _chfactoryrobot_entrypoint_0,
-	/*0x3be*/ _chfactoryrobot_entrypoint_1,
-	/*0x3bf*/ _chfactoryrobot_entrypoint_2,
-	/*0x3c0*/ _chmermaidstatue_entrypoint_0,
-	/*0x3c1*/ _chmermaidstatue_entrypoint_1,
-	/*0x3c2*/ _chcrate_entrypoint_2,
-	/*0x3c3*/ _chfactorygoblin_entrypoint_0,
-	/*0x3c4*/ _chfactorytoxicpools_entrypoint_0,
-	/*0x3c5*/ _chfactorytoxicpools_entrypoint_1,
-	/*0x3c6*/ _chbigtopticket_entrypoint_0,
-	/*0x3c7*/ _chbouncycastle_entrypoint_2,
-	/*0x3c8*/ _chbouncycastle_entrypoint_3,
-	/*0x3c9*/ _chlagoonpirate_entrypoint_0,
-	/*0x3ca*/ _chpickups_entrypoint_1,
-	/*0x3cb*/ _chpickups_entrypoint_2,
-	/*0x3cc*/ _chvandoor_entrypoint_0,
-	/*0x3cd*/ _chpoolkids_entrypoint_2,
-	/*0x3ce*/ _chcoderoombits_entrypoint_0,
-	/*0x3cf*/ _chbilldrillboulder_entrypoint_2,
+	/*0x3b2*/ _chfactoryprop_actor3B2_getActorData,
+	/*0x3b3*/ _chfactoryprop_actor3B3_getActorData,
+	/*0x3b4*/ _chtrashcompactor_actor3B4_getActorData,
+	/*0x3b5*/ _chtrashcompactor_actor3B5_getActorData,
+	/*0x3b6*/ _chtrashcompactor_actor3B6_getActorData,
+	/*0x3b7*/ _chtrashcompactor_actor3B7_getActorData,
+	/*0x3b8*/ _chfactoryliftdoor_actor3B8_getActorData,
+	/*0x3b9*/ _chfactoryliftdoor_actor3B9_getActorData,
+	/*0x3ba*/ _chfactorycrusher_actor3BA_getActorData,
+	/*0x3bb*/ _chfactorycrusher_actor3BB_getActorData,
+	/*0x3bc*/ _chcrate_actor3BC_getActorData,
+	/*0x3bd*/ _chfactoryrobot_actor3BD_getActorData,
+	/*0x3be*/ _chfactoryrobot_actor3BE_getActorData,
+	/*0x3bf*/ _chfactoryrobot_actor3BF_getActorData,
+	/*0x3c0*/ _chmermaidstatue_actor3C0_getActorData,
+	/*0x3c1*/ _chmermaidstatue_actor3C1_getActorData,
+	/*0x3c2*/ _chcrate_actor3C2_getActorData,
+	/*0x3c3*/ _chfactorygoblin_getActorData,
+	/*0x3c4*/ _chfactorytoxicpools_actor3C4_getActorData,
+	/*0x3c5*/ _chfactorytoxicpools_actor3C5_getActorData,
+	/*0x3c6*/ _chbigtopticket_getActorData,
+	/*0x3c7*/ _chbouncycastle_actor3C7_getActorData,
+	/*0x3c8*/ _chbouncycastle_actor3C8_getActorData,
+	/*0x3c9*/ _chlagoonpirate_getActorData,
+	/*0x3ca*/ _chpickups_actor3CA_getActorData,
+	/*0x3cb*/ _chpickups_actor3CB_getActorData,
+	/*0x3cc*/ _chvandoor_getActorData,
+	/*0x3cd*/ _chpoolkids_actor3CD_getActorData,
+	/*0x3ce*/ _chcoderoombits_getActorData,
+	/*0x3cf*/ _chbilldrillboulder_actor3CF_getActorData,
 	/*0x3d0*/ 0x00000000,
-	/*0x3d1*/ _chdingpot_entrypoint_0,
-	/*0x3d2*/ _chpumproomswitch_entrypoint_1,
-	/*0x3d3*/ _chelectricfence_entrypoint_0,
-	/*0x3d4*/ _chmadamegrunty_entrypoint_1,
-	/*0x3d5*/ _chfactorysmoke_entrypoint_0,
-	/*0x3d6*/ _chterryegg_entrypoint_2,
-	/*0x3d7*/ _chterryegg_entrypoint_3,
-	/*0x3d8*/ _chdinoboss_entrypoint_1,
-	/*0x3d9*/ _chappearfx_entrypoint_0,
+	/*0x3d1*/ _chdingpot_getActorData,
+	/*0x3d2*/ _chpumproomswitch_actor3D2_getActorData,
+	/*0x3d3*/ _chelectricfence_getActorData,
+	/*0x3d4*/ _chmadamegrunty_actor3D4_getActorData,
+	/*0x3d5*/ _chfactorysmoke_getActorData,
+	/*0x3d6*/ _chterryegg_actor3D6_getActorData,
+	/*0x3d7*/ _chterryegg_actor3D7_getActorData,
+	/*0x3d8*/ _chdinoboss_actor3D8_getActorData,
+	/*0x3d9*/ _chappearfx_getActorData,
 	/*0x3da*/ 0x00000000,
-	/*0x3db*/ _chfootwear_entrypoint_2,
-	/*0x3dc*/ _chbilldrillplate_entrypoint_0,
-	/*0x3dd*/ _chbilldrillplate_entrypoint_1,
-	/*0x3de*/ _chbilldrillplate_entrypoint_2,
-	/*0x3df*/ _chrainripples_entrypoint_0,
-	/*0x3e0*/ _chdumbwaiterlift_entrypoint_0,
-	/*0x3e1*/ _chmrsicecube_entrypoint_0,
-	/*0x3e2*/ _chmrsicecube_entrypoint_1,
-	/*0x3e3*/ _chgobihailfire_entrypoint_0,
-	/*0x3e4*/ _chboggykidshome_entrypoint_1,
-	/*0x3e5*/ _chbigfoot_entrypoint_0,
-	/*0x3e6*/ _chbiggafoot_entrypoint_0,
-	/*0x3e7*/ _chmricecube_entrypoint_0,
-	/*0x3e8*/ _chfactorylinkgrill_entrypoint_0,
+	/*0x3db*/ _chfootwear_actor3DB_getActorData,
+	/*0x3dc*/ _chbilldrillplate_actor3DC_getActorData,
+	/*0x3dd*/ _chbilldrillplate_actor3DD_getActorData,
+	/*0x3de*/ _chbilldrillplate_actor3DE_getActorData,
+	/*0x3df*/ _chrainripples_getActorData,
+	/*0x3e0*/ _chdumbwaiterlift_getActorData,
+	/*0x3e1*/ _chmrsicecube_getActorData,
+	/*0x3e2*/ _chmrsicecube_getActorData2,
+	/*0x3e3*/ _chgobihailfire_actor3E3_getActorData,
+	/*0x3e4*/ _chboggykidshome_actor3E4_getActorData,
+	/*0x3e5*/ _chbigfoot_getActorData,
+	/*0x3e6*/ _chbiggafoot_actor3E6_getActorData,
+	/*0x3e7*/ _chmricecube_getActorData,
+	/*0x3e8*/ _chfactorylinkgrill_actor3E8_getActorData,
 	/*0x3e9*/ _chlavahand_entrypoint_0,
-	/*0x3ea*/ _chtoxicroombits_entrypoint_0,
-	/*0x3eb*/ _chtoxicroombits_entrypoint_1,
-	/*0x3ec*/ _chtoxicroomprops_entrypoint_0,
-	/*0x3ed*/ _chfactorysparkroom_entrypoint_1,
-	/*0x3ee*/ _chfactoryempspell_entrypoint_1,
-	/*0x3ef*/ _chgoldfish_entrypoint_0,
-	/*0x3f0*/ _chfactorydrums_entrypoint_2,
-	/*0x3f1*/ _chfactorylinkgrill_entrypoint_1,
-	/*0x3f2*/ _chfactoryroofbits_entrypoint_1,
-	/*0x3f3*/ _chfactoryroofbits_entrypoint_2,
-	/*0x3f4*/ _chfactoryroofbits_entrypoint_3,
-	/*0x3f5*/ _chfactorymagnet_entrypoint_1,
-	/*0x3f6*/ _chfactorymagnet_entrypoint_2,
-	/*0x3f7*/ _chfactorybtwmdoor_entrypoint_0,
-	/*0x3f8*/ _chfactorymaindoor_entrypoint_0,
-	/*0x3f9*/ _chfactorymaindoor_entrypoint_1,
-	/*0x3fa*/ _chfactorylinkgrill_entrypoint_2,
-	/*0x3fb*/ _chfactorybattery_entrypoint_2,
-	/*0x3fc*/ _chbosskogsdoor_entrypoint_1,
-	/*0x3fd*/ _chbosskogsdoor_entrypoint_0,
-	/*0x3fe*/ _chlensflare_entrypoint_1,
-	/*0x3ff*/ _chfactorytoxiccloud_entrypoint_0,
-	/*0x400*/ _chlavahand_entrypoint_1,
+	/*0x3ea*/ _chtoxicroombits_actor3EA_getActorData,
+	/*0x3eb*/ _chtoxicroombits_actor3EB_getActorData,
+	/*0x3ec*/ _chtoxicroomprops_actor3EC_getActorData,
+	/*0x3ed*/ _chfactorysparkroom_actor3ED_getActorData,
+	/*0x3ee*/ _chfactoryempspell_getActorData,
+	/*0x3ef*/ _chgoldfish_getActorData,
+	/*0x3f0*/ _chfactorydrums_getActorData,
+	/*0x3f1*/ _chfactorylinkgrill_actor3F1_getActorData,
+	/*0x3f2*/ _chfactoryroofbits_actor3F2_getActorData,
+	/*0x3f3*/ _chfactoryroofbits_actor3F3_getActorData,
+	/*0x3f4*/ _chfactoryroofbits_actor3F4_getActorData,
+	/*0x3f5*/ _chfactorymagnet_actor3F5_getActorData,
+	/*0x3f6*/ _chfactorymagnet_actor3F6_getActorData,
+	/*0x3f7*/ _chfactorybtwmdoor_getActorData,
+	/*0x3f8*/ _chfactorymaindoor_actor3F8_getActorData,
+	/*0x3f9*/ _chfactorymaindoor_actor3F9_getActorData,
+	/*0x3fa*/ _chfactorylinkgrill_actor3FA_getActorData,
+	/*0x3fb*/ _chfactorybattery_getActorData,
+	/*0x3fc*/ _chbosskogsdoor_actor3FC_getActorData,
+	/*0x3fd*/ _chbosskogsdoor_actor3FD_getActorData,
+	/*0x3fe*/ _chlensflare_getActorData,
+	/*0x3ff*/ _chfactorytoxiccloud_getActorData,
+	/*0x400*/ _chlavahand_getActorData,
 	/*0x401*/ _chlavagargoyle_entrypoint_0,
-	/*0x402*/ _chlavagargoyle_entrypoint_2,
-	/*0x403*/ _chfactorytrashbelt_entrypoint_0,
+	/*0x402*/ _chlavagargoyle_getActorData,
+	/*0x403*/ _chfactorytrashbelt_getActorData,
 	/*0x404*/ 0x00000000,
-	/*0x405*/ _chpotogoldgame_entrypoint_4,
-	/*0x406*/ _chfactorystationdoors_entrypoint_0,
-	/*0x407*/ _chpotogoldbits_entrypoint_0,
-	/*0x408*/ _chpotogoldbits_entrypoint_2,
-	/*0x409*/ _chpotogoldbits_entrypoint_3,
-	/*0x40a*/ _chfantasydrillfield_entrypoint_0,
-	/*0x40b*/ _chfantasytrashcanbits_entrypoint_1,
-	/*0x40c*/ _chfantasytrashcanbits_entrypoint_0,
-	/*0x40d*/ _chbeanstalkseed_entrypoint_0,
-	/*0x40e*/ _chrainbow_entrypoint_1,
-	/*0x40f*/ _chwaspstatue_entrypoint_1,
+	/*0x405*/ _chpotogoldgame_getActorData,
+	/*0x406*/ _chfactorystationdoors_getActorData,
+	/*0x407*/ _chpotogoldbits_actor407_getActorData,
+	/*0x408*/ _chpotogoldbits_actor408_getActorData,
+	/*0x409*/ _chpotogoldbits_actor409_getActorData,
+	/*0x40a*/ _chfantasydrillfield_getActorData,
+	/*0x40b*/ _chfantasytrashcanbits_actor40B_getActorData,
+	/*0x40c*/ _chfantasytrashcanbits_actor40C_getActorData,
+	/*0x40d*/ _chbeanstalkseed_actor40D_getActorData,
+	/*0x40e*/ _chrainbow_getActorData,
+	/*0x40f*/ _chwaspstatue_actor40F_getActorData,
 	/*0x410*/ 0x00000000,
-	/*0x411*/ _chwaspstatue_entrypoint_2,
-	/*0x412*/ _chbubbleelevator_entrypoint_0,
-	/*0x413*/ _chfactorysparkroom_entrypoint_0,
-	/*0x414*/ _chfantasylakebits_entrypoint_2,
-	/*0x415*/ _chfantasylakebits_entrypoint_1,
-	/*0x416*/ _chtoxicroomprops_entrypoint_2,
-	/*0x417*/ _chfantasysafe_entrypoint_0,
-	/*0x418*/ _chfantasysafeswitch_entrypoint_0,
+	/*0x411*/ _chwaspstatue_actor411_getActorData,
+	/*0x412*/ _chbubbleelevator_getActorData,
+	/*0x413*/ _chfactorysparkroom_actor413_getActorData,
+	/*0x414*/ _chfantasylakebits_actor414_getActorData,
+	/*0x415*/ _chfantasylakebits_actor415_getActorData,
+	/*0x416*/ _chtoxicroomprops_actor416_getActorData,
+	/*0x417*/ _chfantasysafe_actor417_getActorData,
+	/*0x418*/ _chfantasysafeswitch_getActorData,
 	/*0x419*/ 0x00000000,
-	/*0x41a*/ _chicestationbits_entrypoint_0,
-	/*0x41b*/ _chicestationbits_entrypoint_1,
-	/*0x41c*/ _chiciclebits_entrypoint_0,
-	/*0x41d*/ _chboggykidshome_entrypoint_0,
-	/*0x41e*/ _chklungo_entrypoint_0,
-	/*0x41f*/ _chklungodoors_entrypoint_0,
-	/*0x420*/ _chklungodoors_entrypoint_1,
-	/*0x421*/ _chklungoforcefield_entrypoint_0,
-	/*0x422*/ _chklungophial_entrypoint_0,
-	/*0x423*/ _chklungophial_entrypoint_1,
-	/*0x424*/ _chvolcanobits_entrypoint_0,
-	/*0x425*/ _chvolcanobits_entrypoint_1,
-	/*0x426*/ _chcrystalbaddie_entrypoint_0,
-	/*0x427*/ _chhotwaterpoolbits_entrypoint_0,
-	/*0x428*/ _chhotwaterpoolbits_entrypoint_1,
-	/*0x429*/ _chvolcanobits_entrypoint_2,
-	/*0x42a*/ _chvolcanobits_entrypoint_3,
-	/*0x42b*/ _chnicecavemen_entrypoint_1,
-	/*0x42c*/ _chnicecavemen_entrypoint_2,
-	/*0x42d*/ _chdippy_entrypoint_0,
-	/*0x42e*/ _chfactoryflypad_entrypoint_0,
-	/*0x42f*/ _chfactoryflypad_entrypoint_1,
-	/*0x430*/ _chmrsboggyhome_entrypoint_0,
-	/*0x431*/ _chweldarbossdoors_entrypoint_1,
-	/*0x432*/ _chfactorytoxicpools_entrypoint_2,
-	/*0x433*/ _chdinoswitches_entrypoint_1,
-	/*0x434*/ _chdinoswitches_entrypoint_2,
-	/*0x435*/ _chloggo_entrypoint_0,
-	/*0x436*/ _chloggo_entrypoint_1,
+	/*0x41a*/ _chicestationbits_actor41A_getActorData,
+	/*0x41b*/ _chicestationbits_actor41B_getActorData,
+	/*0x41c*/ _chiciclebits_getActorData,
+	/*0x41d*/ _chboggykidshome_actor41D_getActorData,
+	/*0x41e*/ _chklungo_getActorData,
+	/*0x41f*/ _chklungodoors_actor41F_getActorData,
+	/*0x420*/ _chklungodoors_actor420_getActorData,
+	/*0x421*/ _chklungoforcefield_getActorData,
+	/*0x422*/ _chklungophial_actor422_getActorData,
+	/*0x423*/ _chklungophial_actor423_getActorData,
+	/*0x424*/ _chvolcanobits_actor424_getActorData,
+	/*0x425*/ _chvolcanobits_actor425_getActorData,
+	/*0x426*/ _chcrystalbaddie_getActorData,
+	/*0x427*/ _chhotwaterpoolbits_actor427_getActorData,
+	/*0x428*/ _chhotwaterpoolbits_actor428_getActorData,
+	/*0x429*/ _chvolcanobits_actor429_getActorData,
+	/*0x42a*/ _chvolcanobits_actor42A_getActorData,
+	/*0x42b*/ _chnicecavemen_actor42B_getActorData,
+	/*0x42c*/ _chnicecavemen_actor42C_getActorData,
+	/*0x42d*/ _chdippy_actor42D_getActorData,
+	/*0x42e*/ _chfactoryflypad_actor42E_getActorData,
+	/*0x42f*/ _chfactoryflypad_actor42F_getActorData,
+	/*0x430*/ _chmrsboggyhome_getActorData,
+	/*0x431*/ _chweldarbossdoors_actor431_getActorData,
+	/*0x432*/ _chfactorytoxicpools_actor432_getActorData,
+	/*0x433*/ _chdinoswitches_actor433_getActorData,
+	/*0x434*/ _chdinoswitches_actor434_getActorData,
+	/*0x435*/ _chloggo_actor435_getActorData,
+	/*0x436*/ _chloggo_actor436_getActorData,
 	/*0x437*/ 0x00000000,
-	/*0x438*/ _chkingjinjo_entrypoint_0,
-	/*0x439*/ _chhotwaterpoolbits_entrypoint_2,
-	/*0x43a*/ _chhotwaterpoolbits_entrypoint_3,
-	/*0x43b*/ _chbottlesfamily_entrypoint_0,
-	/*0x43c*/ _chbottlesfamily_entrypoint_1,
-	/*0x43d*/ _chbottlesfamily_entrypoint_2,
+	/*0x438*/ _chkingjinjo_actor438_getActorData,
+	/*0x439*/ _chhotwaterpoolbits_actor439_getActorData,
+	/*0x43a*/ _chhotwaterpoolbits_actor43A_getActorData,
+	/*0x43b*/ _chbottlesfamily_actor43B_getActorData,
+	/*0x43c*/ _chbottlesfamily_actor43C_getActorData,
+	/*0x43d*/ _chbottlesfamily_actor43D_getActorData,
 	/*0x43e*/ _chnutsnbolts_entrypoint_0,
 	/*0x43f*/ _chnutsnbolts_entrypoint_1,
 	/*0x440*/ _chnutsnbolts_entrypoint_2,
-	/*0x441*/ _chdippy_entrypoint_1,
-	/*0x442*/ _chfactorytwinklies_entrypoint_0,
-	/*0x443*/ _chfactorytwinklies_entrypoint_3,
-	/*0x444*/ _chfactorytwinklies_entrypoint_4,
-	/*0x445*/ _chfactorytwinklies_entrypoint_5,
-	/*0x446*/ _chfactorytwinklies_entrypoint_2,
-	/*0x447*/ _chstatueboss_entrypoint_0,
-	/*0x448*/ _chstatuebossbits_entrypoint_0,
-	/*0x449*/ _chstatuebossbits_entrypoint_1,
-	/*0x44a*/ _chhoopswoop_entrypoint_1,
-	/*0x44b*/ _chproplighter_entrypoint_0,
-	/*0x44c*/ _chballoonburst_entrypoint_1,
-	/*0x44d*/ _chfactorytwinklies_entrypoint_1,
-	/*0x44e*/ _chbiggafoot_entrypoint_1,
-	/*0x44f*/ _chstatuebossbits_entrypoint_3,
-	/*0x450*/ _chstatuebossbits_entrypoint_2,
-	/*0x451*/ _chmonsterinterior_entrypoint_0,
-	/*0x452*/ _chmonsterinterior_entrypoint_2,
-	/*0x453*/ _chmonsterinterior_entrypoint_3,
-	/*0x454*/ _chmonsterinterior_entrypoint_4,
-	/*0x455*/ _chmonsterinterior_entrypoint_1,
-	/*0x456*/ _chalienkids_entrypoint_0,
-	/*0x457*/ _chalienkids_entrypoint_1,
-	/*0x458*/ _chalienkids_entrypoint_2,
-	/*0x459*/ _chalienkids_entrypoint_3,
-	/*0x45a*/ _chaliendad_entrypoint_0,
-	/*0x45b*/ _chaliendad_entrypoint_2,
-	/*0x45c*/ _chlifeforcespell_entrypoint_0,
-	/*0x45d*/ _changlerboss_entrypoint_0,
-	/*0x45e*/ _changlerboss_entrypoint_1,
-	/*0x45f*/ _changlerbossflare_entrypoint_0,
-	/*0x460*/ _changlerbossbubble_entrypoint_0,
-	/*0x461*/ _chbigterrysbits_entrypoint_0,
-	/*0x462*/ _chfireimp_entrypoint_0,
-	/*0x463*/ _chmumboskulls_entrypoint_0,
-	/*0x464*/ _ch2dbaddy_entrypoint_0,
-	/*0x465*/ _chweldarboss_entrypoint_0,
-	/*0x466*/ _chalienbeam_entrypoint_0,
-	/*0x467*/ _chaliendad_entrypoint_1,
-	/*0x468*/ _chweldarboss_entrypoint_1,
-	/*0x469*/ _chbigterrysbits_entrypoint_2,
-	/*0x46a*/ _chweldarbossfusebox_entrypoint_2,
-	/*0x46b*/ _chflowerbaddie_entrypoint_0,
-	/*0x46c*/ _changlerbossdoor_entrypoint_0,
-	/*0x46d*/ _chboilerbossdoor_entrypoint_0,
-	/*0x46e*/ _chinflatablebossdoor_entrypoint_0,
-	/*0x46f*/ _chhotwatersteam_entrypoint_0,
-	/*0x470*/ _chcastleshockpadswitch_entrypoint_0,
-	/*0x471*/ _chfootwear_entrypoint_4,
-	/*0x472*/ _chtalontorpedoboulder_entrypoint_0,
-	/*0x473*/ _chexplodingchainlinks_entrypoint_0,
-	/*0x474*/ _chfactoryroofbits_entrypoint_4,
-	/*0x475*/ _chtrashcangame_entrypoint_0,
-	/*0x476*/ _chtrashcangame_entrypoint_2,
-	/*0x477*/ _chfantasyathlete_entrypoint_0,
+	/*0x441*/ _chdippy_actor441_getActorData,
+	/*0x442*/ _chfactorytwinklies_actor442_getActorData,
+	/*0x443*/ _chfactorytwinklies_actor443_getActorData,
+	/*0x444*/ _chfactorytwinklies_actor444_getActorData,
+	/*0x445*/ _chfactorytwinklies_actor445_getActorData,
+	/*0x446*/ _chfactorytwinklies_actor446_getActorData,
+	/*0x447*/ _chstatueboss_getActorData,
+	/*0x448*/ _chstatuebossbits_actor448_getActorData,
+	/*0x449*/ _chstatuebossbits_actor449_getActorData,
+	/*0x44a*/ _chhoopswoop_actor44A_getActorData,
+	/*0x44b*/ _chproplighter_getActorData,
+	/*0x44c*/ _chballoonburst_actor44C_getActorData,
+	/*0x44d*/ _chfactorytwinklies_actor44D_getActorData,
+	/*0x44e*/ _chbiggafoot_actor44E_getActorData,
+	/*0x44f*/ _chstatuebossbits_actor44F_getActorData,
+	/*0x450*/ _chstatuebossbits_actor450_getActorData,
+	/*0x451*/ _chmonsterinterior_actor451_getActorData,
+	/*0x452*/ _chmonsterinterior_actor452_getActorData,
+	/*0x453*/ _chmonsterinterior_actor453_getActorData,
+	/*0x454*/ _chmonsterinterior_actor454_getActorData,
+	/*0x455*/ _chmonsterinterior_actor455_getActorData,
+	/*0x456*/ _chalienkids_actor456_getActorData,
+	/*0x457*/ _chalienkids_actor457_getActorData,
+	/*0x458*/ _chalienkids_actor458_getActorData,
+	/*0x459*/ _chalienkids_actor459_getActorData,
+	/*0x45a*/ _chaliendad_actor45A_getActorData,
+	/*0x45b*/ _chaliendad_actor45B_getActorData,
+	/*0x45c*/ _chlifeforcespell_getActorData,
+	/*0x45d*/ _changlerboss_actor45D_getActorData,
+	/*0x45e*/ _changlerboss_actor45E_getActorData,
+	/*0x45f*/ _changlerbossflare_getActorData,
+	/*0x460*/ _changlerbossbubble_getActorData,
+	/*0x461*/ _chbigterrysbits_actor461_getActorData,
+	/*0x462*/ _chfireimp_getActorData,
+	/*0x463*/ _chmumboskulls_getActorData,
+	/*0x464*/ _ch2dbaddy_getActorData,
+	/*0x465*/ _chweldarboss_actor465_getActorData,
+	/*0x466*/ _chalienbeam_getActorData,
+	/*0x467*/ _chaliendad_actor467_getActorData,
+	/*0x468*/ _chweldarboss_actor468_getActorData,
+	/*0x469*/ _chbigterrysbits_actor469_getActorData,
+	/*0x46a*/ _chweldarbossfusebox_actor46A_getActorData,
+	/*0x46b*/ _chflowerbaddie_getActorData,
+	/*0x46c*/ _changlerbossdoor_getActorData,
+	/*0x46d*/ _chboilerbossdoor_getActorData,
+	/*0x46e*/ _chinflatablebossdoor_getActorData,
+	/*0x46f*/ _chhotwatersteam_getActorData,
+	/*0x470*/ _chcastleshockpadswitch_getActorData,
+	/*0x471*/ _chfootwear_actor471_getActorData,
+	/*0x472*/ _chtalontorpedoboulder_getActorData,
+	/*0x473*/ _chexplodingchainlinks_getActorData,
+	/*0x474*/ _chfactoryroofbits_actor474_getActorData,
+	/*0x475*/ _chtrashcangame_actor475_getActorData,
+	/*0x476*/ _chtrashcangame_actor476_getActorData,
+	/*0x477*/ _chfantasyathlete_getActorData,
 	/*0x478*/ 0x00000000,
 	/*0x479*/ 0x00000000,
 	/*0x47a*/ 0x00000000,
 	/*0x47b*/ 0x00000000,
-	/*0x47c*/ _chtoxicroomprops_entrypoint_1,
-	/*0x47d*/ _chfantasycannon_entrypoint_0,
-	/*0x47e*/ _chfantasycannon_entrypoint_1,
-	/*0x47f*/ _chfantasyonion_entrypoint_0,
-	/*0x480*/ _chbeanstalkseed_entrypoint_1,
-	/*0x481*/ _chpickups_entrypoint_3,
-	/*0x482*/ _chfantasyeyeball_entrypoint_0,
-	/*0x483*/ _chfantasyeyeball_entrypoint_1,
-	/*0x484*/ _choildrill_entrypoint_1,
-	/*0x485*/ _choildrill_entrypoint_2,
-	/*0x486*/ _chfloaty_entrypoint_1,
+	/*0x47c*/ _chtoxicroomprops_actor47C_getActorData,
+	/*0x47d*/ _chfantasycannon_actor47D_getActorData,
+	/*0x47e*/ _chfantasycannon_actor47E_getActorData,
+	/*0x47f*/ _chfantasyonion_getActorData,
+	/*0x480*/ _chbeanstalkseed_actor480_getActorData,
+	/*0x481*/ _chpickups_actor481_getActorData,
+	/*0x482*/ _chfantasyeyeball_getActorData,
+	/*0x483*/ _chfantasyeyeball_getProjectileData,
+	/*0x484*/ _choildrill_actor484_getActorData,
+	/*0x485*/ _choildrill_actor485_getActorData,
+	/*0x486*/ _chfloaty_getActorData,
 	/*0x487*/ 0x00000000,
-	/*0x488*/ _chLagoonInnBlockedWall_entrypoint_0,
-	/*0x489*/ _chwitchyentrygates_entrypoint_0,
+	/*0x488*/ _chLagoonInnBlockedWall_getActorData,
+	/*0x489*/ _chwitchyentrygates_getActorData,
 	/*0x48a*/ 0x00000000,
-	/*0x48b*/ _chfactoryentrydoors_entrypoint_0,
+	/*0x48b*/ _chfactoryentrydoors_actor48B_getActorData,
 	/*0x48c*/ 0x00000000,
-	/*0x48d*/ _chcauldronenergybars_entrypoint_0,
-	/*0x48e*/ _chjinjovillagecamera1_entrypoint_0,
-	/*0x48f*/ _chjinjo_entrypoint_6,
+	/*0x48d*/ _chcauldronenergybars_getActorData,
+	/*0x48e*/ _chjinjovillagecamera1_getActorData,
+	/*0x48f*/ _chjinjo_getActorData2,
 	/*0x490*/ 0x00000000,
 	/*0x491*/ _chLagoonInnBlockedWall_entrypoint_1,
-	/*0x492*/ _chlavaarchgrill3switches_entrypoint_0,
-	/*0x493*/ _chlavaarchgrill3switches_entrypoint_1,
-	/*0x494*/ _chlavaarchgrill3switches_entrypoint_2,
+	/*0x492*/ _chlavaarchgrill3switches_actor492_getActorData,
+	/*0x493*/ _chlavaarchgrill3switches_actor493_getActorData,
+	/*0x494*/ _chlavaarchgrill3switches_actor494_getActorData,
 	/*0x495*/ _chmumboskullfakearchpanellava_entrypoint_1,
-	/*0x496*/ _chlagoonlockerdoorhits_entrypoint_0,
+	/*0x496*/ _chlagoonlockerdoorhits_getActorData,
 	/*0x497*/ 0x00000000,
 	/*0x498*/ 0x00000000,
-	/*0x499*/ _chTalTorpWall_entrypoint_0,
-	/*0x49a*/ _chufoextdoor_entrypoint_0,
-	/*0x49b*/ _chdinotraindoor_entrypoint_0,
-	/*0x49c*/ _chdinotraindoorswitch_entrypoint_0,
-	/*0x49d*/ _chminegrill2switches_entrypoint_0,
-	/*0x49e*/ _chminegrill2switches_entrypoint_1,
-	/*0x49f*/ _chcauldronentrydoor_entrypoint_2,
-	/*0x4a0*/ _chdrawbridgeswitches_entrypoint_0,
-	/*0x4a1*/ _chdrawbridgeswitches_entrypoint_1,
-	/*0x4a2*/ _chdinoroargrill_entrypoint_0,
+	/*0x499*/ _chTalTorpWall_getActorData,
+	/*0x49a*/ _chufoextdoor_getActorData,
+	/*0x49b*/ _chdinotraindoor_getActorData,
+	/*0x49c*/ _chdinotraindoorswitch_getActorData,
+	/*0x49d*/ _chminegrill2switches_actor49D_getActorData,
+	/*0x49e*/ _chminegrill2switches_actor49E_getActorData,
+	/*0x49f*/ _chcauldronentrydoor_actor49F_getActorData,
+	/*0x4a0*/ _chdrawbridgeswitches_actor4A0_getActorData,
+	/*0x4a1*/ _chdrawbridgeswitches_actor4A1_getActorData,
+	/*0x4a2*/ _chdinoroargrill_getActorData,
 	/*0x4a3*/ 0x00000000,
-	/*0x4a4*/ _chlavaexplodbuild_entrypoint_0,
-	/*0x4a5*/ _chboggy_entrypoint_0,
-	/*0x4a6*/ _chnests_entrypoint_12,
-	/*0x4a7*/ _chgameselect_entrypoint_0,
-	/*0x4a8*/ _chgameselect_entrypoint_2,
-	/*0x4a9*/ _chgameselect_entrypoint_3,
-	/*0x4aa*/ _chgameselect_entrypoint_4,
-	/*0x4ab*/ _chgameselect_entrypoint_1,
-	/*0x4ac*/ _chgameselect_entrypoint_5,
+	/*0x4a4*/ _chlavaexplodbuild_getActorData,
+	/*0x4a5*/ _chboggy_actor4A5_getActorData,
+	/*0x4a6*/ _chnests_actor4A6_getActorData,
+	/*0x4a7*/ _chgameselect_actor4A7_getActorData,
+	/*0x4a8*/ _chgameselect_actor4A8_getActorData,
+	/*0x4a9*/ _chgameselect_actor4A9_getActorData,
+	/*0x4aa*/ _chgameselect_actor4AA_getActorData,
+	/*0x4ab*/ _chgameselect_actor4AB_getActorData,
+	/*0x4ac*/ _chgameselect_actor4AC_getActorData,
 	/*0x4ad*/ _chminisubgame_entrypoint_0,
 	/*0x4ae*/ _chminisubgame_entrypoint_1,
-	/*0x4af*/ _chjiggypost_entrypoint_0,
-	/*0x4b0*/ _chhoneyb_entrypoint_0,
-	/*0x4b1*/ _chmasterjiggy_entrypoint_1,
-	/*0x4b2*/ _chjiggytemple_entrypoint_2,
-	/*0x4b3*/ _chjiggybeam_entrypoint_0,
+	/*0x4af*/ _chjiggypost_getActorData,
+	/*0x4b0*/ _chhoneyb_getActorData,
+	/*0x4b1*/ _chmasterjiggy_actor4B1_getActorData,
+	/*0x4b2*/ _chjiggytemple_actor4B2_getActorData,
+	/*0x4b3*/ _chjiggybeam_getActorData,
 	/*0x4b4*/ 0x00000000,
-	/*0x4b5*/ _chattract_entrypoint_0,
-	/*0x4b6*/ _chgameselect_entrypoint_6,
-	/*0x4b7*/ _chpickups_entrypoint_10,
-	/*0x4b8*/ _chhoneyb_entrypoint_1,
-	/*0x4b9*/ _chgameselect_entrypoint_7,
-	/*0x4ba*/ _chboggyfish_entrypoint_0,
+	/*0x4b5*/ _chattract_getActorData,
+	/*0x4b6*/ _chgameselect_actor4B6_getActorData,
+	/*0x4b7*/ _chpickups_actor4B7_getActorData,
+	/*0x4b8*/ _chhoneyb_getActorData2,
+	/*0x4b9*/ _chgameselect_actor4B9_getActorData,
+	/*0x4ba*/ _chboggyfish_getActorData,
 	/*0x4bb*/ 0x00000000,
-	/*0x4bc*/ _chbottlesdead_entrypoint_0,
-	/*0x4bd*/ _chjrinnlight_entrypoint_0,
+	/*0x4bc*/ _chbottlesdead_getActorData,
+	/*0x4bd*/ _chjrinnlight_getActorData,
 	/*0x4be*/ 0x00000000,
-	/*0x4bf*/ _chfoodwarn_entrypoint_0,
-	/*0x4c0*/ _chperspexbox_entrypoint_0,
-	/*0x4c1*/ _chperspexboxswitch_entrypoint_0,
-	/*0x4c2*/ _chminegrilldoor_entrypoint_0,
+	/*0x4bf*/ _chfoodwarn_getActorData,
+	/*0x4c0*/ _chperspexbox_getActorData,
+	/*0x4c1*/ _chperspexboxswitch_getActorData,
+	/*0x4c2*/ _chminegrilldoor_getActorData,
 	/*0x4c3*/ 0x00000000,
-	/*0x4c4*/ _chwitchytents_entrypoint_0,
-	/*0x4c5*/ _chwitchytents_entrypoint_1,
-	/*0x4c6*/ _chfantasybounce_entrypoint_0,
-	/*0x4c7*/ _chfantasybounce_entrypoint_1,
+	/*0x4c4*/ _chwitchytents_actor4C4_getActorData,
+	/*0x4c5*/ _chwitchytents_actor4C5_getActorData,
+	/*0x4c6*/ _chfantasybounce_actor4C6_getActorData,
+	/*0x4c7*/ _chfantasybounce_actor4C7_getActorData,
 	/*0x4c8*/ 0x00000000,
-	/*0x4c9*/ _chgoldsnakehead_entrypoint_2,
+	/*0x4c9*/ _chgoldsnakehead_actor4C9_getActorData,
 	/*0x4ca*/ 0x00000000,
 	/*0x4cb*/ 0x00000000,
 	/*0x4cc*/ 0x00000000,
-	/*0x4cd*/ _chquizexitdoor_entrypoint_0,
+	/*0x4cd*/ _chquizexitdoor_getActorData,
 	/*0x4ce*/ 0x00000000,
 	/*0x4cf*/ 0x00000000,
 	/*0x4d0*/ 0x00000000,
@@ -1829,51 +1829,51 @@ GetActorData D_80800090_gemarkersDll[] =
 	/*0x4d3*/ 0x00000000,
 	/*0x4d4*/ 0x00000000,
 	/*0x4d5*/ 0x00000000,
-	/*0x4d6*/ _chsparkle_entrypoint_0,
-	/*0x4d7*/ _chpickups_entrypoint_7,
-	/*0x4d8*/ _chmumbohealspell_entrypoint_0,
-	/*0x4d9*/ _chfactoryroofbits_entrypoint_5,
-	/*0x4da*/ _chfactorymaindoor_entrypoint_2,
-	/*0x4db*/ _chfactoryentrydoors_entrypoint_1,
+	/*0x4d6*/ _chsparkle_getActorData,
+	/*0x4d7*/ _chpickups_actor4D7_getActorData,
+	/*0x4d8*/ _chmumbohealspell_getActorData,
+	/*0x4d9*/ _chfactoryroofbits_actor4D9_getActorData,
+	/*0x4da*/ _chfactorymaindoor_actor4DA_getActorData,
+	/*0x4db*/ _chfactoryentrydoors_actor4DB_getActorData,
 	/*0x4dc*/ 0x00000000,
 	/*0x4dd*/ 0x00000000,
 	/*0x4de*/ 0x00000000,
 	/*0x4df*/ 0x00000000,
 	/*0x4e0*/ 0x00000000,
 	/*0x4e1*/ 0x00000000,
-	/*0x4e2*/ _chpickups_entrypoint_4,
-	/*0x4e3*/ _chpickups_entrypoint_5,
-	/*0x4e4*/ _chpickups_entrypoint_6,
-	/*0x4e5*/ _chdoubloon_entrypoint_2,
+	/*0x4e2*/ _chpickups_actor4E2_getActorData,
+	/*0x4e3*/ _chpickups_actor4E3_getActorData,
+	/*0x4e4*/ _chpickups_actor4E4_getActorData,
+	/*0x4e5*/ _chdoubloon_getActorData,
 	/*0x4e6*/ 0x00000000,
-	/*0x4e7*/ _chwitchyshockpadswitch_entrypoint_0,
+	/*0x4e7*/ _chwitchyshockpadswitch_getActorData,
 	/*0x4e8*/ 0x00000000,
-	/*0x4e9*/ _chsquits_entrypoint_0,
-	/*0x4ea*/ _chbottlesplantgrill_entrypoint_0,
-	/*0x4eb*/ _chkingjinjobits_entrypoint_0,
-	/*0x4ec*/ _chklungospiral_entrypoint_0,
-	/*0x4ed*/ _chfactoryposter_entrypoint_0,
+	/*0x4e9*/ _chsquits_getActorData,
+	/*0x4ea*/ _chbottlesplantgrill_getActorData,
+	/*0x4eb*/ _chkingjinjobits_getActorData,
+	/*0x4ec*/ _chklungospiral_getActorData,
+	/*0x4ed*/ _chfactoryposter_getActorData,
 	/*0x4ee*/ 0x00000000,
-	/*0x4ef*/ _chjigsawcollect_entrypoint_0,
+	/*0x4ef*/ _chjigsawcollect_getActorData,
 	/*0x4f0*/ 0x00000000,
-	/*0x4f1*/ _chdiggerbossdoor_entrypoint_0,
-	/*0x4f2*/ _chgruntyfireball_entrypoint_0,
-	/*0x4f3*/ _chdiggerbossshell_entrypoint_0,
-	/*0x4f4*/ _chdiggerbossshell_entrypoint_1,
-	/*0x4f5*/ _chdiggerbossbattery_entrypoint_0,
-	/*0x4f6*/ _chgruntyfireballbig_entrypoint_0,
-	/*0x4f7*/ _chdiggerbossinterior_entrypoint_0,
-	/*0x4f8*/ _chbottlesparty_entrypoint_0,
-	/*0x4f9*/ _chbottlesparty_entrypoint_1,
-	/*0x4fa*/ _chspiralgrill_entrypoint_0,
+	/*0x4f1*/ _chdiggerbossdoor_getActorData,
+	/*0x4f2*/ _chgruntyfireball_getActorData,
+	/*0x4f3*/ _chdiggerbossshell_actor4F3_getActorData,
+	/*0x4f4*/ _chdiggerbossshell_actor4F4_getActorData,
+	/*0x4f5*/ _chdiggerbossbattery_getActorData,
+	/*0x4f6*/ _chgruntyfireballbig_getActorData,
+	/*0x4f7*/ _chdiggerbossinterior_getActorData,
+	/*0x4f8*/ _chbottlesparty_actor4F8_getActorData,
+	/*0x4f9*/ _chbottlesparty_actor4F9_getActorData,
+	/*0x4fa*/ _chspiralgrill_getActorData,
 	/*0x4fb*/ 0x00000000,
-	/*0x4fc*/ _chfireicestorm_entrypoint_0,
-	/*0x4fd*/ _chfireicestorm_entrypoint_1,
-	/*0x4fe*/ _chfactoryprop_entrypoint_2,
-	/*0x4ff*/ _chdiggerbossdeflect_entrypoint_0,
-	/*0x500*/ _chgobihailfire_entrypoint_1,
-	/*0x501*/ _chchompaslunch_entrypoint_0,
-	/*0x502*/ _chlavafall_entrypoint_0,
+	/*0x4fc*/ _chfireicestorm_actor4FC_getActorData,
+	/*0x4fd*/ _chfireicestorm_actor4FD_getActorData,
+	/*0x4fe*/ _chfactoryprop_actor4FE_getActorData,
+	/*0x4ff*/ _chdiggerbossdeflect_getActorData,
+	/*0x500*/ _chgobihailfire_actor500_getActorData,
+	/*0x501*/ _chchompaslunch_getActorData,
+	/*0x502*/ _chlavafall_getActorData,
 	/*0x503*/ 0x00000000,
 	/*0x504*/ 0x00000000,
 	/*0x505*/ 0x00000000,
@@ -1881,58 +1881,58 @@ GetActorData D_80800090_gemarkersDll[] =
 	/*0x507*/ 0x00000000,
 	/*0x508*/ 0x00000000,
 	/*0x509*/ 0x00000000,
-	/*0x50a*/ _chlighthalo_entrypoint_0,
-	/*0x50b*/ _chcrashmat_entrypoint_0,
-	/*0x50c*/ _chjellycastle_entrypoint_0,
-	/*0x50d*/ _chfantasysafe_entrypoint_1,
-	/*0x50e*/ _chtrashcangame_entrypoint_3,
-	/*0x50f*/ _chfactorymagnet_entrypoint_3,
+	/*0x50a*/ _chlighthalo_getActorData,
+	/*0x50b*/ _chcrashmat_getActorData,
+	/*0x50c*/ _chjellycastle_getActorData,
+	/*0x50d*/ _chfantasysafe_actor50D_getActorData,
+	/*0x50e*/ _chtrashcangame_actor50E_getActorData,
+	/*0x50f*/ _chfactorymagnet_actor50F_getActorData,
 	/*0x510*/ 0x00000000,
 	/*0x511*/ 0x00000000,
-	/*0x512*/ _chicekeydoor_entrypoint_0,
-	/*0x513*/ _chicekey_entrypoint_0,
-	/*0x514*/ _chheggy_entrypoint_0,
-	/*0x515*/ _chpickups_entrypoint_8,
-	/*0x516*/ _chpickups_entrypoint_9,
-	/*0x517*/ _chsecreteggs_entrypoint_0,
-	/*0x518*/ _chplatuegrill_entrypoint_0,
-	/*0x519*/ _chplatuegrill_entrypoint_1,
-	/*0x51a*/ _chbkcart_entrypoint_0,
-	/*0x51b*/ _chworlddoors_entrypoint_0,
-	/*0x51c*/ _chtrashcangame_entrypoint_1,
+	/*0x512*/ _chicekeydoor_getActorData,
+	/*0x513*/ _chicekey_getActorData,
+	/*0x514*/ _chheggy_actor514_getActorData,
+	/*0x515*/ _chpickups_actor515_getActorData,
+	/*0x516*/ _chpickups_actor516_getActorData,
+	/*0x517*/ _chsecreteggs_getActorData,
+	/*0x518*/ _chplatuegrill_actor518_getActorData,
+	/*0x519*/ _chplatuegrill_actor519_getActorData,
+	/*0x51a*/ _chbkcart_getActorData,
+	/*0x51b*/ _chworlddoors_getActorData,
+	/*0x51c*/ _chtrashcangame_actor51C_getActorData,
 	/*0x51d*/ 0x00000000,
-	/*0x51e*/ _chhandcart_entrypoint_2,
+	/*0x51e*/ _chhandcart_getActorData2,
 	/*0x51f*/ 0x00000000,
 	/*0x520*/ 0x00000000,
 	/*0x521*/ 0x00000000,
 	/*0x522*/ 0x00000000,
-	/*0x523*/ _chglowbo_entrypoint_2,
-	/*0x524*/ _chjigsaw_entrypoint_1,
+	/*0x523*/ _chglowbo_actor523_getActorData,
+	/*0x524*/ _chjigsaw_actor524_getActorData,
 	/*0x525*/ 0x00000000,
 	/*0x526*/ 0x00000000,
 	/*0x527*/ 0x00000000,
-	/*0x528*/ _chquiz_entrypoint_4,
-	/*0x529*/ _chquiz_entrypoint_1,
-	/*0x52a*/ _chheggy_entrypoint_1,
-	/*0x52b*/ _chquiz_entrypoint_2,
-	/*0x52c*/ _chquiz_entrypoint_0,
-	/*0x52d*/ _chdinofamilysick_entrypoint_2,
-	/*0x52e*/ _chquiz_entrypoint_3,
-	/*0x52f*/ _chfactorymagnet_entrypoint_4,
-	/*0x530*/ _chboggy_entrypoint_1,
-	/*0x531*/ _chmusicmenu_entrypoint_1,
-	/*0x532*/ _chbobpanel_entrypoint_0,
-	/*0x533*/ _chtrashcangame_entrypoint_4,
-	/*0x534*/ _chmusicmenu_entrypoint_2,
-	/*0x535*/ _chdeflect_entrypoint_0,
+	/*0x528*/ _chquiz_actor528_getActorData,
+	/*0x529*/ _chquiz_actor529_getActorData,
+	/*0x52a*/ _chheggy_actor52A_getActorData,
+	/*0x52b*/ _chquiz_actor52B_getActorData,
+	/*0x52c*/ _chquiz_actor52C_getActorData,
+	/*0x52d*/ _chdinofamilysick_actor52D_getActorData,
+	/*0x52e*/ _chquiz_actor52E_getActorData,
+	/*0x52f*/ _chfactorymagnet_actor52F_getActorData,
+	/*0x530*/ _chboggy_actor530_getActorData,
+	/*0x531*/ _chmusicmenu_actor531_getActorData,
+	/*0x532*/ _chbobpanel_getActorData,
+	/*0x533*/ _chtrashcangame_actor533_getActorData,
+	/*0x534*/ _chmusicmenu_actor534_getActorData,
+	/*0x535*/ _chdeflect_getActorData,
 	/*0x536*/ 0x00000000,
 	/*0x537*/ 0x00000000,
 	/*0x538*/ 0x00000000,
 	/*0x539*/ 0x00000000,
 	/*0x53a*/ 0x00000000,
 	/*0x53b*/ 0x00000000,
-	/*0x53c*/ _chjadestatue_entrypoint_1,
-	/*0x53d*/ _chdrawbridgeswitches_entrypoint_2,
+	/*0x53c*/ _chjadestatue_actor53C_getActorData,
+	/*0x53d*/ _chdrawbridgeswitches_actor53D_getActorData,
 	/*0x53e*/ 0x00000000,
 	/*0x53f*/ 0x00000000,
 	/*0x540*/ 0x00000000,
@@ -1943,7 +1943,7 @@ GetActorData D_80800090_gemarkersDll[] =
 	/*0x545*/ 0x00000000
 };
 
-s32 gemarkersDll_entrypoint_0(PropId arg0)
+s32 gemarkersDll_getActorData(PropId arg0)
 {
     if ((arg0 < 0xB6) || (arg0 >= ARRLEN(D_80800090_gemarkersDll)+0xB6))
     {
@@ -1952,14 +1952,14 @@ s32 gemarkersDll_entrypoint_0(PropId arg0)
     return D_80800090_gemarkersDll[arg0 - 0xB6];
 }
 
-s32 gemarkersDll_entrypoint_1(s32 arg0)
+s32 gemarkersDll_mapMarkerId(s32 arg0)
 {
     s32 var_v1;
     s32 sp1C;
 
     sp1C = 0;
     var_v1 = sp1C;
-    if (func_800A9C98() != 0)
+    if (game_isDemoActive() != 0)
     {
         if ((arg0 > 0) && (arg0 < 9))
         {

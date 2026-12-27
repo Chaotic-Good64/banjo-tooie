@@ -27,7 +27,7 @@ ActorData D_808003E0_cheggice =
     /*0x8*/ 0,
     /*0xC*/ cheggIce_update,
     /*0x10*/ func_80105834,
-    /*0x14*/ _subaddiedraw25d_entrypoint_2,
+    /*0x14*/ _subaddiedraw25d_draw,
     /*0x18*/ 0x0000,
     /*0x1A*/ 0x0000,
     /*0x1C*/ 1.0f,
@@ -35,19 +35,19 @@ ActorData D_808003E0_cheggice =
     /*0x22*/ 0x0000,
     /*0x24*/ 0x0000,
     /*0x26*/ 0x4,
-    /*0x28*/ _suegg_entrypoint_2,
-    /*0x2C*/ _suegg_entrypoint_0,
+    /*0x28*/ _suegg_free,
+    /*0x2C*/ _suegg_getActorData,
     /*0x30*/ 0x4C,
     /*0x32*/ 0,
-    /*0x34*/ _suegg_entrypoint_5,
+    /*0x34*/ _suegg_init,
     /*0x38*/ func_80107C2C,
     /*0x3C*/ 0x8800,
     /*0x3E*/ 0,
-    /*0x40*/ _suegg_entrypoint_17,
+    /*0x40*/ _suegg_eventHandler,
     /*0x44*/ 0x0000,
     /*0x46*/ 0x0000
 };
-void func_80800000_cheggice(Actor* arg0)
+void cheggice_spawnParticles(Actor* arg0)
 {
     f32 temp_f24;
     EggNormalData* temp_s3;
@@ -62,11 +62,11 @@ void func_80800000_cheggice(Actor* arg0)
         ml_vec3f_copy(sp74, arg0->position);
         if (rand_f() < 0.5f)
         {
-            _fxegg_entrypoint_2(sp74, arg0->scale);
+            _fxegg_spawnWeatherBlueSparkle(sp74, arg0->scale);
         }
         else
         {
-            _fxegg_entrypoint_1(sp74, arg0->scale);
+            _fxegg_spawnBlueSparkle(sp74, arg0->scale);
         }
     }
 
@@ -80,7 +80,7 @@ void cheggIce_update(Actor* arg0)
     switch (arg0->unk70_10)
     {
     case 1:
-        if (_suegg_entrypoint_8(arg0) == 0)
+        if (_suegg_updateCollisionWithHits(arg0) == 0)
         {
             if (ml_vec3f_is_zero(&arg0->actorData[4]) != 0)
             {
@@ -88,9 +88,9 @@ void cheggIce_update(Actor* arg0)
             }
             else
             {
-                func_80800000_cheggice(arg0);
-                _suegg_entrypoint_16(arg0);
-                if (_suegg_entrypoint_14(arg0) != 0)
+                cheggice_spawnParticles(arg0);
+                _suegg_update(arg0);
+                if (_suegg_isEggTimedOut(arg0) != 0)
                 {
                     sp2C->unk39_7 = 1;
                 }
@@ -98,66 +98,66 @@ void cheggIce_update(Actor* arg0)
         }
         break;
     case 2:
-        if (_suegg_entrypoint_8(arg0) == 0)
+        if (_suegg_updateCollisionWithHits(arg0) == 0)
         {
             arg0->scale = ml_map_f(sp2C->unk30, 0.0f, 0.134f, 0.1f, 0.25f);
-            if (_sueggmove_entrypoint_3(arg0) != 0)
+            if (_sueggmove_isCollisionActive(arg0) != 0)
             {
-                _suegg_entrypoint_23(arg0);
+                _suegg_playSound(arg0);
             }
-            if (_suegg_entrypoint_13(arg0) != 0)
+            if (_suegg_isFuseExpired(arg0) != 0)
             {
                 sp2C->unk39_7 = 1;
             }
-            else if (_suegg_entrypoint_12(arg0) != 0)
+            else if (_suegg_isNearPlayerAbove(arg0) != 0)
             {
-                _sueggmisc_entrypoint_1(arg0);
+                _sueggmisc_collectEgg(arg0);
             }
             else
             {
-                func_80800000_cheggice(arg0);
-                _suegg_entrypoint_16(arg0);
+                cheggice_spawnParticles(arg0);
+                _suegg_update(arg0);
             }
         }
         break;
     }
     if (sp2C->unk39_7)
     {
-        _suegg_entrypoint_3(arg0);
+        _suegg_destroy(arg0);
     }
 }
 
-ActorData* cheggice_entrypoint_0(void)
+ActorData* cheggice_getActorData(void)
 {
     return &D_808003E0_cheggice;
 }
 
-Actor* cheggice_entrypoint_1(s32 arg0, s32 arg1, s32 arg2, s32 arg3) 
+Actor* cheggice_spawnRearEgg(s32 arg0, s32 arg1, s32 arg2, s32 arg3) 
 {
     Actor* temp_v0;
 
-    _sueggmove_entrypoint_10(arg0);
-    temp_v0 = _suegg_entrypoint_11(0x15C, arg1, arg3);
+    _sueggmove_findCollision(arg0);
+    temp_v0 = _suegg_spawn(0x15C, arg1, arg3);
     temp_v0->scale = 0.134f;
-    _suegg_entrypoint_1(temp_v0, 30.0f);
-    _sueggmove_entrypoint_5(temp_v0, 1);
-    _sueggmove_entrypoint_6(temp_v0, -2200.0f, -22000.0f);
-    _sueggmove_entrypoint_7(temp_v0, arg2);
+    _suegg_setAnimationSpeed(temp_v0, 30.0f);
+    _sueggmove_setBounceEnabled(temp_v0, 1);
+    _sueggmove_setGravityLimits(temp_v0, -2200.0f, -22000.0f);
+    _sueggmove_setPosition(temp_v0, arg2);
     temp_v0->unk70_10 = 2;
     return temp_v0;
 }
 
-Actor* cheggice_entrypoint_2(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
+Actor* cheggice_spawnEgg(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
 {
     Actor* temp_v0;
 
-    _sueggmove_entrypoint_10(arg0);
-    temp_v0 = _suegg_entrypoint_11(0x15C, arg1, arg3);
+    _sueggmove_findCollision(arg0);
+    temp_v0 = _suegg_spawn(0x15C, arg1, arg3);
     temp_v0->scale = 0.25f;
-    _sueggmove_entrypoint_5(temp_v0, 0);
-    _sueggmove_entrypoint_6(temp_v0, 0.0f, -100000.0f);
-    _suegg_entrypoint_1(temp_v0, 30.0f);
-    _sueggmove_entrypoint_7(temp_v0, arg2);
+    _sueggmove_setBounceEnabled(temp_v0, 0);
+    _sueggmove_setGravityLimits(temp_v0, 0.0f, -100000.0f);
+    _suegg_setAnimationSpeed(temp_v0, 30.0f);
+    _sueggmove_setPosition(temp_v0, arg2);
     temp_v0->unk70_10 = 1;
     return temp_v0;
 }

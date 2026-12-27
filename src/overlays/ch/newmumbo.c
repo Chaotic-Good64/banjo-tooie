@@ -2,34 +2,97 @@
 
 #define MUMBO_DATA(arg0) ((MumboActorData*)(arg0->actorData))
 
-extern s32 D_80801990_chnewmumbo[];
-extern s32 D_8080199C_chnewmumbo[];
-extern s32 D_808019A8_chnewmumbo[];
-extern s32 D_808019B4_chnewmumbo[];
-extern s32 D_808019C0_chnewmumbo[];
-extern s32 D_808019C8_chnewmumbo[];
-extern s32 D_808019D4_chnewmumbo[];
-extern s32 D_808019E4_chnewmumbo[];
-extern f32 D_80801AD4_chnewmumbo[3];
-extern f32 D_80801AE0_chnewmumbo[];
-extern f32 D_80801AF0_chnewmumbo[];
-extern f32 D_80801AFC_chnewmumbo[];
-extern f32 D_80801B08_chnewmumbo[3];
+void chnewmumbo_startDialogCamera(Actor*, s32, s32);
+void chnewmumbo_stopDialogCamera(Actor*);
+void chnewmumbo_setState(Actor*, s32);
+void chnewmumbo_lockPlayerControls(Actor*, s32);
+void chnewmumbo_handleDialogResult(Actor*, s32, s32);
 
-extern f32 D_808019F4_chnewmumbo;
-extern f32 D_80801A00_chnewmumbo[3];
-extern f32 D_80801A0C_chnewmumbo[];
-extern f32 D_80801AB8_chnewmumbo[];
-extern f32 D_80801AC8_chnewmumbo[];
-extern ActorData D_80801B14_chnewmumbo;
+typedef struct {
+    f32 duration;
+    s16 animId;
+    s16 unk6;
+} Struct_chnewmumbo_Anim;
 
-void func_80800000_chnewmumbo(Actor*, s32, s32);
-void func_8080009C_chnewmumbo(Actor*);
-void func_80800264_chnewmumbo(Actor*, s32);
-void func_8080073C_chnewmumbo(Actor*, s32);
-void func_808014FC_chnewmumbo(Actor*, s32, s32);
+void chnewmumbo_update(Actor* arg0);
+void chnewmumbo_draw(Actor* arg0, s32 arg1);
+void chnewmumbo_free(Actor* arg0);
+void chnewmumbo_init(Actor* arg0);
+s32 chnewmumbo_eventHandler(Actor* arg0, s32 arg1, s32 arg2);
 
-void func_80800000_chnewmumbo(Actor* arg0, s32 arg1, s32 arg2)
+s32 D_80801990_chnewmumbo[3] = { 0x00130441, 0x00161770, 0x00000000 };
+s32 D_8080199C_chnewmumbo[3] = { 0x00130442, 0x00161770, 0x00000000 };
+s32 D_808019A8_chnewmumbo[3] = { 0x0013054D, 0x00164650, 0x00000000 };
+s32 D_808019B4_chnewmumbo[3] = { 0x00130404, 0x00165DC0, 0x00000000 };
+s32 D_808019C0_chnewmumbo[2] = { 0x00130404, 0x00180000 };
+s32 D_808019C8_chnewmumbo[3] = { 0x00130511, 0x00164650, 0x00000000 };
+s32 D_808019D4_chnewmumbo[4] = { 0x0013062B, 0x000D00F3, 0x010C0016, 0x46500000 };
+s32 D_808019E4_chnewmumbo[4] = { 0x001305AF, 0x000D00F3, 0x010C0016, 0x46500000 };
+f32 D_808019F4_chnewmumbo[3] = { 0.0f, -30.0f, -275.0f };
+f32 D_80801A00_chnewmumbo[3] = { 0.0f, 67.0f, -440.0f };
+f32 D_80801A0C_chnewmumbo[3] = { 0.0f, -68.0f, -100.0f };
+
+Struct_chnewmumbo_Anim D_80801A18_chnewmumbo[20] = {
+    { 0.0f, 0, 0 },
+    { 3.0f, 0x1AF, 1 },
+    { 3.0f, 0x1AF, 1 },
+    { 6.833f, 0x301, 1 },
+    { 6.03f, 0xB5, 1 },
+    { 3.0f, 0x1AF, 1 },
+    { 4.0f, 0x1B0, 2 },
+    { 1.5f, 0x1B1, 2 },
+    { 3.83f, 0x1B2, 1 },
+    { 3.11f, 0xFD, 2 },
+    { 6.833f, 0x301, 1 },
+    { 6.833f, 0x301, 1 },
+    { 6.833f, 0x301, 1 },
+    { 1.4f, 0x1B3, 2 },
+    { 3.0f, 0x1AF, 1 },
+    { 3.0f, 0x1AF, 1 },
+    { 3.0f, 0x1AF, 1 },
+    { 3.96f, 0xCE, 2 },
+    { 1.8f, 0xCF, 514 },
+    { 6.03f, 0xB5, 1 },
+};
+
+f32 D_80801AB8_chnewmumbo[4] = { 305.0f, 235.0f, 235.0f, 135.0f };
+f32 D_80801AC8_chnewmumbo[3] = { 0.0f, 0.0f, -400.0f };
+f32 D_80801AD4_chnewmumbo[3] = { 0.0f, -68.0f, -90.0f };
+f32 D_80801AE0_chnewmumbo[4] = { 0.4798f, 0.52f, 0.56f, -1.0f };
+f32 D_80801AF0_chnewmumbo[3] = { 0.2805f, 0.46f, -1.0f };
+f32 D_80801AFC_chnewmumbo[3] = { -65.0f, 50.0f, -544.0f };
+f32 D_80801B08_chnewmumbo[3] = { 65.0f, 70.0f, -410.0f };
+
+ActorData D_80801B14_chnewmumbo = {
+    /*0x0*/ 0x225,
+    /*0x2*/ 0x190,
+    /*0x4*/ 0x665,
+    /*0x6*/ 1,
+    /*0x8*/ D_80801A18_chnewmumbo,
+    /*0xC*/ chnewmumbo_update,
+    /*0x10*/ func_80105834,
+    /*0x14*/ chnewmumbo_draw,
+    /*0x18*/ 0,
+    /*0x1A*/ 0,
+    /*0x1C*/ 0.0f,
+    /*0x20*/ 0,
+    /*0x22*/ 0,
+    /*0x24*/ 0x2008,
+    /*0x26*/ 0x164,
+    /*0x28*/ chnewmumbo_free,
+    /*0x2C*/ NULL,
+    /*0x30*/ 0x28,
+    /*0x32*/ 0,
+    /*0x34*/ chnewmumbo_init,
+    /*0x38*/ func_80107C2C,
+    /*0x3C*/ 0x8000,
+    /*0x3E*/ 0x2,
+    /*0x40*/ chnewmumbo_eventHandler,
+    /*0x44*/ 0,
+    /*0x46*/ 0,
+};
+
+void chnewmumbo_startDialogCamera(Actor* arg0, s32 arg1, s32 arg2)
 {
 	NewMumboStruct* temp_v0;
 
@@ -41,15 +104,15 @@ void func_80800000_chnewmumbo(Actor* arg0, s32 arg1, s32 arg2)
 	case 1:
 		_capod_entrypoint_8(1);
 		temp_v0->unk24 = 2;
-		_gcdialogcamera_entrypoint_6(arg0->marker);
-		_gcdialogcamera_entrypoint_8();
+		_gcdialogcamera_updateActorFocus(arg0->marker);
+		_gcdialogcamera_updatePlayerCamera();
 	case 2:
 		_capod_entrypoint_7(arg1, arg2);
 		return;
 	}
 }
 
-void func_8080009C_chnewmumbo(Actor* arg0) {
+void chnewmumbo_stopDialogCamera(Actor* arg0) {
 	NewMumboStruct* temp_v0;
 
 	temp_v0 = (NewMumboStruct*)actor_getAdditionalMem(arg0, 0U);
@@ -59,13 +122,13 @@ void func_8080009C_chnewmumbo(Actor* arg0) {
 	}
 }
 
-void func_808000DC_chnewmumbo(Actor* arg0, u32 arg1, u32 arg2)
+void chnewmumbo_showDialog(Actor* arg0, u32 arg1, u32 arg2)
 {
 	arg0->unk74_30 = 1;
-	_subaddiedialog_entrypoint_11(arg0->marker, arg1, arg2, arg0->position, 0x10U);
+	_subaddiedialog_show(arg0->marker, arg1, arg2, arg0->position, 0x10U);
 }
 
-GameFlag func_8080011C_chnewmumbo(void) {
+GameFlag chnewmumbo_getPaidFlag(void) {
 
 	if (flag_getValue(0x9C5) == 0) {
 		return 0;
@@ -96,15 +159,15 @@ GameFlag func_8080011C_chnewmumbo(void) {
 	}
 }
 
-void func_80800210_chnewmumbo(s32* arg0) {
-	func_8008F8B0();
+void chnewmumbo_sendPlayerDrone(s32* arg0) {
+	activePlayer_resetDrone();
 	func_8008F8D8(1);
 	func_8008F938(1);
-	func_8008F904(func_8010D5DC, *arg0);
-	func_8008F990(D_80801A0C_chnewmumbo, 200.0f);
+	activePlayer_setDroneCallback(func_8010D5DC, *arg0);
+	activePlayer_droneToPositionAtSpeed(D_80801A0C_chnewmumbo, 200.0f);
 }
 
-void func_80800264_chnewmumbo(Actor* arg0, s32 arg1) {
+void chnewmumbo_setState(Actor* arg0, s32 arg1) {
 	NewMumboStruct* temp_v1;
 
 	temp_v1 = (NewMumboStruct*)actor_getAdditionalMem(arg0, 0U);
@@ -124,11 +187,11 @@ void func_80800264_chnewmumbo(Actor* arg0, s32 arg1) {
 		case 2:
 		case 3:
 		case 4:
-			func_80800210_chnewmumbo((s32*)arg0);
+			chnewmumbo_sendPlayerDrone((s32*)arg0);
 			return;
 		case 5:
-			func_8080073C_chnewmumbo(arg0, activePlayer_includedInTransformMask(ALLOW_BK));
-			func_80800000_chnewmumbo(arg0, 2, 1);
+			chnewmumbo_lockPlayerControls(arg0, activePlayer_includedInTransformMask(ALLOW_BK));
+			chnewmumbo_startDialogCamera(arg0, 2, 1);
 			return;
 		case 6:
 			arg0->unk74_0 = 1;
@@ -141,39 +204,39 @@ void func_80800264_chnewmumbo(Actor* arg0, s32 arg1) {
 			arg0->unk74_0 = 1;
 			if (flag_getAndSetValue(FLAG_07D_FTT_MUMBO, 1) == 0)
 			{
-				func_808000DC_chnewmumbo(arg0, 0x11D6U, 7U);
+				chnewmumbo_showDialog(arg0, 0x11D6U, 7U);
 			}
 			else
 			{
-				func_808000DC_chnewmumbo(arg0, 0x11E4U, 7U);
+				chnewmumbo_showDialog(arg0, 0x11E4U, 7U);
 			}
-			_suexpression_entrypoint_12(actor_getAdditionalMem(arg0, 1U), 60.0f, 0.0f);
+			_suexpression_setGazeAngleLimits(actor_getAdditionalMem(arg0, 1U), 60.0f, 0.0f);
 			return;
 		case 8:
 			if (inventory_getValue(0x48) > 0)
 			{
-				func_808000DC_chnewmumbo(arg0, 0x11D7U, 0x46U);
+				chnewmumbo_showDialog(arg0, 0x11D7U, 0x46U);
 				return;
 			}
-			func_808000DC_chnewmumbo(arg0, 0x11DAU, 7U);
+			chnewmumbo_showDialog(arg0, 0x11DAU, 7U);
 			return;
 		case 18:
 			temp_v1->unk1 = 0;
-			ml_vec3f_copy(arg0->position, &D_808019F4_chnewmumbo);
+			ml_vec3f_copy(arg0->position, D_808019F4_chnewmumbo);
 			return;
 		case 19:
 			temp_v1->unk2 = 1;
 			temp_v1->unk1 = 0;
 			return;
 		case 14:
-			func_8080009C_chnewmumbo(arg0);
-			func_800904C8(0x8D);
-			func_80090590(0x3C, arg0->position);
+			chnewmumbo_stopDialogCamera(arg0);
+			activePlayer_checkInterrupt(0x8D);
+			activePlayer_checkInterruptWithPosition(0x3C, arg0->position);
 			temp_v1->unk0 = 1;
 			if (flag_getAndSetValue(FLAG_429_FTT_MUMBO_USED, 1) == 0)
 			{
-				func_80800000_chnewmumbo(arg0, 5, 1);
-				func_808000DC_chnewmumbo(arg0, 0x11E6U, 0xFU);
+				chnewmumbo_startDialogCamera(arg0, 5, 1);
+				chnewmumbo_showDialog(arg0, 0x11E6U, 0xFU);
 				return;
 			}
 			break;
@@ -181,13 +244,13 @@ void func_80800264_chnewmumbo(Actor* arg0, s32 arg1) {
 		case 11:
 			temp_v1->unk1 = 1;
 			temp_v1->unk2 = 0;
-			func_8080009C_chnewmumbo(arg0);
+			chnewmumbo_stopDialogCamera(arg0);
 			break;
 		}
 	}
 }
 
-s32 func_808004E8_chnewmumbo(Actor* arg0, s32 arg1, s32 arg2)
+s32 chnewmumbo_eventHandler(Actor* arg0, s32 arg1, s32 arg2)
 {
 	u32 temp2;
 	u32 temp;
@@ -199,65 +262,65 @@ s32 func_808004E8_chnewmumbo(Actor* arg0, s32 arg1, s32 arg2)
 			switch (arg0->unk70_10)
 			{
 			case 2:
-				func_80800264_chnewmumbo(arg0, 5);
+				chnewmumbo_setState(arg0, 5);
 				break;
 			case 3:
-				if (flag_getValue(func_8080011C_chnewmumbo()) != 0)
+				if (flag_getValue(chnewmumbo_getPaidFlag()) != 0)
 				{
-					func_8080073C_chnewmumbo(arg0, 1);
-					func_80800000_chnewmumbo(arg0, 2, 1U);
-					func_808000DC_chnewmumbo(arg0, 0x11DBU, 0x4EU);
+					chnewmumbo_lockPlayerControls(arg0, 1);
+					chnewmumbo_startDialogCamera(arg0, 2, 1U);
+					chnewmumbo_showDialog(arg0, 0x11DBU, 0x4EU);
 				}
 				else
 				{
-					func_80800000_chnewmumbo(arg0, 2, 1U);
-					func_8080073C_chnewmumbo(arg0, 1);
-					func_80800264_chnewmumbo(arg0, 7);
+					chnewmumbo_startDialogCamera(arg0, 2, 1U);
+					chnewmumbo_lockPlayerControls(arg0, 1);
+					chnewmumbo_setState(arg0, 7);
 				}
 				break;
 			case 4:                                     /* switch 2 */
-				func_80800000_chnewmumbo(arg0, 2, 1U);
-				func_808000DC_chnewmumbo(arg0, 0x11DBU, 0x4EU);
+				chnewmumbo_startDialogCamera(arg0, 2, 1U);
+				chnewmumbo_showDialog(arg0, 0x11DBU, 0x4EU);
 				break;
 			}
 			break;
 		case EVENT_2E_ACTOR_DIALOG_ENDED:
-			func_808014FC_chnewmumbo(arg0, ((s16*)&arg2)[0], ((s16*)&arg2)[1]);
+			chnewmumbo_handleDialogResult(arg0, ((s16*)&arg2)[0], ((s16*)&arg2)[1]);
 			break;
 		case 0x52:
-			_gcdialogcamera_entrypoint_3(&D_80801AB8_chnewmumbo, arg0->scale);
+			_gcdialogcamera_setScaledView(&D_80801AB8_chnewmumbo, arg0->scale);
 			if ((s32)arg0->unk70_10 < 0xE)
 			{
-				_gcdialogcamera_entrypoint_4(&D_80801AC8_chnewmumbo);
+				_gcdialogcamera_setFocusPosition(&D_80801AC8_chnewmumbo);
 			}
 			break;
 		case 0x57:
 			temp2 = (arg2 & 0xFFFF);
 			temp = (arg2 & 0xFFFF0000) >> 0x10;
 
-			if (_gcdialogcamera_entrypoint_0(temp2, temp) != 0)
+			if (_gcdialogcamera_isDialogStateDifferent(temp2, temp) != 0)
 			{
-				func_80800000_chnewmumbo(arg0, temp2, temp);
+				chnewmumbo_startDialogCamera(arg0, temp2, temp);
 			}
 			break;
 		case EVENT_1F_ACTOR_ONSCREEN:
 			sp24 = (NewMumboStruct*)actor_getAdditionalMem(arg0, 0U);
-			func_801015D0(arg0);
+			actor_preDraw(arg0);
 			if (sp24->unk1 != 0)
 			{
-				func_800DF744(5, 1);
+				modelRender_setAppendageVisibility(5, 1);
 			}
 			else
 			{
-				func_800DF744(5, 0);
+				modelRender_setAppendageVisibility(5, 0);
 			}
 			if (sp24->unk2 != 0)
 			{
-				func_800DF744(4, 1);
+				modelRender_setAppendageVisibility(4, 1);
 			}
 			else
 			{
-				func_800DF744(4, 0);
+				modelRender_setAppendageVisibility(4, 0);
 			}
 			break;
 		default:
@@ -266,48 +329,48 @@ s32 func_808004E8_chnewmumbo(Actor* arg0, s32 arg1, s32 arg2)
 	return 1;
 }
 
-void func_8080073C_chnewmumbo(Actor* arg0, s32 arg1)
+void chnewmumbo_lockPlayerControls(Actor* arg0, s32 arg1)
 {
 	if (!(arg0->unk64_19))
 	{
 		if (arg1 != 0)
 		{
-			func_800F7B9C(_character_findCharOfTransform(TRANSFORM_1_BK), 0x8DU);
+			character_checkInterrupt(_character_findCharOfTransform(TRANSFORM_1_BK), 0x8DU);
 		}
-		func_800F8300(character_getActiveIndex(), 2, arg0->position);
+		character_setControlStateWithPosition(character_getActiveIndex(), 2, arg0->position);
 		arg0->unk64_19 = 1;
 	}
 }
 
-void func_808007B0_chnewmumbo(Actor* arg0)
+void chnewmumbo_unlockPlayerControls(Actor* arg0)
 {
 	if (arg0->unk64_19)
 	{
-		func_800F82D4(character_getActiveIndex(), 0);
+		character_setControlState(character_getActiveIndex(), 0);
 		arg0->unk64_19 = 0;
 	}
 }
 
-void func_808007FC_chnewmumbo(Actor* arg0, s32 arg1)
+void chnewmumbo_draw(Actor* arg0, s32 arg1)
 {
 	NewMumboStruct* temp_v0;
 
 	temp_v0 = (NewMumboStruct*)actor_getAdditionalMem(arg0, 0U);
 	if (temp_v0->unk0 == 0)
 	{
-		func_80101808(arg0, func_801017D0);
+		actor_drawModelWithCallback(arg0, actor_sendOnscreenEvent);
 		if ((temp_v0->unk1 != 0) && (arg0->unk7C_12)) {
-			func_800DBEFC(arg0->marker->unk4, 0xB, temp_v0->unk4);
+			refPoints_getPosition(arg0->marker->unk4, 0xB, temp_v0->unk4);
 		}
 	}
 }
 
-void func_80800878_chnewmumbo(Actor* arg0)
+void chnewmumbo_startStateE(Actor* arg0)
 {
-    func_80800264_chnewmumbo(arg0,0xE);
+    chnewmumbo_setState(arg0,0xE);
 }
 
-void func_80800898_chnewmumbo(Actor* arg0)
+void chnewmumbo_easeToPosition(Actor* arg0)
 {
 	s32 index;
 	for (index = 0; index < 3; index++)
@@ -327,10 +390,7 @@ void func_80800898_chnewmumbo(Actor* arg0)
 	}
 }
 
-#ifndef NON_MATCHING
-#pragma GLOBAL_ASM("asm/nonmatchings/overlays/ch/newmumbo/func_8080092C_chnewmumbo.s")
-#else
-void func_8080092C_chnewmumbo(Actor* arg0)
+void chnewmumbo_update(Actor* arg0)
 {
 	f32 sp6C[3] = D_80801AD4_chnewmumbo;
 	f32 sp60[3];
@@ -352,40 +412,40 @@ void func_8080092C_chnewmumbo(Actor* arg0)
 		MUMBO_DATA(arg0)->unkC -= time_getDelta();
 	}
 
-	if ((flag_getValue(func_8080011C_chnewmumbo()) == 0) && (MUMBO_DATA(arg0)->unkC <= 0.0f))
+	if ((flag_getValue(chnewmumbo_getPaidFlag()) == 0) && (MUMBO_DATA(arg0)->unkC <= 0.0f))
 	{
 		inventory_showValue(0x48);
 	}
-	if (func_8010D278() == 0xD)
+	if (player_getCachedTransformation() == 0xD)
 	{
-		func_8010D254(sp4C);
+		player_getCachedCoords(sp4C);
 		temp_v0 = _character_findCharOfTransform(TRANSFORM_1_BK);
-		if (func_800F6D24(temp_v0) != 0)
+		if (character_isUncontrolled(temp_v0) != 0)
 		{
-			func_800F8804(temp_v0, sp4C);
+			character_setControlStatePosition(temp_v0, sp4C);
 		}
 	}
 	if (sp5C->unk0 == 0)
 	{
-		func_8008FB10(arg0->position, arg0->scale * 150.0f, arg0->scale * -75.0f, arg0->scale * 100.0f);
+		activePlayer_pushOutOfCylinder(arg0->position, arg0->scale * 150.0f, arg0->scale * -75.0f, arg0->scale * 100.0f);
 	}
-	func_8010D254(sp60);
-	_suexpression_entrypoint_10(actor_getAdditionalMem(arg0, 1U), arg0->marker, 0U);
+	player_getCachedCoords(sp60);
+	_suexpression_update(actor_getAdditionalMem(arg0, 1U), arg0->marker, 0U);
 	switch (arg0->unk70_10)
 	{
 	case 19:
 		switch (activePlayer_getTransformationBit())
 		{
 		case 0x1:
-			if (!(arg0->unk74_30) && (_subaddiedialog_entrypoint_6(arg0->position, (s32)arg0->rotation[1], 0x2EEU, 0x5AU, 6) != 0)) {
-				func_80800264_chnewmumbo(arg0, 4);
+			if (!(arg0->unk74_30) && (_subaddiedialog_isPlayerPressingChoiceButton(arg0->position, (s32)arg0->rotation[1], 0x2EEU, 0x5AU, 6) != 0)) {
+				chnewmumbo_setState(arg0, 4);
 			}
 			return;
 		case 0x200:
 		case 0x400:
-			if (!(arg0->unk74_30) && (_subaddiedialog_entrypoint_6(arg0->position, (s32)arg0->rotation[1], 0x2EEU, 0x5AU, 6) != 0)) {
-				func_80800000_chnewmumbo(arg0, 2, 1);
-				func_808000DC_chnewmumbo(arg0, 0x11EBU, 0xFU);
+			if (!(arg0->unk74_30) && (_subaddiedialog_isPlayerPressingChoiceButton(arg0->position, (s32)arg0->rotation[1], 0x2EEU, 0x5AU, 6) != 0)) {
+				chnewmumbo_startDialogCamera(arg0, 2, 1);
+				chnewmumbo_showDialog(arg0, 0x11EBU, 0xFU);
 				return;
 			}
 			break;
@@ -393,45 +453,45 @@ void func_8080092C_chnewmumbo(Actor* arg0)
 		break;
 	case 1:
 		arg0->unk74_0 = 2;
-		if (func_80101E14(arg0, 0.3f) != 0)
+		if (actor_isAnimAt(arg0, 0.3f) != 0)
 		{
-			_subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80801990_chnewmumbo);
+			_subaddieaudioquick_playSound(arg0, arg0->position, D_80801990_chnewmumbo);
 		}
-		else if (func_80101E14(arg0, 0.7f) != 0)
+		else if (actor_isAnimAt(arg0, 0.7f) != 0)
 		{
-			_subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_8080199C_chnewmumbo);
+			_subaddieaudioquick_playSound(arg0, arg0->position, D_8080199C_chnewmumbo);
 		}
 		switch (activePlayer_getTransformationBit())
 		{
 		case 0x1:
 		case 0x200:
 		case 0x400:
-			if (_subaddiedialog_entrypoint_3(arg0->position, (s32)arg0->rotation[1], 0x1F4U, 0x5AU, 6) != 0)
+			if (_subaddiedialog_canStartAtYaw(arg0->position, (s32)arg0->rotation[1], 0x1F4U, 0x5AU, 6) != 0)
 			{
-				func_80800264_chnewmumbo(arg0, 2);
+				chnewmumbo_setState(arg0, 2);
 				return;
 			}
 		}
 		break;
 	case 2:
-		if (func_80101E14(arg0, 0.3f) != 0) {
-			_subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80801990_chnewmumbo);
+		if (actor_isAnimAt(arg0, 0.3f) != 0) {
+			_subaddieaudioquick_playSound(arg0, arg0->position, D_80801990_chnewmumbo);
 			return;
 		}
-		if (func_80101E14(arg0, 0.7f) != 0) {
-			_subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_8080199C_chnewmumbo);
+		if (actor_isAnimAt(arg0, 0.7f) != 0) {
+			_subaddieaudioquick_playSound(arg0, arg0->position, D_8080199C_chnewmumbo);
 			return;
 		}
 		break;
 	case 5:
-		if (func_80101E14(arg0, 0.999f) != 0) {
-			func_80800264_chnewmumbo(arg0, 6);
+		if (actor_isAnimAt(arg0, 0.999f) != 0) {
+			chnewmumbo_setState(arg0, 6);
 			return;
 		}
 		break;
 	case 6:
-		if (func_80101E14(arg0, 0.2f) != 0) {
-			_subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_808019A8_chnewmumbo);
+		if (actor_isAnimAt(arg0, 0.2f) != 0) {
+			_subaddieaudioquick_playSound(arg0, arg0->position, D_808019A8_chnewmumbo);
 		}
 		if (arg0->unk6C_0 < 0x64U)
 		{
@@ -462,34 +522,34 @@ void func_8080092C_chnewmumbo(Actor* arg0)
 		{
 			arg0->unk7A_12 = 2;
 		}
-		if (func_80101E14(arg0, 0.999f) != 0)
+		if (actor_isAnimAt(arg0, 0.999f) != 0)
 		{
 			switch (activePlayer_getTransformationBit())
 			{
 			case 0x1:
-				func_80800264_chnewmumbo(arg0, 7);
+				chnewmumbo_setState(arg0, 7);
 				return;
 			case 0x200:
 			case 0x400:
-				func_808007B0_chnewmumbo(arg0);
-				func_808000DC_chnewmumbo(arg0, 0x11EBU, 0xFU);
-				func_80800264_chnewmumbo(arg0, 0xB);
+				chnewmumbo_unlockPlayerControls(arg0);
+				chnewmumbo_showDialog(arg0, 0x11EBU, 0xFU);
+				chnewmumbo_setState(arg0, 0xB);
 				return;
 			default:
-				func_80800264_chnewmumbo(arg0, 0xB);
+				chnewmumbo_setState(arg0, 0xB);
 				return;
 			}
 		}
 		break;
 	case 7:
-		if (func_80101E14(arg0, 0.999f) != 0)
+		if (actor_isAnimAt(arg0, 0.999f) != 0)
 		{
-			func_80800264_chnewmumbo(arg0, 8);
+			chnewmumbo_setState(arg0, 8);
 			return;
 		}
 		break;
 	case 8:
-		if (flag_getValue(func_8080011C_chnewmumbo()) == 0)
+		if (flag_getValue(chnewmumbo_getPaidFlag()) == 0)
 		{
 			switch (sp5C->unk3)
 			{
@@ -497,12 +557,12 @@ void func_8080092C_chnewmumbo(Actor* arg0)
 			case 0:
 				return;
 			case 1:
-				func_808007B0_chnewmumbo(arg0);
-				func_80090658(1);
+				chnewmumbo_unlockPlayerControls(arg0);
+				activePlayer_setControlsLocked(1);
 				sp5C->unk3 = 2U;
 				return;
 			case 2:
-				if ((arg0->unk7C_12) && (func_800902E4(arg0->position, 750.0f, 0x29F, &arg0) != 0) && (activePlayer_getHeldProp() == 0x29F) && (func_80090818() != 0))
+				if ((arg0->unk7C_12) && (func_800902E4(arg0->position, 750.0f, 0x29F, &arg0) != 0) && (activePlayer_getHeldProp() == 0x29F) && (activePlayer_tryThrowHeldProp() != 0))
 				{
 					arg0->unk3C = activePlayer_getHeldMarker();
 					func_80090768(sp5C->unk4);
@@ -516,139 +576,138 @@ void func_8080092C_chnewmumbo(Actor* arg0)
 				temp_v0_5->unk74_30 = 1;
 				temp_v0_5->unk64_19 = 1;
 				sp5C->unk3 = 4U;
-				func_8080073C_chnewmumbo(arg0, 1);
-				func_80090658(0);
+				chnewmumbo_lockPlayerControls(arg0, 1);
+				activePlayer_setControlsLocked(0);
 				return;
 			case 4:
-				func_80800264_chnewmumbo(arg0, 0xD);
+				chnewmumbo_setState(arg0, 0xD);
 				sp5C->unk3 = 0U;
 				return;
 			}
 		}
 		break;
 	case 13:
-		if (func_80101E14(arg0, 0.7f) != 0)
+		if (actor_isAnimAt(arg0, 0.7f) != 0)
 		{
-			_subaddieaudioquick_entrypoint_2(arg0, arg0->position, &D_808019C0_chnewmumbo);
-			_chjujubagfx_entrypoint_2();
+			_subaddieaudioquick_playSound(arg0, arg0->position, &D_808019C0_chnewmumbo);
+			_chjujubagfx_registerJujuSpawner();
 		}
-		if (func_80101E14(arg0, 0.999f) != 0)
+		if (actor_isAnimAt(arg0, 0.999f) != 0)
 		{
 			func_800FC6B0(0x10U);
-			func_80800264_chnewmumbo(arg0, 0x11);
-			func_80800000_chnewmumbo(arg0, 2, 1);
-			flag_setValueTrue(func_8080011C_chnewmumbo());
+			chnewmumbo_setState(arg0, 0x11);
+			chnewmumbo_startDialogCamera(arg0, 2, 1);
+			flag_setValueTrue(chnewmumbo_getPaidFlag());
 			inventory_addValue(0x48, -1);
 			return;
 		}
 		break;
 	case 17:
-		if (func_80101E14(arg0, 0.05f) != 0)
+		if (actor_isAnimAt(arg0, 0.05f) != 0)
 		{
 			flag_setValueTrue(FLAG3_9F3_UNK);
 			return;
 		}
-		if (func_80101DDC(arg0) != 0) {
-			func_80800264_chnewmumbo(arg0, 0x12);
+		if (actor_isAnimStopped(arg0) != 0) {
+			chnewmumbo_setState(arg0, 0x12);
 			return;
 		}
-		if (func_80101E14(arg0, 0.87f) != 0) {
-			_subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_808019B4_chnewmumbo);
+		if (actor_isAnimAt(arg0, 0.87f) != 0) {
+			_subaddieaudioquick_playSound(arg0, arg0->position, D_808019B4_chnewmumbo);
 			return;
 		}
-		if (func_80101E14(arg0, 0.76f) != 0) {
-			_subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_808019C8_chnewmumbo);
+		if (actor_isAnimAt(arg0, 0.76f) != 0) {
+			_subaddieaudioquick_playSound(arg0, arg0->position, D_808019C8_chnewmumbo);
 			return;
 		}
-		if (func_80101E4C(arg0, D_80801AE0_chnewmumbo) != 0) {
-			_subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_808019D4_chnewmumbo);
+		if (actor_findReachedAnimTime(arg0, D_80801AE0_chnewmumbo) != 0) {
+			_subaddieaudioquick_playSound(arg0, arg0->position, D_808019D4_chnewmumbo);
 			return;
 		}
 		break;
 	case 18:
-		if (func_80101E14(arg0, 0.79f) != 0) {
+		if (actor_isAnimAt(arg0, 0.79f) != 0) {
 			sp5C->unk2 = 1;
 			return;
 		}
-		if (func_80101E14(arg0, 0.999f) != 0) {
-			func_80800878_chnewmumbo(arg0);
+		if (actor_isAnimAt(arg0, 0.999f) != 0) {
+			chnewmumbo_startStateE(arg0);
 			return;
 		}
-		if (func_80101E4C(arg0, D_80801AF0_chnewmumbo) != 0) {
-			_subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_808019E4_chnewmumbo);
+		if (actor_findReachedAnimTime(arg0, D_80801AF0_chnewmumbo) != 0) {
+			_subaddieaudioquick_playSound(arg0, arg0->position, D_808019E4_chnewmumbo);
 			return;
 		}
 		break;
 	case 14:
-		if (func_8010C9FC(arg0->position, 0x1C2, 0x1F4, 0x96) == 0) {
-			func_80800264_chnewmumbo(arg0, 0xF);
+		if (player_isPointInTargetCylinder(arg0->position, 0x1C2, 0x1F4, 0x96) == 0) {
+			chnewmumbo_setState(arg0, 0xF);
 			return;
 		}
 		break;
 	case 15:
 		if ((ml_vec3f_within_bounds(D_80801AFC_chnewmumbo, D_80801B08_chnewmumbo, sp60) != 0) && (activePlayer_isStable() != 0))
 		{
-			func_8010D254(sp38);
-			func_800F7B9C(_character_findCharOfTransform(TRANSFORM_1_BK), 0x3DU);
+			player_getCachedCoords(sp38);
+			character_checkInterrupt(_character_findCharOfTransform(TRANSFORM_1_BK), 0x3DU);
 			sp5C->unk0 = 0U;
-			func_80800264_chnewmumbo(arg0, 0x10);
+			chnewmumbo_setState(arg0, 0x10);
 			ml_vec3f_copy(arg0->position, sp38);
-			func_808007B0_chnewmumbo(arg0);
+			chnewmumbo_unlockPlayerControls(arg0);
 			return;
 		}
 		break;
 	case 16:
 		arg0->rotation[1] = ml_balancedNormalizeAngle_f(activePlayer_getYaw());
-		arg0->rotation[0] = func_8008FEF0();
-		func_80800264_chnewmumbo(arg0, 9);
+		arg0->rotation[0] = activePlayer_getPitch();
+		chnewmumbo_setState(arg0, 9);
 		return;
 	case 9:
-		func_80800898_chnewmumbo(arg0);
-		if (func_80101E14(arg0, 0.21f) != 0)
+		chnewmumbo_easeToPosition(arg0);
+		if (actor_isAnimAt(arg0, 0.21f) != 0)
 		{
 			sp5C->unk2 = 0;
 		}
-		if (func_80101E14(arg0, 0.83f) != 0)
+		if (actor_isAnimAt(arg0, 0.83f) != 0)
 		{
 			sp5C->unk1 = 1;
 		}
-		if (func_80101DDC(arg0) != 0)
+		if (actor_isAnimStopped(arg0) != 0)
 		{
-			func_80800264_chnewmumbo(arg0, 0xA);
-			_suexpression_entrypoint_12(actor_getAdditionalMem(arg0, 1U), 0.0f, 0.0f);
+			chnewmumbo_setState(arg0, 0xA);
+			_suexpression_setGazeAngleLimits(actor_getAdditionalMem(arg0, 1U), 0.0f, 0.0f);
 			return;
 		}
 		break;
 	case 10:
-		func_8010D254(sp2C);
-		func_80800898_chnewmumbo(arg0);
-		func_80800264_chnewmumbo(arg0, 0xB);
+		player_getCachedCoords(sp2C);
+		chnewmumbo_easeToPosition(arg0);
+		chnewmumbo_setState(arg0, 0xB);
 		return;
 	case 11:
 		switch (activePlayer_getTransformationBit())
 		{
 		case 0x1:
-			if (!(arg0->unk74_30) && (_subaddiedialog_entrypoint_6(arg0->position, (s32)arg0->rotation[1], 0x2EEU, 0x5AU, 6) != 0))
+			if (!(arg0->unk74_30) && (_subaddiedialog_isPlayerPressingChoiceButton(arg0->position, (s32)arg0->rotation[1], 0x2EEU, 0x5AU, 6) != 0))
 			{
-				func_80800264_chnewmumbo(arg0, 3);
+				chnewmumbo_setState(arg0, 3);
 				return;
 			}
 			break;
 		case 0x200:
 		case 0x400:
-			if (!(arg0->unk74_30) && (_subaddiedialog_entrypoint_6(arg0->position, (s32)arg0->rotation[1], 0x2EEU, 0x5AU, 6) != 0))
+			if (!(arg0->unk74_30) && (_subaddiedialog_isPlayerPressingChoiceButton(arg0->position, (s32)arg0->rotation[1], 0x2EEU, 0x5AU, 6) != 0))
 			{
-				func_80800000_chnewmumbo(arg0, 2, 1);
-				func_808000DC_chnewmumbo(arg0, 0x11EBU, 0xFU);
+				chnewmumbo_startDialogCamera(arg0, 2, 1);
+				chnewmumbo_showDialog(arg0, 0x11EBU, 0xFU);
 			}
 			break;
 		}
 		break;
 	}
 }
-#endif
 
-void func_808014FC_chnewmumbo(Actor* arg0, s32 arg1, s32 arg2)
+void chnewmumbo_handleDialogResult(Actor* arg0, s32 arg1, s32 arg2)
 {
 	u32 temp_t1;
 	u32 temp_t2;
@@ -661,26 +720,26 @@ void func_808014FC_chnewmumbo(Actor* arg0, s32 arg1, s32 arg2)
 	case 0x11D7:
 		if (arg2 > 0)
 		{
-			func_808000DC_chnewmumbo(arg0, 0x11D8U, 7U);
+			chnewmumbo_showDialog(arg0, 0x11D8U, 7U);
 			return;
 		}
-		func_808000DC_chnewmumbo(arg0, 0x11D9U, 7U);
+		chnewmumbo_showDialog(arg0, 0x11D9U, 7U);
 		return;
 	case 0x11D9:                                    /* switch 1 */
 		ml_vec3f_copy(arg0->actorDataf, arg0->position);
-		func_808007B0_chnewmumbo(arg0);
-		func_80800264_chnewmumbo(arg0, 0xA);
+		chnewmumbo_unlockPlayerControls(arg0);
+		chnewmumbo_setState(arg0, 0xA);
 		return;
 	case 0x11DA:                                    /* switch 1 */
 		ml_vec3f_copy(arg0->actorDataf, arg0->position);
-		func_808007B0_chnewmumbo(arg0);
-		func_80800264_chnewmumbo(arg0, 0xA);
+		chnewmumbo_unlockPlayerControls(arg0);
+		chnewmumbo_setState(arg0, 0xA);
 		return;
 	case 0x11D8:                                    /* switch 1 */
 		temp_v0->unk3 = 1;
 		return;
 	case 0x11EB:                                    /* switch 1 */
-		func_8080009C_chnewmumbo(arg0);
+		chnewmumbo_stopDialogCamera(arg0);
 		return;
 	case 0x11DB:
 		switch (arg0->unk70_10)
@@ -688,91 +747,91 @@ void func_808014FC_chnewmumbo(Actor* arg0, s32 arg1, s32 arg2)
 		case 4:
 			if (arg2 > 0)
 			{
-				func_80800878_chnewmumbo(arg0);
+				chnewmumbo_startStateE(arg0);
 				return;
 			}
-			func_808000DC_chnewmumbo(arg0, 0x11EAU, 0xFU);
+			chnewmumbo_showDialog(arg0, 0x11EAU, 0xFU);
 			return;
 		case 3:
 
 			if (arg2 > 0)
 			{
-				func_80800000_chnewmumbo(arg0, 2, 1);
-				func_80800264_chnewmumbo(arg0, 0x11);
+				chnewmumbo_startDialogCamera(arg0, 2, 1);
+				chnewmumbo_setState(arg0, 0x11);
 				return;
 			}
 			break;
 		default:
 			return;
 		}
-		func_808000DC_chnewmumbo(arg0, 0x11EAU, 0xFU);
+		chnewmumbo_showDialog(arg0, 0x11EAU, 0xFU);
 		return;
 	case 0x11EA:
 		switch (arg0->unk70_10)
 		{
 		case 3:
-			func_80800264_chnewmumbo(arg0, 0xB);
-			func_808007B0_chnewmumbo(arg0);
+			chnewmumbo_setState(arg0, 0xB);
+			chnewmumbo_unlockPlayerControls(arg0);
 			return;
 		case 4:
-			func_8080009C_chnewmumbo(arg0);
-			func_808007B0_chnewmumbo(arg0);
-			func_80800264_chnewmumbo(arg0, 0x13);
+			chnewmumbo_stopDialogCamera(arg0);
+			chnewmumbo_unlockPlayerControls(arg0);
+			chnewmumbo_setState(arg0, 0x13);
 			return;
 		}
 		break;
 	case 0x11E6:
-		func_8080009C_chnewmumbo(arg0);
+		chnewmumbo_stopDialogCamera(arg0);
 		break;
 	}
 }
 
-void chnewmumbo_entrypoint_0(Actor* arg0, f32 arg1[3])
+void chnewmumbo_getStoredPosition(Actor* arg0, f32 arg1[3])
 {
 	ml_vec3f_copy(arg1, ((NewMumboStruct*)actor_getAdditionalMem(arg0, 0U))->unk4);
 }
 
-void func_8080172C_chnewmumbo(Actor* arg0) 
+void chnewmumbo_free(Actor* arg0) 
 {
     if (actor_getAdditionalMem(arg0,1) != 0)
     {
-        _suexpression_entrypoint_8(arg0, 1);
+        _suexpression_free(arg0, 1);
     }
 }
 
-void func_80801760_chnewmumbo(Actor* arg0)
+void chnewmumbo_init(Actor* arg0)
 {
 	NewMumboStruct* sp2C;
 
 	sp2C = (NewMumboStruct*)actor_getAdditionalMem(arg0, 0U);
 	ml_vec3f_copy(arg0->position, &D_80801A00_chnewmumbo);
 	arg0->scale = 0.5f;
-	_suexpression_entrypoint_7(arg0, 1U, 0x10U);
-	if (func_8010D278() == 0xD)
+	_suexpression_initActorData(arg0, 1U, 0x10U);
+	if (player_getCachedTransformation() == 0xD)
 	{
 		sp2C->unk0 = 1;
-		func_80800264_chnewmumbo(arg0, 0xF);
+		chnewmumbo_setState(arg0, 0xF);
 	}
 	else
 	{
 		sp2C->unk0 = 0;
-		if ((flag_getValue(func_8080011C_chnewmumbo()) != 0) || (_glcutDll_entrypoint_20() != 0))
+		if ((flag_getValue(chnewmumbo_getPaidFlag()) != 0) || (_glcutDll_isSpecialCutsceneActive() != 0))
 		{
-			ml_vec3f_copy(arg0->position, &D_808019F4_chnewmumbo);
-			func_80800264_chnewmumbo(arg0, 0x13);
+			ml_vec3f_copy(arg0->position, D_808019F4_chnewmumbo);
+			chnewmumbo_setState(arg0, 0x13);
 		}
 		else if (flag_getValue(FLAG_07D_FTT_MUMBO) != 0)
 		{
-			func_80800264_chnewmumbo(arg0, 0xA);
+			chnewmumbo_setState(arg0, 0xA);
 		}
 		else
 		{
-			func_80800264_chnewmumbo(arg0, 1);
+			chnewmumbo_setState(arg0, 1);
 		}
 	}
 	arg0->rotation[0] = 0.0f;
 }
 
-ActorData* chnewmumbo_entrypoint_1(void) {
+ActorData* chnewmumbo_getActorData(void) {
 	return &D_80801B14_chnewmumbo;
 }

@@ -1,19 +1,19 @@
 #include "ch/witchy/tents.h"
 
-void func_80800000_chwitchytents(Actor* arg0) 
+void chwitchytents_init(Actor* arg0) 
 {
 	if (map_getCurrent() == MAP_124_WW_SAUCER_OF_PERIL) 
 	{
-		func_8010A624(arg0);
+		actor_disableMarkerCollision(arg0);
 	}
 }
 extern ActorData D_80800050_chwitchytents;
-ActorData* chwitchytents_entrypoint_0()
+ActorData* chwitchytents_actor4C4_getActorData()
 {
     return &D_80800050_chwitchytents;
 }
 extern ActorData D_80800098_chwitchytents;
-ActorData* chwitchytents_entrypoint_1()
+ActorData* chwitchytents_actor4C5_getActorData()
 {
     return &D_80800098_chwitchytents;
 }

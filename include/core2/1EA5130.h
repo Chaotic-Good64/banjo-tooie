@@ -3,7 +3,7 @@
 
 #include "common.h"
 
-void func_800CB840(s32, s32);
-void func_800CB870();
+void collision_setSource(s32, s32);
+void collision_clearSource();
 
 #endif

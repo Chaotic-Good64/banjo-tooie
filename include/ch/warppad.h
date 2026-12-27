@@ -56,12 +56,12 @@ typedef struct {
     u32 unk8;
 } D_808010B0;
 
-s32 func_80800064_chwarppad(Actor*, s32);
-void func_80800418_chwarppad(Actor*, u32);
-void func_80800AB8_chwarppad(Actor* arg0, s32 arg1, s32 arg2);
-void func_80800B34_chwarppad(Actor*, OptionState*, s32, s32);
-s32 func_80800E10_chwarppad(s32);
-void func_80800F34_chwarppad(Actor* arg0, s32 arg1, s32 arg2);
-void func_80801018_chwarppad(Actor* arg0);
+s32 chwarppad_isPadUnlocked(Actor*, s32);
+void chwarppad_setState(Actor*, u32);
+void chwarppad_stopDialogCamera(Actor* arg0, s32 arg1, s32 arg2);
+void chwarppad_updateMenuEvent(Actor*, OptionState*, s32, s32);
+s32 chwarppad_getMapId(s32);
+void chwarppad_updateCamera(Actor* arg0, s32 arg1, s32 arg2);
+void chwarppad_stopCamera(Actor* arg0);
 
 #endif

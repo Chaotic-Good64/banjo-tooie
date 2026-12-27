@@ -10,7 +10,7 @@ s32 func_800908A0(void) {
     return sizeof(BaUnknown20);
 }
 
-f32 *func_800908A8(s32 arg0) {
+f32 *bablink_getSequence(s32 arg0) {
     switch (arg0) {
     case 0:
         return &D_80117D80;
@@ -26,7 +26,7 @@ f32 *func_800908A8(s32 arg0) {
     }
 }
 
-void func_800908F0(PlayerState *self, s32 arg1) {
+void bablink_setMode(PlayerState *self, s32 arg1) {
     self->unk20->unk9 = arg1;
     if (arg1 == 1) {
         func_8009ADF0(self, 4, 0);
@@ -35,36 +35,70 @@ void func_800908F0(PlayerState *self, s32 arg1) {
     }
 }
 
-void func_80090938(PlayerState *self) {
+void bablink_reset(PlayerState *self) {
     self->unk20->unk0 = 0;
     self->unk20->unk4 = 0.0f;
     self->unk20->unk8 = 0;
     self->unk20->unk9 = 0;
-    func_800908F0(self, 1);
+    bablink_setMode(self, 1);
 
 }
 
-void func_8009097C(PlayerState *self, s32 arg1) {
+void bablink_startSequence(PlayerState *self, s32 arg1) {
     self->unk20->unk0 = arg1;
     self->unk20->unk8 = 0;
-    self->unk20->unk4 = func_800908A8(arg1)[0];
-    func_800908F0(self, 2);
+    self->unk20->unk4 = bablink_getSequence(arg1)[0];
+    bablink_setMode(self, 2);
 }
 
-void func_800909CC(PlayerState *self) {
-    func_8009097C(self, 1);
+void bablink_startDefaultSequence(PlayerState *self) {
+    bablink_startSequence(self, 1);
 }
 
-void func_800909EC(PlayerState *self) {
-    func_8009097C(self, 0);
+void bablink_startIdleSequence(PlayerState *self) {
+    bablink_startSequence(self, 0);
 }
 
-void func_80090A0C(PlayerState *self) {
-    func_8009097C(self, 2);
+void bablink_startDeathSequence(PlayerState *self) {
+    bablink_startSequence(self, 2);
 }
 
-void func_80090A2C(PlayerState *self) {
-    func_800908F0(self, 1);
+void bablink_stop(PlayerState *self) {
+    bablink_setMode(self, 1);
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1E6A190/func_80090A4C.s")
+typedef struct {
+    f32 unk0;
+    u8 unk4;
+    f32 unk8;
+} Struct_1E6A190_entry;
+
+void baeyes_setBlink(PlayerState *self, s32 i, f32 value);
+
+void bablink_update(PlayerState *self) {
+    Struct_1E6A190_entry *entry;
+    f32 dt;
+
+    dt = time_getDelta();
+    while (dt > 0.0f) {
+        self->unk20->unk4 -= dt;
+        if (self->unk20->unk4 > 0.0f) {
+            return;
+        }
+        dt = mlAbsF(self->unk20->unk4);
+        entry = (Struct_1E6A190_entry *)bablink_getSequence(self->unk20->unk0) + self->unk20->unk8;
+        baeyes_setBlink(self, entry->unk4, entry->unk8);
+        entry++;
+        if (entry->unk4 == 4) {
+            if (entry->unk0 == 0.0f) {
+                bablink_setMode(self, 1);
+                return;
+            }
+            entry = (Struct_1E6A190_entry *)bablink_getSequence(self->unk20->unk0);
+            self->unk20->unk8 = 0;
+        } else {
+            self->unk20->unk8++;
+        }
+        self->unk20->unk4 = entry->unk0;
+    }
+}

@@ -1,8 +1,12 @@
 #include "common.h"
 
 extern ActorData D_808000C8_chlilterry;
-ActorData* chlilterry_entrypoint_0()
+ActorData* chlilterry_getActorData()
 {
     return &D_808000C8_chlilterry;
 }
-#pragma GLOBAL_ASM("asm/nonmatchings/overlays/ch/lilterry/func_8080000C_chlilterry.s")
+void actor_setCollisionScale(Actor *, f32);
+void chlilterry_initCoaster(Actor *arg0) {
+    _sucoasterfly_init(arg0, 0);
+    actor_setCollisionScale(arg0, 0.5f);
+}

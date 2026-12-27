@@ -15,7 +15,7 @@ void func_80000540() {
     func_80001590();
 }
 
-s32 func_80000560(u8** arg0, u8** arg1) {
+s32 boot_loadCompressedBlock(u8** arg0, u8** arg1) {
     s32 temp_v0;
     u8* temp_t9;
     u8* v1;

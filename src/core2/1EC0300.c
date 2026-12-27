@@ -22,17 +22,44 @@ void string_concatChar(char* dst, char src)
     *(dst) = '\0';
 }
 
-void func_800E6A90(char* arg0, char* arg1)
+void string_appendHexBytes(char* arg0, char* arg1)
 {
 
 	while (*arg1 != '\0')
 	{
-		func_800E6AFC(arg0, *(arg1++));
+		string_appendHexByte(arg0, *(arg1++));
 		string_concat(arg0, " ");
 	}
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EC0300/func_800E6AFC.s")
+void string_appendHexByte(char* arg0, char arg1)
+{
+	s32 temp_t0;
+	s32 var_v1;
+
+	while (*arg0 != '\0')
+	{
+		arg0++;
+	}
+	*arg0 = '0';
+	arg0++;
+	*arg0 = 'x';
+	arg0++;
+	for (var_v1 = 1; var_v1 >= 0; var_v1--)
+	{
+		temp_t0 = (arg1 >> var_v1 * 4) & 0xF;
+		if ((temp_t0 < 0xA) & 0xFF)
+		{
+			*arg0 = temp_t0 + '0';
+		}
+		else
+		{
+			*arg0 = temp_t0 + 'W';
+		}
+		arg0++;
+	}
+	*arg0 = '\0';
+}
 
 s32 float_getSign(s32 arg0, f32 arg1)
 {
@@ -187,7 +214,7 @@ void string_IntToHexString(char* arg0, u32 arg1)
 	*arg0 = '\0';
 }
 
-void func_800E6FEC(char* arg0, u32 arg1)
+void string_appendFloatBits(char* arg0, u32 arg1)
 {
 	s32 temp_t0;
 	s32 var_v1;
@@ -216,7 +243,7 @@ void func_800E6FEC(char* arg0, u32 arg1)
 	*arg0 = '\0';
 }
 
-void func_800E705C(char* arg0, char arg1)
+void string_appendHexByteLowercase(char* arg0, char arg1)
 {
 	s32 temp_t0;
 	s32 var_v1;
@@ -287,9 +314,9 @@ s32 string_length(char* str)
     return len;
 }
 
-char* func_800E71B8(char* arg0)
+char* string_skipAlternateFontPrefix(char* arg0)
 {
-	if (_gldialog_entrypoint_1() != 0)
+	if (_gldialog_isAlternateFont() != 0)
 	{
 		return arg0 += 2;
 	}
@@ -297,7 +324,7 @@ char* func_800E71B8(char* arg0)
 }
 
 //strcmptok
-s32 func_800E71EC(char *str1, char* str2, char* str3)
+s32 bk_strcmptotok(char *str1, char* str2, char* str3)
 {
 
     while (*str2 == *str3) 
@@ -391,8 +418,72 @@ void string_setNull(char* str)
 	*str = '\0';
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EC0300/func_800E73DC.s")
+#include "ido/stdarg.h"
+#define VA_START_OLD(list, last) ((list) = (va_list)(((s32)&(last) + sizeof(last) + 3) & ~3))
+#define VA_ARG_OLD(list, mode) ((mode *)((list) = (va_list)(sizeof(mode) > 4 ? ((s32)(list) + 15) & -8 : ((s32)(list) + 7) & -4)))[-1]
+void string_formatArgs(char *, char *, va_list);
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EC0300/func_800E7428.s")
+//sprintf
+void string_format(char *str, char *fmt, ...) {
+    va_list args;
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EC0300/func_800E7480.s")
+    string_setNull(str);
+    VA_START_OLD(args, fmt);
+    string_formatArgs(str, fmt, args);
+}
+
+void string_appendFormat(char *str, char *fmt, ...) {
+    va_list args;
+
+    VA_START_OLD(args, fmt);
+    while (*str != 0) {
+        str++;
+    }
+    string_formatArgs(str, fmt, args);
+}
+
+void string_formatArgs(char *str, char *fmt, va_list args) {
+    f64 value;
+    char *cur;
+
+    cur = fmt;
+    while (*cur) {
+        if (*cur != '%') {
+            if (*cur < ' ') {
+                // control characters are skipped
+            } else {
+                string_concatChar(str, *cur);
+            }
+        } else {
+            cur++;
+            switch (*cur) {
+            case 'b':
+                string_intToBinary(str, VA_ARG_OLD(args, s32));
+                break;
+            case 'c':
+                string_concatChar(str, VA_ARG_OLD(args, char));
+                break;
+            case 'd':
+                string_IToA(str, VA_ARG_OLD(args, s32));
+                break;
+            case 'f':
+                value = VA_ARG_OLD(args, f64);
+                string_FToA(str, value);
+                break;
+            case 'p':
+                string_IntToHexString(str, VA_ARG_OLD(args, u32));
+                break;
+            case 's':
+                string_concat(str, VA_ARG_OLD(args, char *));
+                break;
+            case 'x':
+                string_IntToHexString(str, VA_ARG_OLD(args, u32));
+                break;
+            default:
+                string_concatChar(str, *cur);
+                break;
+            }
+        }
+        cur++;
+    }
+}

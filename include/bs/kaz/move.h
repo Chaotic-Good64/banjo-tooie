@@ -32,18 +32,18 @@
 extern s32 D_80800C70_bskazmove[];
 extern s32 D_80800C80_bskazmove[];
 
-extern void _bskazmove_entrypoint_0(PlayerState *self);
-extern void _bskazmove_entrypoint_1(PlayerState *self);
-extern void _bskazmove_entrypoint_2(PlayerState *self);
-extern void _bskazmove_entrypoint_3(PlayerState *self);
-extern BsScript _bskazmove_entrypoint_4(BsScriptType);
+extern void _bskazmove_updateSpeed(PlayerState *self);
+extern void _bskazmove_end(PlayerState *self);
+extern void _bskazmove_initAnimation(PlayerState *self);
+extern void _bskazmove_update(PlayerState *self);
+extern BsScript _bskazmove_stateBC_getScript(BsScriptType);
 
-extern void _bskazmove_entrypoint_5(PlayerState *self, s32 arg1);
-extern void _bskazmove_entrypoint_6(PlayerState *self);
-extern void _bskazmove_entrypoint_7(PlayerState *self);
-extern void _bskazmove_entrypoint_8(PlayerState *self);
-extern void _bskazmove_entrypoint_9(PlayerState *self);
-extern BsScript _bskazmove_entrypoint_10(BsScriptType);
-extern void _bskazmove_entrypoint_11(PlayerState *self, s32 arg1);
+extern void _bskazmove_setShoeAnimation(PlayerState *self, s32 arg1);
+extern void _bskazmove_playFootsteps(PlayerState *self);
+extern void _bskazmove_resetTilt(PlayerState *self);
+extern void _bskazmove_init(PlayerState *self);
+extern void _bskazmove_updateShoeMovement(PlayerState *self);
+extern BsScript _bskazmove_stateC7_getScript(BsScriptType);
+extern void _bskazmove_updateShoeEffect(PlayerState *self, s32 arg1);
 
 #endif // __BS_KAZ_MOVE_H__

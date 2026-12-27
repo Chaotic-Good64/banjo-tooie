@@ -3,6 +3,6 @@
 
 #include "common.h"
 
-void func_80013430(void);
+void tidy_free(void);
 
 #endif

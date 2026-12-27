@@ -6,9 +6,9 @@
 #include "core2/1E93440.h"
 #include "core2/1E8DFA0.h"
 
-void _fxtwinkle_entrypoint_0(f32*);
-void _fxtwinkle_entrypoint_1(f32*, AssetId);
-void fxtwinkle_entrypoint_1(f32*, AssetId);
+void _fxtwinkle_spawnGold(f32*);
+void _fxtwinkle_spawn(f32*, AssetId);
+void fxtwinkle_spawn(f32*, AssetId);
 
 #endif
 

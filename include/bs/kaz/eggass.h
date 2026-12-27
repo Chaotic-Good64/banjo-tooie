@@ -24,6 +24,6 @@
 extern void _bskazeggass_init(PlayerState *self);
 extern void _bskazeggass_update(PlayerState *self);
 extern void _bskazeggass_end(PlayerState *self);
-BsScript _bskazeggass_entrypoint_3(BsScriptType);
+BsScript _bskazeggass_getScript(BsScriptType);
 
 #endif // __BS_KAZ_EGGASS_H__

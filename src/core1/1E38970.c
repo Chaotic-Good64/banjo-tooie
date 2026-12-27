@@ -1,11 +1,21 @@
-#include "common.h"
+#include "core1/n_synth.h"
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core1/1E38970/func_80020E40.s")
-
-void func_80020E6C(void) {
+// alLink
+void audio_insertLinkAfter(ALLink *element, ALLink *after) {
+    element->next = after->next;
+    element->prev = after;
+    if (after->next) {
+        after->next->prev = element;
+    }
+    after->next = element;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core1/1E38970/func_80020E74.s")
-
-void func_80020EAC(void) {
+// alUnlink
+void audio_removeLink(ALLink *element) {
+    if (element->next) {
+        element->next->prev = element->prev;
+    }
+    if (element->prev) {
+        element->prev->next = element->next;
+    }
 }

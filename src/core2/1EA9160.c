@@ -47,9 +47,9 @@ extern unkD_8011AE64 D_8011AE64[];
 typedef struct {
     s16 itemFlag; //ItemFlag
     s16 itemType; //ItemType
-    s32 r;
-    s32 g;
-    s32 b;
+    s32 unk4[2];
+    u8 color[3];
+    u8 unkF;
 } glowingItems;
 extern glowingItems D_8011AE74[];
 
@@ -75,12 +75,12 @@ typedef struct
 } UnkD_8012B180;
 extern UnkD_8012B180 D_8012B180[];
 
-void func_800CF870(s32 arg0)
+void collectable_setLevelIndexStart(s32 arg0)
 {
     D_8011AE60 = arg0;
 }
 
-s32 func_800CF87C()
+s32 collectable_getLevelIndexStart()
 {
     return D_8011AE60;
 }
@@ -127,7 +127,19 @@ s32 collectable_getSpecialColorIdx(s32 arg0, CollectableId arg1)
     return -1;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EA9160/func_800CF9E4.s")
+void collectable_setLightParams(s32 arg0, s32 arg1, s32 arg2) {
+    s32 index;
+    s32 color[3];
+    s32 i;
+
+    index = collectable_getSpecialColorIdx(arg0, (CollectableId) arg1);
+    for (i = 0; i < 3; i++) {
+        color[i] = D_8011AE74[index].color[i];
+    }
+    light_setRange(arg2, (f32 *) D_8011AE74[index].unk4);
+    light_setColors(arg2, color);
+    light_setFlags(arg2, D_8011AE74[index].unkF);
+}
 
 s32 collectable_getSpecialColorIdx_DUPE(s32 arg0, CollectableId arg1)
 {
@@ -190,7 +202,7 @@ s32 collectable_setJinjoPattern()
 	return 1;
 }
 
-void func_800CFBC8(Actor* arg0, s32 itemFlag, CollectableId itemType, s32 arg3)
+void collectable_sendSpawnEvents(Actor* arg0, s32 itemFlag, CollectableId itemType, s32 arg3)
 {
 	event_sendToActor(arg0, 0x13, itemFlag);
 	if (collectable_isMrPatchOrSSLUMBERJiggy(itemFlag, itemType) != 0)
@@ -299,7 +311,7 @@ s32 collectable_getTotalInLevel(CollectableId itemType, s32 Level)
                 {
                     var_a0 = 0x1D9;
                 }
-                foundInLevel += _chnests_entrypoint_13(var_a0);
+                foundInLevel += _chnests_getNestItemAmount(var_a0);
             }
             var_s1 += 1;
         }
@@ -313,7 +325,12 @@ s32 collectable_getTotalInLevel(CollectableId itemType, s32 Level)
     }
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EA9160/func_800CFFBC.s")
+s32 collectable_isValidIdx(s32 arg0, enum CollectableId arg1) {
+    if ((arg0 >= collectable_getStartIdx(arg1)) && (collectable_getTotalCount(arg1) >= arg0)) {
+        return 1;
+    }
+    return 0;
+}
 
 s32 collectable_getCollectedInLevel(CollectableId arg0, s32 arg1)
 {
@@ -399,7 +416,7 @@ s32 collectable_getCollectedInLevel(CollectableId arg0, s32 arg1)
                         else {
                             var_a0 = 0x1D9;
                         }
-                        foundCollected += _chnests_entrypoint_13(var_a0);
+                        foundCollected += _chnests_getNestItemAmount(var_a0);
                     }
                 }
                 idx++;
@@ -419,16 +436,70 @@ s32 collectable_getCollectedInLevel(CollectableId arg0, s32 arg1)
     }
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EA9160/collectable_getCollected.s")
+s32 collectable_getCollected(CollectableId itemType) {
+    s32 var_a0;
+    s32 idx;
+    s32 foundCollected;
 
-void func_800D046C(s32 arg0, s32 arg1, CollectableId arg2)
-{
-    func_800DAC78(arg0, collectable_getCollectedFlag(arg1, arg2));
+    foundCollected = 0;
+    if (itemType == TYPE_6_NOTE) {
+        idx = collectable_getStartIdx(itemType);
+        while (collectable_getTotalCount(itemType) >= idx) {
+            if (collectable_isCollected(idx, itemType) != 0) {
+                if (D_8011AD08[idx * 2 - 1] != 0) {
+                    var_a0 = 0x1DA;
+                } else {
+                    var_a0 = 0x1D9;
+                }
+                foundCollected += _chnests_getNestItemAmount(var_a0);
+            }
+            idx++;
+        }
+    } else {
+        idx = collectable_getStartIdx(itemType);
+        while (collectable_getTotalCount(itemType) >= idx) {
+            if (collectable_isCollected(idx, itemType) != 0) {
+                foundCollected++;
+            }
+            idx++;
+        }
+    }
+    return foundCollected;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EA9160/func_800D04A0.s")
+s32 collectable_getCollectedFromSave(s32 arg0, s32 arg1, CollectableId arg2)
+{
+    return flag_getFromSaveData(arg0, collectable_getCollectedFlag(arg1, arg2));
+}
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EA9160/func_800D053C.s")
+s32 collectable_getCountFromSave(s32 arg0, CollectableId itemType) {
+    s32 index;
+    s32 count;
+
+    count = 0;
+    for (index = collectable_getStartIdx(itemType); collectable_getTotalCount(itemType) >= index; index++) {
+        if (collectable_getCollectedFromSave(arg0, index, itemType) == 1) {
+            count++;
+        }
+    }
+    return count;
+}
+
+typedef struct { s16 spawnMap; u8 pad[0x12]; } StructD_8012B190;
+extern StructD_8012B190 D_8012B190[];
+
+void collectable_setSpawnMapForJiggy(u32 itemFlag, u32 itemType)
+{
+    s32 index;
+
+    if (itemType == TYPE_1_JIGGY) {
+        index = collectable_getJiggyLevelIdx(itemFlag);
+        if (index == -1) {
+            return;
+        }
+        D_8012B190[index].spawnMap = map_getCurrent();
+    }
+}
 
 void collectable_setMapForJiggy(s32 arg0, CollectableId arg1, s16 arg2)
 {
@@ -474,7 +545,7 @@ ActorMarker* collectable_getMarkerForJiggy(s32 arg0, CollectableId arg1)
     return 0;
 }
 
-s16 func_800D0684(s32 arg0, CollectableId arg1)
+s16 collectable_getSpawnMapForJiggy(s32 arg0, CollectableId arg1)
 {
     s32 temp_v0;
 
@@ -490,7 +561,7 @@ s16 func_800D0684(s32 arg0, CollectableId arg1)
 }
 
 
-s32 func_800D06D4(s32 itemIndex, CollectableId itemType)
+s32 collectable_getItemFlag(s32 itemIndex, CollectableId itemType)
 {
     switch (itemType)
     {
@@ -513,7 +584,16 @@ s32 func_800D06D4(s32 itemIndex, CollectableId itemType)
     }
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EA9160/func_800D0778.s")
+void collectable_setCoordsForJiggy(s32 arg0, s32 arg1, f32 *arg2) {
+    s32 temp_v0;
+
+    if (arg1 == 1) {
+        temp_v0 = collectable_getJiggyLevelIdx(arg0);
+        if (temp_v0 != -1) {
+            ml_vec3f_copy(D_8012B180[temp_v0].coords, arg2);
+        }
+    }
+}
 
 void collectable_getJiggyCoords(s32 itemIndex, CollectableId arg1, f32* arg2)
 {
@@ -638,7 +718,14 @@ s32 collectable_getCollectedFlag(s32 arg0, CollectableId itemType)
     return D_8011AF04[itemType] + arg0 - 1;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EA9160/collectable_isSpawned.s")
+s32 collectable_isSpawned(s32 arg0, CollectableId itemType) {
+    s32 flag = collectable_getSpawnFlag(arg0, itemType);
+
+    if (flag == 0) {
+        return 1;
+    }
+    return (flag_getValue(flag) || _glcutDll_isSpecialCutsceneActive() || game_isReplayMinigame()) ? TRUE : FALSE;
+}
 
 void collectable_setSpawnedTrue(s32 arg0, CollectableId itemType)
 {
@@ -662,9 +749,36 @@ void collectable_setSpawnedFalse(s32 arg0, CollectableId itemType)
     }
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EA9160/collectable_isCollected.s")
+s32 collectable_isCollected(s32 arg0, CollectableId itemType) {
+    s32 flag = collectable_getCollectedFlag(arg0, itemType);
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EA9160/collectable_collectItem.s")
+    if (flag == 0) {
+        return -1;
+    }
+    return (flag_getValue(flag) || _glcutDll_isSpecialCutsceneActive() || game_isReplayMinigame()) ? TRUE : FALSE;
+}
+
+void collectable_collectItem(s32 arg0, enum CollectableId arg1) {
+    enum flag_e temp_v0;
+
+    temp_v0 = collectable_getCollectedFlag(arg0, arg1);
+    if (temp_v0 != FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG) {
+        flag_setValueTrue(temp_v0);
+        if (arg1 != TYPE_0_JINJO) {
+            if (arg1 != TYPE_1_JIGGY) {
+                if (arg1 == TYPE_6_NOTE) {
+                    func_800D24E8(0xD0, collectable_getCollected(6), 0);
+                }
+            } else {
+                func_800D24E8(0xD6, collectable_getCollected(1), 0);
+                goto block_6;
+            }
+        } else {
+block_6:
+            event_sendToAllActors(0xB7, (arg0 << 0x10) | (arg1 & 0xFFFF));
+        }
+    }
+}
 
 void collectable_setJiggySpawnedAndCollected(s32 arg0, CollectableId itemType, u32 arg2)
 {
@@ -691,19 +805,19 @@ Actor* collectable_itemSpawnMovement(PropId arg0, f32* coords, u32 spawnStyle, s
     switch (spawnStyle)
     {
     case 0: //Random Low Velocity
-        return _chbounce_entrypoint_7(0x1C, coords, arg0);
+        return _chbounce_spawnItemBundle(0x1C, coords, arg0);
     case 1: //Small Bounce
-        return _chbounce_entrypoint_7(0x1D, coords, arg0);
+        return _chbounce_spawnItemBundle(0x1D, coords, arg0);
     case 4: //CCW
-        return _chbounce_entrypoint_7(0x1E, coords, arg0);
+        return _chbounce_spawnItemBundle(0x1E, coords, arg0);
     case 3: //Trigger an Event
         *arg3 = 1;
     case 2: //Spin CCW
-        return func_80108474(arg0, coords, 0);
+        return actor_spawnWithYaw_f32(arg0, coords, 0);
     case 5: //High Velocity
-        return _chbounce_entrypoint_7(0x1F, coords, arg0);
+        return _chbounce_spawnItemBundle(0x1F, coords, arg0);
     case 6: //Random High Velocity
-        return _chbounce_entrypoint_7(0x20, coords, arg0);
+        return _chbounce_spawnItemBundle(0x20, coords, arg0);
     default:
         return 0;
     }
@@ -758,10 +872,10 @@ ActorMarker* collectable_itemSetup(s32 arg0, f32* coords, s32 spawnStyle, ActorM
     default:
         break;
     }
-    func_800CFBC8(sp2C, itemFlag, itemType, 0);
+    collectable_sendSpawnEvents(sp2C, itemFlag, itemType, 0);
     if ((arg3 != NULL) && (arg3->unk18_16))
     {
-        func_80101074(sp2C->marker);
+        event_setPointerArg(sp2C->marker);
         event_sendToActorByMarker(arg3, 0xD, arg0);
     }
     return sp2C->marker;
@@ -785,7 +899,7 @@ void collectable_spawnItem(u32 itemIndex, CollectableId itemType, f32* spawnCoor
     if ((collectable_isSpawned(itemIndex, itemType) == 0) && (collectable_isCollected(itemIndex, itemType) == 0))
     {
         collectable_setSpawnedTrue(itemIndex, itemType);
-        func_800D053C(itemIndex, itemType);
+        collectable_setSpawnMapForJiggy(itemIndex, itemType);
         if (spawnCoords != NULL)
         {
             ml_vec3f_to_vec3i(sp44, spawnCoords);
@@ -795,13 +909,38 @@ void collectable_spawnItem(u32 itemIndex, CollectableId itemType, f32* spawnCoor
             collectable_getJiggyCoords(itemIndex, itemType, sp34);
             ml_vec3f_to_vec3i(sp44, sp34);
         }
-        _chbaddiesetup_entrypoint_6(&collectable_itemInit, (itemIndex << 0x10) | (itemType & 0xFFFF), sp44[0], sp44[1], sp44[2], spawnStyle, arg4);
+        _chbaddiesetup_addCallbackWithSixArgs(&collectable_itemInit, (itemIndex << 0x10) | (itemType & 0xFFFF), sp44[0], sp44[1], sp44[2], spawnStyle, arg4);
     }
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EA9160/func_800D10D4.s")
+ActorMarker *collectable_spawnUncollectedItem(s32 itemIndex, CollectableId itemType, f32 *coords, s32 spawnStyle, s32 arg4) {
+    s32 pad;
+    f32 jiggy_coords[3];
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EA9160/func_800D119C.s")
+    if (collectable_isSpawned(itemIndex, itemType)) {
+        return NULL;
+    }
+    if (collectable_isCollected(itemIndex, itemType)) {
+        return NULL;
+    }
+    collectable_setSpawnedTrue(itemIndex, itemType);
+    collectable_setSpawnMapForJiggy(itemIndex, itemType);
+    if (coords != NULL) {
+        return collectable_itemSetup((itemIndex << 0x10) | (itemType & 0xFFFF), coords, spawnStyle, (ActorMarker *) arg4);
+    }
+    collectable_getJiggyCoords(itemIndex, itemType, jiggy_coords);
+    return collectable_itemSetup((itemIndex << 0x10) | (itemType & 0xFFFF), jiggy_coords, spawnStyle, (ActorMarker *) arg4);
+}
+
+void collectable_despawn(s32 arg0, enum CollectableId arg1) {
+    if ((collectable_isCollected(arg0, arg1) == 0) && (collectable_isSpawned(arg0, arg1) != 0)) {
+        if (arg1 == TYPE_1_JIGGY) {
+            actorMarker_mark_delete(collectable_getMarkerForJiggy(arg0, TYPE_1_JIGGY));
+            collectable_setMarkerForJiggy(arg0, TYPE_1_JIGGY, NULL);
+        }
+        collectable_setSpawnedFalse(arg0, arg1);
+    }
+}
 
 void collectable_getJiggyActorPosition(s32 arg0, CollectableId arg1, f32* arg2)
 {
@@ -814,7 +953,7 @@ void collectable_getJiggyActorPosition(s32 arg0, CollectableId arg1, f32* arg2)
     }
 }
 
-void func_800D1254(s32 arg0, CollectableId arg1, f32* arg2)
+void collectable_setJiggyActorPosition(s32 arg0, CollectableId arg1, f32* arg2)
 {
     s32 pad;
     Actor* temp_v0_2;
@@ -825,11 +964,36 @@ void func_800D1254(s32 arg0, CollectableId arg1, f32* arg2)
     {
         temp_v0_2 = actorList_getFromMarker(temp_v0);
         ml_vec3f_copy(temp_v0_2->position, arg2);
-        func_80103014(temp_v0_2);
+        actor_updateMarkerTransform(temp_v0_2);
     }
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EA9160/collectable_getNumJinjoOfColor.s")
+s32 collectable_getNumJinjoOfColor(u32 arg0)
+{
+  JinjoData *var_s0;
+  s32 var_s1;
+  s32 var_s2;
+  u8 temp_t8;
+  var_s2 = 0;
+  var_s1 = collectable_getStartIdx(TYPE_0_JINJO);
+  if (collectable_getTotalCount(TYPE_0_JINJO) >= var_s1)
+  {
+    do
+    {
+      var_s0 = &D_8011AB40[var_s1];
+      temp_t8 = *((u8 *) (((s8 *) var_s0) + (-2)));
+      var_s1 += 1;
+      temp_t8 += 0;
+      var_s0 += 3;
+      if (arg0 == temp_t8)
+      {
+        var_s2 += 1;
+      }
+    }
+    while (collectable_getTotalCount(TYPE_0_JINJO) >= var_s1);
+  }
+  return var_s2;
+}
 
 s32 collectable_getNumJinjoCollectedColor(s32 JinjoColor)
 {
@@ -851,4 +1015,18 @@ s32 collectable_getNumJinjoCollectedColor(s32 JinjoColor)
     return var_s2;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EA9160/func_800D13E8.s")
+s32 collectable_findNoteIndexByColor(s32 itemType, s32 color)
+{
+    s32 index;
+
+    if (itemType == TYPE_6_NOTE) {
+        index = collectable_getStartIdx(itemType);
+        while (collectable_getTotalCount(itemType) >= index) {
+            if (color == D_8011AD08[index * 2 - 2]) {
+                return index - 1;
+            }
+            index++;
+        }
+    }
+    return 0;
+}

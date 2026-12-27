@@ -15,11 +15,11 @@
 #include "bs/drone/xform.h"
 #include "ba/playerstate.h"
 
-// func_80800000_bsdrone
-extern void _bsdrone_entrypoint_0(PlayerState *self);
-extern void _bsdrone_entrypoint_1(PlayerState *self);
-extern void _bsdrone_entrypoint_2(PlayerState *self);
-extern void _bsdrone_entrypoint_3(PlayerState *self);
+// bsdrone_findModeIndex
+extern void _bsdrone_initMode(PlayerState *self);
+extern void _bsdrone_updateMode(PlayerState *self);
+extern void _bsdrone_endMode(PlayerState *self);
+extern void _bsdrone_updateOptional(PlayerState *self);
 
 
 #endif // __BS_DRONE__

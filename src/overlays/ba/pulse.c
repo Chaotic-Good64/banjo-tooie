@@ -1,11 +1,11 @@
 #include "ba/pulse.h"
 
-s32 bapulse_entrypoint_0() 
+s32 bapulse_getStructSize() 
 {
 	return sizeof(ba_unknown_E8_s);
 }
 
-f32 bapulse_entrypoint_1(PlayerState* self)
+f32 bapulse_getProgress(PlayerState* self)
 {
 	return ml_map_f(self->unkE8->unk8, 0.0f, self->unkE8->unk4, 0.0f, 1.0f);
 }
@@ -18,7 +18,7 @@ void bapulse_entrypoint_3(PlayerState* self, f32 arg1, f32 arg2) {
 	self->unkE8->unk4 = arg2;
 }
 
-void bapulse_entrypoint_4(PlayerState* self) {
+void bapulse_update(PlayerState* self) {
 	f32 temp_f0;
 
 	temp_f0 = time_getDelta();

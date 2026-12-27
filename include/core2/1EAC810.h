@@ -4,11 +4,13 @@
 #include "common.h"
 #include "core2/1EAF950.h"
 
-s32 func_800D3524(s32);
-s32 func_800D3574(s32);
-s32 func_800D35BC(s32);
-s32 func_800D35D0(u8, u8);
-void func_800D36A8(void);
-s32 func_800D36C4(s32, char);
-s32 func_800D3724(s32);
+s32 graphics_getFontAsset(s32);
+s32 graphics_getFontSpaceWidth(s32);
+#ifndef MERGE_OWN_func_800D35BC
+s32 graphics_getFontCellWidth(s32);
+#endif
+s32 graphics_getCharacterGlyphIndex(s32, s32);
+void graphics_resetFontCache(void);
+s32 graphics_getGlyphWidth(s32, s32);
+s32 graphics_isFontLoaded(s32);
 #endif

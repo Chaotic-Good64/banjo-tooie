@@ -1,6 +1,6 @@
 #include "ch/baddiesetup.h"
 
-s32 func_80800000_chbaddiesetup(D_80127110_Data* arg0)
+s32 chbaddiesetup_isQueueAvailable(D_80127110_Data* arg0)
 {
     if (arg0->unk0 == 0)
     {
@@ -13,12 +13,12 @@ s32 func_80800000_chbaddiesetup(D_80127110_Data* arg0)
     return 1;
 }
 
-void chbaddiesetup_entrypoint_0(s32 arg0)
+void chbaddiesetup_addCallback(s32 arg0)
 {
     D_80127110_Data* temp_v0;
 
-    temp_v0 = func_800A5D60();
-    if (func_80800000_chbaddiesetup(temp_v0) != 0)
+    temp_v0 = actor_getManager();
+    if (chbaddiesetup_isQueueAvailable(temp_v0) != 0)
     {
         temp_v0->unk0[temp_v0->unk4].unk0 = arg0;
         temp_v0->unk0[temp_v0->unk4].unk1C = 0;
@@ -26,12 +26,12 @@ void chbaddiesetup_entrypoint_0(s32 arg0)
     }
 }
 
-void chbaddiesetup_entrypoint_1(s32 arg0, s32 arg1)
+void chbaddiesetup_addCallbackWithArg(s32 arg0, s32 arg1)
 {
     D_80127110_Data* temp_v0;
 
-    temp_v0 = func_800A5D60();
-    if (func_80800000_chbaddiesetup(temp_v0) != 0)
+    temp_v0 = actor_getManager();
+    if (chbaddiesetup_isQueueAvailable(temp_v0) != 0)
     {
         temp_v0->unk0[temp_v0->unk4].unk0 = arg0;
         temp_v0->unk0[temp_v0->unk4].unk4 = arg1;
@@ -40,12 +40,12 @@ void chbaddiesetup_entrypoint_1(s32 arg0, s32 arg1)
     }
 }
 
-void chbaddiesetup_entrypoint_2(s32 arg0, s32 arg1, s32 arg2)
+void chbaddiesetup_addCallbackWithTwoArgs(s32 arg0, s32 arg1, s32 arg2)
 {
     D_80127110_Data* temp_v0;
 
-    temp_v0 = func_800A5D60();
-    if (func_80800000_chbaddiesetup(temp_v0) != 0)
+    temp_v0 = actor_getManager();
+    if (chbaddiesetup_isQueueAvailable(temp_v0) != 0)
     {
         temp_v0->unk0[temp_v0->unk4].unk0 = arg0;
         temp_v0->unk0[temp_v0->unk4].unk4 = arg1;
@@ -55,12 +55,12 @@ void chbaddiesetup_entrypoint_2(s32 arg0, s32 arg1, s32 arg2)
     }
 }
 
-void chbaddiesetup_entrypoint_3(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
+void chbaddiesetup_addCallbackWithThreeArgs(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
 {
     D_80127110_Data* temp_v0;
 
-    temp_v0 = func_800A5D60();
-    if (func_80800000_chbaddiesetup(temp_v0) != 0)
+    temp_v0 = actor_getManager();
+    if (chbaddiesetup_isQueueAvailable(temp_v0) != 0)
     {
         temp_v0->unk0[temp_v0->unk4].unk0 = arg0;
         temp_v0->unk0[temp_v0->unk4].unk4 = arg1;
@@ -71,12 +71,12 @@ void chbaddiesetup_entrypoint_3(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
     }
 }
 
-void chbaddiesetup_entrypoint_4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
+void chbaddiesetup_addCallbackWithFourArgs(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
 {
     D_80127110_Data* temp_v0;
 
-    temp_v0 = func_800A5D60();
-    if (func_80800000_chbaddiesetup(temp_v0) != 0)
+    temp_v0 = actor_getManager();
+    if (chbaddiesetup_isQueueAvailable(temp_v0) != 0)
     {
         temp_v0->unk0[temp_v0->unk4].unk0 = arg0;
         temp_v0->unk0[temp_v0->unk4].unk4 = arg1;
@@ -88,12 +88,12 @@ void chbaddiesetup_entrypoint_4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4
     }
 }
 
-void chbaddiesetup_entrypoint_5(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5)
+void chbaddiesetup_addCallbackWithFiveArgs(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5)
 {
     D_80127110_Data* temp_v0;
 
-    temp_v0 = func_800A5D60();
-    if (func_80800000_chbaddiesetup(temp_v0) != 0)
+    temp_v0 = actor_getManager();
+    if (chbaddiesetup_isQueueAvailable(temp_v0) != 0)
     {
         temp_v0->unk0[temp_v0->unk4].unk0 = arg0;
         temp_v0->unk0[temp_v0->unk4].unk4 = arg1;
@@ -106,12 +106,12 @@ void chbaddiesetup_entrypoint_5(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4
     }
 }
 
-void chbaddiesetup_entrypoint_6(void* callback, s32 arg1, s32 x, s32 y, s32 z, s32 arg5, s32 arg6)
+void chbaddiesetup_addCallbackWithSixArgs(void* callback, s32 arg1, s32 x, s32 y, s32 z, s32 arg5, s32 arg6)
 {
     D_80127110_Data* temp_v0;
 
-    temp_v0 = func_800A5D60();
-    if (func_80800000_chbaddiesetup(temp_v0) != 0)
+    temp_v0 = actor_getManager();
+    if (chbaddiesetup_isQueueAvailable(temp_v0) != 0)
     {
         temp_v0->unk0[temp_v0->unk4].unk0 = callback;
         temp_v0->unk0[temp_v0->unk4].unk4 = arg1;
@@ -125,7 +125,7 @@ void chbaddiesetup_entrypoint_6(void* callback, s32 arg1, s32 x, s32 y, s32 z, s
     }
 }
 
-void chbaddiesetup_entrypoint_7(u32 arg0, Vec3f arg1)
+void spawnQueue_actor_f32(u32 arg0, Vec3f arg1)
 {
     f32 sp1C[3];
     if (&arg0) {}
@@ -133,10 +133,10 @@ void chbaddiesetup_entrypoint_7(u32 arg0, Vec3f arg1)
     sp1C[1] = arg1.pos.y;
     sp1C[2] = arg1.pos.z;
 
-    func_80108474(arg0, sp1C, 0);
+    actor_spawnWithYaw_f32(arg0, sp1C, 0);
 }
 
-Actor* chbaddiesetup_entrypoint_8(PropId arg0, s32 arg1, s32 arg2, s32 arg3)
+Actor* spawnQueue_actor_s32(PropId arg0, s32 arg1, s32 arg2, s32 arg3)
 {
     s32 sp1C[4];
 
@@ -146,26 +146,26 @@ Actor* chbaddiesetup_entrypoint_8(PropId arg0, s32 arg1, s32 arg2, s32 arg3)
     sp1C[7] = arg3;
     sp1C[3] = arg3;
 
-    return func_80108454(arg0, &sp1C[1], 0);
+    return actor_spawnWithYaw_s32(arg0, &sp1C[1], 0);
 }
 
-void chbaddiesetup_entrypoint_9(s32 arg0, Vec3f arg1)
+void spawnQueue_bundle_f32(s32 arg0, Vec3f arg1)
 {
     f32 sp1C[3];
     if (&arg0) {}
     sp1C[0] = arg1.pos.x;
     sp1C[1] = arg1.pos.y;
     sp1C[2] = arg1.pos.z;
-    _chbounce_entrypoint_6(arg0, sp1C);
+    _chbounce_spawnBundleAtCoords(arg0, sp1C);
 }
 
-void chbaddiesetup_entrypoint_10(s32 arg0, Vec3f arg1, f32 arg2)
+void spawnQueue_bundleWithYaw_f32(s32 arg0, Vec3f arg1, f32 arg2)
 {
     f32 sp1C[3];
 
     sp1C[0] = arg1.pos.x;
     sp1C[1] = arg1.pos.y;
     sp1C[2] = arg1.pos.z;
-    _chbounce_entrypoint_2(arg2);
-    _chbounce_entrypoint_6(arg0, sp1C);
+    _chbounce_setSpawnAngle(arg2);
+    _chbounce_spawnBundleAtCoords(arg0, sp1C);
 }

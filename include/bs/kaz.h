@@ -17,9 +17,9 @@
 #include "core2/1EA0690.h"
 
 void _bskaz_entrypoint_0(PlayerState *self, s32 arg1, s32 arg2);
-void _bskaz_entrypoint_1(PlayerState *self);
-void _bskaz_entrypoint_2(PlayerState *self);
-BanjoStateId _bskaz_entrypoint_3(PlayerState *self);
-BanjoStateId _bskaz_entrypoint_4(PlayerState *self);
+void _bskaz_init(PlayerState *self);
+void _bskaz_end(PlayerState *self);
+BanjoStateId _bskaz_getJumpState(PlayerState *self);
+BanjoStateId _bskaz_getAttackState(PlayerState *self);
 
 #endif // __BS_KAZ__

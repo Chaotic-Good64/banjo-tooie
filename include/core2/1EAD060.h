@@ -41,18 +41,18 @@ typedef struct {
     u8  unkB;
 } unkStruct8012B3F0;
 
-void func_800D37FC();
-void func_800D389C();
+void game_applyPendingLoad();
+void game_savePendingProgress();
 s32 game_isMultiplayer();
 s32 game_isReplayMinigame();
-void func_800D39D0(s32);
-void func_800D3A14(s32);
-u8 func_800D3B60();
-void func_800D3B6C(s32, s32, s32, s32, s32);
-void func_800D3BC8(unkStruct800D3BC8*);
-void func_800D3C70();
-void func_800D3CF8(s32);
-void func_800D3D10(s32);
-void func_800C7010();
+void game_setPlayVariant(s32);
+void game_setStartingProgress(s32);
+u8 game_getStartingProgress();
+void game_addStartAction(s32, s32, s32, s32, s32);
+void game_runStartAction(unkStruct800D3BC8*);
+void game_runStartActions();
+void game_setStartingLevel(s32);
+void game_setStartingSpawn(s32);
+void ability_unlockAll();
 
 #endif // __CORE2_1EAD060_H__

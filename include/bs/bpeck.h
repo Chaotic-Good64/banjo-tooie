@@ -24,10 +24,10 @@
 #include "core2/1EB2840.h"
 
 // CODE
-void bsbpeck_entrypoint_0(PlayerState*);
-void func_80800168_bsbpeck(PlayerState*);
-void bsbpeck_entrypoint_1(PlayerState*);
-void bsbpeck_entrypoint_2(PlayerState*);
-s32 bsbpeck_entrypoint_3(s32);
-BsScript _bsbpeck_entrypoint_3(BsScriptType);
+void bsbpeck_enter(PlayerState*);
+void bsbpeck_performPeck(PlayerState*);
+void bsbpeck_update(PlayerState*);
+void bsbpeck_exit(PlayerState*);
+s32 bsbpeck_getScript(s32);
+BsScript _bsbpeck_getScript(BsScriptType);
 #endif // __BS_BPECK_H__

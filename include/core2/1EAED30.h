@@ -11,11 +11,13 @@
 #include "memory.h"
 #include "vector.h"
 
-s32 func_800D56C4(void*);
+s32 asset_release(void*);
 void func_800D58AC(void);
 void func_800D58CC(void);
-s32 func_800D58FC(s32);
-s32 func_800D5B34(s32);
-void func_800D5D70();
-s32 func_800D5E54(void*);
+s32 asset_getType(s32);
+s32 asset_loadById(s32);
+void asset_init();
+#ifndef MERGE_OWN_func_800D5E54
+s32 asset_freeDeferred(void*);
+#endif
 #endif

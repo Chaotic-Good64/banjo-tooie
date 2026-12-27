@@ -24,19 +24,19 @@
 #include "player.h"
 
 s32 func_800A06E0();
-void func_800A06E8(PlayerState* self);
-void func_800A0714(PlayerState*, s32);
+void player_applyPartVisibility(PlayerState* self);
+void player_applyModelPartVisibility(PlayerState*, s32);
 s32 func_800A0C20(PlayerState*);
 f32 player_getLeftEyelidHeight(PlayerState*);
 f32 player_getRightEyelidHeight(PlayerState*);
-void func_800A0C44(PlayerState*);
+void player_resetPartState(PlayerState*);
 void func_800A0CD0(PlayerState*, s32);
 void func_800A0CDC(PlayerState *, s32);
 void func_800A0CE8(PlayerState *, s32);
 void func_800A0CF4(PlayerState *, s32);
 void func_800A0D14(PlayerState *, s32, f32);
 void func_800A0D44(PlayerState*, s32);
-void func_800A0D68(PlayerState*, s32);
+void player_setPartVisibilityOverride(PlayerState*, s32);
 void player_setLeftEyelidHeight(PlayerState*, f32);
 void player_setRightEyelidHeight(PlayerState*, f32);
 void func_800A0D94(PlayerState*, s32);
@@ -45,16 +45,16 @@ void func_800A0DAC(PlayerState *, s32);
 void func_800A0DB8(PlayerState*, s32);
 void func_800A0DC4(PlayerState *, s32);
 void func_800A0DD0(PlayerState *, s32);
-void func_800A0DDC(PlayerState*);
+void player_updatePartVisibilityTimer(PlayerState*);
 s32 func_800A0E50(void);
-f32 func_800A0E58(PlayerState*);
-void func_800A0E64(PlayerState*); 
+f32 player_getSwimCollisionDepth(PlayerState*);
+void player_spawnWaterEntrySplash(PlayerState*); 
 s32 player_isGrounded(PlayerState*);
-s32 func_800A0FD8(PlayerState*);
+s32 player_isSwimDeep(PlayerState*);
 s32 func_800A0FE4(PlayerState*);
-void func_800A0FF0(PlayerState*); 
-void func_800A1040(PlayerState *);
-void func_800A106C(PlayerState *, f32, f32);
-void func_800A10A0(PlayerState*);
+void player_initWaterState(PlayerState*); 
+void player_restoreSwimDepth(PlayerState *);
+void player_overrideSwimDepth(PlayerState *, f32, f32);
+void player_updateWaterState(PlayerState*);
 
 #endif // __CORE2_1E79FD0_H__

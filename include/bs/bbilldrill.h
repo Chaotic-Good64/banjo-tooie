@@ -50,16 +50,16 @@
 #include "core2/1ECB9F0.h"
 
 // Code
-void func_80800000_bsbbilldrill(PlayerState*);
-void func_80800008_bsbbilldrill(PlayerState*);
-void func_808000C0_bsbbilldrill(PlayerState*);
-void func_80800100_bsbbilldrill(PlayerState*);
-s32 func_80800158_bsbbilldrill(f32[3]);
-void func_8080019C_bsbbilldrill(PlayerState*);
-void func_80800250_bsbbilldrill(PlayerState*);
-void func_80800298_bsbbilldrill(PlayerState*);
-void func_808002DC_bsbbilldrill(PlayerState*, s32);
-void func_808005C0_bsbbilldrill(PlayerState*);
+void bsbbilldrill_resetLightReference(PlayerState*);
+void bsbbilldrill_updateLight(PlayerState*);
+void bsbbilldrill_fadeLight(PlayerState*);
+void bsbbilldrill_updateYaw(PlayerState*);
+s32 bsbbilldrill_spawnParticles(f32[3]);
+void bsbbilldrill_spawnDust(PlayerState*);
+void bsbbilldrill_spawnSmoke(PlayerState*);
+void bsbbilldrill_updateWalk(PlayerState*);
+void bsbbilldrill_setState(PlayerState*, s32);
+void bsbbilldrill_updateSpin(PlayerState*);
 void bsbbilldrill_end(PlayerState*);
 void bsbbilldrill_init(PlayerState*);
 void bsbbilldrill_update(PlayerState*);

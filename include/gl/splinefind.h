@@ -3,7 +3,7 @@
 
 #include "common.h"
 
-s16 _glsplinefind_entrypoint_0(u32, f32*);
-s32 _glsplinefind_entrypoint_3(f32*);
+s16 _glsplinefind_getIndexFromActorId(u32, f32*);
+s32 _glsplinefind_getIndexAtPosition(f32*);
 
 #endif

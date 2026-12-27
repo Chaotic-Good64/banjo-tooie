@@ -52,7 +52,7 @@
 #include "player.h"
 #include "ba/playerstate.h"
 #include "bs.h"
-BsScript _bsbtrot_entrypoint_3(BsScriptType);
+BsScript _bsbtrot_ttrotEnter_getScript(BsScriptType);
 
 
 #endif // __BS_BTROT__

@@ -1,3 +1,7 @@
-#include "common.h"
+#include "core1/n_synth.h"
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core1/1E3ED50/func_80027220.s")
+// n_alSynAllocFX
+ALFx *midiReverb_new(s16 bus, N_ALSynConfig *c, ALHeap *hp) {
+    audio_initEffectsBus(&D_800411F4->auxBus[bus].fx24, c, bus, hp);
+    return D_800411F4->auxBus[bus].fx24;
+}

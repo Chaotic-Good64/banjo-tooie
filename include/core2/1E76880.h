@@ -7,12 +7,12 @@
 
 #include "ba/playerstate.h"
 
-void func_8009CF98(PlayerState*);
-void func_8009CFD8(PlayerState *, f32);
-void func_8009D088(PlayerState*);
-void func_8009D2D8(PlayerState *, s32);
-s32 func_8009D2E4(PlayerState*);
-void func_8009D2F0(PlayerState *, s32, f32);
-void func_8009D3A8(PlayerState *, s32);
+void yaw_initStickControl(PlayerState*);
+void yaw_setTurnThreshold(PlayerState *, f32);
+void yaw_updateByStickMode(PlayerState*);
+void yaw_setStickMode(PlayerState *, s32);
+s32 yaw_getStickMode(PlayerState*);
+void player_tiltToFloorSlope(PlayerState *, s32, f32);
+void player_tiltToFullFloorSlope(PlayerState *, s32);
 
 #endif // __CORE2_1E76880_H__

@@ -17,7 +17,7 @@
 #include "core2/1EDED00.h"
 #include "core2/1EE1510.h"
 
-void _cheggnormal_entrypoint_1(f32*, f32*, f32*, s32);
-void _cheggnormal_entrypoint_2(f32*, f32*, f32*, s32);
+void _cheggnormal_spawnRearEgg(f32*, f32*, f32*, s32);
+void _cheggnormal_spawnEgg(f32*, f32*, f32*, s32);
 
 #endif

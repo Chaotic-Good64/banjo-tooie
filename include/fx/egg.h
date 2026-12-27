@@ -8,13 +8,13 @@
 #include "core2/1E93440.h"
 #include "core2/1EC8070.h"
 
-void _fxegg_entrypoint_1(f32*, f32);
-void _fxegg_entrypoint_2(f32*, f32);
-void _fxegg_entrypoint_3(f32*, f32);
-void _fxegg_entrypoint_4(f32*, f32);
-void _fxegg_entrypoint_5(f32*, f32*, f32);
-void _fxegg_entrypoint_6(f32*, f32, f32*);
-void _fxegg_entrypoint_7(f32*, f32*, f32);
-void _fxegg_entrypoint_8(f32*, f32*, f32);
+void _fxegg_spawnBlueSparkle(f32*, f32);
+void _fxegg_spawnWeatherBlueSparkle(f32*, f32);
+void _fxegg_spawnFire(f32*, f32);
+void _fxegg_spawnRedSparkle(f32*, f32);
+void _fxegg_spawnSmoke(f32*, f32*, f32);
+void _fxegg_spawnGoldSparkle(f32*, f32, f32*);
+void _fxegg_spawnDirectionalBlueSparkle(f32*, f32*, f32);
+void _fxegg_spawnLightBlueSparkle(f32*, f32*, f32);
 
 #endif

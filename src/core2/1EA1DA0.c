@@ -23,7 +23,7 @@ extern unkStruct800C84B0 D_8011A938[];
 extern unkStruct800C84B0 D_8011A9B8;
 extern unkStruct8012AB60 D_8012AB60;
 
-s32 func_800C84B0(s32 arg0) {
+s32 floor_getSurfaceType(s32 arg0) {
     unkStruct800C84B0* var_a0;
     s32 temp_v0;
 
@@ -71,11 +71,11 @@ u8 func_800C8588(lightStruct* arg0, s32 arg1) {
     return arg0->unk14;
 }
 
-s32 func_800C8594(lightStruct* arg0, s32 arg1) {
+s32 light_hasFlags(lightStruct* arg0, s32 arg1) {
     return arg0->unk15 & arg1;
 }
 
-s32 func_800C85A0(s32 (*arg0)(lightStruct*, s32), s32 arg1) {
+s32 light_findFirst(s32 (*arg0)(lightStruct*, s32), s32 arg1) {
     lightStruct* sp2C;
     lightStruct* temp_v0;
     lightStruct* var_s0;
@@ -90,7 +90,7 @@ s32 func_800C85A0(s32 (*arg0)(lightStruct*, s32), s32 arg1) {
     return 0;
 }
 
-s32 func_800C8678(s32 arg0, s32 (*arg1)(lightStruct*, s32), s32 arg2) {
+s32 light_findNext(s32 arg0, s32 (*arg1)(lightStruct*, s32), s32 arg2) {
     lightStruct* sp2C;
     lightStruct* temp_v0;
     lightStruct* var_s0;
@@ -109,35 +109,35 @@ s32 func_800C8678(s32 arg0, s32 (*arg1)(lightStruct*, s32), s32 arg2) {
     return 0;
 }
 
-void func_800C8760(s32 arg0, s32 arg1) {
-    func_800C85A0(D_8011A9C0[arg0], arg1);
+void light_findFirstByFilter(s32 arg0, s32 arg1) {
+    light_findFirst(D_8011A9C0[arg0], arg1);
 }
 
 
-void func_800C878C(s32 arg0, s32 arg1, s32 arg2) {
-    func_800C8678(arg0, D_8011A9C0[arg1], arg2);
+void light_findNextByFilter(s32 arg0, s32 arg1, s32 arg2) {
+    light_findNext(arg0, D_8011A9C0[arg1], arg2);
 }
 
-void func_800C87B8(s32* arg0) {
+void light_getAmbientColor(s32* arg0) {
     ml_vec3i_copy(arg0, D_8012AB04);
 }
 
-void func_800C87DC(s32* arg0) {
+void light_getDefaultColor(s32* arg0) {
     ml_vec3i_copy(arg0, &D_8012AB10);
 }
 
-void func_800C8800(s32 arg0, f32* arg1) {
+void light_getPosition(s32 arg0, f32* arg1) {
     ml_vec3s_to_vec3f(arg1, ((lightStruct*)vector_at(D_8012AB00, arg0 - 1))->pos);
 }
 
-void func_800C883C(s32 arg0, f32* arg1) {
+void light_getRange(s32 arg0, f32* arg1) {
     lightStruct* temp_v0 = vector_at(D_8012AB00, arg0 - 1);
 
     arg1[0] = temp_v0->unk6;
     arg1[1] = temp_v0->unk8;
 }
 
-void func_800C8898(s32 arg0, f32* arg1) {
+void light_getFalloff(s32 arg0, f32* arg1) {
     lightStruct* temp_v0 = vector_at(D_8012AB00, arg0 - 1);
 
     arg1[0] = temp_v0->unk6;
@@ -145,17 +145,17 @@ void func_800C8898(s32 arg0, f32* arg1) {
     arg1[2] = temp_v0->unk10;
 }
 
-void func_800C8900(s32 arg0, s32* arg1) {
+void light_getColor(s32 arg0, s32* arg1) {
     lightStruct* temp_v0 = vector_at(D_8012AB00, arg0 - 1);
 
     if (temp_v0->unk17 == 0) {
         ml_vec3i_assign_value(arg1, 0, 0, 0);
         return;
     }
-    func_800F2EE0(arg1, &temp_v0->red);
+    ml_vec3u8_toVec3i(arg1, &temp_v0->red);
 }
 
-void func_800C8960(s32* arg0, f32* arg1) {
+void light_getDirectionalLight(s32* arg0, f32* arg1) {
     if (arg0 != NULL) {
         ml_vec3i_copy(arg0, D_8012AB1C);
     }
@@ -164,17 +164,17 @@ void func_800C8960(s32* arg0, f32* arg1) {
     }
 }
 
-u8 func_800C89A8(s32 arg0) {
+u8 light_getFlags(s32 arg0) {
     lightStruct* temp_v0 = vector_at(D_8012AB00, arg0 - 1);
     return temp_v0->unk15;
 }
 
-u8 func_800C89D8(s32 arg0) {
+u8 light_isRangeChanged(s32 arg0) {
     lightStruct* temp_v0 = vector_at(D_8012AB00, arg0 - 1);
     return temp_v0->unk19;
 }
 
-void func_800C8A08(void) {
+void light_resetFrameChanges(void) {
     lightStruct* sp1C;
     lightStruct* temp_v0;
     lightStruct* var_v1;
@@ -219,25 +219,25 @@ s32 light_createNew(void) {
     var_a2->unk18 = 0;
     var_a2->unk19 = 0;
     light_setPosition(sp18, D_8011A9CC);
-    func_800C8D4C(sp18, D_8011A9D8);
+    light_setRange(sp18, D_8011A9D8);
     light_setColors(sp18, D_8011A9E0);
     return sp18;
 }
 
-void func_800C8B84(s32 arg0) {
+void light_free(s32 arg0) {
     lightStruct* sp1C = vector_at(D_8012AB00, arg0 - 1);
 
     light_setPosition(arg0, D_8011A9EC);
-    func_800C8D4C(arg0, D_8011A9F8);
+    light_setRange(arg0, D_8011A9F8);
     light_setColors(arg0, D_8011AA00);
     sp1C->unk16 = 2;
 }
 
-void func_800C8BF4(void) {
+void light_getCount(void) {
     vector_size(D_8012AB00);
 }
 
-s32 func_800C8C18(void) {
+s32 light_getActiveCount(void) {
     lightStruct* sp24;
     s32 sp20;
     s32 sp1C;
@@ -255,7 +255,7 @@ s32 func_800C8C18(void) {
     return sp1C;
 }
 
-void func_800C8C90(s32* arg0) {
+void light_setAmbientColor(s32* arg0) {
     ml_vec3i_copy(D_8012AB04, arg0);
 }
 
@@ -273,7 +273,7 @@ void light_setPosition(s32 arg0, f32* arg1) {
 }
 
 
-void func_800C8D4C(s32 arg0, f32* arg1) {
+void light_setRange(s32 arg0, f32* arg1) {
     s32 pad;
     s16 sp18[2];
     lightStruct* temp_v0;
@@ -301,12 +301,12 @@ void func_800C8D4C(s32 arg0, f32* arg1) {
     }
 }
 
-void func_800C8E54(s32 arg0, f32 arg1, f32 arg2) {
+void light_setNearFar(s32 arg0, f32 arg1, f32 arg2) {
     f32 sp18[2];
 
     sp18[0] = arg1;
     sp18[1] = arg2;
-    func_800C8D4C(arg0, sp18);
+    light_setRange(arg0, sp18);
 }
 
 void light_setColors(s32 arg0, u32* arg1) 
@@ -322,7 +322,7 @@ void light_setColors(s32 arg0, u32* arg1)
     }
 }
 
-void func_800C8F08(s32* arg0, f32* arg1) {
+void light_setDirectionalLight(s32* arg0, f32* arg1) {
     if (arg0 != NULL) {
         ml_vec3i_copy(D_8012AB1C, arg0);
     }
@@ -332,7 +332,7 @@ void func_800C8F08(s32* arg0, f32* arg1) {
     }
 }
 
-void func_800C8F64(s32 arg0, s32 arg1) {
+void light_setFlags(s32 arg0, s32 arg1) {
     lightStruct* temp_v0 = vector_at(D_8012AB00, arg0 - 1);
 
     if (arg1 != temp_v0->unk15) {
@@ -341,7 +341,7 @@ void func_800C8F64(s32 arg0, s32 arg1) {
     }
 }
 
-void func_800C8FB0(s32 arg0, u32 arg1, u32 arg2, u32 arg3) {
+void spawnQueue_bundle_s32_2(s32 arg0, u32 arg1, u32 arg2, u32 arg3) {
     u32 sp1C[3];
 
     sp1C[0] = arg1;
@@ -350,7 +350,7 @@ void func_800C8FB0(s32 arg0, u32 arg1, u32 arg2, u32 arg3) {
     light_setColors(arg0, sp1C);
 }
 
-void func_800C8FE0(s32 arg0, s32 arg1) {
+void light_setEnabled(s32 arg0, s32 arg1) {
     lightStruct* temp_v0 = vector_at(D_8012AB00, arg0 - 1);
 
     if (temp_v0->unk16 == 0) {
@@ -362,54 +362,54 @@ void func_800C8FE0(s32 arg0, s32 arg1) {
     }
 }
 
-s32 func_800C9044(s32 arg0) {
+s32 light_isEnabled(s32 arg0) {
     lightStruct* temp_v0 = vector_at(D_8012AB00, arg0 - 1);
     return temp_v0->unk17;
 }
 
-void func_800C9074(void) {
+void light_defragList(void) {
     if (D_8012AB00 != 0) {
         D_8012AB00 = vector_defrag(D_8012AB00);
     }
 }
 
-void func_800C90AC()
+void light_init()
 {
-    _gclightsDll_entrypoint_0(&D_8012AB00);
+    _gclightsDll_initLighting(&D_8012AB00);
 }
 
-void func_800C90D0()
+void light_freeAll()
 {
-    _gclightsDll_entrypoint_1(&D_8012AB00);
+    _gclightsDll_free(&D_8012AB00);
 }
 
-void func_800C90F4(s32 arg0) {
-    _gclightsDll_entrypoint_2(&D_8012AB00, arg0);
+void light_loadMapAssets(s32 arg0) {
+    _gclightsDll_loadLighting(&D_8012AB00, arg0);
 }
 
-Vector** func_800C911C(void) {
+Vector** light_getListPointer(void) {
     return &D_8012AB00;
 }
 
-void func_800C9128(s32 arg0) {
-    _gclightsDll_entrypoint_3(&D_8012AB00, arg0);
+void light_findClosest(s32 arg0) {
+    _gclightsDll_findClosest(&D_8012AB00, arg0);
 }
 
-unkStruct800C9150* func_800C9150(s32 arg0) {
+unkStruct800C9150* transition_getOrNew(s32 arg0) {
     unkStruct800C9150* var_a2;
 
-    var_a2 = func_800C91C8(arg0);
+    var_a2 = transition_findById(arg0);
     if (var_a2 == NULL) {
         var_a2 = heap_alloc(0x34);
         bzero(var_a2, 0x34);
         D_8012AB40.unk0[D_8012AB40.unk14] = var_a2;
         D_8012AB40.unk14++;
-        _gctransitionDll_entrypoint_8(var_a2, arg0);
+        _gctransitionDll_initInstance(var_a2, arg0);
     }
     return var_a2;
 }
 
-unkStruct800C9150* func_800C91C8(s32 arg0) {
+unkStruct800C9150* transition_findById(s32 arg0) {
     s32 i;
     for (i = 0; i < D_8012AB54; i++) {
         if (arg0 == D_8012AB40.unk0[i]->unk0) {
@@ -419,7 +419,7 @@ unkStruct800C9150* func_800C91C8(s32 arg0) {
     return NULL;
 }
 
-void func_800C9214(unkStruct800C9150* arg0) {
+void transition_remove(unkStruct800C9150* arg0) {
     s32 i;
 
     for (i = 0; i < D_8012AB40.unk14; i++) {
@@ -436,23 +436,23 @@ void func_800C929C()
 	D_8012AB54 = 0;
 }
 
-void func_800C92A8(void) {
+void gctransitionDll_updateAll(void) {
     s32 i;
 
     for (i = 0; i < D_8012AB40.unk14; i++) {
-        _gctransitionDll_entrypoint_9(D_8012AB40.unk0[i]);
+        _gctransitionDll_update(D_8012AB40.unk0[i]);
     }
 }
 
-void func_800C9310(void) {
+void light_updateTransitionState(void) {
     if (D_8012AB40.unk14 != 0) {
         do {
-            _gctransitionDll_entrypoint_5(D_8012AB40.unk0[0]);
+            _glzone_setTransitionState(D_8012AB40.unk0[0]);
         } while (D_8012AB40.unk14 != 0);
     }
 }
 
-void func_800C9358(GraphicsBuffers* arg0, s32 arg1) {
+void gctransitionDll_drawAll(GraphicsBuffers* arg0, s32 arg1) {
     s32 temp_a1;
     unkStruct800C9150** var_s0;
     s32 var_s1;
@@ -464,18 +464,18 @@ void func_800C9358(GraphicsBuffers* arg0, s32 arg1) {
             do {
                 temp_a1 = (*var_s0)->unk0;
                 if (temp_a1 != 4) {
-                    func_800A8BD4(arg0, temp_a1, arg1);
-                    _gctransitionDll_entrypoint_0(*var_s0, arg0);
+                    map_drawNextViewport(arg0, temp_a1, arg1);
+                    _gctransitionDll_draw(*var_s0, arg0);
                 }
                 var_s1++;
                 var_s0++;
             } while (var_s1 < D_8012AB54);
         }
-        func_800A8CCC(arg0, arg1);
+        map_endViewportDraw(arg0, arg1);
     }
 }
 
-void func_800C940C(GraphicsBuffers* arg0, s32 arg1) {
+void gctransitionDll_drawMapTransition(GraphicsBuffers* arg0, s32 arg1) {
     unkStruct800C9150** var_a0;
     unkStruct800C9150* temp_a2;
     s32 var_v1;
@@ -489,7 +489,7 @@ void func_800C940C(GraphicsBuffers* arg0, s32 arg1) {
                 temp_a2 = *var_a0;
                 var_v1++;
                 if ((new_var = temp_a2->unk0) == 4) {
-                    _gctransitionDll_entrypoint_0(temp_a2, arg0);
+                    _gctransitionDll_draw(temp_a2, arg0);
                     return;
                 }
                 var_a0++;
@@ -498,13 +498,13 @@ void func_800C940C(GraphicsBuffers* arg0, s32 arg1) {
     }
 }
 
-void func_800C9484(void) {
+void transition_defragAll(void) {
     s32 i;
 
     for (i = 0; i < D_8012AB54; i++) {
         if (D_8012AB40.unk0[i] != NULL) {
             if (D_8012AB40.unk0[i]->unk2C != NULL) {
-                D_8012AB40.unk0[i]->unk2C = func_8008AEB4(D_8012AB40.unk0[i]->unk2C);
+                D_8012AB40.unk0[i]->unk2C = anctrl_defrag(D_8012AB40.unk0[i]->unk2C);
             }
             D_8012AB40.unk0[i] = defrag(D_8012AB40.unk0[i]);
         }
@@ -512,76 +512,76 @@ void func_800C9484(void) {
 }
 
 s32 func_800C9510(void) {
-    unkStruct800C9150* temp_v0 = func_800C91C8(4);
+    unkStruct800C9150* temp_v0 = transition_findById(4);
 
     if (temp_v0 != NULL) {
-        return _gctransitionDll_entrypoint_4(temp_v0);
+        return _gctransitionDll_isBlocking(temp_v0);
     }
     return 0;
 }
 
-s32 func_800C954C(void) {
-    unkStruct800C9150* temp_v0 = func_800C91C8(4);
+s32 gctransitionDll_isMapTransitionActive(void) {
+    unkStruct800C9150* temp_v0 = transition_findById(4);
 
     if (temp_v0 != NULL) {
-        return _gctransitionDll_entrypoint_3(temp_v0);
+        return _gctransitionDll_isActive(temp_v0);
     }
     return 0;
 }
 
-f32 func_800C9588(void) {
+f32 camera_getMaxClipDistance(void) {
     return 300.0f;
 }
 
-void func_800C9598(void) {
-    unkStruct800C9150* var_a0 = func_800C91C8(4);
+void gctransitionDll_startDefaultMapStyle(void) {
+    unkStruct800C9150* var_a0 = transition_findById(4);
 
     if (var_a0 == NULL) {
-        var_a0 = func_800C9150(4);
+        var_a0 = transition_getOrNew(4);
     }
-    _gctransitionDll_entrypoint_1(var_a0);
+    _gctransitionDll_startMapStyle(var_a0);
 }
 
 s32 func_800C95D4(void) {
-    unkStruct800C9150* temp_v0 = func_800C91C8(4);
+    unkStruct800C9150* temp_v0 = transition_findById(4);
 
     if (temp_v0 != NULL) {
-        return _gctransitionDll_entrypoint_2(temp_v0);
+        return _gctransitionDll_isIdle(temp_v0);
     }
     return 1;
 }
 
-void func_800C9610() {
-    unkStruct800C9150* var_a0 = func_800C91C8(4);
+void light_applyMapMusicStyle() {
+    unkStruct800C9150* var_a0 = transition_findById(4);
 
     if (var_a0 == NULL) {
-        var_a0 = func_800C9150(4);
+        var_a0 = transition_getOrNew(4);
     }
-    _gctransitionDll_entrypoint_6(var_a0);
+    _comusic_applyMapStyle(var_a0);
 }
 
-s32 func_800C964C(s32 arg0) {
-    unkStruct800C9150* var_a0 = func_800C91C8(4);
+s32 gctransitionDll_startMapTransitionStyle(s32 arg0) {
+    unkStruct800C9150* var_a0 = transition_findById(4);
 
     if (var_a0 == NULL) {
-        var_a0 = func_800C9150(4);
+        var_a0 = transition_getOrNew(4);
     }
-    _gctransitionDll_entrypoint_7(var_a0, arg0);
-}
-
-
-void func_800C968C(s32 arg0, s32 arg1) {
-    unkStruct800C9150* var_a0 = func_800C91C8(arg0);
-
-    if (var_a0 == NULL) {
-        var_a0 = func_800C9150(arg0);
-    }
-    _gctransitionDll_entrypoint_7(var_a0, arg1);
+    _gctransitionDll_startStyle(var_a0, arg0);
 }
 
 
-s32 func_800C96CC(s32 arg0) {
-    unkStruct800C9150* temp_v0 = func_800C91C8(arg0);
+void gctransitionDll_startTransitionStyle(s32 arg0, s32 arg1) {
+    unkStruct800C9150* var_a0 = transition_findById(arg0);
+
+    if (var_a0 == NULL) {
+        var_a0 = transition_getOrNew(arg0);
+    }
+    _gctransitionDll_startStyle(var_a0, arg1);
+}
+
+
+s32 gctransitionDll_isStyleComplete(s32 arg0) {
+    unkStruct800C9150* temp_v0 = transition_findById(arg0);
 
     if (temp_v0 != NULL) {
         return (temp_v0->unk1C == temp_v0->unkA) ? 1 : 0;
@@ -589,16 +589,16 @@ s32 func_800C96CC(s32 arg0) {
     return 0;
 }
 
-s32 func_800C9714(s32 arg0) {
-    unkStruct800C9150* temp_v0 = func_800C91C8(arg0);
+s32 gctransitionDll_isStyleActive(s32 arg0) {
+    unkStruct800C9150* temp_v0 = transition_findById(arg0);
 
     if (temp_v0 != NULL) {
-        return _gctransitionDll_entrypoint_3(temp_v0);
+        return _gctransitionDll_isActive(temp_v0);
     }
     return 1;
 }
 
-unkStruct800C9750* func_800C9750(f32 arg0, s32 arg1, u32* arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
+unkStruct800C9750* timedFunc_new(f32 arg0, s32 arg1, u32* arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
     unkStruct800C9750* sp24;
     Vector* var_a0;
     unkStruct800C9750* temp_v0_2;
@@ -634,7 +634,7 @@ unkStruct800C9750* func_800C9750(f32 arg0, s32 arg1, u32* arg2, s32 arg3, s32 ar
     return temp_v0_3;
 }
 
-void func_800C986C(unkStruct800C9750* arg0) {
+void timedFunc_call(unkStruct800C9750* arg0) {
     switch (arg0->unk4) {
     case 0:
         ((void (*)()) arg0->unk8)();
@@ -662,22 +662,22 @@ void func_800C986C(unkStruct800C9750* arg0) {
 
 void func_800C9974(u32 arg0, u32 arg1)
 {
-    func_800FC63C(arg0, arg1);
+    comusic_restartTrack(arg0, arg1);
 }
 
 void func_800C9994(u32 arg0, u32 arg1, u32 arg2)
 {
-    func_800FCAE0(arg0, arg1, arg2);
+    comusic_fadeTrack(arg0, arg1, arg2);
 }
 
 
 
-void func_800C99B4(s32 arg0, s32 arg1, s32 arg2) {
-    func_800C3FF0(arg0, arg1 / 1000.0f, arg2);
+void sfxsource_playOneShotWithMilliseconds(s32 arg0, s32 arg1, s32 arg2) {
+    sfxsource_playOneShot(arg0, arg1 / 1000.0f, arg2);
 }
 
 void func_800C99F0(unkStruct800C99F0* arg0) {
-    func_800C4244(arg0->unk0, arg0->unk4, arg0->unk8, arg0->unkC, arg0->unk18, arg0->unk1C);
+    sfxsource_playAtPositionUnfiltered(arg0->unk0, arg0->unk4, arg0->unk8, arg0->unkC, arg0->unk18, arg0->unk1C);
 }
 
 void func_800C9A38(unkStruct800C9A38* arg0) {
@@ -685,10 +685,10 @@ void func_800C9A38(unkStruct800C9A38* arg0) {
 
     sp28 = arg0->unkC;
     if (ml_vec3f_is_zero(sp28) != 0) {
-        _subaddiedialog_entrypoint_11(arg0->unk0, arg0->unk4, arg0->unk8, NULL, arg0->unk18);
+        _subaddiedialog_show(arg0->unk0, arg0->unk4, arg0->unk8, NULL, arg0->unk18);
         return;
     }
-    _subaddiedialog_entrypoint_11(arg0->unk0, arg0->unk4, arg0->unk8, sp28, arg0->unk18);
+    _subaddiedialog_show(arg0->unk0, arg0->unk4, arg0->unk8, sp28, arg0->unk18);
 }
 
 void func_800C9AB0(s32 arg0) {
@@ -706,7 +706,7 @@ void func_800C9AB0(s32 arg0) {
         func_80090708(0);
         break;
     case 5:
-        func_800A51C0();
+        playerCamera_start();
         break;
     }
 }
@@ -720,32 +720,32 @@ void func_800C9B30(ActorMarker* arg0, s32 arg1, s32 arg2)
 
     if (sp1C->unk12_1) {
     }
-    if ((func_801069A4(sp1C) != 0) && (arg1 == ((u32)sp1C->unk12_1)))
+    if ((actorList_isMarkerValid(sp1C) != 0) && (arg1 == ((u32)sp1C->unk12_1)))
     {
         event_sendToActorByMarker(sp1C, 0x22, arg2);
     }
 }
 
-void func_800C9B84(void) {
+void timedFunc_clearAll(void) {
     if (D_8012AB60.unk0 != NULL) {
         vector_clear(D_8012AB60.unk0);
     }
 }
 
-void func_800C9BB4(f32 arg0, s32 arg1, f32 arg2, s32 arg3) {
-    func_800C9E64(arg0, (u32*)func_800C99B4, arg1, arg2 * 1000.0f, arg3);
+void timed_playSfx(f32 arg0, s32 arg1, f32 arg2, s32 arg3) {
+    timedFunc_set_3(arg0, (u32*)sfxsource_playOneShotWithMilliseconds, arg1, arg2 * 1000.0f, arg3);
 }
 
-void func_800C9C04(f32 arg0, u32 arg1, u32 arg2) {
-    func_800C9E20(arg0, (u32* ) func_800C9974, arg1, arg2);
+void timedFunc_restartMusicTrack(f32 arg0, u32 arg1, u32 arg2) {
+    timedFunc_set_2(arg0, (u32* ) func_800C9974, arg1, arg2);
 }
 
-void func_800C9C34(f32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    func_800C9E64(arg0, (u32*)func_800C9994, arg1, arg2, arg3);
+void timedFunc_fadeMusicTrack(f32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    timedFunc_set_3(arg0, (u32*)func_800C9994, arg1, arg2, arg3);
 }
 
 
-void func_800C9C70(f32 arg0, u32 arg1, f32 arg2, u32 arg3, f32* arg4, f32 arg5, f32 arg6) {
+void timedFunc_playSfxAtPosition(f32 arg0, u32 arg1, f32 arg2, u32 arg3, f32* arg4, f32 arg5, f32 arg6) {
     unkStruct800C9C70 sp18;
 
     sp18.unk0 = arg1;
@@ -754,10 +754,10 @@ void func_800C9C70(f32 arg0, u32 arg1, f32 arg2, u32 arg3, f32* arg4, f32 arg5, 
     sp18.unk18 = arg5;
     sp18.unk1C = arg6;
     ml_vec3f_copy(sp18.unkC, arg4);
-    func_800C9EF8(arg0, (u32*)func_800C99F0, &sp18);
+    timedFunc_set_6(arg0, (u32*)func_800C99F0, &sp18);
 }
 
-void func_800C9CD0(f32 arg0, ActorMarker* arg1, u32 arg2, u32 arg3, f32* arg4, s16 arg5) {
+void timedFunc_showDialog(f32 arg0, ActorMarker* arg1, u32 arg2, u32 arg3, f32* arg4, s16 arg5) {
     unkStruct800C9A38 sp1C;
 
     sp1C.unk0 = arg1;
@@ -769,55 +769,55 @@ void func_800C9CD0(f32 arg0, ActorMarker* arg1, u32 arg2, u32 arg3, f32* arg4, s
     } else {
         ml_vec3f_clear(sp1C.unkC);
     }
-    func_800C9EF8(arg0, (u32*)func_800C9A38, &sp1C);
+    timedFunc_set_6(arg0, (u32*)func_800C9A38, &sp1C);
 }
 
-void func_800C9D38(f32 arg0, s32 arg1) {
-    func_800C9DE4(arg0, (u32*)func_800C9AB0, arg1);
+void timedFunc_scheduleWithArg(f32 arg0, s32 arg1) {
+    timedFunc_set_1(arg0, (u32*)func_800C9AB0, arg1);
 }
 
-void func_800C9D60(f32 arg0, s32 arg1) {
-    func_800C9DE4(arg0, (u32*)func_800A54F8, arg1);
+void timedFunc_scheduleFixedCamera(f32 arg0, s32 arg1) {
+    timedFunc_set_1(arg0, (u32*)camera_setFixedPosition, arg1);
 }
 
 void func_800C9D88(f32 arg0) {
-    func_800C9DAC(arg0, (u32*)func_800A5524);
+    timedFunc_set_0(arg0, (u32*)camera_clearFixedPositionMode);
 }
 
-void func_800C9DAC(f32 arg0, u32* arg1) {
-    func_800C9750(arg0, 0, arg1, 0, 0, 0, 0, 0);
+void timedFunc_set_0(f32 arg0, u32* arg1) {
+    timedFunc_new(arg0, 0, arg1, 0, 0, 0, 0, 0);
 }
 
-void func_800C9DE4(f32 arg0, u32* arg1, s32 arg2) {
-    func_800C9750(arg0, 1, arg1, arg2, 0, 0, 0, 0);
+void timedFunc_set_1(f32 arg0, u32* arg1, s32 arg2) {
+    timedFunc_new(arg0, 1, arg1, arg2, 0, 0, 0, 0);
 }
 
-void func_800C9E20(f32 arg0, u32* arg1, u32 arg2, u32 arg3) {
-    func_800C9750(arg0, 2, arg1, arg2, arg3, 0, 0, 0);
+void timedFunc_set_2(f32 arg0, u32* arg1, u32 arg2, u32 arg3) {
+    timedFunc_new(arg0, 2, arg1, arg2, arg3, 0, 0, 0);
 }
 
-void func_800C9E64(f32 arg0, u32* arg1, s32 arg2, s32 arg3, s32 arg4) {
-    func_800C9750(arg0, 3, arg1, arg2, arg3, arg4, 0, 0);
-}
-
-
-void func_800C9EAC(f32 arg0, u32* arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
-    func_800C9750(arg0, 4, arg1, arg2, arg3, arg4, arg5, 0);
+void timedFunc_set_3(f32 arg0, u32* arg1, s32 arg2, s32 arg3, s32 arg4) {
+    timedFunc_new(arg0, 3, arg1, arg2, arg3, arg4, 0, 0);
 }
 
 
-void func_800C9EF8(f32 arg0, u32* arg1, void* arg2) {
-    rare_memcpy(func_800C9750(arg0, 6, arg1, 0, 0, 0, 0, 0)->unk20, arg2, 0x50);
+void timedFunc_set_4(f32 arg0, u32* arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    timedFunc_new(arg0, 4, arg1, arg2, arg3, arg4, arg5, 0);
 }
 
-void func_800C9F48(f32 arg0, unkStruct800C9B30* arg1, s32 arg2) {
+
+void timedFunc_set_6(f32 arg0, u32* arg1, void* arg2) {
+    rare_memcpy(timedFunc_new(arg0, 6, arg1, 0, 0, 0, 0, 0)->unk20, arg2, 0x50);
+}
+
+void timedFunc_sendMarkerEvent(f32 arg0, unkStruct800C9B30* arg1, s32 arg2) {
     unkStruct800C9B30** new_var;
 
     new_var = &arg1;
-    func_800C9750(arg0, 3, (u32*)func_800C9B30, *new_var, (u32)(*new_var)->unk12 >> 1, arg2, 0, 0);
+    timedFunc_new(arg0, 3, (u32*)func_800C9B30, *new_var, (u32)(*new_var)->unk12 >> 1, arg2, 0, 0);
 }
 
-s32 func_800C9F94(void) {
+s32 timedFunc_isEmpty(void) {
     s32 var_v0;
 
     var_v0 = D_8012AB60.unk0 == NULL;
@@ -827,7 +827,7 @@ s32 func_800C9F94(void) {
     }
 }
 
-void func_800C9FD0(void) {
+void timedFunc_callAll(void) {
     unkStruct800C9750* temp_v0;
     unkStruct800C9750 sp24;
 
@@ -837,7 +837,7 @@ void func_800C9FD0(void) {
                 temp_v0 = vector_begin(D_8012AB60.unk0);
                 rare_memcpy(&sp24, temp_v0, 0x70);
                 vector_erase(D_8012AB60.unk0, 0);
-                func_800C986C(&sp24);
+                timedFunc_call(&sp24);
             } while (vector_size(D_8012AB60.unk0) > 0);
         }
         vector_free(D_8012AB60.unk0);
@@ -845,7 +845,7 @@ void func_800C9FD0(void) {
     }
 }
 
-void func_800CA060(void) {
+void timedFunc_free(void) {
     if (D_8012AB60.unk0 != NULL) {
         vector_free(D_8012AB60.unk0);
         D_8012AB60.unk0 = NULL;
@@ -856,11 +856,11 @@ void func_800CA098(void) {
     D_8012AB64 = 0.0f;
 }
 
-void func_800CA0A8(void) {
+void timedFunc_update(void) {
     f32* temp_v0;
     unkStruct800C9750 sp24;
 
-    if (func_800C9F94() == 0) {
+    if (timedFunc_isEmpty() == 0) {
         D_8012AB60.unk4 += time_getDelta();
         if (vector_size(D_8012AB60.unk0) > 0) {
             do {
@@ -870,7 +870,7 @@ void func_800CA0A8(void) {
                 }
                 rare_memcpy(&sp24, temp_v0, 0x70);
                 vector_erase(D_8012AB60.unk0, 0);
-                func_800C986C(&sp24);
+                timedFunc_call(&sp24);
             } while (vector_size(D_8012AB60.unk0) > 0);
         }
         if (vector_size(D_8012AB60.unk0) == 0) {
@@ -880,7 +880,7 @@ void func_800CA0A8(void) {
     }
 }
 
-void func_800CA174(void) {
+void timedFunc_defrag(void) {
     if (D_8012AB60.unk0 != NULL) {
         D_8012AB60.unk0 = vector_defrag(D_8012AB60.unk0);
     }

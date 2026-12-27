@@ -11,6 +11,6 @@
 #include "bs.h"
 extern s32 D_80800120_bsrebound[];
 
-BsScript _bsrebound_entrypoint_0(BsScriptType);
+BsScript _bsrebound_getScript(BsScriptType);
 
 #endif // __BS_REBOUND_H__

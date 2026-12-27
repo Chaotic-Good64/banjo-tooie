@@ -21,9 +21,9 @@
 #include "core2/1E93440.h"
 #include "core2/1ECA640.h"
 
-void bsbanpackwhack_entrypoint_0(PlayerState *self);
-void bsbanpackwhack_entrypoint_1(PlayerState *self);
-void bsbanpackwhack_entrypoint_2(PlayerState *self);
-BsScript bsbanpackwhack_entrypoint_3(BsScriptType type);
+void bsbanpackwhack_exit(PlayerState *self);
+void bsbanpackwhack_enter(PlayerState *self);
+void bsbanpackwhack_update(PlayerState *self);
+BsScript bsbanpackwhack_getScript(BsScriptType type);
 
 #endif // __BS_BAN_PACKWHACK__

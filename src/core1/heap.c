@@ -4,7 +4,7 @@
 
 void* func_8001C0A0(s32);
 void heap_init_empty_block(struct HeapHeader*);
-void func_8001B864(void*);
+void defrag_setCurrentAllocation(void*);
 void heap_merge_free_block(struct EmptyHeapBlock* block);
 
 extern s32 D_8003F750;
@@ -72,7 +72,7 @@ void heap_init_empty_block(struct HeapHeader* block) {
 }
 
 void heap_setup(s32 zero_contents) {
-    D_8007BF00 = func_8001E830();
+    D_8007BF00 = heap_getMemorySize();
     if (zero_contents != 0) {
         bzero(D_8007E990, D_8007BF00);
         osWritebackDCacheAll();
@@ -109,7 +109,7 @@ void heap_setup(s32 zero_contents) {
     LAST_BLOCK()->header.unkC_28 = 0;
     LAST_BLOCK()->header.unkC_29 = 0;
 
-    func_8001B4B0();
+    heap_initHandleTable();
 }
 
 s32 heap_bytes_used() {
@@ -185,14 +185,14 @@ void* heap_alloc_sided(s32 size, s32 alloc_side) {
     }
 
     // Align the allocation size and prevent 0-byte allocations
-    alloc_size = func_8001BD30(size > 0 ? size : 1);
+    alloc_size = heap_alignSize(size > 0 ? size : 1);
 
     // Try to find an empty block on the given side
     cur_block = find_free_block(size, alloc_side);
 
     if (cur_block == NULL) {
         alloc_side = 0;
-        if (func_800A9D90(size) == 0) {
+        if (heap_makeRoom(size) == 0) {
             heap_outOfMemory(1, size);
             return NULL;
         }
@@ -286,7 +286,7 @@ void heap_resize_block_internal(struct HeapHeader* block, s32 new_size) {
     // Determine how many bytes the block will be change size
     if (new_size > 0) {
         // Align the requested size to 0x10 bytes
-        size_delta = GET_BLOCK_MEM_SIZE(block) - func_8001BD30(new_size);
+        size_delta = GET_BLOCK_MEM_SIZE(block) - heap_alignSize(new_size);
     } else {
         // Minimum block size is 0x10 bytes
         size_delta = GET_BLOCK_MEM_SIZE(block) - 0x10;
@@ -340,7 +340,7 @@ void* heap_realloc(void* mem, s32 size) {
     }
     
     // Pin this block
-    func_8001B864(mem);
+    defrag_setCurrentAllocation(mem);
 
     // Check if the next block is empty and whether merging it with this one will fit the requested size
     if (cur_block->next->state == 0 && (char*)cur_block->next->next - (char*)cur_block - sizeof(struct HeapHeader) >= size) {
@@ -361,7 +361,7 @@ void* heap_realloc(void* mem, s32 size) {
         heap_resize_block(cur_block, size);
         
         // Unpin the original block
-        func_8001B864(NULL);
+        defrag_setCurrentAllocation(NULL);
         return mem;
     }
 
@@ -376,11 +376,11 @@ void* heap_realloc(void* mem, s32 size) {
     GET_BLOCK_HEADER(new_mem)->unkC_29 = cur_block->unkC_29;
 
     // Copy the contents of the original block into the new one
-    aligned8_memcpy(new_mem, mem, func_8001BD30(size));
+    aligned8_memcpy(new_mem, mem, heap_alignSize(size));
 
     // Free and unpin the original block
     heap_free(mem);
-    func_8001B864(NULL);
+    defrag_setCurrentAllocation(NULL);
     return new_mem;
 }
 

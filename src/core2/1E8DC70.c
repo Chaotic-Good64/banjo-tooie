@@ -3,7 +3,7 @@
 extern Vector* D_80127EF0[3];
 
 
-void func_800B4380(void)
+void vector_defragLightLists(void)
 {
     s32 index;
     Vector* temp_a0;

@@ -1,25 +1,25 @@
 #include "ba/flamethrower.h"
 
-void func_80800008_baflamethrower(PlayerState*);
-void func_80800088_baflamethrower(PlayerState*, s32);
+void baflamethrower_update(PlayerState*);
+void baflamethrower_setMode(PlayerState*, s32);
 
-s32 baflamethrower_entrypoint_0(void) 
+s32 baflamethrower_getStructSize(void) 
 {
     return sizeof(BaFlameThrower);
 }
 
-void func_80800008_baflamethrower(PlayerState* self) {
+void baflamethrower_update(PlayerState* self) {
     f32 sp2C[3];
     f32 sp20[3];
 
     self->flameThrower->unk0(self, sp2C, sp20);
-    _baflameline_entrypoint_4(self, sp2C);
-    _baflameline_entrypoint_5(self, sp20);
-    _baflameline_entrypoint_6(self, self->flameThrower->unk4);
-    self->flameThrower->unk4 = func_800F15F8(self->flameThrower->unk4, self->flameThrower->unk8, 20.0f);
+    _baflameline_setOrigin(self, sp2C);
+    _baflameline_setDirection(self, sp20);
+    _baflameline_setLength(self, self->flameThrower->unk4);
+    self->flameThrower->unk4 = ml_moveTowards_f(self->flameThrower->unk4, self->flameThrower->unk8, 20.0f);
 }
 
-void func_80800088_baflamethrower(PlayerState* self, s32 arg1)
+void baflamethrower_setMode(PlayerState* self, s32 arg1)
 {
     s32 temp_v1;
 
@@ -31,45 +31,45 @@ void func_80800088_baflamethrower(PlayerState* self, s32 arg1)
             case 1:
                 self->flameThrower->unk8 = 0.0f;
                 self->flameThrower->unk4 = self->flameThrower->unk8;
-                func_80800008_baflamethrower(self);
+                baflamethrower_update(self);
                 return;
             case 2:
                 self->flameThrower->unk4 = 150.0f;
                 self->flameThrower->unk8 = 300.0f;
-                func_80800008_baflamethrower(self);
+                baflamethrower_update(self);
                 return;
             case 3:
                 self->flameThrower->unk8 = 150.0f;
-                _baflameline_entrypoint_1(self);
+                _baflameline_spawnParticles(self);
                 break;
         }
     }
 }
-void baflamethrower_entrypoint_1(PlayerState* self)
+void baflamethrower_stop(PlayerState* self)
 {
-    func_80800088_baflamethrower(self, 0);
-    _baflameline_entrypoint_2(self);
+    baflamethrower_setMode(self, 0);
+    _baflameline_free(self);
 }
 
-void baflamethrower_entrypoint_2(PlayerState* self, s32 arg1)
+void baflamethrower_start(PlayerState* self, s32 arg1)
 {
-    _baflameline_entrypoint_3(self);
+    _baflameline_init(self);
     self->flameThrower->unk0 = arg1;
     self->flameThrower->unkC = 0;
-    func_80800088_baflamethrower(self, 1);
+    baflamethrower_setMode(self, 1);
 }
 
-void baflamethrower_entrypoint_3(PlayerState* self)
+void baflamethrower_increase(PlayerState* self)
 {
-    func_80800088_baflamethrower(self, 0x2);
+    baflamethrower_setMode(self, 0x2);
 }
 
-void baflamethrower_entrypoint_4(PlayerState* self)
+void baflamethrower_decrease(PlayerState* self)
 {
-    func_80800088_baflamethrower(self, 0x3);
+    baflamethrower_setMode(self, 0x3);
 }
 
-void baflamethrower_entrypoint_5(PlayerState* self)
+void baflamethrower_updateState(PlayerState* self)
 {
 
     switch (self->flameThrower->unkC)
@@ -77,15 +77,15 @@ void baflamethrower_entrypoint_5(PlayerState* self)
         case 1:
             break;
         case 2:
-            func_80800008_baflamethrower(self);
+            baflamethrower_update(self);
             break;
         case 3:
-            func_80800008_baflamethrower(self);
+            baflamethrower_update(self);
             if (self->flameThrower->unk4 == self->flameThrower->unk8)
             {
-                func_80800088_baflamethrower(self, 1);
+                baflamethrower_setMode(self, 1);
             }
             break;
     }
-    _baflameline_entrypoint_7(self);
+    _baflameline_update(self);
 }

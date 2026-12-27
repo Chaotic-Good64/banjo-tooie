@@ -28,15 +28,15 @@
 #include "core2/1EDA900.h"
 #include "core2/1EDFED0.h"
 
-void func_8008E530(PlayerState*, ActorMarker*);
-void func_8008E618(PlayerState*);
-void func_8008E6BC(PlayerState*);
-void func_8008E6F0(PlayerState*);
-ActorMarker* func_8008E938(PlayerState*);
-void func_8008E944(PlayerState *);
-void func_8008E95C(PlayerState *);
-s32 func_8008E974(PlayerState*);
-s32 func_8008E9AC(PlayerState*);
-void func_8008E9B8(PlayerState*, s32*);
+void player_checkActorCollision(PlayerState*, ActorMarker*);
+void player_initCollisionMarker(PlayerState*);
+void player_freeCollisionMarker(PlayerState*);
+void player_checkCollisions(PlayerState*);
+ActorMarker* player_getHeldMarker(PlayerState*);
+void player_disableCollision(PlayerState *);
+void player_enableCollision(PlayerState *);
+s32 player_isInterruptible(u8 *arg0);
+s32 player_getHeldProp(PlayerState*);
+s32 player_getHitSphereRadiiAndCount(PlayerState*, s32*);
 
 #endif // __CORE2_1E67DA0_H__

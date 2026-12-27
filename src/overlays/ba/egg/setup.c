@@ -2,16 +2,23 @@
 
 extern s32 D_80800860_baeggsetup;
 
-s32 baeggsetup_entrypoint_0() 
+
+void sfxsource_setSoundListPitch(f32);
+void sfxsource_setSoundListVolume(s32);
+void sfxsource_setSoundId(s32);
+s32 sfxsource_playPooled(s32, s32, f32*, s32*);
+
+
+s32 baeggsetup_getStructSize() 
 {
     return 0x28;
 }
 
-s32 func_80800008_baeggsetup(PlayerState* arg0) {
-    return func_8009E674(arg0, 2) == 0;
+s32 baeggsetup_isMoveAllowed(PlayerState* arg0) {
+    return bs_hasCurrentStateFlags(arg0, 2) == 0;
 }
 
-void baeggsetup_entrypoint_1(s32 arg0)
+void baeggsetup_spawnRearEgg(s32 arg0)
 {
     f32 sp54[3];
     f32 sp48[3];
@@ -25,29 +32,29 @@ void baeggsetup_entrypoint_1(s32 arg0)
     switch (temp_v0->eggSetup->unk24)
     {
         case 1:
-            _cheggnormal_entrypoint_1(sp54, sp3C, sp48, arg0);
+            _cheggnormal_spawnRearEgg(sp54, sp3C, sp48, arg0);
             return;
         case 2:
-            _cheggfire_entrypoint_1(sp54, sp3C, sp48, arg0);
+            _cheggfire_spawnRearEgg(sp54, sp3C, sp48, arg0);
             return;
         case 3:
-            _cheggice_entrypoint_1(sp54, sp3C, sp48, arg0);
+            _cheggice_spawnRearEgg(sp54, sp3C, sp48, arg0);
             return;
         case 4:
-            _chegggrenade_entrypoint_2(sp54, sp3C, sp48, arg0);
+            _chegggrenade_spawnRearEgg(sp54, sp3C, sp48, arg0);
             return;
         case 5:
-            _bababykaz_entrypoint_13(temp_v0);
-            _cheggclockwork_entrypoint_1(sp54, sp3C, sp48, arg0, func_80800008_baeggsetup(temp_v0));
+            _bababykaz_lockControls(temp_v0);
+            _cheggclockwork_spawnEgg(sp54, sp3C, sp48, arg0, baeggsetup_isMoveAllowed(temp_v0));
             return;
         case 7:
-            _chegggolden_entrypoint_1(sp54, sp3C, sp48, arg0);
+            _chegggolden_spawnRearEgg(sp54, sp3C, sp48, arg0);
         default:
             return;
     }
 }
 
-void baeggsetup_entrypoint_2(PlayerState* arg0, s32 arg1, f32 arg2, f32 arg3)
+void baeggsetup_fireRearEgg(PlayerState* arg0, s32 arg1, f32 arg2, f32 arg3)
 {
     f32 sp4C[3];
     f32 sp40[3];
@@ -55,7 +62,7 @@ void baeggsetup_entrypoint_2(PlayerState* arg0, s32 arg1, f32 arg2, f32 arg3)
     f32 sp28[3];
     f32 temp_f2;
 
-    func_80094C0C(arg0);
+    player_removeEgg(arg0);
     player_getCoords(arg0, sp28);
     sp28[1] += arg2;
     ml_vec3f_copy(sp4C, sp28);
@@ -70,55 +77,55 @@ void baeggsetup_entrypoint_2(PlayerState* arg0, s32 arg1, f32 arg2, f32 arg3)
     ml_vec3f_copy(arg0->eggSetup->unkC, sp28);
     ml_vec3f_copy(arg0->eggSetup->unk18, sp34);
     arg0->eggSetup->unk24 = arg1;
-    _chbaddiesetup_entrypoint_1(&_baeggsetup_entrypoint_1, arg0->unk184);
+    _chbaddiesetup_addCallbackWithArg(&_baeggsetup_spawnRearEgg, arg0->unk184);
 }
 
-void baeggsetup_entrypoint_3(s32 arg0, s32 arg1, f32* arg2, f32* arg3, f32* arg4) {
+void baeggsetup_spawnEggOfType(s32 arg0, s32 arg1, f32* arg2, f32* arg3, f32* arg4) {
     PlayerState* sp34;
 
     sp34 = character_getPlayerState(arg0);
     switch (arg1)
     {
         case 1:
-            _cheggnormal_entrypoint_2(arg2, arg3, arg4, arg0);
+            _cheggnormal_spawnEgg(arg2, arg3, arg4, arg0);
             return;
         case 2:
-            _cheggfire_entrypoint_2(arg2, arg3, arg4, arg0);
+            _cheggfire_spawnEgg(arg2, arg3, arg4, arg0);
             return;
         case 3:
-            _cheggice_entrypoint_2(arg2, arg3, arg4, arg0);
+            _cheggice_spawnEgg(arg2, arg3, arg4, arg0);
             return;
         case 4:
-            _chegggrenade_entrypoint_3(arg2, arg3, arg4, arg0);
+            _chegggrenade_spawnEgg(arg2, arg3, arg4, arg0);
             return;
         case 5:
-            _bababykaz_entrypoint_13(sp34);
-            _cheggclockwork_entrypoint_1(arg2, arg3, arg4, arg0, func_80800008_baeggsetup(sp34));
+            _bababykaz_lockControls(sp34);
+            _cheggclockwork_spawnEgg(arg2, arg3, arg4, arg0, baeggsetup_isMoveAllowed(sp34));
             return;
         case 7:
-            _chegggolden_entrypoint_2(arg2, arg3, arg4, arg0);
+            _chegggolden_spawnEgg(arg2, arg3, arg4, arg0);
             return;
         case 6:
-            _cheggproximity_entrypoint_1(arg2, arg3, arg4, arg0);
+            _cheggproximity_spawnEgg(arg2, arg3, arg4, arg0);
         default:
             return;
     }
 }
-void baeggsetup_entrypoint_4(s32 arg0) {
+void baeggsetup_spawnStoredEgg(s32 arg0) {
     BaEggSetup* temp_a2;
 
     temp_a2 = character_getPlayerState(arg0)->eggSetup;
-    baeggsetup_entrypoint_3(arg0, temp_a2->unk24, temp_a2->unk0, temp_a2->unkC, temp_a2->unk18);
+    baeggsetup_spawnEggOfType(arg0, temp_a2->unk24, temp_a2->unk0, temp_a2->unkC, temp_a2->unk18);
 }
 
-void baeggsetup_entrypoint_5(PlayerState* arg0, s32 arg1, f32 arg2, f32 arg3)
+void baeggsetup_fireForwardEgg(PlayerState* arg0, s32 arg1, f32 arg2, f32 arg3)
 {
     f32 sp44[3];
     f32 sp38[3];
     f32 sp2C[3];
     f32 sp20[3];
 
-    func_80094C0C(arg0);
+    player_removeEgg(arg0);
     player_getCoords(arg0, sp20);
     sp20[1] += arg2;
     ml_vec3f_copy(sp44, sp20);
@@ -132,24 +139,24 @@ void baeggsetup_entrypoint_5(PlayerState* arg0, s32 arg1, f32 arg2, f32 arg3)
     ml_vec3f_copy(arg0->eggSetup->unkC, sp20);
     ml_vec3f_copy(arg0->eggSetup->unk18, sp2C);
     arg0->eggSetup->unk24 = arg1;
-    _chbaddiesetup_entrypoint_1(_baeggsetup_entrypoint_4, arg0->unk184);
+    _chbaddiesetup_addCallbackWithArg(_baeggsetup_spawnStoredEgg, arg0->unk184);
 }
 
-void baeggsetup_entrypoint_6(PlayerState* arg0, s32 arg1, f32* arg2, f32* arg3, f32* arg4)
+void baeggsetup_fireEggWithVectors(PlayerState* arg0, s32 arg1, f32* arg2, f32* arg3, f32* arg4)
 {
-    func_80094C0C(arg0);
+    player_removeEgg(arg0);
     ml_vec3f_copy(arg0->eggSetup->unk0, arg2);
     ml_vec3f_copy(arg0->eggSetup->unkC, arg3);
     ml_vec3f_copy(arg0->eggSetup->unk18, arg4);
     arg0->eggSetup->unk24 = arg1;
-    _chbaddiesetup_entrypoint_1(&_baeggsetup_entrypoint_4, arg0->unk184);
+    _chbaddiesetup_addCallbackWithArg(&_baeggsetup_spawnStoredEgg, arg0->unk184);
 }
 
-void baeggsetup_entrypoint_7(PlayerState* arg0, s32* arg1) {
-    _chbaddiesetup_entrypoint_1(arg1, arg0->unk184);
+void baeggsetup_queueCharacterCallback(PlayerState* arg0, s32* arg1) {
+    _chbaddiesetup_addCallbackWithArg(arg1, arg0->unk184);
 }
 
-void baeggsetup_entrypoint_8(PlayerState* arg0, s32 arg1)
+void baeggsetup_playEggTypeSound(PlayerState* arg0, s32 arg1)
 {
 
     s32 sp2C;
@@ -185,15 +192,15 @@ void baeggsetup_entrypoint_8(PlayerState* arg0, s32 arg1)
     if (sp2C != 0)
     {
         player_getCoords(arg0, sp18);
-        func_8009DAAC(&sp2C, &sp28);
-        func_800C4B64(sp28);
-        func_800C4B70(0x7FFF);
-        func_800C4B7C(sp2C);
-        func_8010D930(0xB, -1, sp18, &D_80800860_baeggsetup);
+        basfx_adjustForDragonKazooie(&sp2C, &sp28);
+        sfxsource_setSoundListPitch(sp28);
+        sfxsource_setSoundListVolume(0x7FFF);
+        sfxsource_setSoundId(sp2C);
+        sfxsource_playPooled(0xB, -1, sp18, &D_80800860_baeggsetup);
     }
 }
 
-void baeggsetup_entrypoint_9(PlayerState* arg0)
+void baeggsetup_playRearEggSound(PlayerState* arg0)
 {
     s32 sp2C;
     f32 sp28;
@@ -230,21 +237,21 @@ void baeggsetup_entrypoint_9(PlayerState* arg0)
     if (sp2C != 0) 
     {
         player_getCoords(arg0, sp18);
-        func_8009DAAC(&sp2C, &sp28);
-        func_800C4B64(sp28);
-        func_800C4B70(0x6D60);
-        func_800C4B7C(sp2C);
-        func_8010D930(0xB, -1, sp18, &D_80800860_baeggsetup);
+        basfx_adjustForDragonKazooie(&sp2C, &sp28);
+        sfxsource_setSoundListPitch(sp28);
+        sfxsource_setSoundListVolume(0x6D60);
+        sfxsource_setSoundId(sp2C);
+        sfxsource_playPooled(0xB, -1, sp18, &D_80800860_baeggsetup);
     }
 }
 
-void baeggsetup_entrypoint_10(PlayerState* arg0)
+void baeggsetup_playSelectionSound(PlayerState* arg0)
 {
     f32 sp1C[3];
 
     player_getCoords(arg0, sp1C);
-    func_800C4B64(1.0f);
-    func_800C4B70(0x7FFF);
-    func_800C4B7C(0x4A5);
-    func_8010D930(0xA, -1, sp1C, &D_80800860_baeggsetup);
+    sfxsource_setSoundListPitch(1.0f);
+    sfxsource_setSoundListVolume(0x7FFF);
+    sfxsource_setSoundId(0x4A5);
+    sfxsource_playPooled(0xA, -1, sp1C, &D_80800860_baeggsetup);
 }

@@ -34,6 +34,6 @@
 #include "su/expression.h"
 #include "fx/step.h"
 
-void _chintrochar_entrypoint_1(void);
+void _chintrochar_scrollTexture(void);
 
 #endif

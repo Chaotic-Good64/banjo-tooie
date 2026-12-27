@@ -3,6 +3,6 @@
 
 #include "common.h"
 
-s32 _gleeprom_entrypoint_0();
+s32 _gleeprom_getData();
 
 #endif

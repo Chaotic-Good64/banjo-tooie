@@ -8,6 +8,6 @@
 #include "memory.h"
 #include "vector.h"
 
-void func_8010E030(void);
+void map_defragState(void);
 
 #endif

@@ -30,15 +30,15 @@
 #include "core2/1ED4E30.h"
 #include "player.h"
 
-void _basnowball_entrypoint_1(PlayerState*);
-void _basnowball_entrypoint_2(PlayerState*);
-f32 _basnowball_entrypoint_3(PlayerState*);
-f32 _basnowball_entrypoint_4(PlayerState*);
-void _basnowball_entrypoint_7(PlayerState*);
-void _basnowball_entrypoint_8(PlayerState*, s32);
-void _basnowball_entrypoint_9(PlayerState*, f32);
-void _basnowball_entrypoint_10(PlayerState*);
+void _basnowball_reset(PlayerState*);
+void _basnowball_init(PlayerState*);
+f32 _basnowball_getAngle(PlayerState*);
+f32 _basnowball_getSize(PlayerState*);
+void _basnowball_enableStickSpeed(PlayerState*);
+void _basnowball_setGrowthEnabled(PlayerState*, s32);
+void _basnowball_setRollSpeed(PlayerState*, f32);
+void _basnowball_spawnLandingEffects(PlayerState*);
 void _basnowball_entrypoint_11(s32 arg0);
-void _basnowball_entrypoint_12(PlayerState*);
+void _basnowball_update(PlayerState*);
 
 #endif

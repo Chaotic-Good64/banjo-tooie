@@ -32,7 +32,7 @@
 #include "core2/anctrl.h"
 #include "ba/playerstate.h"
 #include "bs.h"
-BsScript _bsclimb_entrypoint_3(BsScriptType);
-BsScript _bsclimb_entrypoint_7(BsScriptType);
+BsScript _bsclimb_state4F_getScript(BsScriptType);
+BsScript _bsclimb_state50_getScript(BsScriptType);
 
 #endif // __BS_CLIMB__

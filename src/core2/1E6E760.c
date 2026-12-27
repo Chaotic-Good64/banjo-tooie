@@ -1,19 +1,46 @@
 #include "common.h"
 
+typedef struct {
+    u8 pad0[0x74];
+    u8 *data;
+} Struct_80094F38;
+
+#define OFS(self, off, type) (*(type *)((u8 *)(self) + (off)))
+s32 func_800964D0();
+
 s32 func_80094E70(void)
 {
 	return 0x1C;
 }
 
-void func_80094E78()
-{
-    func_800964D0();
+s32 player_getSpeedIndex() {
+    return func_800964D0();
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1E6E760/func_80094E98.s")
+f32 mapSpline_getVelocityScale(s32);
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1E6E760/func_80094EEC.s")
+f32 player_getSpeed(void *arg0) {
+    s32 i = player_getSpeedIndex(arg0);
+    u8 *p = *(u8 **)((u8 *)arg0 + 0x74);
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1E6E760/func_80094F14.s")
+    if (p[i] != 0) {
+        return ((f32 *)(p + 8))[i];
+    }
+    return mapSpline_getVelocityScale(i);
+}
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1E6E760/func_80094F38.s")
+s32 player_isSpeedIndex(void *self, s32 arg1) {
+    return func_800964D0(self) == arg1;
+}
+
+void player_setSpeed(void *self, s32 i, s32 arg2, f32 arg3) {
+    OFS(self, 0x74, u8 *)[i] = arg2;
+    ((f32 *)(OFS(self, 0x74, u8 *) + 8))[i] = arg3;
+}
+
+void player_resetSpeeds(Struct_80094F38 *self) {
+    s32 i;
+    for (i = 0; i < 5; i++) {
+        self->data[i] = 0;
+    }
+}

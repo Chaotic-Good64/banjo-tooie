@@ -9,7 +9,7 @@
 #include "core2/1ECA640.h"
 #include "core2/1ECB9F0.h"
 
-void func_800BC358(void*, GraphicsBuffers*, s32);
+void particleEmitter_draw(void*, GraphicsBuffers*, s32);
 
 
 #endif

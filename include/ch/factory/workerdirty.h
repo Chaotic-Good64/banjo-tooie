@@ -6,9 +6,9 @@
 #include "core2/1ED8C80.h"
 #include "core2/1EB3750.h"
 
-void _chfactoryworkerdirty_entrypoint_1(s32, s32);
-void _chfactoryworkerdirty_entrypoint_2(s32, f32*, f32);
-void _chfactoryworkerdirty_entrypoint_3(s32, f32);
-void func_80800DB4_chfactoryworkerdirty(Actor* arg0);
+void _chfactoryworkerdirty_setWorkerState(s32, s32);
+void _chfactoryworkerdirty_sendWorkerVector(s32, f32*, f32);
+void _chfactoryworkerdirty_sendWorkerValue(s32, f32);
+void chfactoryworkerdirty_freeExpression(Actor* arg0);
 
 #endif

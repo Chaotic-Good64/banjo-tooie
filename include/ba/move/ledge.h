@@ -9,7 +9,7 @@
 #include "core2/1EB2840.h"
 #include "core2/1EC8070.h"
 
-s32 bamoveledge_entrypoint_0();
+s32 bamoveledge_getStructSize();
 void _bamoveledge_entrypoint_1(PlayerState*);
 void _bamoveledge_entrypoint_2(PlayerState*);
 void _bamoveledge_entrypoint_3(PlayerState*);

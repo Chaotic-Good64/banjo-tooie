@@ -79,7 +79,9 @@ struct EmptyHeapBlock* find_free_block(s32 size, s32 alloc_type);
 s32 has_free_block_after(s32 size);
 void* heap_alloc(s32 size);
 void* heap_alloc_sided(s32 size, s32 alloc_side);
+#ifndef MERGE_OWN_heap_free
 void heap_free(void* mem);
+#endif
 void heap_resize_block_internal(struct HeapHeader* block, s32 new_size);
 void heap_resize_block(struct HeapHeader* arg0, s32 arg1);
 void* heap_realloc(void* mem, s32 size);

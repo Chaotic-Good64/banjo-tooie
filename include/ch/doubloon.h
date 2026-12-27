@@ -17,7 +17,7 @@
 #include "core2/1EDAEA0.h"
 #include "core2/1EDC7B0.h"
 
-void _chdoubloon_entrypoint_0(Actor*, void*);
-void _chdoubloon_entrypoint_1(Actor*);
+void _chdoubloon_draw(Actor*, void*);
+void _chdoubloon_updateSparkles(Actor*);
 
 #endif

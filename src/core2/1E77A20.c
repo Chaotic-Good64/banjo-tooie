@@ -5,11 +5,11 @@ s32 func_8009E130()
     return 0xF4;
 }
 
-f32 func_8009E138(PlayerState* self, s32 arg1) {
+f32 player_getHitSphereRadius(PlayerState* self, s32 arg1) {
     return self->unk114->unk0[arg1].unk0;
 }
 
-void func_8009E154(PlayerState* arg0, s32 arg1, f32* arg2)
+void player_getHitSpherePosition(PlayerState* arg0, s32 arg1, f32* arg2)
 {
 	f32 sp7C[3];
 	f32 sp70[3];
@@ -24,28 +24,28 @@ void func_8009E154(PlayerState* arg0, s32 arg1, f32* arg2)
 	}
 	else
 	{
-		func_80092CDC(arg0, sp7C, arg0->unk114->unk0[arg1].unk4);
+		player_getValidReferencePointPosition(arg0, sp7C, arg0->unk114->unk0[arg1].unk4);
 		player_getCoords(arg0, sp64);
-		func_80092D18(arg0, sp4C);
+		player_getModelOffset(arg0, sp4C);
 		ml_vec3f_add(sp64, sp4C);
 		if (ml_vec3f_is_zero(sp7C) != 0)
 		{
 			ml_vec3f_copy(sp58, arg0->unk114->unk0[arg1].unkC);
-			func_800EF8BC(sp58, sp58, bapitch_get(arg0));
-			func_800EF934(sp58, sp58, yaw_get(arg0));
+			ml_vec3f_rotate_pitch(sp58, sp58, bapitch_get(arg0));
+			ml_vec3f_rotate_yaw(sp58, sp58, yaw_get(arg0));
 			ml_vec3f_sum(sp7C, sp64, sp58);
 		}
 		else
 		{
 			ml_getdiff_vec3f(sp58, sp7C, sp64);
-			func_800EF934(sp58, sp58, -yaw_get(arg0));
-			func_800EF8BC(sp58, sp58, -bapitch_get(arg0));
+			ml_vec3f_rotate_yaw(sp58, sp58, -yaw_get(arg0));
+			ml_vec3f_rotate_pitch(sp58, sp58, -bapitch_get(arg0));
 			ml_vec3f_copy(arg0->unk114->unk0[arg1].unkC, sp58);
 		}
 	}
 	sp7C[1] += arg0->unk114->unk0[arg1].unk18;
 	if (arg0->unk114->unk0[arg1].unk1C != 0.0f) {
-		func_800EF4E4(sp70, arg0->unk114->unk0[arg1].unk20, ml_normalizeAngle_f(yaw_get(arg0) + arg0->unk114->unk0[arg1].unk24), 0.0f, 0.0f, arg0->unk114->unk0[arg1].unk1C);
+		ml_rotateOffsetPitchYaw(sp70, arg0->unk114->unk0[arg1].unk20, ml_normalizeAngle_f(yaw_get(arg0) + arg0->unk114->unk0[arg1].unk24), 0.0f, 0.0f, arg0->unk114->unk0[arg1].unk1C);
 		ml_vec3f_add(sp7C, sp70);
 	}
 	player_getMovementDelta(arg0, sp40);
@@ -57,7 +57,7 @@ void func_8009E388(s32 arg0)
 {
 }
 
-void func_8009E390(PlayerState* arg0) {
+void player_initHitSpheres(PlayerState* arg0) {
 	s32 var_s0;
 	BaUnknown114_2* temp;
 	arg0->unk114->unkF0 = 0;
@@ -73,52 +73,52 @@ void func_8009E390(PlayerState* arg0) {
 		temp->unk18 = 0.0f;
 		ml_vec3f_clear(temp->unkC);
 	}
-	func_8009E5A4(arg0, 0, 1);
-	func_8009E5A4(arg0, 1, 2);
-	func_8009E5A4(arg0, 2, 3);
-	func_8009E55C(arg0, 0, 32.0f);
-	func_8009E55C(arg0, 1, 28.0f);
-	func_8009E55C(arg0, 2, 0);
+	player_setHitSphereModelPoint(arg0, 0, 1);
+	player_setHitSphereModelPoint(arg0, 1, 2);
+	player_setHitSphereModelPoint(arg0, 2, 3);
+	player_setHitSphereRadius(arg0, 0, 32.0f);
+	player_setHitSphereRadius(arg0, 1, 28.0f);
+	player_setHitSphereRadius(arg0, 2, 0);
 }
 
-void func_8009E474(PlayerState* arg0)
+void player_restoreHitSpheres(PlayerState* arg0)
 {
 	rare_memcpy(arg0->unk114, &arg0->unk114->unk0[3], 0x78);
 	arg0->unk114->unkF0 = 0;
 }
 
-void func_8009E4AC(PlayerState* arg0)
+void player_saveHitSpheres(PlayerState* arg0)
 {
 	arg0->unk114->unkF0 = 1;
 	rare_memcpy(&arg0->unk114->unk0[3], arg0->unk114, 0x78);
 }
 
-void func_8009E4E0(PlayerState* self, s32 arg1, void (*arg2)(PlayerState*, s32, s32)) {
+void player_setHitSpherePositionCallback(PlayerState* self, s32 arg1, void (*arg2)(PlayerState*, s32, s32)) {
     self->unk114->unk0[arg1].unk8 = arg2;
 }
 
-void func_8009E4FC(PlayerState* arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4) {
+void player_setHitSphereAngledOffset(PlayerState* arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4) {
 	arg0->unk114->unk0[arg1].unk20 = arg2;
 	arg0->unk114->unk0[arg1].unk24 = arg3;
 	arg0->unk114->unk0[arg1].unk1C = arg4;
 }
 
-void func_8009E53C(PlayerState* arg0, s32 arg1, f32 arg2) {
+void player_setHitSphereHeightOffset(PlayerState* arg0, s32 arg1, f32 arg2) {
 	arg0->unk114->unk0[arg1].unk18 = arg2;
 }
 
-void func_8009E55C(PlayerState* arg0, s32 arg1, f32 arg2) {
+void player_setHitSphereRadius(PlayerState* arg0, s32 arg1, f32 arg2) {
 	arg0->unk114->unk0[arg1].unk0 = arg2;
 	if (arg2 == 0.0f) {
-		func_8009E4E0(arg0, arg1, NULL);
+		player_setHitSpherePositionCallback(arg0, arg1, NULL);
 	}
 }
 
-void func_8009E5A4(PlayerState* self, s32 arg1, s32 arg2) {
+void player_setHitSphereModelPoint(PlayerState* self, s32 arg1, s32 arg2) {
     self->unk114->unk0[arg1].unk4 = arg2;
 }
 
-s32 func_8009E5C0(void) 
+s32 bs_getStructSize(void) 
 {
     return sizeof(BanjoState);
 }
@@ -139,19 +139,19 @@ void bs_setState(PlayerState *self, BanjoStateId nextState) {
     }
 }
 
-s32 func_8009E674(PlayerState* arg0, s32 arg1) {
-	return func_8009CA70(arg0, arg0->state->current, arg1);
+s32 bs_hasCurrentStateFlags(PlayerState* arg0, s32 arg1) {
+	return bs_hasStateFlags(arg0, arg0->state->current, arg1);
 }
 
-s32 func_8009E69C(PlayerState* arg0, s32 arg1) {
-	return func_8009CA70(arg0, arg0->state->next, arg1);
+s32 bs_hasNextStateFlags(PlayerState* arg0, s32 arg1) {
+	return bs_hasStateFlags(arg0, arg0->state->next, arg1);
 }
 
-s32 func_8009E6C4(PlayerState* arg0, s32 arg1) {
-	return func_8009CA70(arg0, arg0->state->previous, arg1);
+s32 bs_hasPreviousStateFlags(PlayerState* arg0, s32 arg1) {
+	return bs_hasStateFlags(arg0, arg0->state->previous, arg1);
 }
 
-s16 func_8009E6EC(PlayerState *self) {
+s16 bs_getInterruptType(PlayerState *self) {
     return self->state->unkC;
 }
 
@@ -179,13 +179,13 @@ s32 bs_matchesPreviousStateType(PlayerState* arg0, BanjoStateType arg1) {
 	return bs_getStateType(arg0, arg0->state->previous) == arg1;
 }
 
-void func_8009E7AC(PlayerState* self) {
+void bs_resetStates(PlayerState* self) {
     self->state->previous = BS_STATE_0_INVALID;
     self->state->current = BS_STATE_0_INVALID;
     self->state->next = BS_STATE_0_INVALID;
 }
 
-s32 func_8009E7C8(PlayerState* arg0, s32 arg1) {
+s32 bs_checkInterrupt(PlayerState* arg0, s32 arg1) {
 	arg0->state->unkC = (s16)arg1;
 	arg0->state->unkE = 1;
 	if (func_8009CB44(arg0, arg0->state->current) != NULL)
@@ -195,7 +195,7 @@ s32 func_8009E7C8(PlayerState* arg0, s32 arg1) {
 	return arg0->state->unkE;
 }
 
-void func_8009E830(PlayerState* self, s32 arg1) {
+void bs_setInterruptResponse(PlayerState* self, s32 arg1) {
     self->state->unkE = arg1;
 }
 

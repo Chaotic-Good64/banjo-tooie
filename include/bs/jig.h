@@ -28,17 +28,17 @@
 #include "core2/1EDFED0.h"
 #include "core2/anctrl.h"
 #include "bs.h"
-s32 _bsjig_entrypoint_0(s32);
-void _bsjig_entrypoint_1(PlayerState*);
-void _bsjig_entrypoint_2(s32);
-void _bsjig_entrypoint_3(PlayerState*);
-void _bsjig_entrypoint_4(PlayerState*);
-void _bsjig_entrypoint_5(PlayerState*);
-BsScript _bsjig_entrypoint_6(BsScriptType);
-void _bsjig_entrypoint_7(PlayerState*);
-void _bsjig_entrypoint_8(PlayerState*);
-void _bsjig_entrypoint_9(PlayerState*);
-void _bsjig_entrypoint_10(PlayerState*);
-BsScript _bsjig_entrypoint_11(BsScriptType);
+s32 _bsjig_isDanceState(s32);
+void _bsjig_enterDance(PlayerState*);
+void _bsjig_notifyDanceActor(s32);
+void _bsjig_updateDance(PlayerState*);
+void _bsjig_exitDance(PlayerState*);
+void _bsjig_exit(PlayerState*);
+BsScript _bsjig_state44_getScript(BsScriptType);
+void _bsjig_handleInterrupt(PlayerState*);
+void _bsjig_restoreAfterDance(PlayerState*);
+void _bsjig_enterExit(PlayerState*);
+void _bsjig_state34_update(PlayerState*);
+BsScript _bsjig_state34_getScript(BsScriptType);
 
 #endif // __BS_JIG__

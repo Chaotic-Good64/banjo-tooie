@@ -12,15 +12,15 @@
 #include "core2/1EA1DA0.h"
 #include "core2/1ECE0B0.h"
 
-s32 _baeggfire_entrypoint_0();
-void _baeggfire_entrypoint_1(s32);
+s32 _baeggfire_getStructSize();
+void _baeggfire_resetAndQueueSound(s32);
 void _baeggfire_entrypoint_2(s32);
-void baeggfire_entrypoint_3(PlayerState*, f32*, f32*);
-void _baeggfire_entrypoint_3(PlayerState*, f32*, f32*);
-void _baeggfire_entrypoint_4(PlayerState*);
-void _baeggfire_entrypoint_5(PlayerState*);
-void _baeggfire_entrypoint_6(PlayerState*);
-void _baeggfire_entrypoint_7(PlayerState*);
-s32 _baeggfire_entrypoint_8(PlayerState*);
+void baeggfire_getAimRay(PlayerState*, f32*, f32*);
+void _baeggfire_getAimRay(PlayerState*, f32*, f32*);
+void _baeggfire_setSoundPositional(PlayerState*);
+void _baeggfire_reset(PlayerState*);
+void _baeggfire_update(PlayerState*);
+void _baeggfire_requestFire(PlayerState*);
+s32 _baeggfire_isFiring(PlayerState*);
 
 #endif // __BA_FIRE_EGGFIRE_H__

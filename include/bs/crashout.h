@@ -26,10 +26,10 @@
 #include "core2/1ECA640.h"
 #include "nc/ba/die.h"
 #include "bs.h"
-void _bscrashout_entrypoint_0(PlayerState*);
-void _bscrashout_entrypoint_1(PlayerState*);
-void _bscrashout_entrypoint_2(PlayerState*);
-BsScript _bscrashout_entrypoint_3(BsScriptType);
+void _bscrashout_exit(PlayerState*);
+void _bscrashout_enter(PlayerState*);
+void _bscrashout_update(PlayerState*);
+BsScript _bscrashout_getScript(BsScriptType);
 
 
 #endif // __BS_CRASHOUT__

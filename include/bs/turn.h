@@ -19,9 +19,9 @@
 #include "core2/1ECA640.h"
 #include "core2/anctrl.h"
 
-// bsturn_entrypoint_0
-// bsturn_entrypoint_1
-// bsturn_entrypoint_2
-// bsturn_entrypoint_3
+// bsturn_startTurn
+// bsturn_updateTurn
+// bsturn_setReverseYaw
+// bsturn_getScript
 
 #endif // __BS_TURN__

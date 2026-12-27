@@ -22,6 +22,6 @@
 extern void _bskazegghead_init(PlayerState *self);
 extern void _bskazegghead_update(PlayerState *self);
 extern void _bskazegghead_end(PlayerState *self);
-BsScript _bskazegghead_entrypoint_3(BsScriptType);
+BsScript _bskazegghead_getScript(BsScriptType);
 
 #endif // __BS_KAZ_EGGHEAD_H__

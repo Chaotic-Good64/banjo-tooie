@@ -11,12 +11,12 @@ typedef struct {
 }UNKD_80117EC0;
 extern UNKD_80117EC0 D_80117EC0[];
 
-s32 func_80098890() 
+s32 player_getStructSize() 
 {
     return sizeof(ba_unknown_BC_s);
 }
 
-void func_80098898(PlayerState* self) 
+void player_initBounds(PlayerState* self) 
 {
     s32 sp3C[3];
     s32 sp30[3];
@@ -25,7 +25,7 @@ void func_80098898(PlayerState* self)
     UNKD_80117EC0* temp;
 
     sp2C = map_getCurrent();
-    func_800BED18(sp30, sp3C);
+    mapModel_getCollisionBounds(sp30, sp3C);
     ml_vec3i_to_vec3f(self->unkBC->unkC, sp30);
     ml_vec3i_to_vec3f(self->unkBC->unk0, sp3C);
     temp = D_80117EC0;
@@ -43,20 +43,20 @@ void func_80098898(PlayerState* self)
     self->unkBC->unk19 = 0;
 }
 
-void func_800989E4(PlayerState* self) {
+void player_updateBounds(PlayerState* self) {
     f32 sp2C[3];
     s32 temp_v0;
     s32 sp24;
     s32 sp20;
 
-    if (func_8008DAA8(self) == 0) {
+    if (player_isSelected(self) == 0) {
         return;
     }
     if (self->unkBC->unk19 != 0)
     {
         return;
     }
-    temp_v0 = func_800BF6B8();
+    temp_v0 = mapModel_getSectionStatus();
     if (temp_v0 == 1)
     {
         return;
@@ -71,7 +71,7 @@ void func_800989E4(PlayerState* self) {
         self->unkBC->unk18 = 1;
         if ((game_isMultiplayer() != 0) || (game_isReplayMinigame() != 0))
         {
-            _gcfrontend_entrypoint_12();
+            _gcfrontend_resetCollectedJiggies();
             return;
         }
         sp24 = 0;
@@ -90,15 +90,15 @@ void func_800989E4(PlayerState* self) {
         }
         if (sp24 != 0)
         {
-            func_800F7B9C(self->unk184, 0x1FU);
+            character_checkInterrupt(self->unk184, 0x1FU);
         }
         else if (sp20 != 0)
         {
-            func_800F7B9C(self->unk184, 0x88U);
+            character_checkInterrupt(self->unk184, 0x88U);
         }
         else
         {
-            func_800A05DC(self);
+            player_restoreLastLocation(self);
         }
     }
     else
@@ -107,113 +107,113 @@ void func_800989E4(PlayerState* self) {
     }
 }
 
-void func_80098B4C(PlayerState* self, s32 arg1)
+void player_setBoundsEnabled(PlayerState* self, s32 arg1)
 {
     self->unkBC->unk19 = (s8)(arg1 == 0);
 }
 
-void func_80098B5C(PlayerState* self, f32* arg1, f32* arg2)
+void player_getBounds(PlayerState* self, f32* arg1, f32* arg2)
 {
     ml_vec3f_copy(arg1, self->unkBC->unkC);
     ml_vec3f_copy(arg2, self->unkBC->unk0);
 }
 
-s32 func_80098BA0() 
+s32 player_getStructSize2() 
 {
     return sizeof(ba_unknown_B8_s);
 }
 
-void func_80098BA8(PlayerState* self, GraphicsBuffers* arg1)
+void player_draw(PlayerState* self, GraphicsBuffers* arg1)
 {
-    if (func_80091E80(self, 1) != 0)
+    if (bs_hasControlFlags(self, 1) != 0)
     {
-        func_80092444(self, arg1);
+        player_drawModel(self, arg1);
     }
 }
 
-void func_80098BE0(PlayerState* self)
+void player_drawFirstPersonView(PlayerState* self)
 {
-    if (func_800A9420(self->unk184) != 0)
+    if (gcbound_isCameraSelected(self->unk184) != 0)
     {
         if (func_8009AD78(self, 8) != 0)
         {
-            _baeggcursor_entrypoint_1(self);
+            _baeggcursor_draw(self);
         }
         if (func_8009AD78(self, 0xB) != 0)
         {
-            _bsfirstp_entrypoint_37(self);
+            _bsfirstp_drawIfCurrentPlayer(self);
         }
     }
 }
 
-void func_80098C48(PlayerState* self)
+void player_init(PlayerState* self)
 {
     self->unkB8->unk8 = 1;
     func_8009AD90(self);
     _badronemem_entrypoint_3(self);
-    _bastatemem_entrypoint_3(self);
-    func_800A3820(self);
+    _bastatemem_reset(self);
+    player_initState(self);
     self->unkB8->unk0 = NULL;
     bakey_init(self);
     func_8009FE78(self);
-    func_8009C038(self);
-    _badrone_entrypoint_32(self);
-    _badust_entrypoint_11(self);
-    func_800955CC(self);
+    player_resetPositionInfo(self);
+    _badrone_initCurrentAndPendingState(self);
+    _badust_init(self);
+    player_resetFallState(self);
     baflag_clearAll(self);
-    func_800A0FF0(self);
+    player_initWaterState(self);
     bastick_reset(self);
     bainput_init(self);
-    _bainvisible_entrypoint_3(self);
-    func_80098408(self);
+    _bainvisible_reset(self);
+    player_initModelPose(self);
     func_8009CBFC(self);
-    func_8009E7AC(self);
-    func_800A16F4(self);
-    func_80091E20(self);
-    func_80094644(self);
-    _baeggcursor_entrypoint_5(self);
-    _bafpctrl_entrypoint_8(self);
-    _bapackctrl_entrypoint_3(self);
-    _bababykaz_entrypoint_2(self);
-    func_800A4168(self);
-    _bacough_entrypoint_3(self);
-    func_80091EC8(self);
-    _badeathmatch_entrypoint_1(self);
-    _baduo_entrypoint_6(self);
-    _baattach_entrypoint_4(self);
-    func_80098898(self);
-    func_8009AC6C(self);
+    bs_resetStates(self);
+    player_startHealthRegenTimer(self);
+    bs_resetControlFlags(self);
+    player_resetEggFlags(self);
+    _baeggcursor_init(self);
+    _bafpctrl_init(self);
+    _bapackctrl_init(self);
+    _bababykaz_initState(self);
+    bacamctrl_initPlayerCamera(self);
+    _bacough_init(self);
+    bs_initControlMode(self);
+    _badeathmatch_init(self);
+    _baduo_init(self);
+    _baattach_reset(self);
+    player_initBounds(self);
+    bainterrupt_reset(self);
     baphysics_init(self);
-    func_8009BD50(self);
+    player_resetDamageState(self);
     bapitch_init(self);
-    func_80098538(self);
-    func_8009CC90(self);
+    bs_resetClimbState(self);
+    bs_resetControlPosition(self);
     baroll_reset(self);
-    func_8009CF98(self);
-    func_80094F38(self);
-    func_800A0C44(self);
-    func_80095068(self);
-    func_80090938(self);
-    func_8009105C(self);
+    yaw_initStickControl(self);
+    player_resetSpeeds(self);
+    player_resetPartState(self);
+    baeyes_resetLids(self);
+    bablink_reset(self);
+    player_initWaterBubbles(self);
     bastatetimerlist_init(self);
-    _bahold_entrypoint_1(self);
-    func_80095AD0(self);
-    _bamum_entrypoint_2(self);
+    _bahold_init(self);
+    player_initCollisionState(self);
+    _bamum_reset(self);
     baanim_init(self);
-    func_800A21C8(self);
-    func_80092898(self);
-    func_8008E618(self);
+    player_initMapLights(self);
+    player_initModel(self);
+    player_initCollisionMarker(self);
     _basetup_entrypoint_4(self);
-    func_8009D4D8(self);
-    func_800A1F78(self);
-    _bashoes_entrypoint_4(self);
-    func_8009E390(self);
+    basfx_init(self);
+    player_initTint(self);
+    _bashoes_init(self);
+    player_initHitSpheres(self);
     _basquash_entrypoint_2(self);
-    func_800A2D94(self);
+    player_initStepFx(self);
     _batranslate_entrypoint_2(self);
 }
 
-void func_80098E64(PlayerState* self)
+void player_free(PlayerState* self)
 {
     s32 var_v0;
     s32 sp30;
@@ -224,26 +224,26 @@ void func_80098E64(PlayerState* self)
     if ((player_getTransformation(self) == TRANSFORM_E_GOLDENGOLIATH) && (baflag_isTrue(self, 0x40) != 0))
     {
         player_setTransformation(self, TRANSFORM_D_MUMBO);
-        func_800F8EBC(self->unk184);
+        character_eraseStoredData(self->unk184);
     }
     sp30 = bs_getStateType(self, bs_getCurrentState(self));
-    if (func_8008DAA8(self) != 0)
+    if (player_isSelected(self) != 0)
     {
-        func_8009E880();
-        if ((func_800A81C4() != 0) || (func_800EA068(0x800) != 0))
+        bs_resetState();
+        if ((map_isTargetLevelDifferent() != 0) || (map_hasSectionFlag(0x800) != 0))
         {
-            _bashoes_entrypoint_6(self, 1);
+            _bashoes_setState(self, 1);
         }
         sp28 = 0;
         sp2C = 0.0f;
-        if (func_8008E39C(self) != 0)
+        if (player_isWearingSpecialShoes(self) != 0)
         {
             sp2C = bastatetimer_get(self, BA_STATE_TIMER_ID_3_TURBO_TALON);
             sp28 = 1;
         }
         else
         {
-            if (func_8009E674(self, 0x40) != 0)
+            if (bs_hasCurrentStateFlags(self, 0x40) != 0)
             {
                 sp28 = 1;
             }
@@ -252,14 +252,14 @@ void func_80098E64(PlayerState* self)
         {
             func_8009EAD0(2);
         }
-        func_8009EB0C(sp2C);
-        func_8009EAF4(_bashoes_entrypoint_1(self));
-        func_8009E9D8(player_getTransformation(self));
-        func_8009E9FC(0.0f);
+        bs_setTurboTalonTimer(sp2C);
+        bs_setShoeType(_bashoes_getType(self));
+        bs_setStoredTransformation(player_getTransformation(self));
+        bs_setLongLegTimer(0.0f);
         switch (sp30)
         {
             case BS_STATETYPE_8_STILT:
-                func_8009E9FC(bastatetimer_get(self, BA_STATE_TIMER_ID_2_LONGLEG));
+                bs_setLongLegTimer(bastatetimer_get(self, BA_STATE_TIMER_ID_2_LONGLEG));
                 break;
             case BS_STATETYPE_9_FLYING:
                 if (player_getTransformation(self) == TRANSFORM_6_BEE)
@@ -279,47 +279,47 @@ void func_80098E64(PlayerState* self)
         }
     }
     var_a1 = bs_matchesCurrentStateType(self, BS_STATETYPE_5_FIRST_PERSON)?1:0;
-    var_a1 &= func_800EA068(8)?1:0;
+    var_a1 &= map_hasSectionFlag(8)?1:0;
     func_8009EB18(var_a1);
     bs_setState(self, 0x5A);
-    _baattach_entrypoint_3(self);
-    func_8008E6BC(self);
+    _baattach_free(self);
+    player_freeCollisionMarker(self);
     func_80091054(self);
-    _bababykaz_entrypoint_1(self);
+    _bababykaz_saveTimer(self);
     bastatetimerlist_free(self);
-    _baeggcursor_entrypoint_4(self);
-    func_80094538(self);
-    func_80092A1C(self);
-    func_800A22A8(self);
+    _baeggcursor_reset(self);
+    player_resetEggSelection(self);
+    player_freeModel(self);
+    player_disableLights(self);
     baanim_free(self);
-    func_80095C10(self);
+    player_freeGroundState(self);
     _bahold_entrypoint_2(self);
     _bamum_entrypoint_1(self);
     _basetup_entrypoint_3(self);
-    func_8009D5E0(self);
+    basfx_free(self);
     func_800A2058(self);
-    _bashoes_entrypoint_3(self);
+    _bashoes_reset(self);
     _basquash_entrypoint_1(self);
-    func_800A2D70(self);
+    player_freeStepEffects(self);
     _batranslate_entrypoint_1(self);
     _bastatemem_entrypoint_2(self);
     _badronemem_entrypoint_2(self);
-    _bapackctrl_entrypoint_2(self);
+    _bapackctrl_reset(self);
     _baduo_entrypoint_5(self);
     func_8009E388((s32)self);
     _bafpctrl_entrypoint_7(self);
     func_80091E18(self);
     bakey_free(self);
-    _bacough_entrypoint_2(self);
-    _badeathmatch_entrypoint_2(self);
-    func_80091EA8(self);
-    _bainvisible_entrypoint_4(self);
+    _bacough_reset(self);
+    _badeathmatch_free(self);
+    player_setControlMode(self);
+    _bainvisible_free(self);
     func_8009AD88((s32)self);
     func_800A4160(self);
     self->unkB8->unk8 = 0;
 }
 
-void func_8009919C(PlayerState* self, s32* arg1, s32 arg2) {
+void player_setUpdateCallback(PlayerState* self, s32* arg1, s32 arg2) {
     self->unkB8->unk0 = (void (*)(s32)) arg1;
     self->unkB8->unk4 = arg2;
 }
@@ -330,136 +330,136 @@ void player_updateComponents(PlayerState* self)
     s32 sp20;
     void (*temp_v1)(s32);
 
-    sp24 = func_800EA068(8) == 0;
+    sp24 = map_hasSectionFlag(8) == 0;
     sp20 = flag_getValue(FLAG2_6B5_UNK);
-    if (func_80091E80(self, 0x20) != 0)
+    if (bs_hasControlFlags(self, 0x20) != 0)
     {
-        func_80092AB0(self);
-        func_80099970(self);
-        func_8009CF04(self);
+        player_resetBoneOverrides(self);
+        bainterrupt_updatePending(self);
+        bs_updateControlInterrupt(self);
         bastatetimerlist_update(self);
-        func_800A0DDC(self);
+        player_updatePartVisibilityTimer(self);
         bakey_update(self);
         bastick_update(self);
         bainput_update(self);
         if (func_8009AD78(self, 2) != 0)
         {
-            _baduo_entrypoint_13(self);
+            _baduo_updateRejoin(self);
         }
         bs_stateUpdate(self);
-        if ((func_80091E80(self, 2) != 0) && (func_8008E454(self) != 0))
+        if ((bs_hasControlFlags(self, 2) != 0) && (func_8008E454(self) != 0))
         {
             baphysics_update(self);
         }
         if (func_8009AD78(self, 6) != 0)
         {
-            _batranslate_entrypoint_4(self);
+            _batranslate_updatePosition(self);
         }
-        func_8009C25C(self);
+        player_applyPendingDisplacement(self);
         if (sp24 != 0) {
-            func_8009561C(self);
+            player_updateFallState(self);
         }
-        func_80095C94(self);
-        if (func_80091E80(self, 2) != 0)
+        player_updateCollision(self);
+        if (bs_hasControlFlags(self, 2) != 0)
         {
             bapitch_update(self);
             baroll_update(self);
-            func_8009D088(self);
+            yaw_updateByStickMode(self);
         }
         if (sp20 != 0)
         {
-            func_80091110(self);
+            player_updateWaterBubbles(self);
         }
-        if (func_80091E80(self, 0x10) != 0)
+        if (bs_hasControlFlags(self, 0x10) != 0)
         {
             baanim_update(self);
         }
-        func_800A2060(self);
+        player_updateTint(self);
         if (sp24 != 0) {
-            func_800987CC(self);
+            bs_updateClimbState(self);
         }
 		//Is Idle?
         if (func_8009AD78(self, 4) != 0)
         {
-            func_80090A4C(self);
+            bablink_update(self);
         }
         if (sp24 != 0) {
-            func_800951F4(self);
+            baeyes_update(self);
         }
         if (func_8009AD78(self, 3) != 0)
         {
-            _badust_entrypoint_13(self);
+            _badust_update(self);
         }
-        func_8009C08C(self);
-        func_8008E6F0(self);
+        player_resetFrameDisplacement(self);
+        player_checkCollisions(self);
         if (func_8009AD78(self, 0xE) != 0)
         {
-            _bahold_entrypoint_3(self);
+            _bahold_update(self);
         }
-        func_800A10A0(self);
-        func_8009BDE4(self);
-        func_800A3A80(self);
-        func_800A4B08(self);
+        player_updateWaterState(self);
+        player_updateDamageTimer(self);
+        player_updateMovementEnvironment(self);
+        bacamctrl_update(self);
         if (self->deathmatch == NULL)
         {
-            func_80094864(self);
+            player_updateEggSelectionInput(self);
         }
         else {
-            _badeathmatch_entrypoint_3(self);
+            _badeathmatch_update(self);
         }
         if (func_8009AD78(self, 9) != 0)
         {
-            _bacough_entrypoint_5(self);
+            _bacough_update(self);
         }
         if (func_8009AD78(self, 8) != 0)
         {
-            _baeggcursor_entrypoint_11(self);
+            _baeggcursor_update(self);
         }
         if (func_8009AD78(self, 0xC) != 0)
         {
-            _bainvisible_entrypoint_6(self);
+            _bainvisible_update(self);
         }
         if (func_8009AD78(self, 5) != 0)
         {
-            _bamum_entrypoint_3(self);
+            _bamum_update(self);
         }
         if (func_8009AD78(self, 7) != 0)
         {
-            _bafpctrl_entrypoint_15(self);
+            _bafpctrl_update(self);
         }
         if (func_8009AD78(self, 0xA) != 0)
         {
-            _basquash_entrypoint_4(self);
+            _basquash_update(self);
         }
         if (func_8009AD78(self, 0xD) != 0)
         {
-            _bashoes_entrypoint_13(self);
+            _bashoes_updateState(self);
         }
-        func_80093448(self);
-        func_800A2534(self);
-        if ((cheat_isActive(CHEAT_4_HONEYBACK) != 0) && (func_8008DAA8(self) != 0) && (bs_isUncontrolled(self) == 0))
+        player_updateModel(self);
+        player_resetLightUpdate(self);
+        if ((cheat_isActive(CHEAT_4_HONEYBACK) != 0) && (player_isSelected(self) != 0) && (bs_isUncontrolled(self) == 0))
         {
-            func_800A18E8(self);
+            player_updateHealthRegen(self);
         }
-        func_80091F30(self);
+        bs_updateControlMode(self);
         if (self->unkB8->unk0 != NULL)
         {
             self->unkB8->unk0(self->unkB8->unk4);
             self->unkB8->unk0 = NULL;
         }
-        func_800989E4(self);
+        player_updateBounds(self);
     }
 }
 
-void func_80099544(PlayerState* self)
+void player_defragComponents(PlayerState* self)
 {
     if (self->unkB8->unk8 != 0)
     {
         baanim_defrag(self);
-        func_800934C4(self);
-        func_80096728(self);
-        func_800A300C(self);
+        player_defragRefPoints(self);
+        player_defragGroundState(self);
+        player_defragStepFx(self);
         bakey_defrag(self);
-        func_800A266C(self);
+        player_defragLights(self);
     }
 }

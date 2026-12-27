@@ -5,7 +5,7 @@
 extern s32 D_808002C0_chcauldronenergybars;
 extern ActorData D_808002D4_chcauldronenergybars;
 
-void func_80800000_chcauldronenergybars(Actor* arg0)
+void chcauldronenergybars_init(Actor* arg0)
 {
     s32 var_a1;
     s32 sp18;
@@ -24,7 +24,7 @@ void func_80800000_chcauldronenergybars(Actor* arg0)
         var_a1 = FLAG_39B_PROGRESS_OPENED_WORLD_HAG_1_BATTLE;
         sp18 = 0x83;
     }
-    if (_sujiggy_entrypoint_20(var_a0) != 0)
+    if (_sujiggy_isWorldDoorAvailable(var_a0) != 0)
     {
         flag_setValueTrue(var_a1);
     }
@@ -33,13 +33,13 @@ void func_80800000_chcauldronenergybars(Actor* arg0)
         actor_mark_delete(arg0);
         return;
     }
-    if ((cheat_isActive(0xB) != 0) && (_glcutDll_entrypoint_19(sp18) == 0))
+    if ((cheat_isActive(0xB) != 0) && (_glcutDll_isCutsceneActive(sp18) == 0))
     {
         actor_mark_delete(arg0);
     }
 }
 
-void func_808000B8_chcauldronenergybars(Actor* arg0)
+void chcauldronenergybars_update(Actor* arg0)
 {
     switch (arg0->unk70_10)
     {
@@ -48,21 +48,21 @@ void func_808000B8_chcauldronenergybars(Actor* arg0)
         {
             actor_enableCollision(arg0);
         }
-        _subaddieaudioloop_entrypoint_4(arg0, arg0->position, 1, &D_808002C0_chcauldronenergybars);
+        _subaddieaudioloop_update(arg0, arg0->position, 1, &D_808002C0_chcauldronenergybars);
         return;
     case 2:
         if (timer_reachedZero_dupe(&arg0->unk58) != 0)
         {
             actor_mark_delete(arg0);
         }
-        _subaddieaudioloop_entrypoint_4(arg0, arg0->position, 1, &D_808002C0_chcauldronenergybars);
-        _subaddieaudioloop_entrypoint_0(arg0, ml_map_f(arg0->unk58, CAULDRONENERGYBARS_DATA(arg0)->unk1C, 0.0f, 1.4f, 0.7f));
+        _subaddieaudioloop_update(arg0, arg0->position, 1, &D_808002C0_chcauldronenergybars);
+        _subaddieaudioloop_setPitch(arg0, ml_map_f(arg0->unk58, CAULDRONENERGYBARS_DATA(arg0)->unk1C, 0.0f, 1.4f, 0.7f));
         arg0->alpha = (u8)(s32)ml_map_f(arg0->unk58, CAULDRONENERGYBARS_DATA(arg0)->unk1C, 0.0f, 255.0f, 0.0f);
         return;
     }
 }
 
-s32 func_808001C4_chcauldronenergybars(Actor* arg0, s32 arg1, s32 arg2)
+s32 chcauldronenergybars_eventHandler(Actor* arg0, s32 arg1, s32 arg2)
 {
     union {
         f32 f;
@@ -87,8 +87,8 @@ s32 func_808001C4_chcauldronenergybars(Actor* arg0, s32 arg1, s32 arg2)
 
     case 0x3F:
         new_var[0] = *(s32*)&arg2;
-        func_800EC75C(new_var[0], sp30);
-        _chelectricfence_entrypoint_1(arg0, sp30);
+        actorMarker_getClosestPoint(new_var[0], sp30);
+        _chelectricfence_spawnSpark(arg0, sp30);
         CAULDRONENERGYBARS_DATA(arg0)->unk10 = 0.2f;
         actor_disableCollision(arg0);
         return 1;
@@ -97,7 +97,7 @@ s32 func_808001C4_chcauldronenergybars(Actor* arg0, s32 arg1, s32 arg2)
     return 0;
 }
 
-ActorData* chcauldronenergybars_entrypoint_0(void)
+ActorData* chcauldronenergybars_getActorData(void)
 {
     return &D_808002D4_chcauldronenergybars;
 }

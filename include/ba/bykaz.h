@@ -22,20 +22,20 @@
 #include "core2/1ED4E30.h"
 #include "core2/1E99980.h"
 
-s32 bababykaz_entrypoint_0(void);
-void bababykaz_entrypoint_1(PlayerState *self);
-void bababykaz_entrypoint_2(PlayerState *self);
-s32 bababykaz_entrypoint_3(PlayerState *self);
-s32 bababykaz_entrypoint_4(PlayerState *self);
-s32 bababykaz_entrypoint_5(PlayerState *self);
-void bababykaz_entrypoint_6(PlayerState *self);
-void bababykaz_entrypoint_7(PlayerState *self, s32 arg1);
-void bababykaz_entrypoint_8(PlayerState *self);
-void bababykaz_entrypoint_9(PlayerState *self);
-void bababykaz_entrypoint_10(PlayerState *self, s32 arg1);
-void bababykaz_entrypoint_11(PlayerState *self);
-s32 bababykaz_entrypoint_12(PlayerState *self);
-void bababykaz_entrypoint_13(PlayerState *self);
-void bababykaz_entrypoint_14(PlayerState *self);
+s32 bababykaz_getStructSize(void);
+void bababykaz_saveTimer(PlayerState *self);
+void bababykaz_initState(PlayerState *self);
+s32 bababykaz_isExitRequested(PlayerState *self);
+s32 bababykaz_getPlayerIndex(PlayerState *self);
+s32 bababykaz_findPartner(PlayerState *self);
+void bababykaz_setTimer(PlayerState *self);
+void bababykaz_setExitRequested(PlayerState *self, s32 arg1);
+void bababykaz_startClockworkMusic(PlayerState *self);
+void bababykaz_stopClockworkMusic(PlayerState *self);
+void bababykaz_setPlayerIndex(PlayerState *self, s32 arg1);
+void bababykaz_updateTimer(PlayerState *self);
+s32 bababykaz_getTimerCount(PlayerState *self);
+void bababykaz_lockControls(PlayerState *self);
+void bababykaz_unlockControls(PlayerState *self);
 
 #endif // __BA_BYKAZ__

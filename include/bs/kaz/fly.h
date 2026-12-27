@@ -70,15 +70,15 @@ s32 D_80801CA8_bskazfly[];
 s32 D_80801CB8_bskazfly[];
 s32 D_80801CC8_bskazfly[];
 
-BsScript _bskazfly_entrypoint_0(BsScriptType);
-BsScript _bskazfly_entrypoint_1(BsScriptType);
-BsScript _bskazfly_entrypoint_2(BsScriptType);
-BsScript _bskazfly_entrypoint_3(BsScriptType);
-BsScript _bskazfly_entrypoint_4(BsScriptType);
-BsScript _bskazfly_entrypoint_5(BsScriptType);
-BsScript _bskazfly_entrypoint_6(BsScriptType);
-BsScript _bskazfly_entrypoint_7(BsScriptType);
-BsScript _bskazfly_entrypoint_8(BsScriptType);
+BsScript _bskazfly_state161_getScript(BsScriptType);
+BsScript _bskazfly_state162_getScript(BsScriptType);
+BsScript _bskazfly_state174_getScript(BsScriptType);
+BsScript _bskazfly_state175_getScript(BsScriptType);
+BsScript _bskazfly_state176_getScript(BsScriptType);
+BsScript _bskazfly_state177_getScript(BsScriptType);
+BsScript _bskazfly_state179_getScript(BsScriptType);
+BsScript _bskazfly_state173_getScript(BsScriptType);
+BsScript _bskazfly_state178_getScript(BsScriptType);
 BsScript _bskazfly_entrypoint_9(BsScriptType);
 
 #endif // __BS_KAZ_FLY_H__

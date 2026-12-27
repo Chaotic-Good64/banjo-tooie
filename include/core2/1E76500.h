@@ -9,13 +9,13 @@
 #include "core2/1E77A20.h"
 #include "core2/1EC8070.h"
 
-s32 func_8009CC18(PlayerState *self, f32[3]);
+s32 bs_getControlPosition(PlayerState *self, f32[3]);
 s32 bs_getControlState(PlayerState *self);
-void func_8009CC90(PlayerState*);
-void func_8009CCA4(PlayerState*);
-void func_8009CCFC(PlayerState*, s32);
-void func_8009CEE8(PlayerState*);
-void func_8009CD70(PlayerState*, f32*);
-void func_8009CDE0(PlayerState*, s32);
-void func_8009CF04(PlayerState*);
+void bs_resetControlPosition(PlayerState*);
+void bs_popControlState(PlayerState*);
+void bs_pushControlState(PlayerState*, s32);
+void bs_clearControlInterrupt(PlayerState*);
+void bs_setControlPosition(PlayerState*, f32*);
+void bs_setControlInterrupt(PlayerState*, s32);
+void bs_updateControlInterrupt(PlayerState*);
 #endif // __CORE2_1E76500_H__

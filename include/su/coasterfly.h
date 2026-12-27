@@ -3,6 +3,6 @@
 
 #include "common.h"
 
-void func_80802128_sucoasterfly(Actor* arg0);
+void sucoasterfly_freeExpression(Actor* arg0);
 
 #endif

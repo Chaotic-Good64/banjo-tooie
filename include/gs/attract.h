@@ -11,6 +11,6 @@
 #include "core2/1EB2840.h"
 #include "core2/1ED68A0.h"
 
-void _gsattract_entrypoint_5(s32);
+void _gsattract_start(s32);
 
 #endif

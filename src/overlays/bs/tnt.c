@@ -24,17 +24,17 @@ extern s32 D_808025AC_bstnt[];
 extern s32 D_808025BC_bstnt[];
 extern s32 D_808025CC_bstnt[];
 
-void bstnt_entrypoint_4(PlayerState*);
-s32 bstnt_entrypoint_8(PlayerState*);
+void bstnt_updateFlash(PlayerState*);
+s32 bstnt_canExplode(PlayerState*);
 
-void func_80800000_bstnt(PlayerState* self) {
-	func_8009DF94(self, 0x504, 1.0f, 0x7FFF);
+void bstnt_playSound(PlayerState* self) {
+	basfx_playSecondWithVolume(self, 0x504, 1.0f, 0x7FFF);
 }
 
-void func_80800028_bstnt(PlayerState* self)
+void bstnt_freeSoundSource(PlayerState* self)
 {
 	if (self->unk160.bytes[0] != 0) {
-		func_800C2FDC(self->unk160.bytes[0]);
+		sfxsource_freeSfxsourceByIndex(self->unk160.bytes[0]);
 	}
 	self->unk160.bytes[0] = 0U;
 }
@@ -42,27 +42,27 @@ void func_80800028_bstnt(PlayerState* self)
 void func_80800060_bstnt(PlayerState* self) {}
 
 void func_80800068_bstnt(PlayerState* self) {
-	self->unk160.bytes[0] = func_8009D454(self, 0, &D_80802230_bstnt);
+	self->unk160.bytes[0] = basfx_playSoundListAtPlayer(self, 0, &D_80802230_bstnt);
 }
 
 void func_8080009C_bstnt(PlayerState* self)
 {
 	if (self->unk160.bytes[0] != 0) {
-		func_800C2FDC(self->unk160.bytes[0]);
+		sfxsource_freeSfxsourceByIndex(self->unk160.bytes[0]);
 	}
 	self->unk160.bytes[0] = 0U;
 }
 
-void func_808000D4_bstnt(PlayerState* self, f32 arg1) {
+void bstnt_startFlashTimer(PlayerState* self, f32 arg1) {
 	if (_batimer_get(self, 2) == 0.0f) {
 		_bapulse_entrypoint_3(self, 0.0f, 0.15f);
-		func_80092744(self, 1);
-		func_80092750(self, 0xFF, 0xFF, 0xFF, 0xFF);
+		player_setModelTintEnabled(self, 1);
+		player_setModelTint(self, 0xFF, 0xFF, 0xFF, 0xFF);
 	}
 	_batimer_set(self, 2, arg1);
 }
 
-void func_80800164_bstnt(PlayerState* self) {
+void bstnt_updateSpeed(PlayerState* self) {
 	f32 sp1C;
 
 	sp1C = bastick_getZonePosition(self);
@@ -73,7 +73,7 @@ void func_80800164_bstnt(PlayerState* self) {
 	baphysics_set_target_horizontal_velocity(self, ml_mapNormal_f(sp1C, 30.0f, 600.0f));
 }
 
-s32 func_808001C8_bstnt(PlayerState* self, s32 arg1)
+s32 bstnt_getJumpState(PlayerState* self, s32 arg1)
 {
 	if (bakey_pressed(self, BUTTON_A) != 0)
 	{
@@ -81,14 +81,14 @@ s32 func_808001C8_bstnt(PlayerState* self, s32 arg1)
 	}
 	arg1 = arg1;
 	arg1 = arg1;
-	if (bstnt_entrypoint_8(self) != 0)
+	if (bstnt_canExplode(self) != 0)
 	{
 		arg1 = 0x10E;
 	}
 	return arg1;
 }
 
-BanjoStateId func_80800218_bstnt(PlayerState* self, BanjoStateId arg1) {
+BanjoStateId bstnt_getNextState(PlayerState* self, BanjoStateId arg1) {
 
 	if (bainput_should_enter_first_person(self) != 0)
 	{
@@ -97,7 +97,7 @@ BanjoStateId func_80800218_bstnt(PlayerState* self, BanjoStateId arg1) {
 	if (bakey_pressed(self, BUTTON_A) != 0) {
 		arg1 = 0x107;
 	}
-	if (bstnt_entrypoint_8(self) != 0) {
+	if (bstnt_canExplode(self) != 0) {
 		arg1 = 0x10E;
 	}
 	if ((self->unk168.bytes[0] != 0) && (player_isStable(self) != 0)) {
@@ -106,12 +106,12 @@ BanjoStateId func_80800218_bstnt(PlayerState* self, BanjoStateId arg1) {
 	return arg1;
 }
 
-void func_808002AC_bstnt(PlayerState* self, f32* arg1) {
-	func_800BBCB8(arg1, NULL, 1.0f, 8, &D_8080223C_bstnt);
-	func_800BBCB8(arg1, NULL, 1.0f, 0xC, &D_80802284_bstnt);
+void bstnt_spawnParticles(PlayerState* self, f32* arg1) {
+	particleEmitter_spawnFromCommands(arg1, NULL, 1.0f, 8, &D_8080223C_bstnt);
+	particleEmitter_spawnFromCommands(arg1, NULL, 1.0f, 0xC, &D_80802284_bstnt);
 }
 
-void func_8080030C_bstnt(PlayerState* self, f32* arg1)
+void bstnt_spawnDebris(PlayerState* self, f32* arg1)
 {
 	s32 pad;
 
@@ -120,107 +120,107 @@ void func_8080030C_bstnt(PlayerState* self, f32* arg1)
 	s32 temp_v0;
 	s32 var_s0;
 	f32 temp;
-	temp_v0 = func_800B5BE4(8);
+	temp_v0 = graphics_getWeatherEmitter(8);
 	func_800BABB8(temp_v0, arg1, NULL, 1.0f, &D_808022CC_bstnt);
 	temp = 0.43f;
-	func_800BA8F8((unkStruct800BA198*)temp_v0, temp, temp);
+	particleEmitter_setSizeRange((unkStruct800BA198*)temp_v0, temp, temp);
 	temp_f0 = 19.0f / temp;
-	func_800BA5BC((unkStruct800BA198*)temp_v0, temp_f0, temp_f0);
+	particleEmitter_setFramerateRange((unkStruct800BA198*)temp_v0, temp_f0, temp_f0);
 
 	for (var_s0 = 0; var_s0 != 0x168; var_s0 += 0x2D)
 	{
 		ml_vec3f_assign_value(sp78, 0.0f, var_s0, 480.0f);
-		func_800BA994((unkStruct800BA198*)temp_v0, sp78[0], sp78[1], sp78[2], sp78[0], sp78[1], sp78[2]);
-		func_800BA22C(temp_v0, 1);
+		particleEmitter_setSphericalVelocityRange((unkStruct800BA198*)temp_v0, sp78[0], sp78[1], sp78[2], sp78[0], sp78[1], sp78[2]);
+		particleEmitter_emitN(temp_v0, 1);
 		ml_vec3f_assign_value(sp78, -45.0f, var_s0, 430.0f);
-		func_800BA994((unkStruct800BA198*)temp_v0, sp78[0], sp78[1], sp78[2], sp78[0], sp78[1], sp78[2]);
-		func_800BA22C(temp_v0, 1);
+		particleEmitter_setSphericalVelocityRange((unkStruct800BA198*)temp_v0, sp78[0], sp78[1], sp78[2], sp78[0], sp78[1], sp78[2]);
+		particleEmitter_emitN(temp_v0, 1);
 	}
 }
 
-void func_808004F8_bstnt(PlayerState* self, f32* arg1) {
+void bstnt_spawnImpact(PlayerState* self, f32* arg1) {
 	f32 sp24[3];
 
 	ml_vec3f_copy(sp24, arg1);
-	func_800CA3F4(func_800A4C48(self), sp24, 80.0f);
-	func_800BBCB8(sp24, NULL, 1.0f, 1, &D_808022FC_bstnt);
+	camera_moveTowardPoint(camera_getPlayerPosition(self), sp24, 80.0f);
+	particleEmitter_spawnFromCommands(sp24, NULL, 1.0f, 1, &D_808022FC_bstnt);
 }
 
-void func_80800554_bstnt(PlayerState* self) {
+void bstnt_spawnBlast(PlayerState* self) {
 	f32 sp2C[3];
 	s32 sp28;
 	s32 temp_v0;
 
 	player_getCoords(self, &sp2C);
-	func_800CA3F4(func_800A4C48(self), sp2C, 20.0f);
-	temp_v0 = func_800B5BE4(8);
+	camera_moveTowardPoint(camera_getPlayerPosition(self), sp2C, 20.0f);
+	temp_v0 = graphics_getWeatherEmitter(8);
 	sp28 = temp_v0;
 	func_800BABB8(temp_v0, sp2C, NULL, 1.0f, &D_80802328_bstnt);
-	func_800CA3F4(func_800A4C48(self), sp2C, 45.0f);
+	camera_moveTowardPoint(camera_getPlayerPosition(self), sp2C, 45.0f);
 	func_800BABB8(sp28, sp2C, NULL, 1.0f, &D_808023C8_bstnt);
 }
 
-void func_808005F4_bstnt(PlayerState* self) {
+void bstnt_startExplosion(PlayerState* self) {
 	f32 sp24[3];
 
 	player_getCoords(self, sp24);
-	_bashake_entrypoint_0(self, 3, 2);
-	func_8009DB04(self, 0x413, 1.0f, 0x7FFF);
-	func_808004F8_bstnt(self, sp24);
-	func_8080030C_bstnt(self, sp24);
-	func_808002AC_bstnt(self, sp24);
+	_bashake_playAtPlayer(self, 3, 2);
+	basfx_playWorldSound(self, 0x413, 1.0f, 0x7FFF);
+	bstnt_spawnImpact(self, sp24);
+	bstnt_spawnDebris(self, sp24);
+	bstnt_spawnParticles(self, sp24);
 }
 
-void func_80800668_bstnt(PlayerState* self) {
-	func_8009E474(self);
+void bstnt_restoreHitSpheres(PlayerState* self) {
+	player_restoreHitSpheres(self);
 	baflag_clear(self, 0x32);
 }
 
-void func_80800694_bstnt(PlayerState* self)
+void bstnt_saveHitSpheres(PlayerState* self)
 {
-	func_8009E4AC(self);
+	player_saveHitSpheres(self);
 }
 
-void func_808006B4_bstnt(PlayerState* self, s32 arg1)
+void bstnt_setExplosionDamage(PlayerState* self, s32 arg1)
 {
 	self->unk168.bytes[1] = arg1;
 	baflag_set(self, 0x32);
-	func_8009E55C(self, 1, 200.0f);
+	player_setHitSphereRadius(self, 1, 200.0f);
 }
 
-void func_808006EC_bstnt(PlayerState* self)
+void bstnt_clearExplosionDamage(PlayerState* self)
 {
-	func_8009E55C(self, 1, 28.0f);
+	player_setHitSphereRadius(self, 1, 28.0f);
 	baflag_clear(self, 0x32);
 }
 
-void func_80800720_bstnt(PlayerState* self)
+void bstnt_updateExplosionDamage(PlayerState* self)
 {
 	u32 temp_t9;
 
 	temp_t9 = (u32)ml_max_f((f32)(self->unk168.bytes[1] - 1), 0.0f);
 	self->unk168.bytes[1] = (u8)temp_t9;
 	if (!(self->unk168.bytes[1])) {
-		func_808006EC_bstnt(self);
+		bstnt_clearExplosionDamage(self);
 	}
 }
 
-void func_808007EC_bstnt(PlayerState* self, s32 arg1) {
+void bstnt_setExplosionState(PlayerState* self, s32 arg1) {
 	f32 temp_f0;
 
 	self->unk15C.word = arg1;
 	switch (arg1) {                                 /* irregular */
 	case 1:
 		baanim_playForDuration_onceSmooth(self, 0xE6, 1.5f);
-		func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_2_NORMAL);
+		player_setUpdateTypes(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_2_NORMAL);
 		baphysics_set_target_horizontal_velocity(self, 0.0f);
-		func_808000D4_bstnt(self, 10.0f);
+		bstnt_startFlashTimer(self, 10.0f);
 		return;
 	case 2:
-		func_808006B4_bstnt(self, 0xAU);
-		func_808005F4_bstnt(self);
+		bstnt_setExplosionDamage(self, 0xAU);
+		bstnt_startExplosion(self);
 		player_affectCurrentHealth(self, -1);
-		func_800931AC(self, 3);
+		player_setModelMode(self, 3);
 		self->unk16C = 800.0f;
 		temp_f0 = yaw_get(self);
 		self->unk170 = temp_f0;
@@ -229,8 +229,8 @@ void func_808007EC_bstnt(PlayerState* self, s32 arg1) {
 	case 0:
 		yaw_setIdeal(self, player_getModelYaw(self));
 		yaw_applyIdeal(self);
-		func_800931AC(self, 1);
-		func_808000D4_bstnt(self, 0.1f);
+		player_setModelMode(self, 1);
+		bstnt_startFlashTimer(self, 0.1f);
 		baphysics_reset_terminal_and_grav(self);
 		bapitch_setIdeal(self, 0.0f);
 		baroll_setIdeal(self, 0.0f);
@@ -238,27 +238,27 @@ void func_808007EC_bstnt(PlayerState* self, s32 arg1) {
 	}
 }
 
-void func_8080092C_bstnt(PlayerState* self) {
-	func_80800668_bstnt(self);
-	func_80800028_bstnt(self);
-	func_808007EC_bstnt(self, 0);
+void bstnt_endExplosion(PlayerState* self) {
+	bstnt_restoreHitSpheres(self);
+	bstnt_freeSoundSource(self);
+	bstnt_setExplosionState(self, 0);
 }
 
-void func_80800960_bstnt(PlayerState* self) {
-	func_80800694_bstnt(self);
+void bstnt_state10E_init(PlayerState* self) {
+	bstnt_saveHitSpheres(self);
 	func_80800060_bstnt(self);
 	self->unk15C.word = 0;
-	func_808007EC_bstnt(self, 1);
+	bstnt_setExplosionState(self, 1);
 }
 
-void func_80800998_bstnt(PlayerState* self) {
+void bstnt_updateExplosion(PlayerState* self) {
 	BanjoStateId nextState;
 	f32 sp20;
 	f32 temp_f0;
 
 	nextState = BS_STATE_0_INVALID;
 	sp20 = time_getDelta();
-	func_8009D3A8(self, 0);
+	player_tiltToFullFloorSlope(self, 0);
 	if (player_inWater(self) != 0) {
 		baphysics_set_gravity(self, -10.0f);
 		baphysics_set_terminal_velocity(self, -20.0f);
@@ -269,10 +269,10 @@ void func_80800998_bstnt(PlayerState* self) {
 			func_80800068_bstnt(self);
 		}
 		if (baanim_isAt(self, 0.277f) != 0) {
-			func_80800000_bstnt(self);
+			bstnt_playSound(self);
 		}
 		if (baanim_isAt(self, 0.434f) != 0) {
-			func_808007EC_bstnt(self, 2);
+			bstnt_setExplosionState(self, 2);
 		}
 		break;
 	case 2:
@@ -284,23 +284,23 @@ void func_80800998_bstnt(PlayerState* self) {
 			self->unk16C = ml_max_f(0.0f, self->unk16C - (750.0f * sp20));
 		}
 		if (baanim_isAt(self, 0.5f) != 0) {
-			func_80800554_bstnt(self);
+			bstnt_spawnBlast(self);
 		}
 		if (self->unk16C == 0.0f) {
 			nextState = 0x10C;
 		}
 		break;
 	}
-	func_80800720_bstnt(self);
-	bstnt_entrypoint_4(self);
+	bstnt_updateExplosionDamage(self);
+	bstnt_updateFlash(self);
 	bs_setState(self, nextState);
 }
 
-s32 bstnt_entrypoint_0(s32 arg0) {
+s32 bstnt_state10E_getScript(s32 arg0) {
 	return D_808023F8_bstnt[arg0];
 }
 
-void func_80800B60_bstnt(PlayerState* self, s32 arg1) {
+void bstnt_startApproach(PlayerState* self, s32 arg1) {
 	f32 sp44;
 	f32 sp38[3];
 	f32 sp2C[3];
@@ -309,42 +309,42 @@ void func_80800B60_bstnt(PlayerState* self, s32 arg1) {
 	switch (arg1) {
 	case 1:
 		baanim_playForDuration_onceSmooth(self, 0xE2, 0.7f);
-		func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_0_NONE);
+		player_setUpdateTypes(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_0_NONE);
 		event_sendToActorByMarker(self->unk164.word, 6, 0);
-		func_80101038(sp2C);
+		event_getVector(sp2C);
 		player_getCoords(self, sp38);
-		func_800F1E6C(sp38, sp2C, &sp44);
+		ml_getYawBetweenIfDistinct(sp38, sp2C, &sp44);
 		yaw_setIdeal(self, sp44);
-		_bamovegoto_entrypoint_0(self);
-		_bamovegoto_entrypoint_12(self, sp2C);
-		_bamovegoto_entrypoint_7(self, 0.7f);
-		_bamovegoto_entrypoint_13(self);
+		_bamovegoto_init(self);
+		_bamovegoto_setTargetPosition(self, sp2C);
+		_bamovegoto_setDuration(self, 0.7f);
+		_bamovegoto_startMovement(self);
 		return;
 	case 2:
 		baanim_playForDuration_onceSmooth(self, 0xE3, 3.4f);
-		func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORNE);
+		player_setUpdateTypes(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORNE);
 		baphysics_set_target_horizontal_velocity(self, 0.0f);
-		func_8008F880(self->unk164.object, sp2C);
+		player_getActorPosition(self->unk164.object, sp2C);
 		player_getCoords(self, sp38);
-		func_800F1E6C(sp2C, sp38, &sp44);
+		ml_getYawBetweenIfDistinct(sp2C, sp38, &sp44);
 		yaw_setIdeal(self, sp44);
 		return;
 	}
 }
 
-void func_80800CB0_bstnt(PlayerState* self)
+void bstnt_endApproach(PlayerState* self)
 {
-    func_80800028_bstnt(self);
-    func_800951B4(self);
+    bstnt_freeSoundSource(self);
+    baeyes_open(self);
 }
 
-void func_80800CD8_bstnt(PlayerState* self) {
+void bstnt_state10D_init(PlayerState* self) {
 	func_80800060_bstnt(self);
 	self->unk15C.word = 0;
-	func_80800B60_bstnt(self, 1);
+	bstnt_startApproach(self, 1);
 }
 
-void func_80800D08_bstnt(PlayerState* self) {
+void bstnt_updateApproach(PlayerState* self) {
 	BanjoStateId nextState;
 	s32 temp_v0;
 
@@ -352,8 +352,8 @@ void func_80800D08_bstnt(PlayerState* self) {
 	switch (self->unk15C.word)
 	{
 	case 1:
-		if (_bamovegoto_entrypoint_4(self) != 0) {
-			func_80800B60_bstnt(self, 2);
+		if (_bamovegoto_isFinished(self) != 0) {
+			bstnt_startApproach(self, 2);
 		}
 		break;
 	case 2:
@@ -361,44 +361,44 @@ void func_80800D08_bstnt(PlayerState* self) {
 			func_80800068_bstnt(self);
 		}
 		if (baanim_isAt(self, 0.592f) != 0) {
-			func_80800000_bstnt(self);
+			bstnt_playSound(self);
 		}
 		if (baanim_isAt(self, 0.65f) != 0) {
-			func_8009514C(self);
+			baeyes_close(self);
 		}
 		if (baanim_isAt(self, 0.665f) != 0) {
 			event_sendToActorByMarker(self->unk164.word, 5, self->unk184);
 			func_8080009C_bstnt(self);
 		}
 		if (baanim_isAt(self, 0.85f) != 0) {
-			func_800951B4(self);
+			baeyes_open(self);
 		}
 		if (baanim_isStopped(self) != 0) {
 			nextState = 0x10C;
 		}
 		break;
 	}
-	bstnt_entrypoint_4(self);
+	bstnt_updateFlash(self);
 	bs_setState(self, nextState);
 }
 
-s32 bstnt_entrypoint_1(s32 arg0) {
+s32 bstnt_state10D_getScript(s32 arg0) {
 	return D_80802408_bstnt[arg0];
 }
 
-void bstnt_entrypoint_2(PlayerState* self) {
+void bstnt_exit(PlayerState* self) {
 	if (bs_matchesNextStateType(self, BS_STATETYPE_C_TNT) == 0) {
-		func_800947EC(self, 1, 0);
+		player_setFlag(self, 1, 0);
 		func_80092864(self, 1.0f);
 		bapitch_resetAngularVelocity(self);
 		baroll_resetAngularVelocity(self);
 		bastick_popZone(self);
-		func_80095A40(self);
-		func_80092744(self, 0);
+		player_resetBodySize(self);
+		player_setModelTintEnabled(self, 0);
 	}
 }
 
-void bstnt_entrypoint_3(PlayerState* self) {
+void bstnt_enter(PlayerState* self) {
 	if (bs_matchesPreviousStateType(self, BS_STATETYPE_C_TNT) == 0) {
 		self->unk164.word = 0;
 		self->unk168.bytes[0] = 0;
@@ -410,86 +410,86 @@ void bstnt_entrypoint_3(PlayerState* self) {
 		bastick_pushZone(self);
 		bastick_setZoneMax(self, 0, 0.12f);
 		bastick_setZoneMax(self, 1, 1.0f);
-		func_800959C8(self, 85.0f, 38.0f);
-		func_800947EC(self, 1, 1);
+		player_setBodySize(self, 85.0f, 38.0f);
+		player_setFlag(self, 1, 1);
 	}
 }
 
-void bstnt_entrypoint_4(PlayerState* self) {
+void bstnt_updateFlash(PlayerState* self) {
 	s32 temp_f8;
 
 	if (_batimer_decrement(self, 2) != 0) {
-		func_80092744(self, 0);
+		player_setModelTintEnabled(self, 0);
 		_bapulse_entrypoint_2(self);
 	}
 	else if (_batimer_get(self, 2) > 0.0f) {
-		_bapulse_entrypoint_4(self);
-		temp_f8 = (s32)func_800F12D4(_bapulse_entrypoint_1(self), 0.0f, 1.0f, 0.0f, 255.0f);
-		func_80092750(self, 0xFF, temp_f8, temp_f8, 0xFF);
+		_bapulse_update(self);
+		temp_f8 = (s32)ml_mapEaseInOut_f(_bapulse_getProgress(self), 0.0f, 1.0f, 0.0f, 255.0f);
+		player_setModelTint(self, 0xFF, temp_f8, temp_f8, 0xFF);
 	}
 	self->unk168.bytes[0] = 0;
 }
 
-void func_80801058_bstnt(PlayerState* self)
+void bstnt_state104_end(PlayerState* self)
 {
-    _basudie_entrypoint_8(self);
-    bstnt_entrypoint_2(self);
+    _basudie_clearDeathCamera(self);
+    bstnt_exit(self);
 }
 
-void func_80801080_bstnt(PlayerState* self) {
+void bstnt_startDeath(PlayerState* self) {
 	f32 sp2C[3];
 
-	bstnt_entrypoint_3(self);
-	_basudie_entrypoint_9(self, 50.0f);
-	func_80800554_bstnt(self);
+	bstnt_enter(self);
+	_basudie_startExplosiveDeath(self, 50.0f);
+	bstnt_spawnBlast(self);
 	player_getCoords(self, sp2C);
-	func_808004F8_bstnt(self, sp2C);
-	func_8080030C_bstnt(self, sp2C);
-	func_808002AC_bstnt(self, sp2C);
-	func_8009DB04(self, 0x693, 1.0f, 0x7FFF);
-	func_8009D9D4(self);
-	func_800BBCB8(sp2C, NULL, 1.0f, 1, &D_80802418_bstnt);
-	func_800BBCB8(sp2C, NULL, 1.0f, 1, &D_8080246C_bstnt);
-	func_800BBCB8(sp2C, NULL, 1.0f, 1, &D_808024B8_bstnt);
-	func_800BBCB8(sp2C, NULL, 1.0f, 9, &D_80802504_bstnt);
+	bstnt_spawnImpact(self, sp2C);
+	bstnt_spawnDebris(self, sp2C);
+	bstnt_spawnParticles(self, sp2C);
+	basfx_playWorldSound(self, 0x693, 1.0f, 0x7FFF);
+	basfx_playStateSoundSequence(self);
+	particleEmitter_spawnFromCommands(sp2C, NULL, 1.0f, 1, &D_80802418_bstnt);
+	particleEmitter_spawnFromCommands(sp2C, NULL, 1.0f, 1, &D_8080246C_bstnt);
+	particleEmitter_spawnFromCommands(sp2C, NULL, 1.0f, 1, &D_808024B8_bstnt);
+	particleEmitter_spawnFromCommands(sp2C, NULL, 1.0f, 9, &D_80802504_bstnt);
 }
 
-void func_80801190_bstnt(PlayerState* self)
+void bstnt_updateDeath(PlayerState* self)
 {
-    _basudie_entrypoint_10(self);
-    bstnt_entrypoint_4(self);
+    _basudie_updateExplosiveDeath(self);
+    bstnt_updateFlash(self);
 }
 
-s32 bstnt_entrypoint_5(s32 arg0) {
+s32 bstnt_state104_getScript(s32 arg0) {
 	return D_8080254C_bstnt[arg0];
 }
 
-void func_808011CC_bstnt(PlayerState* self)
+void bstnt_startDrone(PlayerState* self)
 {
-    bstnt_entrypoint_3(self);
-    _bsdrone_entrypoint_0(self);
+    bstnt_enter(self);
+    _bsdrone_initMode(self);
 }
 
-void func_808011F4_bstnt(PlayerState* self)
+void bstnt_updateDrone(PlayerState* self)
 {
-    _bsdrone_entrypoint_1(self);
-    bstnt_entrypoint_4(self);
+    _bsdrone_updateMode(self);
+    bstnt_updateFlash(self);
 }
 
-void func_8080121C_bstnt(PlayerState* self)
+void bstnt_endDrone(PlayerState* self)
 {
-    bstnt_entrypoint_2(self);
-    _bsdrone_entrypoint_2(self);
+    bstnt_exit(self);
+    _bsdrone_endMode(self);
 }
 
-s32 bstnt_entrypoint_6(s32 arg0) {
+s32 bstnt_state105_getScript(s32 arg0) {
 	return D_8080255C_bstnt[arg0];
 }
 
-void func_80801258_bstnt(PlayerState* self) {
+void bstnt_startFall(PlayerState* self) {
 	AnimCtrl* temp_v0;
 
-	bstnt_entrypoint_3(self);
+	bstnt_enter(self);
 	temp_v0 = baanim_getAnimCtrlPtr(self);
 	anctrl_reset(temp_v0);
 	anctrl_setIndex(temp_v0, 0xE5);
@@ -497,32 +497,32 @@ void func_80801258_bstnt(PlayerState* self) {
 	anctrl_setDuration(temp_v0, 0.7f);
 	anctrl_setPlaybackType(temp_v0, 3);
 	anctrl_start(temp_v0);
-	func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORNE);
+	player_setUpdateTypes(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORNE);
 	self->unk15C.word = 0;
 }
 
-void func_808012F8_bstnt(PlayerState* self) {
+void bstnt_updateFall(PlayerState* self) {
 	BanjoStateId nextState;
 	AnimCtrl* sp30;
 	f32 sp24[3];
 
 	nextState = BS_STATE_0_INVALID;
 	sp30 = baanim_getAnimCtrlPtr(self);
-	func_8009D3A8(self, 0);
-	func_80800164_bstnt(self);
+	player_tiltToFullFloorSlope(self, 0);
+	bstnt_updateSpeed(self);
 	baphysics_get_velocity_vec3f(self, sp24);
 	switch (self->unk15C.word) {
 	case 2:
 		break;
 	case 0:
-		if (func_8008DF8C(self, 0x82) != 0) {
+		if (player_isAboutToLand(self, 0x82) != 0) {
 			baanim_setEnd(self, 0.6538f);
 			self->unk15C.word = 1;
 		}
 		break;
 	case 1:
 		if (player_isStable(self) != 0) {
-			func_800A2EAC(self);
+			player_resetStepFx(self);
 			baphysics_set_target_horizontal_velocity(self, 0.0f);
 			baanim_setEndAndDuration(self, 1, 1.0f);
 			self->unk15C.word = 2;
@@ -540,23 +540,23 @@ void func_808012F8_bstnt(PlayerState* self) {
 			nextState = 0x10C;
 		}
 	}
-	bstnt_entrypoint_4(self);
+	bstnt_updateFlash(self);
 	bs_setState(self, nextState);
 }
 
-void func_80801464_bstnt(PlayerState* self)
+void bstnt_endFall(PlayerState* self)
 {
 	bapitch_setIdeal(self, 0.0f);
 	baroll_setIdeal(self, 0.0f);
-	bstnt_entrypoint_2(self);
+	bstnt_exit(self);
 }
 
-s32 bstnt_entrypoint_7(s32 arg0)
+s32 bstnt_state106_getScript(s32 arg0)
 {
 	return D_8080256C_bstnt[arg0];
 }
 
-s32 bstnt_entrypoint_8(PlayerState* self)
+s32 bstnt_canExplode(PlayerState* self)
 {
 	if (bakey_pressed(self, BUTTON_B) == 0)
 	{
@@ -570,12 +570,12 @@ s32 bstnt_entrypoint_8(PlayerState* self)
 	return 0;
 }
 
-void func_8080150C_bstnt(PlayerState* self) {
+void bstnt_startJump(PlayerState* self) {
 	AnimCtrl* sp34;
 	s32 pad;
 	f32 sp2C;
 
-	bstnt_entrypoint_3(self);
+	bstnt_enter(self);
 	sp34 = baanim_getAnimCtrlPtr(self);
 	anctrl_reset(sp34);
 	anctrl_setSmoothTransition(sp34, 0);
@@ -584,35 +584,35 @@ void func_8080150C_bstnt(PlayerState* self) {
 	anctrl_setDuration(sp34, 1.0f);
 	anctrl_setPlaybackType(sp34, 1);
 	anctrl_start(sp34);
-	func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_3_BOUNDED, 1, BA_PHYSICS_6_AIRBORNE);
+	player_setUpdateTypes(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_3_BOUNDED, 1, BA_PHYSICS_6_AIRBORNE);
 	yaw_setVelocityBounded(self, 1200.0f, 10.0f);
 	if (bastick_distance(self) != 0.0f) {
 		yaw_setIdeal(self, bastick_getAngleRelativeToBanjo(self));
 	}
 	baphysics_set_target_yaw(self, yaw_getIdeal(self));
-	func_80800164_bstnt(self);
+	bstnt_updateSpeed(self);
 	sp2C = yaw_getIdeal(self);
 	baphysics_set_horizontal_velocity(self, sp2C, baphysics_get_target_horizontal_velocity(self));
 	baphysics_set_vertical_velocity(self, 693.5f);
 	baphysics_set_gravity(self, -1200.0f);
-	func_8009D7A4(self, 1.35f, 1.45f);
+	basfx_playNextSound(self, 1.35f, 1.45f);
 	self->unk15C.word = 0;
 }
 
-void func_8080166C_bstnt(PlayerState* self) {
+void bstnt_updateJump(PlayerState* self) {
 	BanjoStateId sp24;
 	AnimCtrl* sp20;
 
 	sp24 = BS_STATE_0_INVALID;
 	sp20 = baanim_getAnimCtrlPtr(self);
-	func_80800164_bstnt(self);
+	bstnt_updateSpeed(self);
 	if ((bakey_released(self, BUTTON_A) != 0) && (baphysics_get_vertical_velocity(self) > 0.0f)) {
 		baphysics_reset_gravity(self);
 	}
 	switch (self->unk15C.word)
 	{
 	case 0:
-		if (func_8008DF8C(self, 0x82) != 0)
+		if (player_isAboutToLand(self, 0x82) != 0)
 		{
 			baanim_setEndAndDuration(self, 1, 0.7f);
 			self->unk15C.word = 2;
@@ -624,23 +624,23 @@ void func_8080166C_bstnt(PlayerState* self) {
 		}
 		break;
 	case 1:
-		if (func_8008DF8C(self, 0x82) != 0) {
+		if (player_isAboutToLand(self, 0x82) != 0) {
 			baanim_setEndAndDuration(self, 1, 1.0f);
 			self->unk15C.word = 2;
 		}
 		break;
 	case 2:
-		func_8009D3A8(self, 0);
+		player_tiltToFullFloorSlope(self, 0);
 		if (player_isStable(self) != 0) {
-			func_800A2EAC(self);
+			player_resetStepFx(self);
 			baanim_setEndAndDuration(self, 1, 1.0f);
 			self->unk15C.word = 3;
 		}
 		break;
 	case 3:
 		baphysics_set_target_horizontal_velocity(self, baphysics_get_horizontal_velocity(self) * 0.25f);
-		func_8009D2D8(self, 3);
-		func_8009D3A8(self, 0);
+		yaw_setStickMode(self, 3);
+		player_tiltToFullFloorSlope(self, 0);
 		if (anctrl_isStopped(sp20) != 0) {
 			if (baphysics_get_horizontal_velocity(self) > 0.0f) {
 				sp24 = 0x108;
@@ -654,38 +654,38 @@ void func_8080166C_bstnt(PlayerState* self) {
 	if ((baphysics_get_vertical_velocity(self) < 0.0f) && (player_inWater(self) != 0)) {
 		sp24 = 0x111;
 	}
-	if (bstnt_entrypoint_8(self) != 0) {
+	if (bstnt_canExplode(self) != 0) {
 		sp24 = 0x10E;
 	}
 	if ((player_isStable(self) != 0) && (bakey_pressed(self, BUTTON_A) != 0)) {
 		sp24 = 0x107;
 	}
-	bstnt_entrypoint_4(self);
+	bstnt_updateFlash(self);
 	bs_setState(self, sp24);
 }
 
-void func_808018D0_bstnt(PlayerState* self) {
+void bstnt_endJump(PlayerState* self) {
 	baphysics_reset_gravity(self);
 	bapitch_setIdeal(self, 0.0f);
 	baroll_setIdeal(self, 0.0f);
-	bstnt_entrypoint_2(self);
+	bstnt_exit(self);
 }
 
-s32 bstnt_entrypoint_9(s32 arg0) {
+s32 bstnt_state107_getScript(s32 arg0) {
 	return D_8080257C_bstnt[arg0];
 }
 
-void bstnt_entrypoint_10(PlayerState* self) {
-	if (func_8009E6EC(self) == 0x42) {
-		self->unk164.object = func_80099A4C(self);
+void bstnt_setInterruptMarker(PlayerState* self) {
+	if (bs_getInterruptType(self) == 0x42) {
+		self->unk164.object = bainterrupt_getMarker(self);
 		self->unk168.bytes[0] = 1;
-		func_8009E830(self, 2);
+		bs_setInterruptResponse(self, 2);
 		return;
 	}
-	func_80099B94(self);
+	bainterrupt_applyDefaultReaction(self);
 }
 
-void func_80801980_bstnt(PlayerState* self, u32 arg1) {
+void bstnt_setMoveState(PlayerState* self, u32 arg1) {
 	AnimCtrl* sp3C;
 	f32 sp38;
 	f32 sp34;
@@ -698,14 +698,14 @@ void func_80801980_bstnt(PlayerState* self, u32 arg1) {
 	self->unk15C.word = (s32)arg1;
 	switch (arg1) {
 	case 1:
-		func_8009DB04(self, 0x3F0, rand_fBounded(0.96f, 1.04f), 0x2710);
-		func_800A2EEC(self, 4);
-		func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 1, BA_PHYSICS_2_NORMAL);
+		basfx_playWorldSound(self, 0x3F0, rand_fBounded(0.96f, 1.04f), 0x2710);
+		player_playFootstep(self, 4);
+		player_setUpdateTypes(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 1, BA_PHYSICS_2_NORMAL);
 		if (bastick_distance(self) != 0.0f) {
 			yaw_setIdeal(self, bastick_getAngleRelativeToBanjo(self));
 		}
 		baphysics_set_target_yaw(self, yaw_getIdeal(self));
-		func_80800164_bstnt(self);
+		bstnt_updateSpeed(self);
 		sp28 = yaw_getIdeal(self);
 		baphysics_set_horizontal_velocity(self, sp28, baphysics_get_target_horizontal_velocity(self));
 		temp_f0 = baphysics_get_target_horizontal_velocity(self);
@@ -728,9 +728,9 @@ void func_80801980_bstnt(PlayerState* self, u32 arg1) {
 		return;
 	case 4:
 		self->unk16C = baphysics_get_horizontal_velocity(self) * 0.25f;
-		func_8009D2D8(self, 3);
+		yaw_setStickMode(self, 3);
 		baphysics_set_target_horizontal_velocity(self, self->unk16C);
-		func_800A2FCC(self, 0);
+		player_setStepFxType(self, 0);
 		baanim_setEndAndDuration(self, 0.93f, 0.7f);
 		return;
 	case 0:
@@ -742,53 +742,53 @@ void func_80801980_bstnt(PlayerState* self, u32 arg1) {
 	}
 }
 
-void func_80801C0C_bstnt(PlayerState* self) {
-	bstnt_entrypoint_3(self);
+void bstnt_startMove(PlayerState* self) {
+	bstnt_enter(self);
 	self->unk15C.word = 0;
-	func_80801980_bstnt(self, 1U);
+	bstnt_setMoveState(self, 1U);
 }
 
-void func_80801C3C_bstnt(PlayerState* self) {
+void bstnt_updateMove(PlayerState* self) {
 	BanjoStateId nextState;
 	AnimCtrl* sp30;
 	f32 sp24[3];
 
 	nextState = BS_STATE_0_INVALID;
 	sp30 = baanim_getAnimCtrlPtr(self);
-	func_80800164_bstnt(self);
+	bstnt_updateSpeed(self);
 	baphysics_get_velocity_vec3f(self, sp24);
 	switch (self->unk15C.word)
 	{
 	case 1:
-		if (func_8008DF8C(self, 0x82) != 0) {
-			func_80801980_bstnt(self, 3U);
+		if (player_isAboutToLand(self, 0x82) != 0) {
+			bstnt_setMoveState(self, 3U);
 		}
 		else if (anctrl_isStopped(sp30) != 0) {
-			func_80801980_bstnt(self, 2U);
+			bstnt_setMoveState(self, 2U);
 		}
-		nextState = func_808001C8_bstnt(self, 0);
+		nextState = bstnt_getJumpState(self, 0);
 		break;
 	case 2:
-		if (func_8008DF8C(self, 0x82) != 0) {
-			func_80801980_bstnt(self, 3U);
+		if (player_isAboutToLand(self, 0x82) != 0) {
+			bstnt_setMoveState(self, 3U);
 		}
-		nextState = func_808001C8_bstnt(self, 0);
+		nextState = bstnt_getJumpState(self, 0);
 		break;
 	case 3:
-		func_8009D3A8(self, 0);
+		player_tiltToFullFloorSlope(self, 0);
 		if (player_isStable(self) != 0) {
-			func_80801980_bstnt(self, 4U);
+			bstnt_setMoveState(self, 4U);
 		}
-		nextState = func_808001C8_bstnt(self, 0);
+		nextState = bstnt_getJumpState(self, 0);
 		break;
 	case 4:
 		if ((self->unk168.bytes[0] != 0) && (player_isStable(self) != 0)) {
 			nextState = 0x10D;
 		}
-		func_8009D3A8(self, 0);
+		player_tiltToFullFloorSlope(self, 0);
 		if (anctrl_isStopped(sp30) != 0) {
 			if (baphysics_get_target_horizontal_velocity(self) > 0.0f) {
-				func_80801980_bstnt(self, 1U);
+				bstnt_setMoveState(self, 1U);
 			}
 			else {
 				nextState = 0x10C;
@@ -797,131 +797,131 @@ void func_80801C3C_bstnt(PlayerState* self) {
 		else {
 			baphysics_set_target_horizontal_velocity(self, self->unk16C);
 		}
-		nextState = func_80800218_bstnt(self, nextState);
+		nextState = bstnt_getNextState(self, nextState);
 		break;
 	}
 	if (player_inWater(self) != 0) {
 		nextState = 0x111;
 	}
-	bstnt_entrypoint_4(self);
+	bstnt_updateFlash(self);
 	bs_setState(self, nextState);
 }
 
-void func_80801E20_bstnt(PlayerState* self)
+void bstnt_endMove(PlayerState* self)
 {
-    func_80801980_bstnt(self,0);
-    bstnt_entrypoint_2(self);
+    bstnt_setMoveState(self,0);
+    bstnt_exit(self);
 }
 
-s32 bstnt_entrypoint_11(s32 arg0) {
+s32 bstnt_state108_getScript(s32 arg0) {
 	return D_8080258C_bstnt[arg0];
 }
 
-void func_80801E60_bstnt(PlayerState* self) {
-	bstnt_entrypoint_3(self);
-	_babounce_entrypoint_4(self, 1);
-	_babounce_entrypoint_5(self, 0xE9, 0.4082f);
+void bstnt_startBounce(PlayerState* self) {
+	bstnt_enter(self);
+	_babounce_start(self, 1);
+	_babounce_startAnimation(self, 0xE9, 0.4082f);
 }
 
-void func_80801EA0_bstnt(PlayerState* self) {
+void bstnt_updateBounce(PlayerState* self) {
 	BanjoStateId nextState;
 
 	nextState = BS_STATE_0_INVALID;
 	if (baanim_isAt(self, 0.5f) != 0) {
-		func_800951B4(self);
+		baeyes_open(self);
 	}
-	if (_babounce_entrypoint_2(self) != 0) {
-		func_80800164_bstnt(self);
+	if (_babounce_isReaction(self) != 0) {
+		bstnt_updateSpeed(self);
 	}
-	if (_babounce_entrypoint_9(self) != 0) {
+	if (_babounce_updateAnimation(self) != 0) {
 		nextState = 0x10C;
 	}
-	bstnt_entrypoint_4(self);
+	bstnt_updateFlash(self);
 	bs_setState(self, nextState);
 }
 
-void func_80801F20_bstnt(PlayerState* self)
+void bstnt_endBounce(PlayerState* self)
 {
-    _babounce_entrypoint_3(self);
-    bstnt_entrypoint_2(self);
+    _babounce_restorePhysics(self);
+    bstnt_exit(self);
 }
 
-s32 bstnt_entrypoint_12(s32 arg0) {
+s32 bstnt_state109_getScript(s32 arg0) {
 	return D_8080259C_bstnt[arg0];
 }
 
-void func_80801F5C_bstnt(PlayerState* self) {
-	bstnt_entrypoint_3(self);
-	_babounce_entrypoint_4(self, 2);
-	_babounce_entrypoint_5(self, 0xE9, 0.4082f);
+void bstnt_enterBounce(PlayerState* self) {
+	bstnt_enter(self);
+	_babounce_start(self, 2);
+	_babounce_startAnimation(self, 0xE9, 0.4082f);
 }
 
-void func_80801F9C_bstnt(PlayerState* self) {
+void bstnt_state10A_update(PlayerState* self) {
 	BanjoStateId nextState;
 
 	nextState = BS_STATE_0_INVALID;
-	if (_babounce_entrypoint_2(self) != 0) {
-		func_80800164_bstnt(self);
+	if (_babounce_isReaction(self) != 0) {
+		bstnt_updateSpeed(self);
 	}
-	if (_babounce_entrypoint_9(self) != 0) {
+	if (_babounce_updateAnimation(self) != 0) {
 		nextState = 0x10C;
 	}
-	bstnt_entrypoint_4(self);
+	bstnt_updateFlash(self);
 	bs_setState(self, nextState);
 }
 
-void func_80802000_bstnt(PlayerState* self)
+void bstnt_exitBounce(PlayerState* self)
 {
-    _babounce_entrypoint_3(self);
-    bstnt_entrypoint_2(self);
+    _babounce_restorePhysics(self);
+    bstnt_exit(self);
 }
 
-s32 bstnt_entrypoint_13(s32 self) {
+s32 bstnt_state10A_getScript(s32 self) {
 	return D_808025AC_bstnt[self];
 }
 
-void func_8080203C_bstnt(PlayerState* self)
+void bstnt_endRest(PlayerState* self)
 {
-    _bsrest_entrypoint_14(self);
-    bstnt_entrypoint_2(self);
+    _bsrest_resetOrientation(self);
+    bstnt_exit(self);
 }
 
-void func_80802064_bstnt(PlayerState* self)
+void bstnt_enterRest(PlayerState* self)
 {
-    bstnt_entrypoint_3(self);
-    _bsrest_entrypoint_16(self);
+    bstnt_enter(self);
+    _bsrest_startDefault(self);
 }
 
-void func_8080208C_bstnt(PlayerState* self) {
+void bstnt_updateRest(PlayerState* self) {
 	BanjoStateId sp1C;
 
 	sp1C = BS_STATE_0_INVALID;
-	if (_bsrest_entrypoint_20(self) != 0) {
-		sp1C = _bsrest_entrypoint_13(self);
+	if (_bsrest_isReleasedDefault(self) != 0) {
+		sp1C = _bsrest_getNextState(self);
 	}
-	bstnt_entrypoint_4(self);
+	bstnt_updateFlash(self);
 	bs_setState(self, sp1C);
 }
 
-s32 bstnt_entrypoint_14(s32 arg0) {
+s32 bstnt_state10B_getScript(s32 arg0) {
 	return D_808025BC_bstnt[arg0];
 }
 
-void func_808020EC_bstnt(PlayerState* self)
+void bstnt_endIdle(PlayerState* self)
 {
-    bstnt_entrypoint_2(self);
-    func_80090A2C(self);
+    bstnt_exit(self);
+    bablink_stop(self);
 }
 
-void func_80802114_bstnt(PlayerState* self) {
-	bstnt_entrypoint_3(self);
+void bstnt_startIdle(PlayerState* self) {
+	bstnt_enter(self);
 	baanim_playForDuration_loopSmooth(self, 0xE5, 6.5f);
-	func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 1, BA_PHYSICS_2_NORMAL);
+	player_setUpdateTypes(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 1, BA_PHYSICS_2_NORMAL);
 	baphysics_set_target_horizontal_velocity(self, 0.0f);
-	func_800909CC(self);
+	bablink_startDefaultSequence(self);
 }
 
-void func_8080217C_bstnt(PlayerState* self) {
+void bstnt_updateIdle(PlayerState* self) {
 	BanjoStateId nextState;
 
 	nextState = BS_STATE_0_INVALID;
@@ -931,11 +931,11 @@ void func_8080217C_bstnt(PlayerState* self) {
 	if (player_inWater(self) != 0) {
 		nextState = 0x111;
 	}
-	nextState = func_80800218_bstnt(self, nextState);
-	bstnt_entrypoint_4(self);
+	nextState = bstnt_getNextState(self, nextState);
+	bstnt_updateFlash(self);
 	bs_setState(self, nextState);
 }
 
-s32 bstnt_entrypoint_15(s32 arg0) {
+s32 bstnt_state10C_getScript(s32 arg0) {
 	return D_808025CC_bstnt[arg0];
 }

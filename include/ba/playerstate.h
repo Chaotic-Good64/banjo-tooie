@@ -87,7 +87,7 @@ typedef struct ba_unknown_50_s {
     f32 unk3C;
     f32 unk40;
     f32 unk44[3];
-    s32 unk50[3];
+    f32 unk50[3];
     f32 unk5C;
     f32 unk60;
     s32 unk64[3];
@@ -121,9 +121,11 @@ typedef struct ba_unknown_50_s {
     u8 unkA1;
     u8 unkA2;
     u8 unkA3;
-    s8 unkA4;
-    s8 unkA5;
-    s8 padA6[0x1E];
+    u8 unkA4;
+    u8 unkA5;
+    u8 unkA6[6];
+    f32 unkAC[3];
+    f32 unkB8[3];
     u8 unkC4;
     u8 unkC5;
     u8 unkC6;
@@ -368,7 +370,7 @@ typedef struct ba_unkA0_s {
     u8 unk57;
 } ba_unkA0_s;
 typedef struct BaInvisible_2 {
-	f32 unk0;
+	u8 unk0;
 	f32 unk4;
 	f32 unk8;
 	f32 unkC;
@@ -385,9 +387,7 @@ typedef struct BaInvisible_2 {
 	f32 unk2C;
 }BaInvisible_2;
 typedef struct BaInvisible {
-	f32 unk0;
-	f32 unk4;
-	f32 unk8;
+	f32 unk0[3];
 	f32 unkC;
 	f32 unk10;
 	f32 unk14;
@@ -397,11 +397,13 @@ typedef struct BaInvisible {
 
 
 typedef struct ba_unknown_AC_s {
-    u8 pad0[0x28];
-    s8 unk28;
-    s8 unk29;
-    s8 unk2A;
-    s8 unk2B;
+    f32 unk0[4];
+    f32 unk10[3];
+    f32 unk1C[3];
+    u8 unk28;
+    u8 unk29;
+    u8 unk2A;
+    u8 unk2B;
     f32 unk2C;
 } ba_unknown_AC_s;
 
@@ -708,12 +710,25 @@ typedef struct bs_kazfly_s {
     u8 unk1C;
 } BsKazFly;
 
+// One stick axis (or button pair) of first-person mode
+typedef struct {
+    f32 value; // -1 to 1
+    f32 curved; // value through the response curve: small near the middle, steep at the end
+    f32 range; // highest - lowest, a big flick speeds up the turn sooner
+    s32 direction; // -1, 0 or 1
+    f32 previous;
+    f32 lowest;
+    f32 highest;
+} BsFirstPAxis;
+
 typedef struct bs_firstp_s {
     s32 unk0;
-    f32 unk4[3];
-    f32 unk10[2];
-	f32 unk18;
-    f32 unk1C;
+    s32 unk4;
+    s32 unk8;
+    s32 stickMode; // 0: stick turns and walks, 1: stick aims in both directions, -1: no input
+    s32 unk10;
+    f32 unk14;
+    f32 unk18[2];
     f32 unk20;
     f32 unk24;
     s32 unk28;
@@ -725,31 +740,103 @@ typedef struct bs_firstp_s {
     f32 unk58;
     f32 unk5C;
     f32 unk60;
-    u8 pad64[0x28];
+    s32 unk64;
+    s32 unk68;
+    s16 unk6C[3];
+    u8 unk72;
+    u8 pad73[0x19];
     s32 unk8C;
     f32 unk90;
     f32 unk94;
     f32 unk98;
     f32 unk9C;
-    s32 unkA0;
+    s32 cursorAim; // 1 while aiming with the cursor
     s32 unkA4;
     s32 unkA8;
     s32 unkAC;
-    s32 unkB0;
-    f32 unkB4;
-    f32 unkB8;
-    f32 unkBC;
-    f32 unkC0;
-    f32 unkC4;
-    u8 padC8[0x18];
+    s32 cursorState;
+    f32 cursorAimBlend; // 0 to 1, fades cursorAim in and out
+    f32 cursorPosition[2]; // on the screen, middle is 152, 114
+    f32 cursorEdge[2]; // -1 to 1, how far the cursor is in the edge that turns the view
+    f32 cursorPitch;
+    f32 cursorYaw;
+    u8 padD0[0x4];
+    s16 unkD4;
+    s16 unkD6;
+    f32 unkD8;
+    f32 unkDC;
     s16 unkE0;
     s16 unkE2;
     s16 unkE4;
     s16 unkE6;
     s16 unkE8;
     s16 unkEA;
-    u8 padEC[0x120];
-    f32 unk20C;
+    s32 unkEC;
+    s32 unkF0;
+    s32 unkF4;
+    f32 unkF8[3];
+    s32 unk104;
+    s32 unk108;
+    f32 unk10C;
+    f32 unk110;
+    ActorMarker *unk114;
+    s32 stickLooksUpDown; // stick up/down looks instead of walks
+    f32 sideButtons[2];
+    f32 upDownButtons[2];
+    BsFirstPAxis moveAxis[2]; // sideways, forward
+    BsFirstPAxis aimAxis[2]; // left/right, up/down
+    s32 unk19C;
+    f32 unk1A0[3];
+    f32 unk1AC[3];
+    f32 unk1B8[3];
+    f32 unk1C4;
+    f32 unk1C8;
+    f32 unk1CC;
+    f32 unk1D0;
+    f32 unk1D4;
+    f32 unk1D8;
+    f32 unk1DC;
+    f32 unk1E0;
+    f32 unk1E4;
+    f32 maxPitch; // degrees
+    f32 minPitch;
+    f32 maxPitchSpeed; // degrees per second
+    f32 maxPitchSpeedCursor; // the same with the cursor at the edge
+    f32 pitchStartTime; // seconds to reach the speed
+    f32 pitchStartTimeCursor;
+    f32 pitchStopTime; // seconds to stop
+    f32 pitchStopTimeCursor;
+    f32 targetPitch;
+    f32 pitch; // aim up/down
+    f32 pitchSpeed;
+    f32 unk214;
+    u8 unk218;
+    u8 unk219;
+    u8 pad21A[2];
+    f32 unk21C;
+    f32 unk220;
+    f32 unk224;
+    f32 unk228;
+    u8 pad22C[4];
+    f32 maxTurnSpeed; // degrees per second
+    f32 maxTurnSpeedCursor; // the same with the cursor at the edge
+    f32 turnStartTime; // seconds to reach the speed
+    f32 turnStartTimeCursor;
+    f32 turnStopTime; // seconds to stop
+    f32 turnStopTimeCursor;
+    s16 turnMode; // 0: off, 1: stick, 2: cursor at the edge
+    u8 pad24A[0x2];
+    f32 turnSpeed;
+    f32 unk250;
+    s32 unk254;
+    s32 unk258;
+    f32 unk25C;
+    u8 pad260[0x4];
+    s32 unk264;
+    u8 pad268[0x34];
+    f32 unk29C;
+    f32 unk2A0;
+    u8 pad2A4[0x4];
 } BsFirstP;
 typedef struct bs_van_s {
     ActorMarker* unk0;
@@ -818,9 +905,10 @@ typedef struct player_state_s {
 	/* 0xF0 */ ba_unknown_F0_s* unkF0;
     /* 0xF4 */ struct ba_roll_s *roll;
     /* 0xF8 */ struct ba_yaw_s *yaw;
-    u8 padFC[0x4];
+    /* 0xFC */ struct ba_unknown_FC_s *unkFC; // 1E76880
     /* 0x100 */ s32* unk100;
-    u8 pad104[0x8];
+    /* 0x104 */ struct ba_sfx_s *sfx; // player sound handles (1E76CC0)
+    u8 pad108[0x4];
     /* 0x10C */ ba_shoes_s* shoes;
     /* 0x110 */ BaSnowball* snowball;
     /* 0x114 */ BaUnknown114* unk114;
@@ -883,4 +971,19 @@ typedef struct player_state_s {
 		u8 bytes[4];
 	} unk194;
 } PlayerState;
+
+typedef struct ba_unknown_FC_s {
+    s32 unk0;
+    f32 unk4;
+} BaUnknownFC;
+
+typedef struct ba_sfx_s {
+    u8 unk0; // sound handle ids
+    u8 unk1;
+    u8 unk2;
+    u8 unk3;
+    u8 pad4[0x18];
+    s8 unk1C;
+} BaSfx;
+
 #endif

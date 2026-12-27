@@ -19,6 +19,6 @@
 #include "gl/id.h"
 #include "su/baddieaudioloop.h"
 
-void _chdiggerbossdoor_entrypoint_1(s32, u32, void*, s32, ActorMarker*);
+void _chdiggerbossdoor_updateVertexOffset(s32, u32, void*, s32, ActorMarker*);
 
 #endif

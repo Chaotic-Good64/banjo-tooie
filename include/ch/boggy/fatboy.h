@@ -38,7 +38,7 @@
 #include "su/deflect.h"
 #include "su/expression.h"
 
-void func_80800FAC_chboggyfatboy(Actor* arg0);
-s32* _chboggyfatboy_entrypoint_0(void);
+void chboggyfatboy_freeExpression(Actor* arg0);
+s32* _chboggyfatboy_getSpawnData(void);
 
 #endif

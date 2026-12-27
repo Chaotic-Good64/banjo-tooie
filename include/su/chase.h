@@ -3,7 +3,7 @@
 
 #include "common.h"
 
-ActorMarker* _suchase_entrypoint_0();
-s32 _suchase_entrypoint_1(Actor*);
+ActorMarker* _suchase_getNearestActor();
+s32 _suchase_isNearestActor(Actor*);
 
 #endif

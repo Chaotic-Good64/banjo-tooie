@@ -33,19 +33,19 @@
 #include "pl/camera.h"
 #include "su/deathmatch.h"
 
-s32 basetup_entrypoint_0();
-// func_80800008_basetup
-// func_80800080_basetup
-// func_80800140_basetup
-// func_80800194_basetup
-void _basetup_entrypoint_1(s32, s32);
-// func_808002D4_basetup
-// func_80800394_basetup
-// func_80800534_basetup
-// func_808006F0_basetup
-// func_8080071C_basetup
-// func_80800778_basetup
-// basetup_entrypoint_2
+s32 basetup_getStructSize();
+// basetup_initWaterState
+// basetup_updateShoes
+// basetup_snapPositionDown
+// basetup_checkTrexExit
+void _basetup_setFirstPersonState(s32, s32);
+// basetup_initCharacterState
+// basetup_updateCharacter
+// basetup_checkSpawn
+// basetup_findSpawnMarker
+// basetup_findCharacterProp
+// basetup_getTransformation
+// basetup_initPlayer
 void _basetup_entrypoint_3(PlayerState*);
 void basetup_entrypoint_4(s32 arg0);
 void _basetup_entrypoint_4(PlayerState*);

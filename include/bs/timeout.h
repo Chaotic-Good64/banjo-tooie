@@ -19,13 +19,13 @@
 #include "core2/anctrl.h"
 #include "nc/ba/die.h"
 #include "bs.h"
-void _bstimeout_entrypoint_0(PlayerState* self);
-void _bstimeout_entrypoint_1(PlayerState* self);
-void _bstimeout_entrypoint_2(PlayerState* self);
-BsScript _bstimeout_entrypoint_3(BsScriptType);
-void _bstimeout_entrypoint_4(PlayerState* self);
-void _bstimeout_entrypoint_5(PlayerState* self);
-void _bstimeout_entrypoint_6(PlayerState* self);
-extern BsScript _bstimeout_entrypoint_7(BsScriptType);
+void _bstimeout_startDeath(PlayerState* self);
+void _bstimeout_updateDeath(PlayerState* self);
+void _bstimeout_resetDeath(PlayerState* self);
+BsScript _bstimeout_state53_getScript(BsScriptType);
+void _bstimeout_startWaitDeath(PlayerState* self);
+void _bstimeout_updateWaitDeath(PlayerState* self);
+void _bstimeout_resetWaitDeath(PlayerState* self);
+extern BsScript _bstimeout_stateD_getScript(BsScriptType);
 
 #endif // __BS_TIMEOUT__

@@ -3,7 +3,7 @@
 
 #include "common.h"
 
-void _chmoley_entrypoint_0(Actor*, s32);
-void _chmoley_entrypoint_1(Actor*, u32);
+void _chmoley_setHoleType(Actor*, s32);
+void _chmoley_setState(Actor*, u32);
 
 #endif

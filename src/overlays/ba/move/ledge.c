@@ -1,6 +1,6 @@
 #include "ba/move/ledge.h"
 
-s32 bamoveledge_entrypoint_0() 
+s32 bamoveledge_getStructSize() 
 {
     return 0x4;
 }

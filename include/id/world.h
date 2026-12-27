@@ -3,6 +3,6 @@
 
 #include "common.h"
 
-s32 _idworld_entrypoint_4(s32, s32);
+s32 _idworld_getSectionWobbleData(s32, s32);
 
 #endif

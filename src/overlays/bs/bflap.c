@@ -2,7 +2,7 @@
 
 void bsbflap_init(PlayerState *self) {
     baanim_playForDuration_once(self, ASSET_18_ANIM_BSBFLAP_ENTER, 0.3f);
-    func_8009FFD8(self, 1, 1, 1, 2);
+    player_setUpdateTypes(self, 1, 1, 1, 2);
     if (bastick_distance(self) != 0.0f) {
         yaw_setIdeal(self, bastick_getAngleRelativeToBanjo(self));
     }
@@ -20,7 +20,7 @@ void bsbflap_init(PlayerState *self) {
     self->unk170 = 0.0f;
 }
 
-void func_80800120_bsbflap(PlayerState *self) {
+void bsbflap_updateCount(PlayerState *self) {
     AnimCtrl *anctrl;
     anctrl = baanim_getAnimCtrlPtr(self);
     if (anctrl_isAt(anctrl, 0.9f)) {
@@ -28,7 +28,7 @@ void func_80800120_bsbflap(PlayerState *self) {
     }
 }
 
-f32 func_80800168_bsbflap(PlayerState *self) {
+f32 bsbflap_getDuration(PlayerState *self) {
     switch (self->unk160.word) {
         case 0:
             return 0.15f;
@@ -44,32 +44,32 @@ f32 func_80800168_bsbflap(PlayerState *self) {
             return 0.7f;
     }
 }
-void func_808001D8_bsbflap(PlayerState *self) {
+void bsbflap_setAnimDuration(PlayerState *self) {
     AnimCtrl *anctrl = baanim_getAnimCtrlPtr(self);
-    anctrl_setDuration(anctrl, func_80800168_bsbflap(self));
+    anctrl_setDuration(anctrl, bsbflap_getDuration(self));
 }
 
-void func_80800210_bsbflap(PlayerState *self) {
+void bsbflap_updateTimer(PlayerState *self) {
     self->unk16C = self->unk170;
     self->unk170 += time_getDelta();
 }
 
-int func_80800248_bsbflap(PlayerState *self, f32 value) {
+int bsbflap_isAnimTimeInRange(PlayerState *self, f32 value) {
     return ((self->unk16C <= value) && (value < self->unk170));
 }
 
 
-void func_80800294_bsbflap(PlayerState *self) {
+void bsbflap_playAnimSounds(PlayerState *self) {
     AnimCtrl *anctrl = baanim_getAnimCtrlPtr(self);
-    if (func_80800248_bsbflap(self, 0.08f)) {
-        func_8009DB04(self, 0x4435, 1.24f, 0x4e20);
+    if (bsbflap_isAnimTimeInRange(self, 0.08f)) {
+        basfx_playWorldSound(self, 0x4435, 1.24f, 0x4e20);
     }
 
     if ((0.7f < self->unk170) && anctrl_isAt(anctrl, 0.5698f)) {
-        func_8009DF18(self, 0x4431, 1.0f, 22000);
+        basfx_playWithVolume(self, 0x4431, 1.0f, 22000);
     }
     if ((anctrl_getIndex(anctrl) == 0x17) && anctrl_isAt(anctrl, 0.02f)) {
-        func_8009DF94(self, 0x3FF, rand_fBounded(0.92f, 1.02f), 16000);
+        basfx_playSecondWithVolume(self, 0x3FF, rand_fBounded(0.92f, 1.02f), 16000);
     }
 }
 
@@ -79,13 +79,13 @@ void bsbflap_update(PlayerState *self) {
     _bswalk_entrypoint_1(self);
     switch (self->unk15C.word) {
         case 0:
-            func_800956B8(self); //bafalldamage_start
-            func_80800210_bsbflap(self);
-            func_80800294_bsbflap(self);
+            player_setFallPosition(self); //bafalldamage_start
+            bsbflap_updateTimer(self);
+            bsbflap_playAnimSounds(self);
             if(anctrl_isAt(anctrl, 0.9f)){
                 anctrl_setSmoothTransition(anctrl, 0);
                 anctrl_setIndex(anctrl, ASSET_17_ANIM_BSBFLAP);
-                anctrl_setDuration(anctrl, func_80800168_bsbflap(self));
+                anctrl_setDuration(anctrl, bsbflap_getDuration(self));
                 anctrl_setPlaybackType(anctrl, 2); //anctrl_setPlaybackType;
                 anctrl_setStart(anctrl, 0);
                 anctrl_start(anctrl);
@@ -97,22 +97,22 @@ void bsbflap_update(PlayerState *self) {
             break;
 
         case 1:
-            func_800956B8(self);
-            func_80800210_bsbflap(self);
-            func_80800120_bsbflap(self);
-            func_808001D8_bsbflap(self);
-            func_80800294_bsbflap(self);
+            player_setFallPosition(self);
+            bsbflap_updateTimer(self);
+            bsbflap_updateCount(self);
+            bsbflap_setAnimDuration(self);
+            bsbflap_playAnimSounds(self);
             if (0.67f <= self->unk170){
                 self->unk15C.word = 2;
             }
             break;
 
         case 2:
-            func_800956B8(self);
-            func_80800210_bsbflap(self);
-            func_80800120_bsbflap(self);
-            func_808001D8_bsbflap(self);
-            func_80800294_bsbflap(self);
+            player_setFallPosition(self);
+            bsbflap_updateTimer(self);
+            bsbflap_updateCount(self);
+            bsbflap_setAnimDuration(self);
+            bsbflap_playAnimSounds(self);
             if (self->unk160.word == 4) {
                 self->unk15C.word = 3;
             }
@@ -125,16 +125,16 @@ void bsbflap_update(PlayerState *self) {
             break;
 
         case 3:
-            func_800956B8(self);
-            func_80800210_bsbflap(self);
-            func_80800120_bsbflap(self);
-            func_808001D8_bsbflap(self);
-            func_80800294_bsbflap(self);
+            player_setFallPosition(self);
+            bsbflap_updateTimer(self);
+            bsbflap_updateCount(self);
+            bsbflap_setAnimDuration(self);
+            bsbflap_playAnimSounds(self);
             if (bakey_released(self, BUTTON_A)) {
                 baphysics_reset_gravity(self);
                 baphysics_reset_terminal_velocity(self);
                 anctrl_setDuration(anctrl, 1.0f);
-                func_80095588(self, 2);
+                player_setFallState(self, 2);
                 self->unk15C.word = 4;
             } else {
                 baphysics_set_target_horizontal_velocity(self, baphysics_get_target_horizontal_velocity(self) * 0.35f);
@@ -162,7 +162,7 @@ void bsbflap_update(PlayerState *self) {
     }
 
     if (player_isStable(self)) {
-        func_8009FE58(self);
+        player_updateStepEffects(self);
         next_state = BS_STATE_2_SLOW_WALK;
     }
 
@@ -174,7 +174,7 @@ void bsbflap_update(PlayerState *self) {
 }
 
 void bsbflap_end(PlayerState *self) {
-    func_800C6DA0(0x3D);
+    ability_markFirstUse(0x3D);
     baphysics_reset_gravity(self);
     baphysics_reset_terminal_velocity(self);
     func_800A0D14(self, 0, 0.2f);
@@ -184,8 +184,8 @@ extern void _bsbflap_init(PlayerState *self);
 extern void _bsbflap_update(PlayerState *self);
 extern void _bsbflap_end(PlayerState *self);
 
-BsScript D_80800750_bsbflap[4] = {_bsbflap_end, _bsbflap_init, _bsbflap_update, func_80099B94};
+BsScript D_80800750_bsbflap[4] = {_bsbflap_end, _bsbflap_init, _bsbflap_update, bainterrupt_applyDefaultReaction};
 
-BsScript bsbflap_entrypoint_3(BsScriptType type) {
+BsScript bsbflap_getScript(BsScriptType type) {
     return D_80800750_bsbflap[type];
 }

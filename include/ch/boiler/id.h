@@ -3,7 +3,7 @@
 
 #include "common.h"
 
-void _chboilerid_entrypoint_5(Actor*);
-void _chboilerid_entrypoint_6(Actor*, f32);
+void _chboilerid_setWaveState(Actor*);
+void _chboilerid_startWaveState(Actor*, f32);
 
 #endif

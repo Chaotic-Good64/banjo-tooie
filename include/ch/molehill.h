@@ -23,9 +23,9 @@
 #include "gl/cutDll.h"
 #include "su/baddieaudioquick.h"
 
-void _chmolehill_entrypoint_1(Actor*, s32);
-void chmolehill_entrypoint_1(Actor*, s32);
-void chmolehill_entrypoint_2(Actor*, s32);
-s32 _chmolehill_entrypoint_3(Actor*);
-void _chmolehill_entrypoint_4(Actor*, ActorMarker*);
+void _chmolehill_setState(Actor*, s32);
+void chmolehill_setState(Actor*, s32);
+void chmolehill_setLinkedMoleState(Actor*, s32);
+s32 _chmolehill_isInteractableState(Actor*);
+void _chmolehill_setMoleMarker(Actor*, ActorMarker*);
 #endif

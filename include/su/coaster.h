@@ -4,6 +4,6 @@
 #include "common.h"
 
 s32 _sucoaster_eventHandler(Actor*, s32, s32);
-void _sucoaster_entrypoint_5(Actor*);
+void _sucoaster_setFlag(Actor*);
 
 #endif

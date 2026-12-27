@@ -44,12 +44,12 @@ typedef struct {
 } Syscall;
 
 void defragment_overlays(void);
-void func_800815CC();
-void func_8008160C(s32);
-void func_80081724();
-void func_800819B4(Syscall*);
+void ovl_init();
+void ovl_update(s32);
+void ovl_unloadAll();
+void ovl_unloadSyscall(Syscall*);
 //Return the syscall index of the given syscall entry
-s32 func_80081D34(void*);
-s32 func_80081D80(s32);
+s32 ovl_getSyscallIndex(void*);
+s32 ovl_getSyscallState(s32);
 
 #endif

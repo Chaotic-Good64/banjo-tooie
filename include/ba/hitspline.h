@@ -20,7 +20,7 @@
 #include "core2/1ECD170.h"
 #include "core2/1ED4440.h"
 
-void _bahitspline_entrypoint_0(PlayerState*);
+void _bahitspline_update(PlayerState*);
 void bahitspline_entrypoint_1(PlayerState*);
 void _bahitspline_entrypoint_1(PlayerState*);
 void _bahitspline_entrypoint_2(PlayerState*);

@@ -45,10 +45,10 @@ void _bswalk_run_end(PlayerState*);
 void _bswalk_wading_end(PlayerState*);
 void _bswalk_wading_init(PlayerState*);
 void _bswalk_wading_update(PlayerState*);
-BsScript _bswalk_entrypoint_5(BsScriptType);
-BsScript _bswalk_entrypoint_9(BsScriptType);
-BsScript _bswalk_entrypoint_13(BsScriptType);
-BsScript _bswalk_entrypoint_17(BsScriptType);
-BsScript _bswalk_entrypoint_21(BsScriptType);
+BsScript _bswalk_tiptoe_getScript(BsScriptType);
+BsScript _bswalk_state2_getScript(BsScriptType);
+BsScript _bswalk_walk_getScript(BsScriptType);
+BsScript _bswalk_run_getScript(BsScriptType);
+BsScript _bswalk_wadingWalk_getScript(BsScriptType);
 
 #endif // __BS_WALK_H__

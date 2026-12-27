@@ -3,12 +3,12 @@
 
 #include "common.h"
 
-void func_800DC3D4(s32, f32, u16, u8, s32, s32);
-void func_800DC42C(s32, f32);
-void func_800DC454(s32, s32);
-void func_800DC48C(s32, s32);
-s32 func_800DC4B0(s32, s32);
-void func_800DC4D4(s32);
-s32 func_800DC548(s32, s32, s32);
+void midiSoundPlayer_play(s32, f32, u16, u8, s32, s32);
+void midiSoundPlayer_setChannelPitch(s32, f32);
+void midiSoundPlayer_setVolume(s32, s32);
+void midiSoundPlayer_setChannelFxMix(s32, s32);
+s32 midiSoundPlayer_setPan(s32, s32);
+void midiSoundPlayer_stopActiveSoundChain(s32);
+s32 midiSoundPlayer_isSoundFree(s32, s32, s32);
 
 #endif

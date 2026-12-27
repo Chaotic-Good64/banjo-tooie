@@ -16,14 +16,14 @@
 #include "core2/1EC9740.h"
 #include "core2/1ECA640.h"
 
-s32 _baflameline_entrypoint_0();
-void _baflameline_entrypoint_1(PlayerState*);
-void _func_80800184_baflameline(PlayerState*, f32*);
-void _baflameline_entrypoint_2(PlayerState*);
-void _baflameline_entrypoint_3(PlayerState*);
-void _baflameline_entrypoint_4(PlayerState*, f32*);
-void _baflameline_entrypoint_5(PlayerState*, f32*);
-void _baflameline_entrypoint_6(PlayerState*, f32);
-void _baflameline_entrypoint_7(PlayerState*);
+s32 _baflameline_getStructSize();
+void _baflameline_spawnParticles(PlayerState*);
+void _baflameline_spawnParticle(PlayerState*, f32*);
+void _baflameline_free(PlayerState*);
+void _baflameline_init(PlayerState*);
+void _baflameline_setOrigin(PlayerState*, f32*);
+void _baflameline_setDirection(PlayerState*, f32*);
+void _baflameline_setLength(PlayerState*, f32);
+void _baflameline_update(PlayerState*);
 
 #endif // __BA_FLAMELINE__

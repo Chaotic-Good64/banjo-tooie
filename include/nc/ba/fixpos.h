@@ -3,6 +3,6 @@
 
 #include "ba/playerstate.h"
 
-void _ncbafixpos_entrypoint_4(PlayerState*, s32);
+void _ncbafixpos_loadSettings(PlayerState*, s32);
 
 #endif

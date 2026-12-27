@@ -3,14 +3,14 @@
 extern s32 D_808006B0_basquash;
 extern s32 D_808006C4_basquash[][3];
 
-void func_80800140_basquash(PlayerState*);
+void basquash_updateSound(PlayerState*);
 
-s32 basquash_entrypoint_0() 
+s32 basquash_getStructSize() 
 {
     return sizeof(BaSquash);
 }
 
-void func_80800008_basquash(PlayerState* self, s32 arg1)
+void basquash_setState(PlayerState* self, s32 arg1)
 {
     switch (arg1)
     {
@@ -37,16 +37,16 @@ void basquash_entrypoint_2(PlayerState* self)
 {
     self->squash->unk2 = 0;
     self->squash->unk1 = 0;
-    func_80800008_basquash(self, 1);
+    basquash_setState(self, 1);
 }
 
-void basquash_entrypoint_3(PlayerState* self, s32 arg1)
+void basquash_start(PlayerState* self, s32 arg1)
 {
     self->squash->unk2 = arg1;
-    func_80800008_basquash(self, 2);
+    basquash_setState(self, 2);
 }
 
-void func_80800140_basquash(PlayerState* self)
+void basquash_updateSound(PlayerState* self)
 {
 	f32 temp;
 	s32 pad;
@@ -56,7 +56,7 @@ void func_80800140_basquash(PlayerState* self)
 	temp_f10 = (self->squash->unk4 / 0.56666666f);
 	if (temp_f10 != self->squash->unk0)
 	{
-		func_8009D454(self, func_8009D454(self, 0, &D_808006B0_basquash) & 0xFF, D_808006C4_basquash[temp_f10]);
+		basfx_playSoundListAtPlayer(self, basfx_playSoundListAtPlayer(self, 0, &D_808006B0_basquash), D_808006C4_basquash[temp_f10]);
 	}
 	self->squash->unk0 = temp_f10;
 	sp2C = ml_remainder_f(self->squash->unk4, 0.56666666f);
@@ -64,7 +64,7 @@ void func_80800140_basquash(PlayerState* self)
 	self->squash->unk8 = (ml_map_f(sp2C, 0.0f, 0.56666666f, 0.0f, 0.6f) * (0, sp28)) + (f32)temp_f10 / 3.0f;
 }
 
-void func_80800260_basquash(PlayerState* self)
+void basquash_updateScale(PlayerState* self)
 {
     f32 sp44;
     f32 sp40;
@@ -76,8 +76,8 @@ void func_80800260_basquash(PlayerState* self)
     sp30 = 0;
     sp34 = 0;
     sp38 = 0;
-    temp_v0 = func_80092AD8(self);
-    func_800E0AF0(temp_v0, 1);
+    temp_v0 = player_getBoneOverrides(self);
+    boneList_setBlend(temp_v0, 1);
     sp44 = ml_max_f(ml_mapRange_f(self->squash->unk8, 0.0f, 1.0f, 1, 0.08f), 0.08f);
     sp40 = 1 / sp44;
     switch (player_getCurrentModel(self))
@@ -100,58 +100,58 @@ void func_80800260_basquash(PlayerState* self)
     case 1:
         if (sp30 != 0)
         {
-            func_800E0B8C(temp_v0, 0x43U, 1.0f, 1.0f, sp44, 1.0f);
+            boneList_addScale(temp_v0, 0x43U, 1.0f, 1.0f, sp44, 1.0f);
             return;
         }
         if (sp34 != 0)
         {
-            func_800E0B8C(temp_v0, 0x6BU, 1.0f, 1.0f, sp44, 1.0f);
+            boneList_addScale(temp_v0, 0x6BU, 1.0f, 1.0f, sp44, 1.0f);
             return;
         }
         if (sp38 != 0)
         {
-            func_800E0B8C(temp_v0, 1U, 1.0f, 1.0f, sp44, 1.0f);
-            func_800E0B8C(temp_v0, 0x1CU, 1.0f, 1.0f, sp40, 1.0f);
-            func_800E0B8C(temp_v0, 0xEU, 1.0f, 1.0f, sp40, 1.0f);
+            boneList_addScale(temp_v0, 1U, 1.0f, 1.0f, sp44, 1.0f);
+            boneList_addScale(temp_v0, 0x1CU, 1.0f, 1.0f, sp40, 1.0f);
+            boneList_addScale(temp_v0, 0xEU, 1.0f, 1.0f, sp40, 1.0f);
             return;
         }
-        func_800E0B8C(temp_v0, 1U, 1.0f, 1.0f, sp44, 1.0f);
-        func_800E0B8C(temp_v0, 0x1CU, 1.0f, 1.0f, sp40, 1.0f);
-        func_800E0B8C(temp_v0, 0xEU, 1.0f, 1.0f, sp40, 1.0f);
+        boneList_addScale(temp_v0, 1U, 1.0f, 1.0f, sp44, 1.0f);
+        boneList_addScale(temp_v0, 0x1CU, 1.0f, 1.0f, sp40, 1.0f);
+        boneList_addScale(temp_v0, 0xEU, 1.0f, 1.0f, sp40, 1.0f);
         return;
     case 2:
-        func_800E0B8C(temp_v0, 3U, 1.0f, sp44, 1.0f, 1.0f);
+        boneList_addScale(temp_v0, 3U, 1.0f, sp44, 1.0f, 1.0f);
         if ((sp38 != 0) || (sp34 != 0))
         {
-            func_800E0B8C(temp_v0, 0xAU, 1.0f, sp40, sp44, 1.0f);
-            func_800E0B8C(temp_v0, 0x18U, 1.0f, sp40, sp44, 1.0f);
-            func_800E0B8C(temp_v0, 0xEU, 1.0f, sp40, sp44, 1.0f);
-            func_800E0B8C(temp_v0, 0x1CU, 1.0f, sp40, sp44, 1.0f);
+            boneList_addScale(temp_v0, 0xAU, 1.0f, sp40, sp44, 1.0f);
+            boneList_addScale(temp_v0, 0x18U, 1.0f, sp40, sp44, 1.0f);
+            boneList_addScale(temp_v0, 0xEU, 1.0f, sp40, sp44, 1.0f);
+            boneList_addScale(temp_v0, 0x1CU, 1.0f, sp40, sp44, 1.0f);
         }
         return;
     }
 }
 
-void basquash_entrypoint_4(PlayerState* self)
+void basquash_update(PlayerState* self)
 {
     timer_reachedZero(&self->squash->unk4);
     switch (self->squash->unk1)
     {
         case 2:
-            func_80800260_basquash(self);
+            basquash_updateScale(self);
             if (self->squash->unk4 == 0.0f)
             {
-                func_80800008_basquash(self, 3);
+                basquash_setState(self, 3);
                 return;
             }
         case 1:
             return;
         case 3:
-            func_80800140_basquash(self);
-            func_80800260_basquash(self);
+            basquash_updateSound(self);
+            basquash_updateScale(self);
             if (self->squash->unk4 == 0.0f)
             {
-                func_80800008_basquash(self, 1);
+                basquash_setState(self, 1);
             }
             break;
     }

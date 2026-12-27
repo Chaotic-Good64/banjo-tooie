@@ -6,19 +6,25 @@
 #include "core1/1E2D890.h"
 #include "core2/1EB5980.h"
 
-void func_80015E80(s32, s32*);
-void func_80015F28(s32, s32*);
-s32 func_80015F84(s32);
+void controller_getFaceButtons(s32, s32*);
+void controller_getSideButtons(s32, s32*);
+s32 controller_getStartFrames(s32);
 //Is Pause Button Pressed
-s32 func_80015FA0(u8);
-void func_80015FFC(s32, s32*);
-void func_80016068(u8, f32*);
-void func_8001608C();
-void func_80016734();
+#ifndef MERGE_OWN_controller_getStartFramesIfReady
+s32 controller_getStartFramesIfReady(s32);
+#endif
+void controller_getDpad(s32, s32*);
+#ifndef MERGE_OWN_controller_getStick
+void controller_getStick(s32, f32*);
+#endif
+void controller_update();
+void controller_initThread();
 u8 controller_getError();
-void func_80016864();
+void controller_clearState();
 //Get Number of Frames button held for
-s32 func_80016B30(u8, s32);
-void func_80016BDC(s32);
+#ifndef MERGE_OWN_controller_getButtonFrames
+s32 controller_getButtonFrames(u8, s32);
+#endif
+void controller_setChannels(s32);
 
 #endif

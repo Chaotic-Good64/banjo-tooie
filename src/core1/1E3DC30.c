@@ -1,13 +1,32 @@
-#include "common.h"
+#include "core1/n_synth.h"
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core1/1E3DC30/func_80026100.s")
+void midiPlayer_initChannels(N_ALCSPlayer *seqp) {
+    s32 i;
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core1/1E3DC30/func_80026188.s")
+    seqp->chanMask = 0xFFFFFFFF;
+    for (i = 0; i < seqp->maxChannels; i++) {
+        seqp->chanState[i].unkA = 0xFF;
+        seqp->chanState[i].unk9 = 0xFF;
+    }
+}
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core1/1E3DC30/func_800261D0.s")
+void func_80026188(N_ALCSPlayer *seqp, s32 chan) {
+    audio_queueMidiEvent(seqp, 0, AL_MIDI_ControlChange, chan, 0xFC, 0);
+}
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core1/1E3DC30/func_80026238.s")
+void midiPlayer_enableChannel(N_ALCSPlayer *seqp, s32 chan) {
+    seqp->chanMask |= 1 << chan;
+    audio_queueMidiEvent(seqp, 0, AL_MIDI_ControlChange, chan, 0xFC, 0xFF);
+}
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core1/1E3DC30/func_8002628C.s")
+void midiPlayer_setChannelVolume(N_ALCSPlayer *seqp, s32 chan, u8 arg2, s32 arg3) {
+    audio_queueMidiEvent(seqp, 0, AL_MIDI_ControlChange, chan, 0xFF, arg2);
+}
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core1/1E3DC30/func_800262DC.s")
+void midiPlayer_setChannelSustain(N_ALCSPlayer *seqp, s32 chan, u8 arg2) {
+    audio_queueMidiEvent(seqp, 0, AL_MIDI_ControlChange, chan, 0x41, arg2);
+}
+
+void midiPlayer_setChannelExpression(N_ALCSPlayer *seqp, s32 chan, u8 arg2) {
+    audio_queueMidiEvent(seqp, 0, AL_MIDI_ControlChange, chan, 0xFC, arg2);
+}

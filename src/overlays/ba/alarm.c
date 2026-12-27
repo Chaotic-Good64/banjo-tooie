@@ -13,20 +13,20 @@ s32 baalarm_get_size(void) {
 
 void baalarm_free(PlayerState *self) {
     if (self->alarm->id) {
-        func_800C2FDC(self->alarm->id);
+        sfxsource_freeSfxsourceByIndex(self->alarm->id);
     }
     self->alarm->id = 0;
 }
 
 void baalarm_new(PlayerState *self) {
-    self->alarm->id = func_800C2E04();
-    func_800C3418(self->alarm->id, 0);
-    func_800C330C(self->alarm->id, 2);
-    func_800C431C(self->alarm->id, 0);
+    self->alarm->id = sfxsource_new();
+    sfxsource_setDistanceMode(self->alarm->id, 0);
+    sfxSource_setunk43_7ByIndex(self->alarm->id, 2);
+    sfxsource_setDistanceFalloff(self->alarm->id, 0);
     self->alarm->active = 1;
 }
 
-void baalarm_entrypoint_3(PlayerState *self, f32 arg1, f32 arg2) {
+void baalarm_update(PlayerState *self, f32 arg1, f32 arg2) {
     f32 f20;
     f32 f22;
     f32 sp64[3];
@@ -39,22 +39,22 @@ void baalarm_entrypoint_3(PlayerState *self, f32 arg1, f32 arg2) {
     player_getCoords(self, sp64);
     if (arg2 < 1.0f) {
         if (arg1 != arg2) {
-            func_80800294_baalarm(self->alarm->id, 2);
-            func_800C35E8(self->alarm->id, sp64);
-            func_800C301C(self->alarm->id, 0x414);
-            func_800C3058(self->alarm->id, 0x7FFF);
-            func_800C3BDC(self->alarm->id);
+            baalarm_setSoundState(self->alarm->id, 2);
+            sfxsource_setPosition(self->alarm->id, sp64);
+            sfxsource_setSfxId(self->alarm->id, 0x414);
+            sfxsource_setVolume(self->alarm->id, 0x7FFF);
+            sfxsource_play(self->alarm->id);
         }
     } else {
         f20 = 5.0f;
         s0 = 0;
         while(0.0f < f20){
             if(f20 <= arg1 && arg2 < f20){
-            func_800C35E8(self->alarm->id, sp64);
-                func_800C301C(self->alarm->id, (s0) ? 0x41C: 0x438);
-                func_800C3058(self->alarm->id, 0x7FFF);
-                func_80800294_baalarm(self->alarm->id, 3);
-                func_800C3BDC(self->alarm->id);
+            sfxsource_setPosition(self->alarm->id, sp64);
+                sfxsource_setSfxId(self->alarm->id, (s0) ? 0x41C: 0x438);
+                sfxsource_setVolume(self->alarm->id, 0x7FFF);
+                baalarm_setSoundState(self->alarm->id, 3);
+                sfxsource_play(self->alarm->id);
                 break;
             }
             s0 ^= 1;
@@ -63,9 +63,9 @@ void baalarm_entrypoint_3(PlayerState *self, f32 arg1, f32 arg2) {
     }
 }
 
-void func_80800294_baalarm(u8 id, s32 arg1) {
-    if (func_800C39A0(id) != arg1){
-        func_800C3CE8(id);
-        func_800C330C(id, arg1);
+void baalarm_setSoundState(u8 id, s32 arg1) {
+    if (sfxsource_getState(id) != arg1){
+        sfxsource_stop(id);
+        sfxSource_setunk43_7ByIndex(id, arg1);
     }
 }

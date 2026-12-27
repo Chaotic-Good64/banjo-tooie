@@ -5,34 +5,34 @@ typedef struct {
 	f32 unk4;
 } Unk80800690;
 
-void baeggcursor_entrypoint_10(PlayerState*, f32, f32);
-void baeggcursor_entrypoint_7(PlayerState*, s32);
+void baeggcursor_setPosition(PlayerState*, f32, f32);
+void baeggcursor_setState(PlayerState*, s32);
 extern Unk80800690* D_80800690_baeggcursor[];
 
-Unk80800690* func_80800000_baeggcursor(s32 arg0)
+Unk80800690* baeggcursor_getScaleKeyframes(s32 arg0)
 {
 	return D_80800690_baeggcursor[arg0];
 }
 
-s32 baeggcursor_entrypoint_0() 
+s32 baeggcursor_getStructSize() 
 {
     return sizeof(BaCursor);
 }
 
-void baeggcursor_entrypoint_1(PlayerState* self)
+void baeggcursor_draw(PlayerState* self)
 {
     s32 sp30[2];
     s32 sp2C;
 
-    sp2C = func_800A89F8();
-    if (func_800A4C68(self) == sp2C)
+    sp2C = map_getActiveViewport();
+    if (camera_getViewport(self) == sp2C)
     {
-        if ((self->cursor->unk8 != 0) && (self->cursor->unkA != 0) && (func_800A9C98() == 0))
+        if ((self->cursor->unk8 != 0) && (self->cursor->unkA != 0) && (game_isDemoActive() == 0))
         {
-            func_800E253C(self->cursor->unk18);
-            func_800E257C(self->cursor->unk14);
-            func_800E2434(1);
-            func_800E24CC(1);
+            draw_setScale(self->cursor->unk18);
+            draw_setAlpha(self->cursor->unk14);
+            draw_setAlphaCompare(1);
+            draw_setAspectCorrectionEnabled(1);
             sp30[0] = (self->cursor->unk0 * 4.0f);
             sp30[1] = (self->cursor->unk4 * 4.0f);
             draw_2D_Image(graphics_getGraphicsBuffer(), asset_load(ASSET_64E_SPRITE_AIM_CURSOR), 0, sp30);
@@ -40,31 +40,31 @@ void baeggcursor_entrypoint_1(PlayerState* self)
     }
 }
 
-u8 baeggcursor_entrypoint_2(PlayerState* self) {
+u8 baeggcursor_getState(PlayerState* self) {
     return self->cursor->unk9;
 }
 
-void baeggcursor_entrypoint_3(PlayerState* self, f32* arg1, f32* arg2) {
+void baeggcursor_getPosition(PlayerState* self, f32* arg1, f32* arg2) {
     *arg1 = self->cursor->unk0;
     *arg2 = self->cursor->unk4;
 }
 
-void baeggcursor_entrypoint_4(PlayerState* self)
+void baeggcursor_reset(PlayerState* self)
 {
-    baeggcursor_entrypoint_7(self,0);
+    baeggcursor_setState(self,0);
 }
 
-void baeggcursor_entrypoint_5(PlayerState* self)
+void baeggcursor_init(PlayerState* self)
 {
     self->cursor->unk9 = 0;
-    baeggcursor_entrypoint_7(self, 1);
+    baeggcursor_setState(self, 1);
 }
 
-void baeggcursor_entrypoint_6(PlayerState* self, s32 arg1) {
+void baeggcursor_setDrawAllowed(PlayerState* self, s32 arg1) {
     self->cursor->unkA = arg1;
 }
 
-void baeggcursor_entrypoint_7(PlayerState* self, s32 arg1)
+void baeggcursor_setState(PlayerState* self, s32 arg1)
 {
     switch (self->cursor->unk9)
     {
@@ -101,7 +101,7 @@ void baeggcursor_entrypoint_7(PlayerState* self, s32 arg1)
     case 3:
         func_8009ADF0(self, 8, 1);
         self->cursor->unkC = 0.3f;
-        baeggcursor_entrypoint_10(self, 152.0f, 114.0f);
+        baeggcursor_setPosition(self, 152.0f, 114.0f);
         self->cursor->unk18 = 16.0f;
         self->cursor->unk14 = 0;
         return;
@@ -117,12 +117,12 @@ void baeggcursor_entrypoint_7(PlayerState* self, s32 arg1)
     }
 }
 
-void baeggcursor_entrypoint_8(PlayerState* self)
+void baeggcursor_ensureValidState(PlayerState* self)
 {
     switch (self->cursor->unk9)
     {
     default:
-        baeggcursor_entrypoint_7(self, 5);
+        baeggcursor_setState(self, 5);
     case 0:
     case 1:
     case 4:
@@ -130,7 +130,7 @@ void baeggcursor_entrypoint_8(PlayerState* self)
     }
 }
 
-s32 baeggcursor_entrypoint_9(PlayerState* self) {
+s32 baeggcursor_isReadyToFire(PlayerState* self) {
     switch (self->cursor->unk9)
     {
     default:
@@ -142,12 +142,12 @@ s32 baeggcursor_entrypoint_9(PlayerState* self) {
     }
 }
 
-void baeggcursor_entrypoint_10(PlayerState* self, f32 arg1, f32 arg2) {
+void baeggcursor_setPosition(PlayerState* self, f32 arg1, f32 arg2) {
     self->cursor->unk0 = arg1;
     self->cursor->unk4 = arg2;
 }
 
-void baeggcursor_entrypoint_11(PlayerState* self)
+void baeggcursor_update(PlayerState* self)
 {
 	f32 var_f0;
 	f32 sp30;
@@ -168,7 +168,7 @@ void baeggcursor_entrypoint_11(PlayerState* self)
 		self->cursor->unk18 = var_f0;
 		self->cursor->unk14 = ml_map_f(self->cursor->unkC, 0.00f, 0.3f, 120.0f, 0.0f);
 		if (timer_reachedZero(&self->cursor->unkC) != 0) {
-			baeggcursor_entrypoint_7(self, 2U);
+			baeggcursor_setState(self, 2U);
 			return;
 		}
 		return;
@@ -176,18 +176,18 @@ void baeggcursor_entrypoint_11(PlayerState* self)
 		self->cursor->unk18 = ml_map_f(self->cursor->unkC, 0.00f, 0.2f, 16.0f, 1.0f);
 		self->cursor->unk14 = ml_map_f(self->cursor->unkC, 0.0f, 0.2f, 0/*.0f*/, 120.0f);
 		if (timer_reachedZero(&self->cursor->unkC) != 0) {
-			baeggcursor_entrypoint_7(self, 1U);
+			baeggcursor_setState(self, 1U);
 			return;
 		}
 		break;
 	case 5:
 		sp30 = self->cursor->unkC;
-		temp_v0_2 = func_80800000_baeggcursor((u8)self->cursor->unk10);
+		temp_v0_2 = baeggcursor_getScaleKeyframes((u8)self->cursor->unk10);
 		index = 0;
 		while (temp_v0_2[index].unk0 <= sp30) {
 			if (temp_v0_2[index].unk4 == 0/*.0f*/)
 			{
-				baeggcursor_entrypoint_7(self, 2);
+				baeggcursor_setState(self, 2);
 				break;
 			}
 			index++;

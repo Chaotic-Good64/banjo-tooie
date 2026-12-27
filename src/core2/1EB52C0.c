@@ -16,14 +16,14 @@ typedef struct {
     f32 unk38[7];
 } unkfunc_800DB9FC;
 
-unkfunc_800DB9FC* func_800DB9D0(u8 index) {
+unkfunc_800DB9FC* modelRender_getTextureAnim(u8 index) {
     return (unkfunc_800DB9FC*)freelist_at(D_8012C7E0, index);
 }
 
-s32 func_800DB9FC(u8 arg0, s32 arg1, s32* arg2) {
+s32 modelRender_getTextureOffset(u8 arg0, s32 arg1, s32* arg2) {
     unkfunc_800DB9FC* temp_v0;
 
-    temp_v0 = func_800DB9D0(arg0);
+    temp_v0 = modelRender_getTextureAnim(arg0);
     if (temp_v0->unk0[arg1].unk0 != 0) {
         *arg2 = (s32)temp_v0->unk38[arg1] * temp_v0->unk0[arg1].unk0;
         return 1;
@@ -31,7 +31,7 @@ s32 func_800DB9FC(u8 arg0, s32 arg1, s32* arg2) {
     return 0;
 }
 
-u8 func_800DBA84(void) {
+u8 modelRender_newTextureAnim(void) {
     unkfunc_800DB9FC* var_v0;
     s32 ret;
     s32 i;
@@ -48,7 +48,7 @@ u8 func_800DBA84(void) {
     return ret;
 }
 
-void func_800DBB24(void) {
+void modelRender_freeTextureAnims(void) {
     if (D_8012C7E0 != NULL) {
         freelist_free(D_8012C7E0);
         D_8012C7E0 = NULL;
@@ -58,13 +58,13 @@ void func_800DBB24(void) {
 void func_800DBB5C(void) {
 }
 
-void func_800DBB64(void) {
+void modelRender_defragTextureAnims(void) {
     if (D_8012C7E0 != NULL) {
         D_8012C7E0 = freelist_defrag(D_8012C7E0);
     }
 }
 
-void func_800DBB9C(u8 arg0) {
+void modelRender_freeTextureAnim(u8 arg0) {
     s32 used_count;
     if (D_8012C7E0 != NULL) {
         freelist_erase(D_8012C7E0, arg0);
@@ -76,8 +76,8 @@ void func_800DBB9C(u8 arg0) {
     }
 }
 
-void func_800DBBF8(u8 arg0, unkfunc_800DB9FC* arg1) {
-    unkfunc_800DB9FC* var_v0 = func_800DB9D0(arg0);
+void modelRender_copyTextureAnim(u8 arg0, unkfunc_800DB9FC* arg1) {
+    unkfunc_800DB9FC* var_v0 = modelRender_getTextureAnim(arg0);
     s32 i;
     rare_memcpy(var_v0, arg1, sizeof(var_v0->unk0));
     for (i = 0; i < ARRLEN(var_v0->unk0); i++) {
@@ -85,7 +85,7 @@ void func_800DBBF8(u8 arg0, unkfunc_800DB9FC* arg1) {
     }
 }
 
-void func_800DBC68(void) {
+void modelRender_updateTextureAnims(void) {
     s32 var_a1;
     s32 var_s1;
     f32 temp_f20;
@@ -109,12 +109,12 @@ void func_800DBC68(void) {
     }
 }
 
-s32 func_800DBE28(u8 arg0, s32 arg1) {
-    unkfunc_800DB9FC* var_v0 = func_800DB9D0(arg0);
+s32 modelRender_getTextureFrameCount(u8 arg0, s32 arg1) {
+    unkfunc_800DB9FC* var_v0 = modelRender_getTextureAnim(arg0);
     return var_v0->unk0[arg1].unk2;
 }
 
-void func_800DBE60(u8 arg0, s32 arg1, s32 arg2) {
-    unkfunc_800DB9FC* var_v0 = func_800DB9D0(arg0);
+void modelRender_setTextureOffset(u8 arg0, s32 arg1, s32 arg2) {
+    unkfunc_800DB9FC* var_v0 = modelRender_getTextureAnim(arg0);
     var_v0->unk38[arg1] = arg2;
 }

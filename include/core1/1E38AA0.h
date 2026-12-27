@@ -3,8 +3,8 @@
 
 #include "common.h"
 
-s32 func_80021A00(s32);
-s32 func_80021AD0();
+s32 audio_setFxMode(s32);
+s32 audio_setAuxBusMode();
 
 #endif
 

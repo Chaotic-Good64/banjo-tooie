@@ -3,6 +3,6 @@
 
 #include "common.h"
 
-void _chjujubagfx_entrypoint_2();
+void _chjujubagfx_registerJujuSpawner();
 
 #endif

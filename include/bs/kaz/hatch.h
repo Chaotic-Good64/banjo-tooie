@@ -16,6 +16,6 @@
 #include "core2/1EDA900.h"
 
 extern s32 D_808004E0_bskazhatch[];
-BsScript _bskazhatch_entrypoint_0(BsScriptType);
+BsScript _bskazhatch_getScript(BsScriptType);
 
 #endif // __BS_KAZ_HATCH_H__

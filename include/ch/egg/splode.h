@@ -8,8 +8,8 @@
 #include "core2/1EE1510.h"
 #include "ch/light/fader.h"
 
-void _cheggsplode_entrypoint_1(Actor*, s32, s32);
-void _cheggsplode_entrypoint_2(f32*, f32, s32, s32, s32);
+void _cheggsplode_spawnBlast(Actor*, s32, s32);
+void _cheggsplode_spawnBlastAtPosition(f32*, f32, s32, s32, s32);
 
 
 #endif

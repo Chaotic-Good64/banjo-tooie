@@ -1,9 +1,25 @@
 #include "common.h"
 
-#pragma GLOBAL_ASM("asm/nonmatchings/overlays/fx/genlist/fxgenlist_entrypoint_0.s")
+extern u8 D_80800030_fxgenlist[];
 
-#pragma GLOBAL_ASM("asm/nonmatchings/overlays/fx/genlist/fxgenlist_entrypoint_1.s")
+void *fxgenlist_getPillarCommands(void) {
+    return D_80800030_fxgenlist;
+}
 
-#pragma GLOBAL_ASM("asm/nonmatchings/overlays/fx/genlist/fxgenlist_entrypoint_2.s")
+extern u8 D_8080005C_fxgenlist[];
 
-#pragma GLOBAL_ASM("asm/nonmatchings/overlays/fx/genlist/fxgenlist_entrypoint_3.s")
+void *fxgenlist_getJigsawCommands(void) {
+    return D_8080005C_fxgenlist;
+}
+
+extern u8 D_808000A0_fxgenlist[];
+
+void *fxgenlist_getExplosionCommands(void) {
+    return D_808000A0_fxgenlist;
+}
+
+extern u8 D_808000D0_fxgenlist[];
+
+void *fxgenlist_entrypoint_3(void) {
+    return D_808000D0_fxgenlist;
+}

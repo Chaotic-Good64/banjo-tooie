@@ -4,14 +4,14 @@
 #include "common.h"
 #include "freelist.h"
 
-void func_80104350();
-void func_80104504(Actor*);
-void func_80104580(Actor*);
-void func_80104780(Actor*);
-void func_80104E78(Actor*);
-void func_80104F2C(Actor*, s32, s32);
-void func_80105010(Actor*);
-s32 func_80105138(Actor*, f32*, f32, f32, f32*);
-void func_80105230(Actor*, s32);
+void actor_initShadowData();
+void actor_removeShadowData(Actor*);
+void actor_clearShadow(Actor*);
+void actor_updateShadowColor(Actor*);
+s32 actor_updateGroundShadow(Actor*);
+void actor_updateGroundContact(Actor*, s32, s32);
+s32 actor_updateShadowFromFloor(Actor*);
+s32 actor_findFloor(Actor*, f32*, f32, f32, f32*);
+s32 actor_playFootstep(Actor*, s32);
 
 #endif

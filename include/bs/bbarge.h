@@ -28,7 +28,7 @@ void bsbbarge_setSubstate(PlayerState *self, int substate);
 void bsbbarge_end(PlayerState *self);
 void bsbbarge_init(PlayerState *self);
 void bsbbarge_update(PlayerState *self);
-BsScript bsbbarge_entrypoint_0(BsScriptType type);
-BsScript _bsbbarge_entrypoint_0(BsScriptType type);
+BsScript bsbbarge_getScript(BsScriptType type);
+BsScript _bsbbarge_getScript(BsScriptType type);
 
 #endif // __BS_BBARGE__

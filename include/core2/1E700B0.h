@@ -23,19 +23,19 @@
 #include "core2/1E97EF0.h"
 #include "core1/1E2B200.h"
 
-s32 func_80096ACC(f32[3], f32[3], f32[3], f32[3]);
-s32 func_80096DD4(f32[3], f32[3], f32[3], f32[3]);
-s32 func_80096E30(ba_unknown_98_s*, f32*, f32*, f32, f32, f32);
-s32 func_8009700C(PlayerState*, f32*, f32*, f32, f32);
-s32 func_800970A4(f32*, f32*, f32);
-s32 func_80097104(PlayerState*, f32*, f32);
-s32 func_800972BC(PlayerState*, f32*);
-f32 func_800974FC(PlayerState*);
+s32 player_findWallCrossing(f32[3], f32[3], f32[3], f32[3]);
+s32 player_hasWallCrossing(f32[3], f32[3], f32[3], f32[3]);
+s32 player_checkLedge(ba_unknown_98_s*, f32*, f32*, f32, f32, f32);
+s32 player_hasVerticalCollision(PlayerState*, f32*, f32*, f32, f32);
+s32 player_hasSideCollision(f32*, f32*, f32);
+s32 player_checkSideClearance(PlayerState*, f32*, f32);
+s32 player_updateLedgeCollision(PlayerState*, f32*);
+f32 player_getCollisionYaw(PlayerState*);
 u8 func_80097524(PlayerState*);
-s32 func_80097530(PlayerState*);
-s32 func_800976DC(PlayerState*);
-void func_80097858(PlayerState*);
-void func_8009788C(PlayerState*);
-void func_800978A4(PlayerState*);
+s32 player_hasClimbClearance(PlayerState*);
+s32 player_checkGripGrabCollision(PlayerState*);
+void player_startGripCooldown(PlayerState*);
+void player_startGripCollision(PlayerState*);
+void player_updateGripCollision(PlayerState*);
 
 #endif

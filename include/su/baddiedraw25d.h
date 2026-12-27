@@ -3,6 +3,6 @@
 
 #include "common.h"
 
-void _subaddiedraw25d_entrypoint_2(Actor*, void*);
+void _subaddiedraw25d_draw(Actor*, void*);
 
 #endif

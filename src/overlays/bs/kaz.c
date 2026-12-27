@@ -3,27 +3,27 @@
 void bskaz_entrypoint_0(PlayerState *self, s32 arg1, s32 arg2) {
     if (arg1 != arg2) {
         if (arg1 == 3) {
-            func_800962B0(self, 0);
+            player_setGroundStateFlag(self, 0);
         }
     }
 }
 
-void bskaz_entrypoint_1(PlayerState *self) {
-    _bashoes_entrypoint_15();
-    _bashoes_entrypoint_7(self, &_bskaz_entrypoint_0);
-    _bashoes_entrypoint_8(self, &_bskazmove_entrypoint_11);
+void bskaz_init(PlayerState *self) {
+    _bashoes_initActiveState();
+    _bashoes_setEffectCallback(self, &_bskaz_entrypoint_0);
+    _bashoes_setEffectUpdater(self, &_bskazmove_updateShoeEffect);
     bastick_func_8009F258(self);
     baflag_set(self, BA_FLAG_3);
     func_80092864(self, 0.8999939);
 }
 
-void bskaz_entrypoint_2(PlayerState *self) {
+void bskaz_end(PlayerState *self) {
     baflag_clear(self, 3);
-    _bashoes_entrypoint_14(self);
+    _bashoes_resetOutsideShoeState(self);
     func_80092864(self, 1);
 }
 
-BanjoStateId bskaz_entrypoint_3(PlayerState *self) {
+BanjoStateId bskaz_getJumpState(PlayerState *self) {
     if (player_wearingSpringyStep(self) != 0) {
         return BS_STATE_186_KAZ_SPRINGY_LAUNCH;
     }
@@ -40,7 +40,7 @@ BanjoStateId bskaz_entrypoint_3(PlayerState *self) {
 }
 
 
-BanjoStateId bskaz_entrypoint_4(PlayerState *self) {
+BanjoStateId bskaz_getAttackState(PlayerState *self) {
     if (bs_getDragonKazooieState() != 0) {
         return BS_STATE_18B_KAZ_FLAMETHOWER;
     }

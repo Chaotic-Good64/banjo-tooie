@@ -14,10 +14,10 @@ void _bsbegghead_init(PlayerState* player); // bsbegghead_init
 void _bsbegghead_update(PlayerState* player); // bsbegghead_update
 void _bsbegghead_end(PlayerState* player); // bsbegghead_end
 
-void _baeggsetup_entrypoint_2(PlayerState*, s32, f32, f32);
-void _baeggsetup_entrypoint_5(PlayerState*, s32, f32, f32);
-void _baeggsetup_entrypoint_8(PlayerState*, s32);
-void _baeggsetup_entrypoint_9(PlayerState*);
-void _baeggsetup_entrypoint_10(PlayerState*);
+void _baeggsetup_fireRearEgg(PlayerState*, s32, f32, f32);
+void _baeggsetup_fireForwardEgg(PlayerState*, s32, f32, f32);
+void _baeggsetup_playEggTypeSound(PlayerState*, s32);
+void _baeggsetup_playRearEggSound(PlayerState*);
+void _baeggsetup_playSelectionSound(PlayerState*);
 
 #endif // __BA_EGGS_H__

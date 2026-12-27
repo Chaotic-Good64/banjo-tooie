@@ -6,12 +6,12 @@ extern s32 D_80801130_bsjump[];
 extern s32 D_80801140_bsjump[];
 extern s32 D_80801150_bsjump[];
 
-void func_80800000_bsjump(PlayerState* self)
+void bsjump_enter(PlayerState* self)
 {
-	func_8009D7A4(self, 0.91f, 1.09f);
+	basfx_playNextSound(self, 0.91f, 1.09f);
 }
 
-void bsjump_entrypoint_0(PlayerState* self)
+void bsjump_update(PlayerState* self)
 {
 	AnimCtrl* sp3C;
 	s32 sp38;
@@ -36,16 +36,16 @@ void bsjump_entrypoint_0(PlayerState* self)
 		self->unk15C.word = 1;
 		return;
 	}
-	self->unk160.word = func_8009CA70(self, sp38, 1);
+	self->unk160.word = bs_hasStateFlags(self, sp38, 1);
 	anctrl_reset(sp3C);
 	anctrl_setIndex(sp3C, 8);
 	anctrl_setDuration(sp3C, 1.9f);
-	func_8008B1C8(sp3C, 0.134f);
+	anctrl_setTransitionDuration(sp3C, 0.134f);
 	anctrl_setStart(sp3C, 0.3f);
 	anctrl_setSubrange(sp3C, 0.0f, 0.5042f);
 	anctrl_setPlaybackType(sp3C, 1);
 	anctrl_start(sp3C);
-	func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORNE);
+	player_setUpdateTypes(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORNE);
 	if (bastick_distance(self) != 0.0f) {
 		yaw_setIdeal(self, bastick_getAngleRelativeToBanjo(self));
 	}
@@ -65,13 +65,13 @@ void bsjump_entrypoint_0(PlayerState* self)
 	self->unk15C.word = 0;
 	if (self->unk164.word != 0)
 	{
-		func_8009DE38(self, 0x422, 1.0f);
+		basfx_play(self, 0x422, 1.0f);
 		return;
 	}
-	func_80800000_bsjump(self);
+	bsjump_enter(self);
 }
 
-void bsjump_entrypoint_1(PlayerState* self)
+void bsjump_updateJump(PlayerState* self)
 {
 	BanjoStateId nextState;
 	f32 playerVelocity[3];
@@ -82,11 +82,11 @@ void bsjump_entrypoint_1(PlayerState* self)
 	nextState = BS_STATE_0_INVALID;
 	if (self->unk164.word != 0)
 	{
-		func_8009FC80(self);
+		player_spawnJumpParticles(self);
 	}
 	if (baflag_isTrue(self, BA_FLAG_F) != 0)
 	{
-		func_8009B7C0(self);
+		baphysics_reset_horizontal_velocity(self);
 	}
 	else
 	{
@@ -107,7 +107,7 @@ void bsjump_entrypoint_1(PlayerState* self)
 			baanim_setEndAndDuration(self, 0.6667f, 4.0f);
 			self->unk15C.word = 1;
 		}
-		if (func_8008DF8C(self, 0x82) != 0)
+		if (player_isAboutToLand(self, 0x82) != 0)
 		{
 			baanim_setEndAndDuration(self, 1.0f, 1.4f);
 			self->unk15C.word = 2;
@@ -123,7 +123,7 @@ void bsjump_entrypoint_1(PlayerState* self)
 			self->unk164.word = 0;
 			nextState = BS_STATE_21_SHOCK_SPRING_READY;
 		}
-		if (func_8008DF8C(self, 0x5A) != 0)
+		if (player_isAboutToLand(self, 0x5A) != 0)
 		{
 			baanim_setEndAndDuration(self, 1.0f, 2.0f);
 			self->unk15C.word = 2;
@@ -180,7 +180,7 @@ void bsjump_entrypoint_1(PlayerState* self)
 	}
 	if (player_isStable(self) != 0)
 	{
-		func_8009FE58(self);
+		player_updateStepEffects(self);
 		if (baphysics_get_target_horizontal_velocity(self) != 0.0f)
 		{
 			nextState = BS_STATE_4_RUN;
@@ -197,11 +197,11 @@ void bsjump_entrypoint_1(PlayerState* self)
 	bs_setState(self, nextState);
 }
 
-void bsjump_entrypoint_2(PlayerState* self)
+void bsjump_resetJumpGravity(PlayerState* self)
 {
 	if (ability_getValue(ABILITY_0A_BK_FULL_JUMP_HEIGHT) != 0)
 	{
-		func_800C6DA0(0x3C);
+		ability_markFirstUse(0x3C);
 	}
 	if (bs_getNextState(self) != BS_STATE_11_RATATAP)
 	{
@@ -209,12 +209,12 @@ void bsjump_entrypoint_2(PlayerState* self)
 	}
 }
 
-s32 bsjump_entrypoint_3(s32 self)
+s32 bsjump_jump_getScript(s32 self)
 {
 	return D_80801110_bsjump[self];
 }
 
-void bsjump_entrypoint_4(PlayerState* self)
+void bsjump_enterLand(PlayerState* self)
 {
 	AnimCtrl* temp_s0;
 
@@ -225,10 +225,10 @@ void bsjump_entrypoint_4(PlayerState* self)
 	}
 	anctrl_reset(temp_s0);
 	anctrl_setIndex(temp_s0, 0xB0);
-	func_8008B1C8(temp_s0, 0.3f);
+	anctrl_setTransitionDuration(temp_s0, 0.3f);
 	anctrl_setDuration(temp_s0, 0.38f);
 	anctrl_start(temp_s0);
-	func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORNE);
+	player_setUpdateTypes(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORNE);
 	self->unk15C.word = 0;
 }
 
@@ -242,7 +242,7 @@ void bsjump_entrypoint_5(PlayerState* self)
 	sp30 = baanim_getAnimCtrlPtr(self);
 	if (baflag_isTrue(self, BA_FLAG_F) != 0)
 	{
-		func_8009B7C0(self);
+		baphysics_reset_horizontal_velocity(self);
 	}
 	else
 	{
@@ -254,7 +254,7 @@ void bsjump_entrypoint_5(PlayerState* self)
 	case 1:
 		break;
 	case 0:
-		if (func_8008DF8C(self, 0x5A) != 0)
+		if (player_isAboutToLand(self, 0x5A) != 0)
 		{
 			anctrl_reset(sp30);
 			anctrl_setIndex(sp30, 8);
@@ -304,13 +304,13 @@ void bsjump_entrypoint_5(PlayerState* self)
 			nextState = BS_STATE_4C_LANDING_IN_WATER;
 		}
 	}
-	else if ((player_inWater(self) != 0) && ((func_800A046C(self), (baflag_isTrue(self, BA_FLAG_6) != 0)) || (baflag_isTrue(self, BA_FLAG_14_LOSE_BOGGY_RACE) != 0)))
+	else if ((player_inWater(self) != 0) && ((player_exitJiggyDance(self), (baflag_isTrue(self, BA_FLAG_6) != 0)) || (baflag_isTrue(self, BA_FLAG_14_LOSE_BOGGY_RACE) != 0)))
 	{
 		nextState = 0xD;
 	}
 	if (player_isStable(self) != 0)
 	{
-		func_8009FE58(self);
+		player_updateStepEffects(self);
 		nextState = BS_STATE_20_LANDING;
 	}
 	bs_setState(self, nextState);
@@ -323,7 +323,7 @@ s32 bsjump_entrypoint_7(s32 arg0)
 	return D_80801120_bsjump[arg0];
 }
 
-void bsjump_entrypoint_8(PlayerState* arg0)
+void bsjump_enterClimbJump(PlayerState* arg0)
 {
 	f32 sp24[3];
 	AnimCtrl* temp_s0;
@@ -333,14 +333,14 @@ void bsjump_entrypoint_8(PlayerState* arg0)
 	anctrl_reset(temp_s0);
 	anctrl_setIndex(temp_s0, 8);
 	anctrl_setDuration(temp_s0, 1.9f);
-	func_8008B1C8(temp_s0, 0.134f);
+	anctrl_setTransitionDuration(temp_s0, 0.134f);
 	anctrl_setStart(temp_s0, 0.3f);
 	anctrl_setSubrange(temp_s0, 0.0f, 0.5042f);
 	anctrl_setPlaybackType(temp_s0, 1);
 	anctrl_start(temp_s0);
-	func_8008CA4C(arg0, BAANIM_UPDATE_1_NORMAL);
+	baanim_setUpdateType(arg0, BAANIM_UPDATE_1_NORMAL);
 	yaw_setUpdateType(arg0, YAW_TYPE_1_DEFAULT);
-	func_8009D2D8(arg0, 3);
+	yaw_setStickMode(arg0, 3);
 	baphysics_set_type(arg0, BA_PHYSICS_3_LOCKED_ROTATION);
 	baphysics_set_target_yaw(arg0, yaw_getIdeal(arg0));
 	baphysics_set_target_horizontal_velocity(arg0, 120.0f);
@@ -348,12 +348,12 @@ void bsjump_entrypoint_8(PlayerState* arg0)
 	baphysics_set_horizontal_velocity(arg0, sp24[0], baphysics_get_target_horizontal_velocity(arg0));
 	baphysics_set_vertical_velocity(arg0, 710.0f);
 	baphysics_set_gravity(arg0, -1350.0f);
-	func_800961AC(arg0, 6);
+	player_setCollisionMode(arg0, 6);
 	arg0->unk15C.word = 0;
-	func_80800000_bsjump(arg0);
+	bsjump_enter(arg0);
 }
 
-void bsjump_entrypoint_9(PlayerState* self)
+void bsjump_updateFlap(PlayerState* self)
 {
 	BanjoStateId nextState;
 	AnimCtrl* temp_s0;
@@ -364,7 +364,7 @@ void bsjump_entrypoint_9(PlayerState* self)
 	baphysics_get_velocity_vec3f(self, sp24);
 	if (sp24[1] < 0.0f)
 	{
-		func_800961AC(self, 1);
+		player_setCollisionMode(self, 1);
 	}
 	switch (self->unk15C.word)
 	{
@@ -378,7 +378,7 @@ void bsjump_entrypoint_9(PlayerState* self)
 			anctrl_setPlaybackType(temp_s0, 1);
 			self->unk15C.word = 1;
 		}
-		if (func_8008DF8C(self, 0x82) != 0)
+		if (player_isAboutToLand(self, 0x82) != 0)
 		{
 			anctrl_setSubrange(temp_s0, 0.0f, 1.0f);
 			anctrl_setDuration(temp_s0, 1.4f);
@@ -387,7 +387,7 @@ void bsjump_entrypoint_9(PlayerState* self)
 		}
 		break;
 	case 1:
-		if (func_8008DF8C(self, 0x5A) != 0)
+		if (player_isAboutToLand(self, 0x5A) != 0)
 		{
 			anctrl_setSubrange(temp_s0, 0.0f, 1.0f);
 			anctrl_setDuration(temp_s0, 2.0f);
@@ -402,23 +402,23 @@ void bsjump_entrypoint_9(PlayerState* self)
 	}
 	if (player_isStable(self) != 0)
 	{
-		func_8009FE58(self);
+		player_updateStepEffects(self);
 		nextState = BS_STATE_20_LANDING;
 	}
 	bs_setState(self, nextState);
 }
 
-void bsjump_entrypoint_10(PlayerState* self)
+void bsjump_resetCollisionAndGravity(PlayerState* self)
 {
-    func_800961AC(self,0x1);
+    player_setCollisionMode(self,0x1);
     baphysics_reset_gravity(self);
 }
 
-s32 bsjump_entrypoint_11(s32 arg0) {
+s32 bsjump_state51_getScript(s32 arg0) {
 	return D_80801130_bsjump[arg0];
 }
 
-void bsjump_entrypoint_12(PlayerState* arg0)
+void bsjump_enterRecovery(PlayerState* arg0)
 {
 	AnimCtrl* temp_s0;
 	s32 sp20;
@@ -432,23 +432,23 @@ void bsjump_entrypoint_12(PlayerState* arg0)
 	anctrl_reset(temp_s0);
 	anctrl_setSmoothTransition(temp_s0, sp20);
 	anctrl_setIndex(temp_s0, 8);
-	func_8008B1C8(temp_s0, 0.3f);
+	anctrl_setTransitionDuration(temp_s0, 0.3f);
 	anctrl_setDuration(temp_s0, 1.9f);
 	anctrl_setStart(temp_s0, 0.6667f);
 	anctrl_setPlaybackType(temp_s0, 3);
 	anctrl_start(temp_s0);
-	yaw_setIdeal(arg0, func_8009F308(arg0));
-	func_8008CA4C(arg0, BAANIM_UPDATE_1_NORMAL);
+	yaw_setIdeal(arg0, player_getYawToTarget(arg0));
+	baanim_setUpdateType(arg0, BAANIM_UPDATE_1_NORMAL);
 	yaw_setUpdateType(arg0, YAW_TYPE_1_DEFAULT);
-	func_8009D2D8(arg0, 3);
+	yaw_setStickMode(arg0, 3);
 	baphysics_set_type(arg0, BA_PHYSICS_6_AIRBORNE);
 	baphysics_set_target_horizontal_velocity(arg0, 0.0f);
-	func_8009BA9C(arg0, NULL);
+	baphysics_set_velocity(arg0, NULL);
 	arg0->unk15C.word = 0;
-	func_8008E944(arg0);
+	player_disableCollision(arg0);
 }
 
-void bsjump_entrypoint_13(PlayerState* arg0)
+void bsjump_updateRecovery(PlayerState* arg0)
 {
 	BanjoStateId nextState;
 	AnimCtrl* sp30;
@@ -462,7 +462,7 @@ void bsjump_entrypoint_13(PlayerState* arg0)
 	case 1:
 		break;
 	case 0:
-		if (func_8008DF8C(arg0, 0x5A) != 0)
+		if (player_isAboutToLand(arg0, 0x5A) != 0)
 		{
 			anctrl_setSubrange(sp30, 0.0f, 1.0f);
 			anctrl_setDuration(sp30, 2.0f);
@@ -478,12 +478,12 @@ void bsjump_entrypoint_13(PlayerState* arg0)
 	bs_setState(arg0, nextState);
 }
 
-void bsjump_entrypoint_14(PlayerState* self)
+void bsjump_state3F_end(PlayerState* self)
 {
-    func_8008E95C(self);
+    player_enableCollision(self);
 }
 
-s32 bsjump_entrypoint_15(s32 arg0) {
+s32 bsjump_state3F_getScript(s32 arg0) {
 	return D_80801140_bsjump[arg0];
 }
 
@@ -492,16 +492,16 @@ s32 bsjump_entrypoint_16(PlayerState* self)
 	return self->unk160.word;
 }
 
-void bsjump_entrypoint_17(PlayerState* self)
+void bsjump_enterFlap(PlayerState* self)
 {
 	baanim_playForDuration_loop(self, 0x68, 0.35f);
-	func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORNE);
-	func_80093360(self, 60.0f);
-	if (func_8009557C(self) == 1)
+	player_setUpdateTypes(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORNE);
+	player_setModelOffsetY(self, 60.0f);
+	if (player_getFallState(self) == 1)
 	{
 		_batimer_set(self, 0, 0.5f);
 		_batimer_set(self, 1, 0.41f);
-		func_8009DF18(self, 0x439, 1.0f, 0x55F0);
+		basfx_playWithVolume(self, 0x439, 1.0f, 0x55F0);
 	}
 	else
 	{
@@ -511,14 +511,14 @@ void bsjump_entrypoint_17(PlayerState* self)
 	self->unk15C.word = 0;
 }
 
-void bsjump_entrypoint_18(PlayerState* self)
+void bsjump_fallTumbling_update(PlayerState* self)
 {
 	BanjoStateId nextState;
 
 	nextState = BS_STATE_0_INVALID;
 	if (_batimer_decrement(self, 1) != 0)
 	{
-		func_8009DF18(self, 0x446, 1.0f, 0x7D00);
+		basfx_playWithVolume(self, 0x446, 1.0f, 0x7D00);
 	}
 	_batimer_decrement(self, 0);
 	_bswalk_entrypoint_1(self);
@@ -563,21 +563,21 @@ void bsjump_entrypoint_18(PlayerState* self)
 	bs_setState(self, nextState);
 }
 
-void bsjump_entrypoint_19(PlayerState* self)
+void bsjump_exitClimbJump(PlayerState* self)
 {
 	BanjoStateId temp_v0;
 
 	temp_v0 = bs_getNextState(self);
 	if ((temp_v0 == BS_STATE_F_BBUSTER) || (temp_v0 == BS_STATE_10_FFLAP) || (temp_v0 == BS_STATE_11_RATATAP))
 	{
-		func_80095588(self, 3);
+		player_setFallState(self, 3);
 	}
-	func_800A042C(self);
-	func_80093360(self, 0.0f);
-	func_8009E0DC(self);
+	player_resetPitchAndRoll(self);
+	player_setModelOffsetY(self, 0.0f);
+	basfx_stopLoopingSound(self);
 }
 
-s32 bsjump_entrypoint_20(s32 arg0)
+s32 bsjump_fallTumbling_getScript(s32 arg0)
 {
 	return D_80801150_bsjump[arg0];
 }

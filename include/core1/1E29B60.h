@@ -25,25 +25,28 @@
 #include "co/section.h"
 #include "gc/statusDll.h"
 
-void func_80012030(s32); 
+void main_clearCoreState(s32); 
 void func_8001207C();
-void func_8001209C(s32);
-s32 func_8001210C(s32);
+void main_changeMapState(s32);
+s32 main_getFrameCountBits(s32);
 s32 func_8001211C(void);
-void func_80012128();
+void main_resetFrameCount();
 void func_800121D0();
-void func_800123BC();
-void func_800123F4(void);
-s32 func_80012530();
-void func_8001253C(s32);
+void main_updateWorld();
+void main_runFrame(void);
+s32 main_getMode();
+void main_setGameSection(s32);
 
 
 extern s32 D_80043380;
-extern struct {
+typedef struct {
     u8 pad[0x400];
-    s32 unk400;
+    s32 unk400; // guard value, to notice a stack overflow
     s32 unk404;
-} D_80043388;
+    u8 unk408[0x1FF8];
+} MainStack;
+
+extern MainStack D_80043388;
 extern s32 D_800459C8;
 extern s32 D_800459D0;
 extern u64 D_800459D8;
@@ -54,7 +57,9 @@ extern u8 core2_ROM_END[]; // core2 decompressed rom end
 extern u8 core2_TEXT_START[]; // core2 text start
 extern u8 core2_TEXT_END[]; // core2 text end
 extern u8 core2_RODATA_START[]; // core2 rodata start
+extern u8 core2_DATA_START[]; // core2 data start
 extern u8 core2_DATA_END[]; // core2 data end
+extern u8 core2_RODATA_END[]; // core2 rodata end
 extern u8 core2_BSS_START[]; // core2 bss start
 extern u8 core2_BSS_END[]; // core2 bss end
 

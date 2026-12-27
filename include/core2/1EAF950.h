@@ -44,26 +44,26 @@ typedef struct {
 extern unkD_8012B800 D_8012B800[136];
 extern s16 D_8012BE62;
 
-s32 func_800D6060(s32);
-s32 func_800D61B4(unkD_8012B800*);
+s32 asset_addCacheSlot(s32);
+void asset_removeCacheSlot(unkD_8012B800*);
 s32 asset_findIndex(s32);
 void func_800D62E4(AssetId);
-s32 func_800D6408(unkD_8012B800*);
-void func_800D66AC();
+s32 asset_releaseEntry(unkD_8012B800*);
+void asset_initCache(void);
 //Load Asset
 void *asset_load(s32 a0);
-void func_800D6C64();
-s32 func_800D6CEC(s32);
-void func_800D6D68(void);
-void func_800D70D0(s32);
-s32 func_800D70F8(s32, s32);
-void func_800D71F4(s32);
-s32 func_800D721C(s32, s32);
-u8 func_800D731C(u16);
-s32 func_800D738C(s32);
+void asset_freeUnused(void);
+s32 asset_free(s32);
+void asset_defragSome(void);
+void asset_setLastLoadedLocked(s32);
+s32 asset_setLocked(s32, s32);
+void asset_setLastLoadedPinned(s32);
+s32 asset_setPinned(s32, s32);
+u8 asset_getModelVariant(s32);
+s32 asset_getAssetType(s32);
 void func_800D740C();
-void *func_800D7520(s32);
-void func_800D8674(void);
-void func_800D8808(u32);
+void *spline_get(s32);
+void spline_defrag(void);
+void spline_removeFacingTarget(s32 id);
 
 #endif

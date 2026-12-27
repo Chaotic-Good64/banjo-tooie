@@ -1,9 +1,9 @@
 #include "ch/intro/ticker.h"
 
-void func_808002DC_chintroticker(Actor*);
-void func_808003BC_chintroticker(Actor*);
-void func_80800530_chintroticker(Actor*, MapId);
-void func_808005AC_chintroticker(Actor*);
+void chintroticker_init(Actor*);
+void chintroticker_free(Actor*);
+void chintroticker_findNextTransition(Actor*, MapId);
+void chintroticker_update(Actor*);
 
 s16 D_80800830_chintroticker[][4]=
 {
@@ -66,7 +66,7 @@ ActorData D_80800934_chintroticker=
     /*0x4*/ 0x0,
     /*0x6*/ 0x1,
     /*0x8*/ 0x0,
-    /*0xC*/ func_808005AC_chintroticker,
+    /*0xC*/ chintroticker_update,
     /*0x10*/ func_80105834,
     /*0x14*/ func_8010A730,
     /*0x18*/ 0,
@@ -76,11 +76,11 @@ ActorData D_80800934_chintroticker=
     /*0x22*/ 0,
     /*0x24*/ 8,
     /*0x26*/ 4,
-    /*0x28*/ func_808003BC_chintroticker,
+    /*0x28*/ chintroticker_free,
     /*0x2C*/ 0,
     /*0x30*/ 0,
     /*0x32*/ 0,
-    /*0x34*/ func_808002DC_chintroticker,
+    /*0x34*/ chintroticker_init,
     /*0x38*/ func_80107C2C,
     /*0x3C*/ 0x8000,
     /*0x3E*/ 0x0202,
@@ -91,7 +91,7 @@ ActorData D_80800934_chintroticker=
 
 
 
-void func_80800000_chintroticker(s32 arg0)
+void chintroticker_updateMapMusic(s32 arg0)
 {
     s32 i;
     MapId currentMap;
@@ -100,10 +100,10 @@ void func_80800000_chintroticker(s32 arg0)
     {
         if (currentMap == D_80800830_chintroticker[i][0])
         {
-            if (D_80800830_chintroticker[i][1] != -1 && func_800FCCD4(D_80800830_chintroticker[i][1]))
+            if (D_80800830_chintroticker[i][1] != -1 && comusic_isTrackQueued(D_80800830_chintroticker[i][1]))
             {
-                func_800FCAE0(D_80800830_chintroticker[i][1], 0U, 0x2EE0U);
-                func_800FCA90(D_80800830_chintroticker[i][1]);
+                comusic_fadeTrack(D_80800830_chintroticker[i][1], 0U, 0x2EE0U);
+                comusic_stopTrackWhenSilent(D_80800830_chintroticker[i][1]);
             }
 
             if (D_80800830_chintroticker[i][2] != -1)
@@ -113,7 +113,7 @@ void func_80800000_chintroticker(s32 arg0)
         }
     }
 }
-s32 func_808000B0_chintroticker(Actor* arg0, MapId arg1)
+s32 chintroticker_setMapCategory(Actor* arg0, MapId arg1)
 {
     s32 sp1C;
 
@@ -163,13 +163,13 @@ s32 func_808000B0_chintroticker(Actor* arg0, MapId arg1)
     }
     if (D_808008A8_chintroticker[sp1C] != 0)
     {
-        _gcfrontend_entrypoint_9(D_808008A8_chintroticker[sp1C]);
+        _gcfrontend_markEntryComplete(D_808008A8_chintroticker[sp1C]);
     }
     arg0->unk79_4 = sp1C;
     return 1;
 }
 
-void func_80800188_chintroticker(Actor* actor, s32 arg1)
+void chintroticker_setMapProgress(Actor* actor, s32 arg1)
 {
     if ((arg1 == MAP_A1_CS_INTRO) || (arg1 == MAP_18B_CS_STARTUP_INTRO) || (arg1 == MAP_18E_MEANWHILE) || (arg1 == MAP_194_CS_ABOUT_TO_BOB) || (arg1 == MAP_196_CS_GRUNTY_HEAD_PLAYING))
     {
@@ -179,7 +179,7 @@ void func_80800188_chintroticker(Actor* actor, s32 arg1)
         case 1:
             if (controller_getError())
             {
-                _chattract_entrypoint_1(3);
+                _chattract_queueSpawnActor(3);
                 return;
             }
             break;
@@ -203,7 +203,7 @@ void func_80800188_chintroticker(Actor* actor, s32 arg1)
     }
 }
 
-void func_80800254_chintroticker(Actor* actor) {
+void chintroticker_restoreProgress(Actor* actor) {
 
     switch (actor->unk79_4) {
     case 2:
@@ -226,7 +226,7 @@ void func_80800254_chintroticker(Actor* actor) {
     }
 }
 
-void func_808002DC_chintroticker(Actor* arg0)
+void chintroticker_init(Actor* arg0)
 {
     MapId currentMap;
     s32 var_s0;
@@ -236,40 +236,40 @@ void func_808002DC_chintroticker(Actor* arg0)
     {
         if (currentMap == D_808008C0_chintroticker[var_s0])
         {
-            _glintrosyncDll_entrypoint_2(0);
+            _glintrosyncDll_setTime(0);
         }
     }
-    if (func_808000B0_chintroticker(arg0, currentMap) == 0)
+    if (chintroticker_setMapCategory(arg0, currentMap) == 0)
     {
         actor_mark_delete(arg0);
         return;
     }
-    func_80800188_chintroticker(arg0, currentMap);
-    if (_glcutDll_entrypoint_18() == 0x68)
+    chintroticker_setMapProgress(arg0, currentMap);
+    if (_glcutDll_getCutsceneId() == 0x68)
     {
         arg0->unk64_20 = 1;
     }
-    func_80800000_chintroticker(arg0);
+    chintroticker_updateMapMusic(arg0);
     (arg0->actorDataf)[4] = 0.0f;
     (arg0->actorDataf)[5] = 0.0f;
 }
 
-void func_808003BC_chintroticker(Actor* arg0)
+void chintroticker_free(Actor* arg0)
 {
 }
-void func_808003C4_chintroticker(Actor* actor)
+void chintroticker_handleTransition(Actor* actor)
 {
-    func_80800254_chintroticker(actor);
+    chintroticker_restoreProgress(actor);
     if (game_isReplayMinigame() != 0)
     {
-        _gcfrontend_entrypoint_10();
-        func_800EA334(1);
+        _gcfrontend_resetCurrentAction();
+        map_setUpdateEnabled(1);
         return;
     }
     if (func_800DB9B0() != 0)
     {
         _glcutDll_entrypoint_12(1);
-        _glcutDll_entrypoint_17();
+        _glcutDll_finishMapTransition();
         return;
     }
     switch (actor->unk79_4)
@@ -277,42 +277,42 @@ void func_808003C4_chintroticker(Actor* actor)
     default:
         break;
     case 2:
-        func_800A7990(MAP_AF_SM_SPIRAL_MOUNTAIN, 4, 1);
+        map_startTransitionToMap(MAP_AF_SM_SPIRAL_MOUNTAIN, 4, 1);
         break;
     case 1:
-        _gsattract_entrypoint_5(0);
+        _gsattract_start(0);
         break;
     case 4:
-        func_800A7990(MAP_160_CK_GUN_CHAMBER, 4, 1);
+        map_startTransitionToMap(MAP_160_CK_GUN_CHAMBER, 4, 1);
         break;
     case 5:
-        _gcfrontend_entrypoint_13();
+        _gcfrontend_clearSaveSlot();
         break;
     case 3:
         break;
     }
 }
 
-void func_808004A8_chintroticker(Actor* arg0, s32 arg1)
+void chintroticker_startTransition(Actor* arg0, s32 arg1)
 {
-    if (func_800A8264() == 0)
+    if (map_isInputLocked() == 0)
     {
         if (arg1 >= 0)
         {
             if (arg0->unk64_20)
             {
                 _glcutDll_entrypoint_14(1);
-                _glcutDll_entrypoint_24((u32)arg1, -1U, -1U);
+                _glcutDll_setCutscene((u32)arg1, -1U, -1U);
                 return;
             }
-            func_800A7990(arg1, 0, 1);
+            map_startTransitionToMap(arg1, 0, 1);
             return;
         }
-        func_808003C4_chintroticker(arg0);
+        chintroticker_handleTransition(arg0);
     }
 }
 
-void func_80800530_chintroticker(Actor* arg0, MapId arg1)
+void chintroticker_findNextTransition(Actor* arg0, MapId arg1)
 {
     s32 i;
 
@@ -328,14 +328,14 @@ void func_80800530_chintroticker(Actor* arg0, MapId arg1)
 
         if (D_808008C4_chintroticker[i][1] < 0)
         {
-            func_808004A8_chintroticker(arg0, D_808008C4_chintroticker[i][1]);
+            chintroticker_startTransition(arg0, D_808008C4_chintroticker[i][1]);
             break;
         }
     }
 }
 
 //Update
-void func_808005AC_chintroticker(Actor* actor)
+void chintroticker_update(Actor* actor)
 {
     s32 index;
     MapId currentMap;
@@ -347,33 +347,33 @@ void func_808005AC_chintroticker(Actor* actor)
         {
             if (currentMap == D_808008C4_chintroticker[index][0])
             {
-                func_808004A8_chintroticker(actor, D_808008C4_chintroticker[index][1]);
+                chintroticker_startTransition(actor, D_808008C4_chintroticker[index][1]);
             }
         }
     }
     switch (actor->unk79_4)
     {
     case 1:
-        if ((flag_getValue(FLAG5_D56_LOGO_SCREEN_SKIPPABLE) != 0) && (func_800A8264() == 0)) {
-            if ((func_80015FA0(0) == 1)) {
-                _gcfrontend_entrypoint_10();
+        if ((flag_getValue(FLAG5_D56_LOGO_SCREEN_SKIPPABLE) != 0) && (map_isInputLocked() == 0)) {
+            if ((controller_getStartFramesIfReady(0) == 1)) {
+                _gcfrontend_resetCurrentAction();
             }
         }
         break;
     default:
     case 2:
-        if (func_80016B30(0, 1) == 1)
+        if (controller_getButtonFrames(0, 1) == 1)
         {
-            func_80800530_chintroticker(actor, currentMap);
+            chintroticker_findNextTransition(actor, currentMap);
         }
         break;
     }
-    _glintrosyncDll_entrypoint_4(func_800D9004());
-    (actor->actorDataf)[4] += func_800D9004();
+    _glintrosyncDll_updateTime(time_getUnclampedDelta());
+    (actor->actorDataf)[4] += time_getUnclampedDelta();
     (actor->actorDataf)[5] += time_getDelta();
 }
 
-ActorData* chintroticker_entrypoint_0()
+ActorData* chintroticker_getActorData()
 {
     return &D_80800934_chintroticker;
 }

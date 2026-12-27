@@ -32,14 +32,14 @@ typedef struct {
     OSMesg unk14;
 } AudioTask;
 
-#define audioManager_getFrameMesgQueue func_80012F00
-#define pfsManager_getStartReadData func_80016810
-#define rumbleManager_80018634 func_80018634
+#define audioManager_getFrameMesgQueue audioMgr_getFrameQueue
+#define pfsManager_getStartReadData controller_startReadThread
+#define rumbleManager_80018634 rumble_stopAll
 
 OSMesgQueue* audioManager_getFrameMesgQueue(void);
 void pfsManager_getStartReadData(void);
 void rumbleManager_80018634(void);
-void func_80014F64(OSMesgQueue* queue, OSMesg mesg);
+void vi_registerHandler(OSMesgQueue* queue, OSMesg mesg);
 
 #define SCHEDULER_EVENT_DP 4
 #define SCHEDULER_EVENT_VI 5
@@ -109,10 +109,10 @@ extern __OSThreadOddFpStorage D_80078E48;
 extern s32 D_80078F58;
 extern s32 D_80078F5C;
 
-void func_800140D8(GraphicsTask *arg0);
-void func_800146D8(void);
+void gfxTask_startGraphicsForType(GraphicsTask *arg0);
+void gfxTask_handleSpComplete(void);
 
-void func_80013D10(OSMesg arg0){
+void gfxTask_sendMessage(OSMesg arg0){
     static s32 D_8003F430 = 1;
     osSendMesg(&D_800783D0, arg0, 1);
     if((s32) arg0 == 3 ){
@@ -126,7 +126,7 @@ void func_80013D10(OSMesg arg0){
     }
 }
 
-void func_80013D94(AudioTask* arg0){
+void gfxTask_queueAudio(AudioTask* arg0){
     s32 tmp = (D_80078F00 + 1) % ARRLEN(D_80078EB0);
     if(D_80078F04 != tmp){
         D_80078EB0[D_80078F00] = arg0;
@@ -134,7 +134,7 @@ void func_80013D94(AudioTask* arg0){
     }
 }
 
-void func_80013DE4(GraphicsTask* arg0){
+void gfxTask_queueGraphics(GraphicsTask* arg0){
     s32 tmp = (D_80078EA8 + 1) % ARRLEN(D_80078E58);
     if(D_80078EAC != tmp){
         D_80078E58[D_80078EA8] = arg0;
@@ -142,7 +142,7 @@ void func_80013DE4(GraphicsTask* arg0){
     }
 }
 
-void func_80013E34(AudioTask * arg0) {
+void gfxTask_startAudio(AudioTask * arg0) {
     D_8003F3B0.t.ucode_boot = (u64*)rspbootTextStart;
     D_8003F3B0.t.ucode_boot_size = (u8*)rspbootTextEnd - (u8*)rspbootTextStart;
     D_8003F3B0.t.ucode = (u64*)n_aspMainTextStart;
@@ -156,7 +156,7 @@ void func_80013E34(AudioTask * arg0) {
     D_8007848C = 4;
 }
 
-void func_80013EF0(GraphicsTask * arg0) {
+void gfxTask_startGraphics(GraphicsTask * arg0) {
     D_8003F3F0.t.ucode_boot = (u64*)rspbootTextStart;
     D_8003F3F0.t.ucode_boot_size = (u8*)rspbootTextEnd - (u8*)rspbootTextStart;
     D_8003F3F0.t.ucode = (u64*)gspF3DEX2_NoN_fifoTextStart;
@@ -174,7 +174,7 @@ void func_80013EF0(GraphicsTask * arg0) {
     }
 }
 
-void func_80013FE4(GraphicsTask * arg0){
+void gfxTask_startLineGraphics(GraphicsTask * arg0){
     D_8003F3F0.t.ucode_boot = (u64*)rspbootTextStart;
     D_8003F3F0.t.ucode_boot_size = (u8*)rspbootTextEnd - (u8*)rspbootTextStart;
     D_8003F3F0.t.ucode = (u64*)gspL3DEX2_fifoTextStart;
@@ -192,39 +192,39 @@ void func_80013FE4(GraphicsTask * arg0){
     }
 }
 
-void func_800140D8(GraphicsTask *arg0) {
+void gfxTask_startGraphicsForType(GraphicsTask *arg0) {
     switch(arg0->header.type){
         case TASK_TYPE_GFX_3D:
-            func_80013EF0(arg0);
+            gfxTask_startGraphics(arg0);
             break;
 
         case TASK_TYPE_GFX_LINE:
-            func_80013FE4(arg0);
+            gfxTask_startLineGraphics(arg0);
             break;
     }
 }
 
-void func_80014128(AudioTask* msg) {
-    func_80013D94(msg);
+void gfxTask_queueAudioTask(AudioTask* msg) {
+    gfxTask_queueAudio(msg);
 }
 
-void func_80014148(GraphicsTask* msg){
-    func_80013DE4(msg);
+void gfxTask_queueGraphics3DMessage(GraphicsTask* msg){
+    gfxTask_queueGraphics(msg);
     if(D_8007848C == 0x10 && !D_80078480){
-        func_80013EF0(D_80078E58[D_80078EAC]);
+        gfxTask_startGraphics(D_80078E58[D_80078EAC]);
         D_80078EAC = (D_80078EAC + 1) % ARRLEN(D_80078E58);
     }
 }
 
-void func_800141D0(GraphicsTask* msg){
-    func_80013DE4(msg);
+void gfxTask_queueGraphicsLineMessage(GraphicsTask* msg){
+    gfxTask_queueGraphics(msg);
     if(D_8007848C == 0x10 && !D_80078480){
-        func_80013FE4(D_80078E58[D_80078EAC]);
+        gfxTask_startLineGraphics(D_80078E58[D_80078EAC]);
         D_80078EAC = (D_80078EAC + 1) % ARRLEN(D_80078E58);
     }
 }
 
-void func_80014258(void) {
+void gfxTask_signalRenderReady(void) {
     if( D_8007848C == 0x10 
         && D_80078484 == 2 
         && D_80078EAC == D_80078EA8
@@ -237,16 +237,16 @@ void func_80014258(void) {
     }
 }
 
-void func_800142F0(void) {
+void gfxTask_handleDpComplete(void) {
     if((D_80078484 << 1) < 0){
         osDpSetStatus(DPC_SET_FREEZE);
         D_80078F08 = osViGetCurrentFramebuffer();
-        func_80015190();
+        framebuffer_notifyTaskComplete();
     }
     D_80078484 = D_80078488 = 2;
     D_80078F10 = 0;
     if(D_8007848C == 0x10 && D_80078EAC != D_80078EA8 && !D_80078480){
-        func_800140D8(D_80078E58[D_80078EAC]);
+        gfxTask_startGraphicsForType(D_80078E58[D_80078EAC]);
         D_80078EAC = (D_80078EAC + 1) % ARRLEN(D_80078E58);
     }
     else{
@@ -257,7 +257,7 @@ void func_800142F0(void) {
     }
 }
 
-void func_8001443C(void){
+void gfxTask_updateFrame(void){
     s32 sp2C = (D_8007847C != 0) && (D_80078EAC == D_80078EA8) && (D_80078488 == 2) && (D_8007848C == 0x10);
     s32 sp30;
     static s32 D_8003F434 = 0;
@@ -319,7 +319,7 @@ void func_8001443C(void){
     }
 }
 
-void func_800146D8(void) {
+void gfxTask_handleSpComplete(void) {
     AudioTask *sp1C;
     s32 temp_v1;
     AudioTask *temp_v0;
@@ -329,7 +329,7 @@ void func_800146D8(void) {
         sp1C = D_80078EB0[D_80078F04];
         D_80078F04 = (D_80078F04 + 1) % ARRLEN(D_80078EB0);
         D_80078494 = (osSpTaskYielded(&D_8003F3F0) == 1);
-        func_80013E34(sp1C);
+        gfxTask_startAudio(sp1C);
         D_80078F14 = 0;
         return;
     }
@@ -348,7 +348,7 @@ void func_800146D8(void) {
 
     D_8007848C = 0x10;
     if ((D_80078EAC != D_80078EA8) && (D_80078480 == 0)) {
-        func_800140D8(D_80078E58[D_80078EAC]);
+        gfxTask_startGraphicsForType(D_80078E58[D_80078EAC]);
         D_80078EAC = (D_80078EAC + 1) % ARRLEN(D_80078E58);
         return;
     }
@@ -359,17 +359,17 @@ void func_800146D8(void) {
     }
 }
 
-void func_800148B0(OSMesg msg){
+void gfxTask_disableGraphics(OSMesg msg){
     D_80078480 = TRUE;
 }
 
-void func_800148C4(void) {
+void gfxTask_scheduleAudio(void) {
     AudioTask *ptr;
     osSendMesg(audioManager_getFrameMesgQueue(), NULL, OS_MESG_NOBLOCK);
     if((D_8007848C == 0x10) && (D_80078F04 != D_80078F00)){
         ptr = D_80078EB0[D_80078F04];
         D_80078F04 = (D_80078F04 + 1) % ARRLEN(D_80078EB0);
-        func_80013E34(ptr);
+        gfxTask_startAudio(ptr);
     } else if((D_8007848C & 0x8) && (D_80078F04 != D_80078F00)){
         osSpTaskYield();
         D_80078490 = D_8007848C;
@@ -378,7 +378,7 @@ void func_800148C4(void) {
     }
 }
 
-// .data (continued, needs to be declared after func_8001443C)
+// .data (continued, needs to be declared after gfxTask_updateFrame)
 OSViMode D_8003F438 = {
     OS_VI_MPAL_LPN1, /* type */
     { 
@@ -417,13 +417,13 @@ OSViMode D_8003F488 = {
     }
 };
 
-void func_800149BC(void){
+void gfxTask_handlePreNmi(void){
     // This can also be matched as a function-local static instead of using a local pointer variable.
     s32* D_80078F5C_ptr = &D_80078F5C;
 
     if(!*D_80078F5C_ptr){
         *D_80078F5C_ptr = TRUE;
-        func_800155BC();
+        framebuffer_clearAll();
         switch (osTvType) {
             case OS_TV_PAL:
             case OS_TV_NTSC:
@@ -433,7 +433,7 @@ void func_800149BC(void){
                 osViSetMode(&D_8003F438);
                 break;
         }
-        func_80015430(0);
+        framebuffer_show(0);
         rumbleManager_80018634(); //stop controller motors
         while (TRUE) { 
             osDpSetStatus(DPC_STATUS_FLUSH);
@@ -441,38 +441,38 @@ void func_800149BC(void){
     }
 }
 
-void func_80014A54(void) {
+void gfxTask_checkInterrupts(void) {
     if (!(__osGetSR_2() & SR_IBIT5)) {
-        func_800149BC();
+        gfxTask_handlePreNmi();
     }
 }
 
 // scheduler_thread_entry
-void func_80014A88(void *arg0){
+void gfxTask_schedulerThread(void *arg0){
     OSMesg msg = NULL;
     while (TRUE) {
         osRecvMesg(&D_800783D0, &msg, OS_MESG_BLOCK);
-        func_80014A54();
-        if((s32)msg == 3){ func_80014258(); }
-        else if((u32)msg == SCHEDULER_EVENT_VI)          { func_8001443C(); }
-        else if((u32)msg == SCHEDULER_EVENT_DP)          { func_800142F0(); }
-        else if((u32)msg == SCHEDULER_EVENT_SP)          { func_800146D8(); }
-        else if((u32)msg == SCHEDULER_EVENT_AUDIO_TIMER) { func_800148C4(); }
+        gfxTask_checkInterrupts();
+        if((s32)msg == 3){ gfxTask_signalRenderReady(); }
+        else if((u32)msg == SCHEDULER_EVENT_VI)          { gfxTask_updateFrame(); }
+        else if((u32)msg == SCHEDULER_EVENT_DP)          { gfxTask_handleDpComplete(); }
+        else if((u32)msg == SCHEDULER_EVENT_SP)          { gfxTask_handleSpComplete(); }
+        else if((u32)msg == SCHEDULER_EVENT_AUDIO_TIMER) { gfxTask_scheduleAudio(); }
         else if((u32)msg == SCHEDULER_EVENT_FAULT)       { debugger_displayError(0); }
-        else if((u32)msg == SCHEDULER_EVENT_PRENMI)      { func_800149BC(); }
+        else if((u32)msg == SCHEDULER_EVENT_PRENMI)      { gfxTask_handlePreNmi(); }
         else if((u32)msg == 12) { }
         else if((u32)msg == SCHEDULER_EVENT_CONT_TIMER)  { pfsManager_getStartReadData(); }
         else if((u32)msg >= 100) {
-            if      (((TaskHeader*)msg)->type == TASK_TYPE_AUDIO)       { func_80014128((AudioTask*)msg); }
-            else if (((TaskHeader*)msg)->type == TASK_TYPE_GFX_3D)      { func_80014148((GraphicsTask*)msg); }
-            else if (((TaskHeader*)msg)->type == TASK_TYPE_GFX_LINE)    { func_800141D0((GraphicsTask*)msg); }
-            else if (((TaskHeader*)msg)->type == TASK_TYPE_DISABLE_GFX) { func_800148B0(msg); }
+            if      (((TaskHeader*)msg)->type == TASK_TYPE_AUDIO)       { gfxTask_queueAudioTask((AudioTask*)msg); }
+            else if (((TaskHeader*)msg)->type == TASK_TYPE_GFX_3D)      { gfxTask_queueGraphics3DMessage((GraphicsTask*)msg); }
+            else if (((TaskHeader*)msg)->type == TASK_TYPE_GFX_LINE)    { gfxTask_queueGraphicsLineMessage((GraphicsTask*)msg); }
+            else if (((TaskHeader*)msg)->type == TASK_TYPE_DISABLE_GFX) { gfxTask_disableGraphics(msg); }
         }
     }
 }
 
 // scheduler_init
-void func_80014C40(void) {
+void gfxTask_initScheduler(void) {
     u8 *tmp_v0;
     osCreateMesgQueue(&D_800783D0, D_800783E8, ARRLEN(D_800783E8));
     osCreateMesgQueue(&D_80078438, D_80078450, ARRLEN(D_80078450));
@@ -480,7 +480,7 @@ void func_80014C40(void) {
     osSetEventMesg(OS_EVENT_SP, &D_800783D0, (OSMesg)SCHEDULER_EVENT_SP);
     osSetEventMesg(OS_EVENT_FAULT, &D_800783D0, (OSMesg)SCHEDULER_EVENT_FAULT);
     osSetEventMesg(OS_EVENT_PRENMI, &D_800783D0, (OSMesg)SCHEDULER_EVENT_PRENMI);
-    func_80014F64(&D_800783D0, (OSMesg)SCHEDULER_EVENT_VI);
+    vi_registerHandler(&D_800783D0, (OSMesg)SCHEDULER_EVENT_VI);
     D_8007847C = 0;
     D_80078480 = 0;
     D_80078484 = D_80078488 = 2;
@@ -493,15 +493,15 @@ void func_80014C40(void) {
     tmp_v0 = (u8*)D_800777B0;
     while((u32)tmp_v0 % 0x10){tmp_v0++;}
     D_8003F3F0.t.yield_data_ptr = (u64*)tmp_v0;
-    func_8001DCB0(&D_80078C98, &D_80078E48, THREAD_ID_SCHEDULER, func_80014A88, NULL, &D_80078498[SCHEDULER_THREAD_STACK_SIZE64], SCHEDULER_THREAD_PRIORITY);
+    thread_create(&D_80078C98, &D_80078E48, THREAD_ID_SCHEDULER, gfxTask_schedulerThread, NULL, &D_80078498[SCHEDULER_THREAD_STACK_SIZE64], SCHEDULER_THREAD_PRIORITY);
     osStartThread(&D_80078C98);
 }
 
-void func_80014DC4(void) {
+void gfxTask_enableContinuousTimer(void) {
     D_80078F58 = 1;
 }
 
-void func_80014DD4(Gfx **gfx){
+void gfxTask_endDisplayList(Gfx **gfx){
     gDPPipeSync((*gfx)++);
     gSPEndDisplayList((*gfx)++);
 }

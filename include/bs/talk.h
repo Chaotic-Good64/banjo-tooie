@@ -16,12 +16,12 @@
 #include "core2/1ECB0F0.h"
 #include "core2/anctrl.h"
 
-void _bstalk_entrypoint_0(PlayerState*);
-void _bstalk_entrypoint_1(PlayerState*);
+void _bstalk_startTalk(PlayerState*);
+void _bstalk_updateTalk(PlayerState*);
 
 void _bstalk_entrypoint_2(s32);
 extern BsScript _bstalk_entrypoint_3(BsScriptType);
 
-void _bstalk_entrypoint_4(PlayerState*);
+void _bstalk_updateInterruptResponse(PlayerState*);
 
 #endif // __BS_TALK__

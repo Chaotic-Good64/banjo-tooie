@@ -4,9 +4,9 @@
 #include <ultra64.h>
 #include "ba/playerstate.h"
 
-void func_80090C28(PlayerState *self, s32 arg1);
-void func_80090C34(PlayerState*);
-s32 func_80090E24(PlayerState*);
-s32 func_80090E30(PlayerState*);
+void player_setCameraTracking(PlayerState *self, s32 arg1);
+void player_updateCameraTracking(PlayerState*);
+s32 player_getCameraNode(PlayerState*);
+s32 player_getZoomLevel(PlayerState*);
 
 #endif

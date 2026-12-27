@@ -1,8 +1,17 @@
 #include "core2/1E691A0.h"
 
-void func_8008F8B0()
+
+s32 activePlayer_launchToPositionWithParams(f32 *, f32, f32);
+void character_pushOutOfBoxAroundPoint(u32, s32, s32, s32, f32);
+void character_pushOutOfCylinder(u32, f32 *, f32, f32, f32);
+s32 character_launchToPositionWithParams(u32, f32 *, f32, f32);
+void character_setStateFlag(u32, s32);
+typedef struct { u8 pad0[0x1A]; u16 unk1A_5 : 11; u16 unk1A_0 : 5; } Struct_80090038;
+
+
+void activePlayer_resetDrone()
 {
-    func_800F497C(character_getActiveIndex());
+    character_resetDrone(character_getActiveIndex());
 }
 
 void func_8008F8D8(s32 arg0)
@@ -10,9 +19,9 @@ void func_8008F8D8(s32 arg0)
     func_800F49A8(character_getActiveIndex(),arg0);
 }
 
-void func_8008F904(void* arg0,ActorMarker* arg1)
+void activePlayer_setDroneCallback(void* arg0,ActorMarker* arg1)
 {
-    func_800F49D4(character_getActiveIndex(),arg0,arg1);
+    character_setDroneCallback(character_getActiveIndex(),arg0,arg1);
 }
 
 void func_8008F938(s32 arg0)
@@ -20,48 +29,52 @@ void func_8008F938(s32 arg0)
     func_800F4A00(character_getActiveIndex(),arg0);
 }
 
-void func_8008F964(f32* arg0)
+void activePlayer_setDroneTargetPosition(f32* arg0)
 {
-    func_800F4A2C(character_getActiveIndex(),arg0);
+    character_setDroneTargetPosition(character_getActiveIndex(),arg0);
 }
 
-void func_8008F990(f32* arg0,f32 arg1)
+void activePlayer_droneToPositionAtSpeed(f32* arg0,f32 arg1)
 {
-    func_800F4A58(character_getActiveIndex(),arg0,arg1);
+    character_droneToPositionAtSpeed(character_getActiveIndex(),arg0,arg1);
 }
 
-void func_8008F9C4(f32* arg0, f32 arg1)
+void activePlayer_droneToPositionInTime(f32* arg0, f32 arg1)
 {
-    func_800F4A8C(character_getActiveIndex(),arg0,arg1);
+    character_droneToPositionInTime(character_getActiveIndex(),arg0,arg1);
 }
 
-void func_8008F9F8(f32* arg0,f32 arg1)
+void activePlayer_droneToPositionAtAverageSpeed(f32* arg0,f32 arg1)
 {
-    func_800F4AC0(character_getActiveIndex(),arg0,arg1);
+    character_droneToPositionAtAverageSpeed(character_getActiveIndex(),arg0,arg1);
 }
 
-s32 func_8008FA2C(s32 arg0,s32 arg1)
+s32 activePlayer_canPerformAction(s32 arg0,s32 arg1)
 {
-    return func_800F4B8C(character_getActiveIndex(),arg0,arg1);
+    return character_canPerformAction(character_getActiveIndex(),arg0,arg1);
 }
 
-s32 func_8008FA60(s32 arg0,s32 arg1)
+s32 activePlayer_canStartAction(s32 arg0,s32 arg1)
 {
-    return func_800F4BB8(character_getActiveIndex(),arg0,arg1);
+    return character_canStartAction(character_getActiveIndex(),arg0,arg1);
 }
 
-void func_8008FA94(s32 arg0,s32 arg1)
+void activePlayer_pushOutOfBox(s32 arg0,s32 arg1)
 {
-    func_800F4D18(character_getActiveIndex(),arg0,arg1);
+    character_pushOutOfBox(character_getActiveIndex(),arg0,arg1);
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1E691A0/func_8008FAC8.s")
+void activePlayer_pushOutOfBoxAroundPoint(s32 arg0, s32 arg1, s32 arg2, f32 arg3) {
+    character_pushOutOfBoxAroundPoint(character_getActiveIndex(), arg0, arg1, arg2, arg3);
+}
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1E691A0/func_8008FB10.s")
+void activePlayer_pushOutOfCylinder(f32 *arg0, f32 arg1, f32 arg2, f32 arg3) {
+    character_pushOutOfCylinder(character_getActiveIndex(), arg0, arg1, arg2, arg3);
+}
 
-s32 func_8008FB58(f32 arg0[3], f32 arg1, f32 arg2)
+s32 activePlayer_pushOutOfSphere(f32 arg0[3], f32 arg1, f32 arg2)
 {
-    return func_800F4F34(character_getActiveIndex(), arg0, arg1, arg2);
+    return character_pushOutOfSphere(character_getActiveIndex(), arg0, arg1, arg2);
 }
 
 void activePlayer_affectCurrentHealth(s32 arg0)
@@ -69,11 +82,13 @@ void activePlayer_affectCurrentHealth(s32 arg0)
     character_affectCurrentHealth(character_getActiveIndex(),arg0);
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1E691A0/func_8008FBC0.s")
+void activePlayer_decrementCurrentHealth(void) {
+    activePlayer_affectCurrentHealth(-1);
+}
 
-void func_8008FBE0(u32 arg0)
+void activePlayer_setHealthHudVisible(u32 arg0)
 {
-    func_800A1624(arg0);
+    player_setHealthHudVisible(arg0);
 }
 
 s32 activePlayer_getCurrentHealth()
@@ -91,29 +106,29 @@ void activePlayer_incrementCurrentHealth()
     activePlayer_affectCurrentHealth(0x1);
 }
 
-void func_8008FC70(s32 arg0)
+void activePlayer_setCurrentHealth(s32 arg0)
 {
-    func_800F81A8(character_getActiveIndex(),arg0);
+    character_setCurrentHealth(character_getActiveIndex(),arg0);
 }
 
-void func_8008FC9C(s32 arg0)
+void activePlayer_setStateAndControl(s32 arg0)
 {
-    func_800F521C(character_getActiveIndex(),arg0);
+    character_setStateAndControl(character_getActiveIndex(),arg0);
 }
 
-s32 func_8008FCC8(ActorMarker* arg0)
+s32 activePlayer_getActionForTarget(ActorMarker* arg0)
 {
-    return func_800F52B8(character_getActiveIndex(),arg0);
+    return character_getActionForTarget(character_getActiveIndex(),arg0);
 }
 
 void func_8008FCF4(s32 arg0)
 {
-    func_800F52E4(character_getActiveIndex(),arg0);
+    character_getTargetAction(character_getActiveIndex(),arg0);
 }
 
-void func_8008FD20()
+void activePlayer_getAnimCtrl()
 {
-    func_800F5378(character_getActiveIndex());
+    character_getAnimCtrl(character_getActiveIndex());
 }
 
 //Get Transformation state of active character
@@ -148,9 +163,9 @@ PropId activePlayer_getHeldProp()
     return character_getHeldProp(character_getActiveIndex());
 }
 
-void func_8008FE3C(s32 arg0)
+void activePlayer_getFirstHitSpherePosition(s32 arg0)
 {
-    func_800F57F0(character_getActiveIndex(),arg0);
+    character_getFirstHitSpherePosition(character_getActiveIndex(),arg0);
 }
 
 void activePlayer_getCoords(f32* arg0)
@@ -158,9 +173,9 @@ void activePlayer_getCoords(f32* arg0)
     character_getCoords(character_getActiveIndex(),arg0);
 }
 
-void func_8008FE94(s32 arg0,f32* arg1)
+void activePlayer_getBodyPointPosition(s32 arg0,f32* arg1)
 {
-    func_800F5A2C(character_getActiveIndex(),arg0,arg1);
+    character_getBodyPointPosition(character_getActiveIndex(),arg0,arg1);
 }
 
 void func_8008FEC8()
@@ -168,14 +183,14 @@ void func_8008FEC8()
     func_800F58A0(character_getActiveIndex());
 }
 
-f32 func_8008FEF0()
+f32 activePlayer_getPitch()
 {
-    return func_800F5AE0(character_getActiveIndex());
+    return character_getPitch(character_getActiveIndex());
 }
 
-void func_8008FF18()
+s32 activePlayer_getControlState()
 {
-    func_800F5B0C(character_getActiveIndex());
+    return character_getControlState(character_getActiveIndex());
 }
 
 void activePlayer_getRotation(f32* arg0)
@@ -183,14 +198,14 @@ void activePlayer_getRotation(f32* arg0)
     character_getRotation(character_getActiveIndex(),arg0);
 }
 
-void func_8008FF6C()
+void activePlayer_getMoveCategory()
 {
-    func_800F5C94(character_getActiveIndex());
+    character_getMoveCategory(character_getActiveIndex());
 }
 
 s32 func_8008FF94()
 {
-    return func_800F5D18(character_getActiveIndex());
+    return character_getMovementMode(character_getActiveIndex());
 }
 
 void activePlayer_get_velocity_vec3f(f32* arg0)
@@ -198,9 +213,9 @@ void activePlayer_get_velocity_vec3f(f32* arg0)
     character_get_velocity_vec3f(character_getActiveIndex(),arg0);
 }
 
-s32 func_8008FFE8()
+s32 activePlayer_getCameraIndex()
 {
-    return func_800F5EF8(character_getActiveIndex());
+    return character_getCameraIndex(character_getActiveIndex());
 }
 
 f32 activePlayer_getYaw()
@@ -208,21 +223,26 @@ f32 activePlayer_getYaw()
     return character_getYaw(character_getActiveIndex());
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1E691A0/func_80090038.s")
+void func_80090038(s16 *pos, Struct_80090038 *arg1) {
+    f32 fpos[3];
 
-s32 func_80090080()
-{
-    return func_800F5FA8(character_getActiveIndex());
+    ml_vec3s_to_vec3f(fpos, pos);
+    character_checkInterruptWithPosition(arg1->unk1A_5, 0x58, fpos);
 }
 
-void func_800900A8()
+s32 activePlayer_isBButtonPressed()
 {
-    func_800F6018(character_getActiveIndex());
+    return character_pressButtonB(character_getActiveIndex());
 }
 
-void func_800900D0(s32 arg0)
+void activePlayer_pressButtonA()
 {
-    func_800F63B4(character_getActiveIndex(),arg0);
+    character_pressButtonA(character_getActiveIndex());
+}
+
+void activePlayer_consumeHeldProp(s32 arg0)
+{
+    character_consumeHeldProp(character_getActiveIndex(),arg0);
 }
 
 s32 activePlayer_getInventByProp(PropId arg0)
@@ -235,9 +255,9 @@ s32 func_80090128()
     func_800F6438(character_getActiveIndex());
 }
 
-void func_80090150()
+void activePlayer_canReadInput()
 {
-    func_800F6478(character_getActiveIndex());
+    character_canReadInput(character_getActiveIndex());
 }
 
 s32 activePlayer_includedInTransformMask(s32 arg0)
@@ -250,19 +270,19 @@ void func_800901A4()
     func_800F6634(character_getActiveIndex());
 }
 
-s32 func_800901CC(f32* arg0,f32 arg1)
+s32 activePlayer_isFacingPosition(f32* arg0,f32 arg1)
 {
-    return func_800F66BC(character_getActiveIndex(),arg0,arg1);
+    return character_isFacingPosition(character_getActiveIndex(),arg0,arg1);
 }
 
-s32 func_80090200()
+s32 activePlayer_getCount()
 {
-	return func_800F5310();
+	return character_getCount();
 }
 
-void func_80090220()
+void activePlayer_hasStateInterruptHandler()
 {
-    func_800F6C1C(character_getActiveIndex());
+    character_hasStateInterruptHandler(character_getActiveIndex());
 }
 
 s32 activePlayer_isStable()
@@ -272,33 +292,45 @@ s32 activePlayer_isStable()
 
 s32 func_80090270()
 {
-    func_800F6CC8(character_getActiveIndex());
+    character_isUninterruptible(character_getActiveIndex());
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1E691A0/func_80090298.s")
+s32 activePlayer_isUncontrolled(void) {
+    return activePlayer_getControlState() != 0;
+}
 
 void func_800902BC()
 {
     func_800F70EC(character_getActiveIndex());
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1E691A0/func_800902E4.s")
-
-void func_8009032C(s32 arg0)
-{
-    func_800F739C(character_getActiveIndex(),arg0);
+s32 func_800902E4(f32 *arg0, f32 arg1, s32 arg2, Actor **arg3) {
+    return character_tryPickupPropInHorizontalRange(character_getActiveIndex(), arg0, arg1, arg2, (s32)arg3);
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1E691A0/func_80090358.s")
-
-void func_8009039C(s32 arg0,s32 arg1)
+void activePlayer_learnAbility(s32 arg0)
 {
-    func_800F7700(character_getActiveIndex(),arg0,arg1);
+    character_learnAbility(character_getActiveIndex(),arg0);
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1E691A0/func_800903D0.s")
+void activePlayer_startTimedDrone(s32 arg0, f32 arg1, void *arg2, s32 arg3) {
+    activePlayer_resetDrone();
+    activePlayer_setDroneCallback(arg2, arg3);
+    activePlayer_droneToPositionInTime(arg0, arg1);
+}
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1E691A0/func_800903F8.s")
+void activePlayer_interruptWithPosition(s32 arg0,s32 arg1)
+{
+    character_interruptWithPosition(character_getActiveIndex(),arg0,arg1);
+}
+
+s32 activePlayer_launchToPosition(f32 *arg0) {
+    return activePlayer_launchToPositionWithParams(arg0, 840.0f, -1500.0f);
+}
+
+s32 activePlayer_launchToPositionWithParams(f32 *arg0, f32 arg1, f32 arg2) {
+    return character_launchToPositionWithParams(character_getActiveIndex(), arg0, arg1, arg2);
+}
 
 void func_80090434(s32 arg0)
 {
@@ -307,7 +339,7 @@ void func_80090434(s32 arg0)
 
 void func_80090460(s32 arg0,s32 arg1)
 {
-    func_800F79DC(character_getActiveIndex(),arg0,arg1);
+    character_tryActorDamageInterrupt(character_getActiveIndex(),arg0,arg1);
 }
 
 void func_80090494(s32 arg0,s32 arg1)
@@ -315,39 +347,39 @@ void func_80090494(s32 arg0,s32 arg1)
     func_800F7A2C(character_getActiveIndex(),arg0,arg1);
 }
 
-void func_800904C8(s32 arg0)
+void activePlayer_checkInterrupt(s32 arg0)
 {
-    func_800F7B9C(character_getActiveIndex(),arg0);
+    character_checkInterrupt(character_getActiveIndex(),arg0);
 }
 
-s32 func_800904F4(s32 arg0, ActorMarker* arg1)
+s32 activePlayer_checkInterruptWithMarker(s32 arg0, ActorMarker* arg1)
 {
-    return func_800F7BC8(character_getActiveIndex(),arg0,arg1);
+    return character_checkInterruptWithMarker(character_getActiveIndex(),arg0,arg1);
 }
 
-s32 func_80090528(s32 arg0,f32 arg1)
+s32 activePlayer_checkInterruptWithFloat(s32 arg0,f32 arg1)
 {
-    return func_800F7C0C(character_getActiveIndex(),arg0,arg1);
+    return character_checkInterruptWithFloat(character_getActiveIndex(),arg0,arg1);
 }
 
 s32 func_8009055C(s32 arg0,s32 arg1)
 {
-    return func_800F7C58(character_getActiveIndex(),arg0,arg1);
+    return character_checkInterruptWithValue(character_getActiveIndex(),arg0,arg1);
 }
 
-s32 func_80090590(s32 arg0,f32* arg1)
+s32 activePlayer_checkInterruptWithPosition(s32 arg0,f32* arg1)
 {
-    return func_800F7CF4(character_getActiveIndex(),arg0,arg1);
+    return character_checkInterruptWithPosition(character_getActiveIndex(),arg0,arg1);
 }
 
-void func_800905C4(s32 arg0,s32 arg1)
+void activePlayer_interruptWithMarkerAndValue(s32 arg0,s32 arg1)
 {
-    func_800F7DE8(character_getActiveIndex(),arg0,arg1);
+    character_interruptWithMarkerAndValue(character_getActiveIndex(),arg0,arg1);
 }
 
-void func_800905F8(TransformationId arg0)
+void activePlayer_setTransformation(TransformationId arg0)
 {
-    func_800F7E64(character_getActiveIndex(),arg0);
+    character_setTransformation(character_getActiveIndex(),arg0);
 }
 
 void activePlayer_statetimer_set(BaStateTimerId arg0,f32 arg1)
@@ -355,9 +387,9 @@ void activePlayer_statetimer_set(BaStateTimerId arg0,f32 arg1)
     character_statetimer_set(character_getActiveIndex(),arg0,arg1);
 }
 
-void func_80090658(s32 arg0)
+void activePlayer_setControlsLocked(s32 arg0)
 {
-    func_800F7F98(character_getActiveIndex(),arg0);
+    character_setControlsLocked(character_getActiveIndex(),arg0);
 }
 
 void func_80090684(s32 arg0)
@@ -365,9 +397,9 @@ void func_80090684(s32 arg0)
     func_800F8200(character_getActiveIndex(),arg0);
 }
 
-void func_800906B0(s32 arg0)
+void activePlayer_warpToPosition(s32 arg0)
 {
-    func_800F8294(character_getActiveIndex(),arg0);
+    character_warpToPosition(character_getActiveIndex(),arg0);
 }
 
 void activePlayer_setRotation(f32* arg0)
@@ -377,12 +409,12 @@ void activePlayer_setRotation(f32* arg0)
 
 void func_80090708(s32 arg0)
 {
-    func_800F82D4(character_getActiveIndex(),arg0);
+    character_setControlState(character_getActiveIndex(),arg0);
 }
 
-void func_80090734(s32 arg0,f32* arg1)
+void activePlayer_setControlStateAtPosition(s32 arg0,f32* arg1)
 {
-    func_800F8300(character_getActiveIndex(),arg0,arg1);
+    character_setControlStateWithPosition(character_getActiveIndex(),arg0,arg1);
 }
 
 void func_80090768(void* arg0)
@@ -390,29 +422,31 @@ void func_80090768(void* arg0)
     func_800F83B8(character_getActiveIndex(),arg0);
 }
 
-void func_80090794(f32* arg0)
+void activePlayer_getPendingCoords(f32* arg0)
 {
-    func_800F5D9C(character_getActiveIndex(),arg0);
+    character_getPendingCoords(character_getActiveIndex(),arg0);
 }
 
-void func_800907C0(f32* arg0)
+void activePlayer_setPendingCoords(f32* arg0)
 {
-    func_800F8418(character_getActiveIndex(),arg0);
+    character_setPendingCoords(character_getActiveIndex(),arg0);
 }
 
-void func_800907EC(TransformationId arg0)
+void activePlayer_requestTransformation(TransformationId arg0)
 {
-    func_800F8730(character_getActiveIndex(),arg0);
+    character_requestTransformation(character_getActiveIndex(),arg0);
 }
 
-s32 func_80090818()
+s32 activePlayer_tryThrowHeldProp()
 {
-    return func_800F87A4(character_getActiveIndex());
+    return character_tryThrowHeldProp(character_getActiveIndex());
 }
 
-void func_80090840(s32 arg0)
+void activePlayer_setControlStatePosition(s32 arg0)
 {
-    func_800F8804(character_getActiveIndex(),arg0);
+    character_setControlStatePosition(character_getActiveIndex(),arg0);
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1E691A0/func_8009086C.s")
+void activePlayer_setStateFlag(s32 arg0) {
+    character_setStateFlag(character_getActiveIndex(), arg0);
+}

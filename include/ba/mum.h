@@ -13,9 +13,9 @@
 #include "core2/1ECD170.h"
 
 void _bamum_entrypoint_1(PlayerState*);
-void _bamum_entrypoint_2(PlayerState*);
-void _bamum_entrypoint_3(PlayerState*);
-extern s32 _bamum_entrypoint_4(PlayerState *self, s32 idx);
-extern void _bamum_entrypoint_5(PlayerState *self, f32);
+void _bamum_reset(PlayerState*);
+void _bamum_update(PlayerState*);
+extern s32 _bamum_setParticleMode(PlayerState *self, s32 idx);
+extern void _bamum_setParticleIntensity(PlayerState *self, f32);
 
 #endif // __BA_MUM_H__

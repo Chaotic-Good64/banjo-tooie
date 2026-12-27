@@ -49,25 +49,25 @@ typedef struct {
 
 }subaddiedialog_UnkStruct2;
 
-s32 func_80800000_subaddiedialog(f32*, s32, s32);
-s32 func_808010C8_subaddiedialog(Actor* a0, s32 arg1, s32 arg2);
-s32 func_8080110C_subaddiedialog(f32*, s32, s32);
-s32 func_8080118C_subaddiedialog(f32*, s32, s32, s32);
-s32 func_80801208_subaddiedialog(f32*, s32, s32, s32);
-s32 func_80801394_subaddiedialog(Actor*, s32, s32);
-void func_808013E4_subaddiedialog(Actor*, s32, u32);
+s32 subaddiedialog_isPlayerWithinRange(f32*, s32, s32);
+s32 subaddiedialog_resolveDialogEvent(Actor* a0, s32 arg1, s32 arg2);
+s32 subaddiedialog_isPlayerFacingPosition(f32*, s32, s32);
+s32 subaddiedialog_isPositionFacingPlayer(f32*, s32, s32, s32);
+s32 subaddiedialog_isPlayerPressingDialogButton(f32*, s32, s32, s32);
+s32 subaddiedialog_canShowOnce(Actor*, s32, s32);
+void subaddiedialog_markShown(Actor*, s32, u32);
 s32 func_8080141C_subaddiedialog(void);
-s32 _subaddiedialog_entrypoint_0(Actor* arg0, s32 arg1, s32 arg2);
-s32 subaddiedialog_entrypoint_1(f32* a0, u32 a1, s32 arg2);
-s32 _subaddiedialog_entrypoint_1(f32*, s32, s32);
-s32 _subaddiedialog_entrypoint_3(f32*, s32, u32, u32, s32);
-s32 _subaddiedialog_entrypoint_4(f32*, s32, s32);
-s32 _subaddiedialog_entrypoint_5(f32*, u32, u32, u32);
-s32 _subaddiedialog_entrypoint_6(f32*, s32, u32, u32, s32);
-s32 _subaddiedialog_entrypoint_7(Actor*, s32, s32*);
-s32 _subaddiedialog_entrypoint_8(Actor*, f32[3], s32, s32, s32);
-s32 _subaddiedialog_entrypoint_9(Actor*, s32, s32, s32);
-u32 subaddiedialog_entrypoint_11(ActorMarker*, u32, u32, f32*, s16);
-s32 _subaddiedialog_entrypoint_11(ActorMarker*, u32, u32, f32*, u32);
-s32 _subaddiedialog_entrypoint_16();
+s32 _subaddiedialog_updatePlayerEligibility(Actor* arg0, s32 arg1, s32 arg2);
+s32 subaddiedialog_canStartForPlayer(f32* a0, u32 a1, s32 arg2);
+s32 _subaddiedialog_canStartForPlayer(f32*, s32, s32);
+s32 _subaddiedialog_canStartAtYaw(f32*, s32, u32, u32, s32);
+s32 _subaddiedialog_isPlayerPressingButton(f32*, s32, s32);
+s32 _subaddiedialog_isPlayerPressingButtonInRange(f32*, u32, u32, u32);
+s32 _subaddiedialog_isPlayerPressingChoiceButton(f32*, s32, u32, u32, s32);
+s32 _subaddiedialog_tryStartConfiguredDialog(Actor*, s32, s32*);
+s32 _subaddiedialog_tryStartDialogSet(Actor*, f32[3], s32, s32, s32);
+s32 _subaddiedialog_findDialogOption(Actor*, s32, s32, s32);
+u32 subaddiedialog_show(ActorMarker*, u32, u32, f32*, s16);
+s32 _subaddiedialog_show(ActorMarker*, u32, u32, f32*, u32);
+s32 _subaddiedialog_isPlayerAvailable();
 #endif

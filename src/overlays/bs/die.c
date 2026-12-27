@@ -4,18 +4,18 @@ extern s32 D_80800960_bsdie[];
 extern s32 D_80800970_bsdie[];
 extern s32 D_80800980_bsdie[];
 
-void func_80800000_bsdie(PlayerState* self) {
+void bsdie_spawnDustRing(PlayerState* self) {
     f32 var_f20;
 
     var_f20 = 0.0f;
     while (var_f20 < 360.0f)
     {
-        _badust_entrypoint_5(self, var_f20, 230.0f);
+        _badust_emitDeathDust(self, var_f20, 230.0f);
         var_f20 += 45.0f;
     }
 }
 
-void bsdie_entrypoint_0(PlayerState* self) {
+void bsdie_enterFall(PlayerState* self) {
     AnimCtrl* temp_v0;
 
     temp_v0 = baanim_getAnimCtrlPtr(self);
@@ -27,14 +27,14 @@ void bsdie_entrypoint_0(PlayerState* self) {
     anctrl_setPlaybackType(temp_v0, 1);
     anctrl_start(temp_v0);
     self->unk16C = 250.0f;
-    _basudie_entrypoint_4(self, 250.0f, 510.0f, -1400.0f, 25.0f, 3.5f);
+    _basudie_startDeath(self, 250.0f, 510.0f, -1400.0f, 25.0f, 3.5f);
     func_800A0CF4(self, 1);
-    func_8009D820(self, 1.0f);
+    basfx_playRandomSound(self, 1.0f);
     bapitch_setAngularVelocity(self, 1000.0f, 12.0f);
     self->unk15C.word = 0;
 }
 
-void bsdie_entrypoint_1(PlayerState* self)
+void bsdie_updateFall(PlayerState* self)
 {
     AnimCtrl* sp24;
     BanjoStateId nextState;
@@ -42,7 +42,7 @@ void bsdie_entrypoint_1(PlayerState* self)
 
     sp24 = baanim_getAnimCtrlPtr(self);
     nextState = BS_STATE_0_INVALID;
-    _basudie_entrypoint_5(self);
+    _basudie_updateDeath(self);
     baphysics_set_target_horizontal_velocity(self, self->unk16C);
     switch (self->unk15C.word)
     {
@@ -53,18 +53,18 @@ void bsdie_entrypoint_1(PlayerState* self)
             anctrl_setSubrange(sp24, 0.0f, 1.0f);
             anctrl_setPlaybackType(sp24, 1);
             baphysics_set_vertical_velocity(self, 400.0f);
-            func_8009E058(self);
-            func_8009DF18(self, 0x428, 1.0f, 0x4650);
-            _bamotor_entrypoint_1(self, 1, 1, 0.4f);
-            func_80800000_bsdie(self);
+            basfx_playDeathSound(self);
+            basfx_playWithVolume(self, 0x428, 1.0f, 0x4650);
+            _bamotor_play(self, 1, 1, 0.4f);
+            bsdie_spawnDustRing(self);
             self->unk15C.word = 1;
         }
         break;
     case 1:
         if (player_isStable(self) != 0) {
-            func_8009E084(self);
-            func_8009DF18(self, 0x427, 1.0f, 0x4650);
-            _bamotor_entrypoint_1(self, 1.0f, 0.5f, 0.4f);
+            basfx_playLandingSound(self);
+            basfx_playWithVolume(self, 0x427, 1.0f, 0x4650);
+            _bamotor_play(self, 1.0f, 0.5f, 0.4f);
             self->unk15C.word = 2;
         }
         break;
@@ -72,7 +72,7 @@ void bsdie_entrypoint_1(PlayerState* self)
         temp_f0 = ml_max_f(self->unk16C - 12.0f, 0.0f);
         self->unk16C = temp_f0;
         if (temp_f0 > 140.0f) {
-            _badust_entrypoint_9(self);
+            _badust_emitDirectionalDust(self);
         }
         if (anctrl_isAt(sp24, 0.6538f) != 0) {
             anctrl_setDuration(sp24, 4.0f);
@@ -83,24 +83,24 @@ void bsdie_entrypoint_1(PlayerState* self)
         }
         break;
     }
-    if (_basudie_entrypoint_7(self) != 0) {
+    if (_basudie_isUnderwaterDeath(self) != 0) {
         nextState = 0x54;
     }
     bs_setState(self, nextState);
 }
 
-void bsdie_entrypoint_2(PlayerState* self) {
-    _basudie_entrypoint_6(self);
+void bsdie_exit(PlayerState* self) {
+    _basudie_endDeath(self);
     func_800A0CF4(self, 0);
     bapitch_setIdeal(self, 0.0f);
     baroll_setIdeal(self, 0.0f);
 }
 
-s32 bsdie_entrypoint_3(s32 arg0) {
+s32 bsdie_fallDeath_getScript(s32 arg0) {
     return D_80800960_bsdie[arg0];
 }
 
-void bsdie_entrypoint_4(PlayerState* self) {
+void bsdie_startDeath(PlayerState* self) {
     AnimCtrl* temp_v0;
 
     temp_v0 = baanim_getAnimCtrlPtr(self);
@@ -112,37 +112,37 @@ void bsdie_entrypoint_4(PlayerState* self) {
     anctrl_setPlaybackType(temp_v0, 1);
     anctrl_start(temp_v0);
     self->unk16C = 250.0f;
-    _basudie_entrypoint_4(self, 250.0f, 510.0f, -1400.0f, 30.0f, 4.0f);
+    _basudie_startDeath(self, 250.0f, 510.0f, -1400.0f, 30.0f, 4.0f);
     func_800A0CF4(self, 1);
     bapitch_setAngularVelocity(self, 1000.0f, 12.0f);
-    func_8009D820(self, 1.0f);
+    basfx_playRandomSound(self, 1.0f);
     self->unk15C.word = 0;
 }
 
-void bsdie_entrypoint_5(PlayerState* self) {
+void bsdie_updateDeath(PlayerState* self) {
     AnimCtrl* sp24;
     BanjoStateId nextState;
 
     sp24 = baanim_getAnimCtrlPtr(self);
     nextState = BS_STATE_0_INVALID;
-    _basudie_entrypoint_5(self);
+    _basudie_updateDeath(self);
     baphysics_set_target_horizontal_velocity(self, self->unk16C);
     switch (self->unk15C.word)
     {
         case 3:
             break;
         case 0:
-            if (func_8008DF8C(self, 0x96) != 0) {
+            if (player_isAboutToLand(self, 0x96) != 0) {
                 baanim_setEnd(self, 0.1863f);
                 self->unk15C.word = 1;
             }
             break;
         case 1:
             if (player_isStable(self) != 0) {
-                func_8009DF18(self, 0x428, 1.0f, 0x4650);
-                _bamotor_entrypoint_1(self, 1.0f, 1.0f, 0.4f);
-                func_80800000_bsdie(self);
-                func_8009E058(self);
+                basfx_playWithVolume(self, 0x428, 1.0f, 0x4650);
+                _bamotor_play(self, 1.0f, 1.0f, 0.4f);
+                bsdie_spawnDustRing(self);
+                basfx_playDeathSound(self);
                 baanim_setEnd(self, 0.3333f);
                 self->unk15C.word = 2;
             }
@@ -150,7 +150,7 @@ void bsdie_entrypoint_5(PlayerState* self) {
         case 2:
             self->unk16C = ml_max_f(self->unk16C - 12.0f, 0.0f);
             if (self->unk16C > 140.0f) {
-                _badust_entrypoint_9(self);
+                _badust_emitDirectionalDust(self);
             }
             if (anctrl_isStopped(sp24) != 0) {
                 baanim_setEnd(self, 1.0f);
@@ -159,24 +159,24 @@ void bsdie_entrypoint_5(PlayerState* self) {
             }
             break;
     }
-    if (_basudie_entrypoint_7(self) != 0) {
+    if (_basudie_isUnderwaterDeath(self) != 0) {
         nextState = 0x54;
     }
     bs_setState(self, nextState);
 }
 
-void bsdie_entrypoint_6(PlayerState* self) {
-    _basudie_entrypoint_6(self);
+void bsdie_exitDeath(PlayerState* self) {
+    _basudie_endDeath(self);
     bapitch_setIdeal(self, 0.0f);
     baroll_setIdeal(self, 0.0f);
     func_800A0CF4(self, 0);
 }
 
-s32 bsdie_entrypoint_7(s32 arg0) {
+s32 bsdie_state102_getScript(s32 arg0) {
     return D_80800970_bsdie[arg0];
 }
 
-void bsdie_entrypoint_8(PlayerState* self) {
+void bsdie_state103_init(PlayerState* self) {
     AnimCtrl* temp_v0;
 
     temp_v0 = baanim_getAnimCtrlPtr(self);
@@ -188,36 +188,36 @@ void bsdie_entrypoint_8(PlayerState* self) {
     anctrl_setDuration(temp_v0, 3.8f);
     anctrl_setPlaybackType(temp_v0, 1);
     anctrl_start(temp_v0);
-    _basudie_entrypoint_4(self, self->unk16C, 510.0f, -1400.0f, 30.0f, 3.3999999f);
+    _basudie_startDeath(self, self->unk16C, 510.0f, -1400.0f, 30.0f, 3.3999999f);
     bapitch_setAngularVelocity(self, 1000.0f, 12.0f);
-    func_8009D820(self, 1.0f);
+    basfx_playRandomSound(self, 1.0f);
     self->unk15C.word = 0;
 }
 
-void bsdie_entrypoint_9(PlayerState* self) {
+void bsdie_state103_update(PlayerState* self) {
     AnimCtrl* sp24;
     BanjoStateId nextState;
 
     sp24 = baanim_getAnimCtrlPtr(self);
     nextState = BS_STATE_0_INVALID;
-    _basudie_entrypoint_5(self);
+    _basudie_updateDeath(self);
     baphysics_set_target_horizontal_velocity(self, self->unk16C);
     switch (self->unk15C.word)
     {
     case 3:
         break;
     case 0:
-        if (func_8008DF8C(self, 0xC8) != 0) {
+        if (player_isAboutToLand(self, 0xC8) != 0) {
             baanim_setEndAndDuration(self, 0.1961f, 3.1f);
             self->unk15C.word = 1;
         }
         break;
     case 1:
         if (player_isStable(self) != 0) {
-            func_8009DF18(self, 0x428, 1.0f, 0x4650);
-            _bamotor_entrypoint_1(self, 1.0f, 1.0f, 0.4f);
-            func_80800000_bsdie(self);
-            func_8009E058(self);
+            basfx_playWithVolume(self, 0x428, 1.0f, 0x4650);
+            _bamotor_play(self, 1.0f, 1.0f, 0.4f);
+            bsdie_spawnDustRing(self);
+            basfx_playDeathSound(self);
             baanim_setEnd(self, 0.75f);
             self->unk15C.word = 2;
         }
@@ -225,7 +225,7 @@ void bsdie_entrypoint_9(PlayerState* self) {
     case 2:
         self->unk16C = ml_max_f(self->unk16C - 7.0f, 0.0f);
         if (self->unk16C > 140.0f) {
-            _badust_entrypoint_9(self);
+            _badust_emitDirectionalDust(self);
         }
         if (anctrl_isStopped(sp24) != 0) {
             baanim_setEnd(self, 1.0f);
@@ -234,18 +234,18 @@ void bsdie_entrypoint_9(PlayerState* self) {
         }
         break;
     }
-    if (_basudie_entrypoint_7(self) != 0) {
+    if (_basudie_isUnderwaterDeath(self) != 0) {
         nextState = 0x54;
     }
     bs_setState(self, nextState);
 }
 
-void bsdie_entrypoint_10(PlayerState* self) {
-    _basudie_entrypoint_6(self);
+void bsdie_state103_end(PlayerState* self) {
+    _basudie_endDeath(self);
     bapitch_setIdeal(self, 0.0f);
     baroll_setIdeal(self, 0.0f);
 }
 
-s32 bsdie_entrypoint_11(s32 arg0) {
+s32 bsdie_state103_getScript(s32 arg0) {
     return D_80800980_bsdie[arg0];
 }

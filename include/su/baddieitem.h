@@ -3,9 +3,9 @@
 
 #include "common.h"
 
-void _subaddieitem_entrypoint_0(s32, u32, s32, s32);
-void _subaddieitem_entrypoint_1(void*, s32);
-void _subaddieitem_entrypoint_2(s32);
-s32 _subaddieitem_entrypoint_3(Actor*, s32*, void*);
+void _subaddieitem_init(s32, u32, s32, s32);
+void _subaddieitem_setType(void*, s32);
+void _subaddieitem_lockControls(s32);
+s32 _subaddieitem_updateInteraction(Actor*, s32*, void*);
 
 #endif

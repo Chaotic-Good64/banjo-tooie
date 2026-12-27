@@ -11,7 +11,7 @@
 #include "bs/kaz/move.h"
 #include "player.h"
 #include "bs.h"
-BsScript _bskazow_entrypoint_0(BsScriptType);
-BsScript _bskazow_entrypoint_1(BsScriptType);
+BsScript _bskazow_state100_getScript(BsScriptType);
+BsScript _bskazow_state13A_getScript(BsScriptType);
 
 #endif // __BS_KAZ_OW_H__

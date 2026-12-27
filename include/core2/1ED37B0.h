@@ -4,9 +4,9 @@
 #include "common.h"
 
 
-void func_800F9EC0(s32, s32);
-s32 func_800F9F04(s32, PlayerState*);
-s32 func_800F9F18(s32, PlayerState*);
-void func_800F9F2C(s32, s32);
-void func_800F9F74(s32);
+void player_adjustHealth(s32, s32);
+s32 player_getCharacterHealth(s32, PlayerState*);
+s32 player_getCharacterMaxHealth(s32, PlayerState*);
+void player_setCharacterHealth(s32, s32);
+void player_setMaxHealth(s32);
 #endif

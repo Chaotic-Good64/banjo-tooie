@@ -3,11 +3,11 @@
 
 #include "common.h"
 
-s32 _suexpressmorph_entrypoint_0(s32);
-void _suexpressmorph_entrypoint_1(void*);
-void _suexpressmorph_entrypoint_2(void*);
-void _suexpressmorph_entrypoint_3(void*, s32);
+s32 _suexpressmorph_getDataSize(s32);
+void _suexpressmorph_update(void*);
+void _suexpressmorph_applyMorph(void*);
+void _suexpressmorph_setId(void*, s32);
 void _suexpressmorph_entrypoint_4(void*);
-void _suexpressmorph_entrypoint_5(void*, s16);
+void _suexpressmorph_init(void*, s16);
 
 #endif

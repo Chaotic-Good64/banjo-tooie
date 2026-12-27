@@ -14,9 +14,9 @@
 
 void _bamovehover_entrypoint_0(s32 arg0);
 void _bamovehover_entrypoint_1(PlayerState*);
-void _bamovehover_entrypoint_2(PlayerState*);
-void _bamovehover_entrypoint_3(PlayerState*, f32*);
-void _bamovehover_entrypoint_4(PlayerState*, f32*);
+void _bamovehover_updatePosition(PlayerState*);
+void _bamovehover_setPosition(PlayerState*, f32*);
+void _bamovehover_setOffset(PlayerState*, f32*);
 
 
 #endif // __BA_MOVE_HOVER__

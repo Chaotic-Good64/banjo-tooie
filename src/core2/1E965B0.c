@@ -21,29 +21,32 @@ typedef struct {
 #define GET_BUTTON_DATA(x) ((ButtonData*)&(x)[1])
 
 // This holds the current analog stick values for the two joystick axes.
-#define GET_ANALOG_STICK_VALUES(x) ((f32*)&GET_BUTTON_DATA(x)[(x)->unk4])
+#define GET_ANALOG_STICK_VALUES(x) ((f32*)&GET_BUTTON_DATA(x)[(x)->history_len])
 
-static ButtonData* __get_button_data_ptr(unkfunc_800BCE84* arg0, s32 arg1) {
+static ButtonData* __get_button_data_ptr(InputHistory* arg0, s32 arg1) {
     return &GET_BUTTON_DATA(arg0)[arg1];
 }
 
-static f32* __get_stick_data_ptr(unkfunc_800BCE84* arg0) {
+static f32* __get_stick_data_ptr(InputHistory* arg0) {
     return GET_ANALOG_STICK_VALUES(arg0);
 }
 
-u8 func_800BCCF4(unkfunc_800BCE84* arg0) {
+// Which controller port this history reads from.
+u8 inputHistory_getControllerIndex(InputHistory* arg0) {
     return arg0->controller_index;
 }
 
-s32 func_800BCCFC(unkfunc_800BCE84* arg0, ButtonId button, s32 arg2) {
-    arg2 = arg0->unk4 - arg2;
-    arg2 += arg0->unk8[button];
-    arg2 %= arg0->unk4;
+// Was the button down, looking back a number of changes in its history?
+s32 inputHistory_wasDownChangesAgo(InputHistory* arg0, ButtonId button, s32 arg2) {
+    arg2 = arg0->history_len - arg2;
+    arg2 += arg0->latest[button];
+    arg2 %= arg0->history_len;
     
     return __get_button_data_ptr(arg0, arg2)->data[button].pressed;
 }
 
-u32 func_800BCD78(unkfunc_800BCE84* arg0, ButtonId button, s32 arg2) {
+// How many frames a past (or the current, if 0) up/down state of a button lasted.
+u32 inputHistory_getStateLengthChangesAgo(InputHistory* arg0, ButtonId button, s32 arg2) {
     s32 temp_a3;
     u32 start_time;
     u32 end_time;
@@ -53,48 +56,49 @@ u32 func_800BCD78(unkfunc_800BCE84* arg0, ButtonId button, s32 arg2) {
     // Needed for matching.
     do {} while (0);
 
-    arg2 = arg0->unk4 - arg2;
-    arg2 += arg0->unk8[button];
-    arg2 %= arg0->unk4;
+    arg2 = arg0->history_len - arg2;
+    arg2 += arg0->latest[button];
+    arg2 %= arg0->history_len;
     
     start_time = __get_button_data_ptr(arg0, arg2)->data[button].timestamp;
     if (temp_a3 == 0) {
         end_time = arg0->counter;
     } else {
-        end_time = __get_button_data_ptr(arg0, (arg2 + 1) % arg0->unk4)->data[button].timestamp;
+        end_time = __get_button_data_ptr(arg0, (arg2 + 1) % arg0->history_len)->data[button].timestamp;
     }
     
     return end_time - start_time;
 }
 
-s32 func_800BCE84(unkfunc_800BCE84* arg0, ButtonId button) {
-    return __get_button_data_ptr(arg0, arg0->unk8[button])->data[button].pressed;
+// Is the button down right now?
+s32 inputHistory_isDown(InputHistory* arg0, ButtonId button) {
+    return __get_button_data_ptr(arg0, arg0->latest[button])->data[button].pressed;
 }
 
-// Time since released
-s32 func_800BCEC0(unkfunc_800BCE84* arg0, ButtonId button) {
+// Frames since the button was let go (0 while it is held).
+s32 inputHistory_framesSinceReleased(InputHistory* arg0, ButtonId button) {
     ButtonData* temp_v0;
 
-    temp_v0 = __get_button_data_ptr(arg0, arg0->unk8[button]);
+    temp_v0 = __get_button_data_ptr(arg0, arg0->latest[button]);
     if (temp_v0->data[button].pressed) {
         return 0;
     }
     return arg0->counter - temp_v0->data[button].timestamp;
 }
 
-// Time since pressed
-s32 func_800BCF28(unkfunc_800BCE84* arg0, ButtonId button) {
+// Frames the button has been held (0 while it is up).
+s32 inputHistory_framesHeld(InputHistory* arg0, ButtonId button) {
     ButtonData* temp_v0;
 
-    temp_v0 = __get_button_data_ptr(arg0, arg0->unk8[button]);
+    temp_v0 = __get_button_data_ptr(arg0, arg0->latest[button]);
     if (!temp_v0->data[button].pressed) {
         return 0;
     }
     return arg0->counter - temp_v0->data[button].timestamp;
 }
 
-// Get joystick values
-void func_800BCF90(unkfunc_800BCE84* arg0, f32* joystick_values_out) {
+// Copies the analogue stick (x, y).
+void inputHistory_getStick(InputHistory* arg0, f32* joystick_values_out) {
     f32* joystick_values;
 
     joystick_values = __get_stick_data_ptr(arg0);
@@ -102,51 +106,57 @@ void func_800BCF90(unkfunc_800BCE84* arg0, f32* joystick_values_out) {
     joystick_values_out[1] = joystick_values[1];
 }
 
-int func_800BCFC4(unkfunc_800BCE84* arg0, ButtonId button) {
+// True only on the frame the button was let go.
+int inputHistory_justReleased(InputHistory* arg0, ButtonId button) {
     ButtonData* temp_v0;
 
-    temp_v0 = __get_button_data_ptr(arg0, arg0->unk8[button]);
+    temp_v0 = __get_button_data_ptr(arg0, arg0->latest[button]);
     return !temp_v0->data[button].pressed && (arg0->counter - temp_v0->data[button].timestamp) == 1;
 }
 
-int func_800BD030(unkfunc_800BCE84* arg0, ButtonId button) {
+// True only on the frame the button went down.
+int inputHistory_justPressed(InputHistory* arg0, ButtonId button) {
     ButtonData* temp_v0;
 
-    temp_v0 = __get_button_data_ptr(arg0, arg0->unk8[button]);
+    temp_v0 = __get_button_data_ptr(arg0, arg0->latest[button]);
     return temp_v0->data[button].pressed && (arg0->counter - temp_v0->data[button].timestamp) == 1;
 }
 
-void func_800BD09C(unkfunc_800BCE84* arg0) {
+// Frees the history.
+void inputHistory_free(InputHistory* arg0) {
     heap_free(arg0);
 }
 
-unkfunc_800BCE84* func_800BD0BC(unkfunc_800BCE84* arg0) {
-    return (unkfunc_800BCE84*)defrag(arg0);
+// Lets the memory manager move the history; returns its new address.
+InputHistory* inputHistory_defrag(InputHistory* arg0) {
+    return (InputHistory*)defrag(arg0);
 }
 
-unkfunc_800BCE84* func_800BD0DC(s32 arg0) {
-    unkfunc_800BCE84* ret = (unkfunc_800BCE84*)heap_alloc(sizeof(unkfunc_800BCE84) + sizeof(ButtonData) * arg0 + sizeof(f32) * 2);
+// Makes a new history keeping history_len changes per button.
+InputHistory* inputHistory_new(s32 arg0) {
+    InputHistory* ret = (InputHistory*)heap_alloc(sizeof(InputHistory) + sizeof(ButtonData) * arg0 + sizeof(f32) * 2);
     ret->counter = 0x64;
     ret->controller_index = 0xFF;
-    ret->unk5 = 0;
-    ret->unk4 = arg0;
-    func_800BD138(ret);
+    ret->mode = 0;
+    ret->history_len = arg0;
+    inputHistory_clear(ret);
     return ret;
 }
 
-void func_800BD138(unkfunc_800BCE84* arg0) {
+// Forgets all button changes and centres the stick.
+void inputHistory_clear(InputHistory* arg0) {
     s32 i;
     s32 j;
     ButtonData* cur_data;
 
     for (i = 0; i < BUTTON_COUNT; i++) {
-        arg0->unk8[i] = 0;
-        arg0->unk16[i] = 0;        
+        arg0->latest[i] = 0;
+        arg0->scripted_timer[i] = 0;        
     }
 
     // Clear every button data buffer.
     cur_data = GET_BUTTON_DATA(arg0);
-    for (i = 0; i < arg0->unk4; i++) {
+    for (i = 0; i < arg0->history_len; i++) {
         for (j = 0; j < BUTTON_COUNT; j++) {
             cur_data->data[j].pressed = 0;
             cur_data->data[j].timestamp = 0;
@@ -159,23 +169,25 @@ void func_800BD138(unkfunc_800BCE84* arg0) {
     ((f32*)cur_data)[0] = ((f32*)cur_data)[1] = 0.0f;
 }
 
-void func_800BD268(unkfunc_800BCE84* arg0, s32 arg1) {
+// Connects the history to a controller port and switches it to live input.
+void inputHistory_setController(InputHistory* arg0, s32 arg1) {
     arg0->controller_index = arg1;
-    func_800BD28C(arg0, 2);
+    inputHistory_setMode(arg0, INPUT_MODE_LIVE);
 }
 
-void func_800BD28C(unkfunc_800BCE84* arg0, s32 arg1) {
+// Switches where presses come from (INPUT_MODE_*).
+void inputHistory_setMode(InputHistory* arg0, s32 arg1) {
     s32 i;
-    arg0->unk5 = arg1;
-    if (arg1 == 1) {
+    arg0->mode = arg1;
+    if (arg1 == INPUT_MODE_SCRIPTED) {
         for (i = 0; i < BUTTON_COUNT; i++) {
-            arg0->unk16[i] = 0;
+            arg0->scripted_timer[i] = 0;
         }
     }
 }
 
-//update
-void func_800BD2D0(unkfunc_800BCE84* arg0) {
+// Once per frame: reads the controller (live mode) or ticks the scripted timers, recording every button change. REMAP HOOK: the four controller_get* calls at the top decide which physical button becomes which ButtonId.
+void inputHistory_update(InputHistory* arg0) {
     s32 i;
     s32 j;
     s32 sp8C;
@@ -184,34 +196,34 @@ void func_800BD2D0(unkfunc_800BCE84* arg0) {
     s32 is_pressed;
     s32 sp48[BUTTON_COUNT];
 
-    if (arg0->unk5 == 2) {
+    if (arg0->mode == INPUT_MODE_LIVE) {
         sp8C = arg0->controller_index;
-        sp48[BUTTON_START] = func_80015F84(arg0->controller_index); //get start Button
-        func_80015F28(sp8C, &sp48[BUTTON_Z]); //pfsManager_copyShouldButtons
-        func_80015FFC(sp8C, &sp48[BUTTON_D_UP]); //pfsManager_copyDPadButtons
-        func_80015E80(sp8C, &sp48[BUTTON_A]); //pfsManager_copyFaceButtons
+        sp48[BUTTON_START] = controller_getStartFrames(arg0->controller_index); //get start Button
+        controller_getSideButtons(sp8C, &sp48[BUTTON_Z]); //pfsManager_copyShouldButtons
+        controller_getDpad(sp8C, &sp48[BUTTON_D_UP]); //pfsManager_copyDPadButtons
+        controller_getFaceButtons(sp8C, &sp48[BUTTON_A]); //pfsManager_copyFaceButtons
         for (i = 0; i < BUTTON_COUNT; i++) {
-            prev_data = __get_button_data_ptr(arg0, arg0->unk8[i]);
+            prev_data = __get_button_data_ptr(arg0, arg0->latest[i]);
             is_pressed = sp48[i] ? 1 : 0;
             was_pressed = prev_data->data[i].pressed;
             if (is_pressed ^ was_pressed) {
-                arg0->unk8[i]++;
-                arg0->unk8[i] %= arg0->unk4;
-                prev_data = __get_button_data_ptr(arg0, arg0->unk8[i]);
+                arg0->latest[i]++;
+                arg0->latest[i] %= arg0->history_len;
+                prev_data = __get_button_data_ptr(arg0, arg0->latest[i]);
                 prev_data->data[i].timestamp = arg0->counter;
                 prev_data->data[i].pressed = is_pressed;
             }
         }
-        func_80016068(sp8C, __get_stick_data_ptr(arg0));
-    } else if (arg0->unk5 == 1) {
+        controller_getStick(sp8C, __get_stick_data_ptr(arg0));
+    } else if (arg0->mode == INPUT_MODE_SCRIPTED) {
         for (j = 0; j < BUTTON_COUNT; j++) {
-            if (arg0->unk16[j] != 0) {
-                s32 temp_s3 = __get_button_data_ptr(arg0, arg0->unk8[j])->data[j].pressed;
-                arg0->unk16[j]--;
-                if (!arg0->unk16[j]) {
-                    arg0->unk8[j] = arg0->unk8[j] + 1;
-                    arg0->unk8[j] %= arg0->unk4;
-                    prev_data = __get_button_data_ptr(arg0, arg0->unk8[j]);
+            if (arg0->scripted_timer[j] != 0) {
+                s32 temp_s3 = __get_button_data_ptr(arg0, arg0->latest[j])->data[j].pressed;
+                arg0->scripted_timer[j]--;
+                if (!arg0->scripted_timer[j]) {
+                    arg0->latest[j] = arg0->latest[j] + 1;
+                    arg0->latest[j] %= arg0->history_len;
+                    prev_data = __get_button_data_ptr(arg0, arg0->latest[j]);
                     prev_data->data[j].timestamp = arg0->counter;
                     prev_data->data[j].pressed = temp_s3 ^ 1;
                 }

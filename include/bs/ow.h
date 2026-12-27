@@ -15,10 +15,10 @@
 
 extern s32 D_80800150_bsow[];
 
-extern void _bsow_entrypoint_0(PlayerState *self);
-extern void _bsow_entrypoint_1(PlayerState *self);
-extern void _bsow_entrypoint_2(PlayerState *self);
-extern BsScript _bsow_entrypoint_3(BsScriptType);
+extern void _bsow_startBounce(PlayerState *self);
+extern void _bsow_updateBounce(PlayerState *self);
+extern void _bsow_restoreBouncePhysics(PlayerState *self);
+extern BsScript _bsow_getScript(BsScriptType);
 
 
 #endif // __BS_OW_H__

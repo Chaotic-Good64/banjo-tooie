@@ -3,7 +3,7 @@
 
 #include "common.h"
 
-s32 _chfaircoinbox_entrypoint_0(ActorMarker*, f32*);
-void _chfaircoinbox_entrypoint_1(ActorMarker*);
+s32 _chfaircoinbox_getPosition(ActorMarker*, f32*);
+void _chfaircoinbox_startRewardDialogue(ActorMarker*);
 
 #endif

@@ -19,24 +19,26 @@ typedef struct {
 	s16 unk4;
 	s16 unk6;
 	s16 unk8;
-	s16 unkB;
+	s16 unkA;
 	s16 unkC;
 	s16 unkE;
-	s32 unk10;
+	f32 unk10;
 	f32 unk14;
 	f32 unk18;
-	u8 unk1C_5 : 3;
-	u8 unk1C_4 : 1;
-	u8 unk1C_3 : 1;
-	u8 unk1C_0 : 3;
-	u8 unk1D_5 : 3;
-	u8 unk1D_4 : 1;
-	u8 unk1D_3 : 1;
-	u8 unk1D_2 : 1;
-	u8 unk1D_1 : 1;
-	u8 unk1D_0 : 1;
-	u8 unk1E;
-	u8 unk1F;
+	u32 unk1C_31 : 1;
+	u32 unk1C_30 : 1;
+	u32 unk1C_29 : 1;
+	u32 unk1C_28 : 1;
+	u32 unk1C_27 : 1;
+	u32 unk1C_24 : 3;
+	u32 unk1C_23 : 1;
+	u32 unk1C_22 : 1;
+	u32 unk1C_21 : 1;
+	u32 unk1C_20 : 1;
+	u32 unk1C_19 : 1;
+	u32 unk1C_18 : 1;
+	u32 unk1C_17 : 1;
+	u32 unk1C_0 : 17;
 	s32 unk20;
 	u8 unk24;
 	u8 unk25;
@@ -45,12 +47,28 @@ typedef struct {
 	s16 unk2A;
 	f32 unk2C;
 	f32 unk30;
-	u8 unk34[0xB0-0x34];
-	s16 unkB0;
-	s16 unkB2;
-	u8 unkB4[0x240-0xB4];
+	s16 unk34;
+	s16 unk36;
+	f32 unk38;
+	s32 unk3C[5];
+	s16 unk50[5];
+	s16 unk5A[5][3];
+	u8 unk78[5];
+	f32 unk80[5];
+	s8 unk94[5];
+	f32 unk9C[5];
+	s16 unkB0[30];
+	s16 unkEC[30];
+	s16 unk128[30][3];
+	s16 unk1DC[30];
+	u8 unk218[30];
+	s16 unk236;
+	s16 unk238;
+	char *unk23C;
 	s16 unk240;//Text Asset Id
-	u8 unk242[0x250 - 0x242];
+	void (*unk244)();
+	void (*unk248)();
+	ActorMarker *unk24C;
 	s8 unk250;
 	s8 unk251;
 	s8 unk252;
@@ -61,63 +79,63 @@ typedef struct {
 	f32 unk25C;
 } OptionState;
 
-void _gcnewoption_entrypoint_0(OptionState*);
-void _gcnewoption_entrypoint_1(OptionState*, GraphicsBuffers*);
+void _gcnewoption_update(OptionState*);
+void _gcnewoption_draw(OptionState*, GraphicsBuffers*);
 
 //Get Memory Size of option menu
-int gcnewoption_entrypoint_2(void);
-int _gcnewoption_entrypoint_2(void);
+int gcnewoption_getSize(void);
+int _gcnewoption_getSize(void);
 
-void _gcnewoption_entrypoint_4(Actor*, u32, u32*, u32, s32);
-void _gcnewoption_entrypoint_5(OptionState*, void*, u8, s32, ActorMarker*);
-void _gcnewoption_entrypoint_6(OptionState*, u32);
-void gcnewoption_entrypoint_7(OptionState* a0);
-void _gcnewoption_entrypoint_7(OptionState* a0);
+void _gcnewoption_initActor(Actor*, u32, u32*, u32, s32);
+void _gcnewoption_init(OptionState*, void*, u8, s32, ActorMarker*);
+void _gcnewoption_freeActor(OptionState*, u32);
+void gcnewoption_free(OptionState* a0);
+void _gcnewoption_free(OptionState* a0);
 //Setup number of visible options
-void _gcnewoption_entrypoint_8(OptionState*, u32);
+void _gcnewoption_setOptionCount(OptionState*, u32);
 
 //Setup number of usable options
-void _gcnewoption_entrypoint_9(OptionState*, u32);
+void _gcnewoption_setTotalOptionCount(OptionState*, u32);
 
 
-void _gcnewoption_entrypoint_10(OptionState*, u8);
-void _gcnewoption_entrypoint_11(OptionState*);
+void _gcnewoption_setMode(OptionState*, u8);
+void _gcnewoption_start(OptionState*);
 
 
 //Setup Option Text
-void gcnewoption_entrypoint_12(OptionState* a0, u32 optionIndex, s16 textIndex);
-void _gcnewoption_entrypoint_12(OptionState* a0, u32 optionIndex, s16 textIndex);
-void _gcnewoption_entrypoint_13(OptionState*, u32, u32*);
-void _gcnewoption_entrypoint_14(OptionState*, u32, u32, u32, f32);
+void gcnewoption_setOptionText(OptionState* a0, u32 optionIndex, s16 textIndex);
+void _gcnewoption_setOptionText(OptionState* a0, u32 optionIndex, s16 textIndex);
+void _gcnewoption_setOptionColor(OptionState*, u32, u32*);
+void _gcnewoption_setTitleScroll(OptionState*, u32, u32, u32, f32);
 
-s32 _gcnewoption_entrypoint_17();
+s32 _gcnewoption_isOptionOff();
 
-s32 _gcnewoption_entrypoint_19(OptionState*, s32);
-void _gcnewoption_entrypoint_21(OptionState*, u32);
-void _gcnewoption_entrypoint_23(OptionState*, u32);
-void _gcnewoption_entrypoint_28(OptionState*);
-void _gcnewoption_entrypoint_29(OptionState*, s32);
-void _gcnewoption_entrypoint_30(OptionState*, s32*);
-void _gcnewoption_entrypoint_31(OptionState*, s32, s16);
-void _gcnewoption_entrypoint_32(OptionState*, u32);
-void _gcnewoption_entrypoint_34(OptionState*, u32); 
-u32 _gcnewoption_entrypoint_35();
+s32 _gcnewoption_isOptionUnavailable(OptionState*, s32);
+void _gcnewoption_setOptionOff(OptionState*, u32);
+void _gcnewoption_setOptionUnavailable(OptionState*, u32);
+void _gcnewoption_setAnimationSpeed(OptionState*);
+void _gcnewoption_setSelectedHighlightOnly(OptionState*, s32);
+void _gcnewoption_randomizeOptionTexts(OptionState*, s32*);
+void _gcnewoption_setOptionTextId(OptionState*, s32, s16);
+void _gcnewoption_setTitleTextId(OptionState*, u32);
+void _gcnewoption_setTitleText(OptionState*, u32); 
+u32 _gcnewoption_setNoTitle();
 void _gcnewoption_entrypoint_36(OptionState*);
 
 //Hide Options
-u32 gcnewoption_entrypoint_37(OptionState* a0, u32 a1);
-u32 _gcnewoption_entrypoint_37(OptionState* a0, u32 a1);
+u32 gcnewoption_enterSelectionState(OptionState* a0, u32 a1);
+u32 _gcnewoption_enterSelectionState(OptionState* a0, u32 a1);
 
-s32 _gcnewoption_entrypoint_38(OptionState*, u32);
-s32 _gcnewoption_entrypoint_39(OptionState*);
+s32 _gcnewoption_enterCloseState(OptionState*, u32);
+s32 _gcnewoption_enterCancelState(OptionState*);
 
-void _gcnewoption_entrypoint_40(OptionState*, s32, s32, s32, f32, f32);
+void _gcnewoption_setLayout(OptionState*, s32, s32, s32, f32, f32);
 
-void gcnewoption_entrypoint_41(OptionState*, u8);
-void _gcnewoption_entrypoint_41(OptionState*, u8);
+void gcnewoption_setSelection(OptionState*, s32);
+void _gcnewoption_setSelection(OptionState*, s32);
 
-void _gcnewoption_entrypoint_42(OptionState*, f32);
-void _gcnewoption_entrypoint_46(OptionState*, u8);
+void _gcnewoption_setTransitionDelay(OptionState*, f32);
+void _gcnewoption_setController(OptionState*, s32);
 void _gcnewoption_entrypoint_49(OptionState*, u8);
 
 #endif

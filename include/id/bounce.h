@@ -3,7 +3,7 @@
 
 #include "common.h"
 
-void _idbounce_entrypoint_6();
-void _idbounce_entrypoint_7();
+void _idbounce_updateContact();
+void _idbounce_setBounceVelocity();
 
 #endif

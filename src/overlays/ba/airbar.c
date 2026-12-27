@@ -1,12 +1,12 @@
 #include "ba/airbar.h"
 
-void baairbar_entrypoint_0(PlayerState *self, s32 arg1) {
-    if (flag_getValue(FLAG_0E9_MAGIC_SUNLIGHT_OXYGENATED_WATER) && _gclevel_entrypoint_4(0x10)) 
+void baairbar_updateDrain(PlayerState *self, s32 arg1) {
+    if (flag_getValue(FLAG_0E9_MAGIC_SUNLIGHT_OXYGENATED_WATER) && _gclevel_hasLevelFlag(0x10)) 
     {
         return;
     }
     
-    if (!func_8008DAA8(self)) 
+    if (!player_isSelected(self)) 
     {
         return;
     }
@@ -19,11 +19,11 @@ void baairbar_entrypoint_0(PlayerState *self, s32 arg1) {
     switch (arg1) 
     {
         case 1:
-            func_800CF494();
+            meter_stopAirDrain();
             break;
 
         case 2:
-            func_800CF2D4(1);
+            meter_startAirDrain(1);
             break;
     }
 }

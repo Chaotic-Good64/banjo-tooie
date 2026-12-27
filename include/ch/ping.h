@@ -3,6 +3,6 @@
 
 #include "common.h"
 
-void _chping_entrypoint_0(s32);
+void _chping_spawn(s32);
 
 #endif

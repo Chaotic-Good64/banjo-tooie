@@ -20,12 +20,12 @@ typedef struct {
     u8 unk4;
 }D_80127110_Data;
 
-void func_800A5BE0();
-void func_800A5C94(void);
-void func_800A5CF0(s32);
+void actor_initManager();
+void actor_updateManager(void);
+void actor_setManagerActive(s32);
 void func_800A5CFC();
-void func_800A5D1C();
-void func_800A5D6C(void);
-D_80127110_Data* func_800A5D60();
+void actor_updateWorld();
+void actor_defragManager(void);
+D_80127110_Data* actor_getManager();
 
 #endif

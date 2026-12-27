@@ -51,36 +51,36 @@
 #include "player.h"
 
 s32 func_8009F300(void);
-f32 func_8009F308(PlayerState *);
+f32 player_getYawToTarget(PlayerState *);
 // func_8009F354
-f32 func_8009F3BC(PlayerState *, f32, f32, f32, f32);
-s32 func_8009F440(PlayerState*, f32*, f32*, s32*, s32*, f32);
-s32 func_8009F678(PlayerState*, s32, s32, f32);
-s32 func_8009F860(PlayerState*, s32, s32, s32, f32, f32);
-// func_8009FA20
-s32 func_8009FBB0(PlayerState *, f32[3], f32);
-// func_8009FBE8
-void func_8009FC34(PlayerState *, s32);
-void func_8009FC80(PlayerState*);
-void func_8009FD24(PlayerState *, s32);
-void func_8009FE58(PlayerState*);
+f32 player_calcTimeToFallToHeight(PlayerState *, f32, f32, f32, f32);
+s32 player_pushOutOfRotatedBox(PlayerState*, f32*, f32*, f32*, f32*, f32);
+s32 player_pushOutOfBox(PlayerState*, s32, s32, f32);
+s32 player_pushOutOfCylinder(PlayerState*, f32*, f32, f32, f32, f32);
+// player_pushOutOfSphere
+s32 player_spawnWaterBubbles(PlayerState *, f32[3], f32);
+// player_getTargetOffset
+void player_spawnWaterRipple(PlayerState *, s32);
+void player_spawnJumpParticles(PlayerState*);
+void player_spawnSplash(PlayerState *, s32);
+void player_updateStepEffects(PlayerState*);
 void func_8009FE78(PlayerState*);
 // bs_getTypeOfJump
 // func_8009FF00
-void func_8009FF44(PlayerState*, s32, f32, f32, f32, f32); 
-void func_8009FFD8(PlayerState *, BaAnimUpdateType anim_update_type, YawType yaw_state, s32 arg2, BaPhysicsType arg3);
-void func_800A0024(PlayerState*);
-// func_800A0064
-s32 func_800A00CC(PlayerState *, f32[3]);
-void func_800A0110(PlayerState*, AnimCtrl*);
-// func_800A0150
-void func_800A0180(PlayerState *);
-BanjoStateId func_800A01F8(PlayerState *, BanjoStateId arg1);
-BanjoStateId func_800A02DC(PlayerState *, BanjoStateId arg1);
-void func_800A042C(PlayerState *);
-void func_800A046C(PlayerState *);
-BanjoStateId func_800A04F4(PlayerState*, BanjoStateId);
+void baanim_playSpeedScaled(PlayerState*, s32, f32, f32, f32, f32); 
+void player_setUpdateTypes(PlayerState *, BaAnimUpdateType anim_update_type, YawType yaw_state, s32 arg2, BaPhysicsType arg3);
+void player_updateAimAtTarget(PlayerState*);
+// player_aimAtPosition
+s32 player_setIdealYawToPosition(PlayerState *, f32[3]);
+void player_setDroneAnimation(PlayerState*, AnimCtrl*);
+// player_playSoundEffectWithFade
+void player_startDeathMusic(PlayerState *);
+BanjoStateId bs_getStateFromInput(PlayerState *, BanjoStateId arg1);
+BanjoStateId bs_getStateFromPendingFlags(PlayerState *, BanjoStateId arg1);
+void player_resetPitchAndRoll(PlayerState *);
+void player_exitJiggyDance(PlayerState *);
+BanjoStateId bs_getRollOrPackWhackState(PlayerState*, BanjoStateId);
 BanjoStateId bs_getTypeOfGroundedAttack(PlayerState*, BanjoStateId);
-void func_800A05DC(PlayerState*);
+void player_restoreLastLocation(PlayerState*);
 
 #endif // __CORE2_1E78BF0_H__

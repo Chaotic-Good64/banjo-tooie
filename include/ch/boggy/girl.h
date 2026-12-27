@@ -28,6 +28,6 @@
 #include "su/deflect.h"
 #include "su/expression.h"
 
-void func_80800B28_chboggygirl(Actor* arg0);
+void chboggygirl_freeExpression(Actor* arg0);
 
 #endif

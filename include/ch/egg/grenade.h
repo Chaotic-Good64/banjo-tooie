@@ -20,9 +20,9 @@
 #include "core2/1EDED00.h"
 #include "core2/1EE1510.h"
 
-void _chegggrenade_entrypoint_0(ActorMarker* arg0);
+void _chegggrenade_explode(ActorMarker* arg0);
 
-void _chegggrenade_entrypoint_2(f32*, f32*, f32*, s32);
-void _chegggrenade_entrypoint_3(f32*, f32*, f32*, s32);
+void _chegggrenade_spawnRearEgg(f32*, f32*, f32*, s32);
+void _chegggrenade_spawnEgg(f32*, f32*, f32*, s32);
 
 #endif

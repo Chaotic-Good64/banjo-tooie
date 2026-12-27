@@ -6,22 +6,26 @@
 
 #include "core2/1EB5980.h"
 
-void func_800BE9B0();
-void func_800BE9E4(GraphicsBuffers*);
-void func_800BEA24(GraphicsBuffers*);
-s32 func_800BEA88(s32);
-s32 func_800BEAAC(f32[3], f32*);
-s32 func_800BEC10();
-s32 func_800BEC1C();
-void func_800BED18(s32*, s32*);
-s32 func_800BED70(f32*, f32*, s16**, s32, f32);
-s32 func_800BEE40(f32*, f32*, f32*, f32);
-s32 func_800BEF00(f32[3], f32[3], f32[3], s32);
-s32 func_800BF3E4();
-void func_800BF48C(u8, u8, u8);
-void func_800BF58C(void);
-s32 func_800BF6B8();
-void func_800BF744(s32, s32);
-s32 func_800BF8E4();
-s32 func_800BFAA4();
+void mapModel_updateSections();
+#ifndef MERGE_OWN_func_800BE9E4
+void mapModel_drawPrimarySection(GraphicsBuffers*);
+#endif
+#ifndef MERGE_OWN_func_800BEA24
+void mapModel_drawSecondarySection(GraphicsBuffers*);
+#endif
+s32 mapModel_getSectionId(s32);
+s32 mapModel_checkCollision(f32[3], f32*);
+s32 mapModel_getRefPoints();
+s32 mapModel_getZoneData();
+void mapModel_getCollisionBounds(s32*, s32*);
+s32 mapModel_getTrianglesInBounds(f32*, f32*, s16**, s32, f32);
+s32 mapModel_checkSphereCollision(f32*, f32*, f32*, f32);
+s32 mapModel_checkFloorCollision(f32[3], f32[3], f32[3], s32);
+int mapModel_isDrawn();
+void mapModel_setColor(s32 arg0, s32 arg1, s32 arg2);
+void mapModel_defrag(void);
+s32 mapModel_getSectionStatus();
+void mapModel_setAppendageVisibility(s32, s32);
+s32 mapModel_getLightingType();
+s32 mapModel_hasSections();
 #endif

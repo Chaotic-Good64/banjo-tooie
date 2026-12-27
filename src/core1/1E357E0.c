@@ -2,7 +2,7 @@
 
 extern OSThread* D_8007D820[];
 
-void func_8001DCB0(OSThread* t, __OSThreadOddFpStorage* fp_storage, s32 id, void (*entry)(void*), void* arg, void* sp, OSPri p) {
+void thread_create(OSThread* t, __OSThreadOddFpStorage* fp_storage, s32 id, void (*entry)(void*), void* arg, void* sp, OSPri p) {
     osCreateThread(t, id, entry, arg, sp, p);
     t->odd_float_save = fp_storage;
     if (fp_storage != NULL) {
@@ -11,7 +11,7 @@ void func_8001DCB0(OSThread* t, __OSThreadOddFpStorage* fp_storage, s32 id, void
     D_8007D820[id] = t;
 }
 
-void func_8001DD28(OSThread* t, __OSThreadOddFpStorage* fp_storage, s32 id, void (*entry)(void*), void* arg, void* sp, OSPri p) {
+void thread_createWithFloatStorage(OSThread* t, __OSThreadOddFpStorage* fp_storage, s32 id, void (*entry)(void*), void* arg, void* sp, OSPri p) {
     osCreateThread(t, id, entry, arg, sp, p);
     t->odd_float_save = fp_storage;
     if (fp_storage != NULL) {
@@ -22,6 +22,6 @@ void func_8001DD28(OSThread* t, __OSThreadOddFpStorage* fp_storage, s32 id, void
 }
 
 // get_thread
-OSThread* func_8001DDA4(s32 id) {
+OSThread* thread_getById(s32 id) {
     return D_8007D820[id];
 }

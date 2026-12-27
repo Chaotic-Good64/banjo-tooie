@@ -3,6 +3,6 @@
 
 #include "common.h"
 
-void _chjigsawdance_entrypoint_1(Actor*, s32);
+void _chjigsawdance_setState(Actor*, s32);
 
 #endif

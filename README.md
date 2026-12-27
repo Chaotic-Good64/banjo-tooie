@@ -1,12 +1,10 @@
-# Banjo Tooie Decomp
+# Banjo-Tooie decomp
 
-| Category  | DecompedSize /    Total | OfFolder%  | OfTotal%|
-| ------------- | ------------- | ------------- | ------------- |
-| all  | 740244 /  2904832  | 25.4832% | 25.4832% / 100.0000% |
-| boot  | 15936 /    15936  | 100.0000% | 0.5486% /   0.5486% |
-| core1  | 65192 /   153680  | 42.4206% |2.2443% /   5.2905%|
-| core2  | 184936 /   616096  | 30.0174% | 6.3667% /  21.2094% |
-| overlays  | 474180 /  2119120  | 22.3763% | 16.3238% /  72.9516% |
+Fork of [Mr-Wiseguy/banjo-tooie](https://github.com/Mr-Wiseguy/banjo-tooie), finished up with AI. Builds a matching (uncompressed) US 1.0 ROM.
+
+About 93% of the functions have names. They're guesses from reading the code, so expect a few to be off. They're also in `names.csv` if you want them for something else.
+
+Bring your own ROM. PC port: [banjo-tooie-pc](https://github.com/Chaotic-Good64/banjo-tooie-pc)
 
 ## Setup
 

@@ -16,10 +16,10 @@
 #include "core2/1E76CC0.h"
 #include "core2/1EC8070.h"
 
-extern void _bskazflamethrower_entrypoint_0(PlayerState *self, f32 arg1[3], s32 arg2);
-extern void _bskazflamethrower_entrypoint_1(PlayerState *self);
-extern void _bskazflamethrower_entrypoint_2(PlayerState *self);
-extern void _bskazflamethrower_entrypoint_3(PlayerState *self);
-BsScript _bskazflamethrower_entrypoint_4(BsScriptType);
+extern void _bskazflamethrower_getMuzzlePosition(PlayerState *self, f32 arg1[3], s32 arg2);
+extern void _bskazflamethrower_stop(PlayerState *self);
+extern void _bskazflamethrower_enter(PlayerState *self);
+extern void _bskazflamethrower_updateAttack(PlayerState *self);
+BsScript _bskazflamethrower_getScript(BsScriptType);
 
 #endif // __BS_KAZ_FLAMETHROWER_H__

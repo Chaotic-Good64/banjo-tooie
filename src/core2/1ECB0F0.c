@@ -5,7 +5,7 @@ f32 func_800F1800(f32 a0)
     return mlAbsF(func_80013AAC(a0));
 }
 
-f32 func_800F1828(f32* arg0, f32* arg1) {
+f32 ml_getPitchBetween(f32* arg0, f32* arg1) {
     f32 temp_f0;
     f32 sp18;
     f32 temp_f2;
@@ -16,7 +16,7 @@ f32 func_800F1828(f32* arg0, f32* arg1) {
     return func_80013B7C(sp18, sqrtf(SQ(temp_f0) + SQ(temp_f2)));
 }
 
-s32 func_800F1884(f32* arg0, f32* arg1)
+s32 ml_getPitchFromVector(f32* arg0, f32* arg1)
 {
     f32 temp_f0_2;
 
@@ -30,7 +30,7 @@ s32 func_800F1884(f32* arg0, f32* arg1)
     return 1;
 }
 
-void func_800F18FC(f32* arg0, f32* arg1, f32* arg2) {
+void ml_getAnglesBetween(f32* arg0, f32* arg1, f32* arg2) {
     f32 sp24;
     f32 sp20;
     f32 sp1C;
@@ -44,7 +44,7 @@ void func_800F18FC(f32* arg0, f32* arg1, f32* arg2) {
     arg2[0] = func_80013B7C(sp20, sp18);
 }
 
-s32 func_800F1988(f32* arg0, f32* arg1, f32* arg2)
+s32 ml_getSlopeTiltAndYaw(f32* arg0, f32* arg1, f32* arg2)
 {
     f32 sp1C;
 
@@ -68,7 +68,7 @@ s32 func_800F1988(f32* arg0, f32* arg1, f32* arg2)
     return 1;
 }
 
-void func_800F1A88(f32* arg0, f32* arg1)
+void ml_getPitchYawFromVector(f32* arg0, f32* arg1)
 {
     f32 sp1C;
     f32 temp_f0;
@@ -81,7 +81,7 @@ void func_800F1A88(f32* arg0, f32* arg1)
     arg1[0] = func_80013B7C(arg0[1], sp1C);
 }
 
-void func_800F1AFC(f32* arg0, f32* arg1) {
+void ml_getRotationFromVector(f32* arg0, f32* arg1) {
     f32 sp1C;
     f32 temp_f0;
     f32 temp_f0_2;
@@ -96,7 +96,7 @@ void func_800F1AFC(f32* arg0, f32* arg1) {
     arg1[2] = 0.0f;
 }
 
-s32 func_800F1B78(f32* arg0, f32* arg1, f32 arg2, f32 arg3) {
+s32 ml_getSlopeRotation(f32* arg0, f32* arg1, f32 arg2, f32 arg3) {
     f32 sp3C;
     f32 sp38;
     f32 sp34;
@@ -104,7 +104,7 @@ s32 func_800F1B78(f32* arg0, f32* arg1, f32 arg2, f32 arg3) {
     s32 sp2C;
 
     ml_vec3f_clear(arg0);
-    sp2C = func_800F1988(arg1, &sp3C, &sp38);
+    sp2C = ml_getSlopeTiltAndYaw(arg1, &sp3C, &sp38);
     sp3C *= arg3;
     if (sp2C != 0)
     {
@@ -128,7 +128,7 @@ s32 func_800F1B78(f32* arg0, f32* arg1, f32 arg2, f32 arg3) {
     return sp2C;
 }
 
-f32 func_800F1C98(f32 arg0[3], f32 arg1[3]) {
+f32 ml_vec3f_getSineBetween(f32 arg0[3], f32 arg1[3]) {
     f32 sp2C;
     f32 sp28;
     f32 sp1C[3];
@@ -139,7 +139,7 @@ f32 func_800F1C98(f32 arg0[3], f32 arg1[3]) {
     return ml_vec3f_magnitude(sp1C) / (sp2C * sp28);
 }
 
-f32 func_800F1CF0(f32* arg0, f32* arg1) {
+f32 ml_getSignedYawSine(f32* arg0, f32* arg1) {
     f32 sp24;
     f32 sp20;
     f32 temp_f0_2;
@@ -165,7 +165,7 @@ f32 ml_balancedNormalizeAngle_diff_f(f32 arg0, f32 arg1)
     return ml_balancedNormalizeAngle_f(arg0 - arg1);
 }
 
-f32 func_800F1DF4(f32* arg0, f32* arg1)
+f32 ml_getYawBetween(f32* arg0, f32* arg1)
 {
     return func_80013B7C(arg1[0] - arg0[0], arg1[2] - arg0[2]);
 }
@@ -175,15 +175,15 @@ void func_800F1E28(s16* arg0, s16* arg1)
     func_80013B7C((arg1[0] - arg0[0]), (arg1[2] - arg0[2]));
 }
 
-s32 func_800F1E6C(f32* arg0, f32* arg1, f32* target_yaw)
+s32 ml_getYawBetweenIfDistinct(f32* arg0, f32* arg1, f32* target_yaw)
 {
     f32 sp1C[3];
 
     ml_getdiff_vec3f(sp1C, arg1, arg0);
-    return func_800F1EA4(sp1C, target_yaw);
+    return ml_getYawFromVector(sp1C, target_yaw);
 }
 
-s32 func_800F1EA4(f32* arg0, f32* arg1)
+s32 ml_getYawFromVector(f32* arg0, f32* arg1)
 {
     if ((arg0[0] != 0.0f) || ((arg0[2] != 0.0f)))
     {
@@ -197,12 +197,12 @@ s32 func_800F1EA4(f32* arg0, f32* arg1)
     }
 }
 
-f32 func_800F1F0C(f32* arg0, f32* arg1, f32 arg2)
+f32 ml_getYawErrorToPosition(f32* arg0, f32* arg1, f32 arg2)
 {
-    return ml_balancedNormalizeAngle_diff_f(func_800F1DF4(arg0, arg1), arg2);
+    return ml_balancedNormalizeAngle_diff_f(ml_getYawBetween(arg0, arg1), arg2);
 }
 
-f32 func_800F1F38(f32 arg0, f32 arg1, f32 arg2)
+f32 ml_stepAngleTowards(f32 arg0, f32 arg1, f32 arg2)
 {
     f32 var_f0;
     f32 var_f2;
@@ -226,7 +226,7 @@ f32 func_800F1F38(f32 arg0, f32 arg1, f32 arg2)
     return ml_normalizeAngle_f(arg0 + var_f0);
 }
 
-f32 func_800F1FF0(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4)
+f32 ml_easeAngle(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4)
 {
     f32 sp1C;
     f32 temp_f0;
@@ -256,7 +256,7 @@ f32 ml_absBalancedNormalizeAngle_diff_f(f32 arg0, f32 arg1)
     return mlAbsF(ml_balancedNormalizeAngle_diff_f(arg0, arg1));
 }
 
-s32 func_800F20BC(f32 arg0, f32 arg1, f32 arg2)
+s32 ml_isAngleWithin(f32 arg0, f32 arg1, f32 arg2)
 {
     return ml_absBalancedNormalizeAngle_diff_f(arg0, arg1) < arg2;
 }

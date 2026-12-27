@@ -3,13 +3,13 @@
 
 #include "common.h"
 
-void _subaddieaudioloop_entrypoint_0(Actor*, f32);
-void _subaddieaudioloop_entrypoint_2(Actor*);
-s8 _subaddieaudioloop_entrypoint_3(u8);
-s32 _subaddieaudioloop_entrypoint_4(Actor*, f32*, u32, u32*);
-void _subaddieaudioloop_entrypoint_5(Actor*, s32, s32, s32, s32*);
-u8 _subaddieaudioloop_entrypoint_6(u8, f32*, s32, s32, s32*, s32);
-u8 _subaddieaudioloop_entrypoint_7(u8, f32*, s32, s32*, s32);
-f32 _subaddieaudioloop_entrypoint_8(Actor*, f32*, s32, f32);
+void _subaddieaudioloop_setPitch(Actor*, f32);
+void _subaddieaudioloop_freeActorSource(Actor*);
+s8 _subaddieaudioloop_freeSource(u8);
+s32 _subaddieaudioloop_update(Actor*, f32*, u32, u32*);
+void _subaddieaudioloop_updateNear(Actor*, s32, s32, s32, s32*);
+u8 _subaddieaudioloop_setActiveInRange(u8, f32*, s32, s32, s32*, s32);
+u8 _subaddieaudioloop_setActive(u8, f32*, s32, s32*, s32);
+f32 _subaddieaudioloop_updateRepeating(Actor*, f32*, s32, f32);
 
 #endif

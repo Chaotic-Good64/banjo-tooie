@@ -5,22 +5,28 @@
 #include "ba/playerstate.h"
 #include "nc/pod.h"
 
-void func_8010F9C0(s32, s32);
-s32 func_8010FAE4(s32);
-void func_8010FAEC(GraphicsBuffers*, s32);
-void func_8010FBD4(s32);
-void func_8010FC38(s32);
+void camera_setMode(s32, s32);
+s32 camera_getMode(s32);
+void camera_drawSelectedFloorEffect(GraphicsBuffers*, s32);
+void camera_free(s32);
+void camera_update(s32);
+#ifndef MERGE_OWN_func_8010FD38
 void func_8010FD38(s32, f32);
-void func_8010FD60(s32, s32);
+#endif
+#ifndef MERGE_OWN_func_8010FD60
+void camera_setClipOverride(s32, s32);
+#endif
 void func_8010FD88(s32);
-void func_8010FE00(s32, s32, s32);
-void func_8010FE14(s32, f32*, f32*);
-void func_8010FE34(s32, s32);
-void func_8010FFB0(s32, s32, s32);
-PlayerState* func_80110014(s32);
-void* func_80110024(s32);
-void func_801100E4(s32, s32);
-void func_80110164(s32);
-void func_80110588(PlayerState*);
+void camera_setEnabled(s32, s32, s32);
+#ifndef MERGE_OWN_func_8010FE14
+void camera_setPositionRotation(s32, f32*, f32*);
+#endif
+void camera_placeAtStartPosition(s32, s32);
+void camera_getPositionRotation(s32, s32, s32);
+PlayerState* camera_getPlayerCamera(s32);
+void* camera_getPod(s32);
+void camera_copyState(s32, s32);
+void camera_updateClipPlanes(s32);
+void bacamera_update(PlayerState*);
 
 #endif

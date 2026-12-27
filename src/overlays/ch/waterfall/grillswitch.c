@@ -1,11 +1,20 @@
 #include "ch/waterfall/grillswitch.h"
+#include "gameflags.h"
 
-#pragma GLOBAL_ASM("asm/nonmatchings/overlays/ch/waterfall/grillswitch/chwaterfallgrillswitch_update.s")
+s32 chwaterfallgrillswitch_eventHandler(Actor *actor, s32 event, s32 arg2) {
+    if (event == 7) {
+        event_sendToActorsOfType(0x11B, 7, 0);
+    }
+    return _chswitch_actor33F_eventHandler(actor, event, arg2);
+}
 
-#pragma GLOBAL_ASM("asm/nonmatchings/overlays/ch/waterfall/grillswitch/func_80800054_chwaterfallgrillswitch.s")
+void chwaterfallgrillswitch_init(Actor *arg0) {
+    _chswitch_initWithAnimation(arg0, FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG);
+    _chswitch_setFlags(arg0, 0x201);
+}
 
 extern ActorData D_80800090_chwaterfallgrillswitch;
-ActorData* chwaterfallgrillswitch_entrypoint_0()
+ActorData* chwaterfallgrillswitch_getActorData()
 {
     return &D_80800090_chwaterfallgrillswitch;
 }

@@ -3,7 +3,9 @@
 
 #include <ultra64.h>
 
+#ifndef MERGE_OWN_func_800139F8
 f32 func_800139F8(f32);
+#endif
 f32 func_80013A7C(f32);
 f32 ml_normalizeAngle_f(f32); // mlNormalizeAngle() 0 to 360
 f32 ml_balancedNormalizeAngle_f(f32);  //mlAbsNormalized() -180 to 180

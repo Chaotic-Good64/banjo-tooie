@@ -7,13 +7,13 @@
 #include "core2/1EC8070.h"
 
 
-s32 func_8009C030();
+s32 player_getPositionInfoSize();
 
 //Clear Position History
-void func_8009C038(PlayerState*);
+void player_resetPositionInfo(PlayerState*);
 
-void func_8009C08C(PlayerState*);
-void func_8009C0BC(PlayerState*, f32*);
+void player_resetFrameDisplacement(PlayerState*);
+void player_setPositionInfo(PlayerState*, f32*);
 
 //Set Player Coordinates
 void player_setCoords(PlayerState*, f32[3]);
@@ -34,11 +34,11 @@ void player_getOlderCoords(PlayerState*, f32*);
 
 //Add Vertical to Player
 void player_addVertical(PlayerState*, f32);
-void func_8009C1CC(PlayerState*, f32*);
-void func_8009C1F8(PlayerState *, f32[3]);
+void player_getPendingDisplacement(PlayerState*, f32*);
+void player_setPendingDisplacement(PlayerState *, f32[3]);
 
 //Decay Position To Storage
 void player_oldCoordsToStorage(PlayerState*);
-void func_8009C25C(PlayerState*);
+void player_applyPendingDisplacement(PlayerState*);
 
 #endif // __CORE2_1E75920_H__

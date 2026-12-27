@@ -16,16 +16,16 @@
 #include "core2/1ECB9F0.h"
 #include "core2/1ECD170.h"
 
-void _bamovespline_entrypoint_0(PlayerState*, f32*);
-extern s32 _bamovespline_entrypoint_1(PlayerState *self, f32);
-extern s32 _bamovespline_entrypoint_2(PlayerState *self);
+void _bamovespline_getFacing(PlayerState*, f32*);
+extern s32 _bamovespline_isNearStart(PlayerState *self, f32);
+extern s32 _bamovespline_hasReachedForwardEnd(PlayerState *self);
 extern s32 _bamovespline_entrypoint_3(PlayerState *self);
-s32 _bamovespline_entrypoint_4(PlayerState*);
+s32 _bamovespline_isActive(PlayerState*);
 extern void _bamovespline_entrypoint_5(PlayerState*);
-extern void _bamovespline_entrypoint_6(PlayerState*);
-void _bamovespline_entrypoint_7(PlayerState*, s32);
-void _bamovespline_entrypoint_8(PlayerState*);
-void _bamovespline_entrypoint_9(PlayerState*, f32);
-extern void _bamovespline_entrypoint_10(PlayerState*);
+extern void _bamovespline_reset(PlayerState*);
+void _bamovespline_setSpline(PlayerState*, s32);
+void _bamovespline_start(PlayerState*);
+void _bamovespline_setProgress(PlayerState*, f32);
+extern void _bamovespline_update(PlayerState*);
 
 #endif // __BA_MOVE_SPLINE_H__

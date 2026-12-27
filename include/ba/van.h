@@ -15,13 +15,13 @@ typedef struct ba_van_s {
     f32 unk14;
 } BaVan;
 
-void _bavan_entrypoint_1(PlayerState*);
-void _bavan_entrypoint_2(PlayerState*);
-void _bavan_entrypoint_3(PlayerState*);
-void _bavan_entrypoint_4(PlayerState*, f32);
-void _bavan_entrypoint_5(PlayerState*, f32);
-void _bavan_entrypoint_6(PlayerState*, f32);
-void _bavan_entrypoint_7(PlayerState*, f32);
-void _bavan_entrypoint_8(PlayerState*);
+void _bavan_update(PlayerState*);
+void _bavan_freeSound(PlayerState*);
+void _bavan_initSound(PlayerState*);
+void _bavan_setTurnSpeed(PlayerState*, f32);
+void _bavan_setTurnAngle(PlayerState*, f32);
+void _bavan_setModelSpinSpeed(PlayerState*, f32);
+void _bavan_setModelSpinAngle(PlayerState*, f32);
+void _bavan_updateMovementEffects(PlayerState*);
 
 #endif 

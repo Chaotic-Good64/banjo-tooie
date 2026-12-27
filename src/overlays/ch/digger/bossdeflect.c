@@ -1,7 +1,7 @@
 #include "ch/digger/bossdeflect.h"
 
 extern ActorData D_80800040_chdiggerbossdeflect;
-ActorData* chdiggerbossdeflect_entrypoint_0()
+ActorData* chdiggerbossdeflect_getActorData()
 {
     return &D_80800040_chdiggerbossdeflect;
 }

@@ -50,11 +50,11 @@
 #include "ch/skeletonexplode.h"
 
 
-ActorData* chheggy_entrypoint_0(void);
-ActorData* _chheggy_entrypoint_0(void);
+ActorData* chheggy_actor514_getActorData(void);
+ActorData* _chheggy_actor514_getActorData(void);
 
-ActorData* chheggy_entrypoint_1(void);
-ActorData* _chheggy_entrypoint_1(void);
+ActorData* chheggy_actor52A_getActorData(void);
+ActorData* _chheggy_actor52A_getActorData(void);
 
 
 #endif

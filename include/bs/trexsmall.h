@@ -43,13 +43,13 @@
 #include "core2/anctrl.h"
 #include "player.h"
 #include "bs.h"
-BsScript _bstrexsmall_entrypoint_8(BsScriptType);
-BsScript _bstrexsmall_entrypoint_9(BsScriptType);
-BsScript _bstrexsmall_entrypoint_10(BsScriptType);
-BsScript _bstrexsmall_entrypoint_11(BsScriptType);
-BsScript _bstrexsmall_entrypoint_12(BsScriptType);
-BsScript _bstrexsmall_entrypoint_13(BsScriptType);
-BsScript _bstrexsmall_entrypoint_14(BsScriptType);
+BsScript _bstrexsmall_state13F_getScript(BsScriptType);
+BsScript _bstrexsmall_state140_getScript(BsScriptType);
+BsScript _bstrexsmall_state141_getScript(BsScriptType);
+BsScript _bstrexsmall_state142_getScript(BsScriptType);
+BsScript _bstrexsmall_state143_getScript(BsScriptType);
+BsScript _bstrexsmall_state144_getScript(BsScriptType);
+BsScript _bstrexsmall_state145_getScript(BsScriptType);
 BsScript _bstrexsmall_entrypoint_15(BsScriptType);
 
 #endif

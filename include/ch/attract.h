@@ -13,7 +13,7 @@
 #include "core2/1EE1510.h"
 #include "su/baddiefade.h"
 
-void _chattract_entrypoint_1(s32);
-void _chattract_entrypoint_2(s32);
+void _chattract_queueSpawnActor(s32);
+void _chattract_spawnActor(s32);
 
 #endif

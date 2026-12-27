@@ -15,29 +15,29 @@
 #include "core2/1EDC070.h"
 #include "core2/1EE27C0.h"
 
-s32 func_8010C500(Actor*);
-s32 func_8010C710(Actor*);
-void func_8010C908(Actor*, f32*);
-void func_8010C93C(Actor*, f32*, f32);
-s32 func_8010C9B0(f32[3], u32);
-s32 func_8010C9FC(void*, s32, s32, s32);
-s32 func_8010CAC0(f32*, u32);
-s32 func_8010CB0C(f32[3], u32, u32, u32);
-s32 func_8010CB84(f32*, u32);
+s32 actor_isWithinActiveRegion(void *arg0);
+s32 player_getDistanceSqFromActor(Actor*);
+void player_pushOutOfActorBody(Actor*, f32*);
+void player_setClimbParams(Actor*, f32*, f32);
+s32 func_8010C9B0(f32 *pos, s32 range);
+s32 player_isPointInTargetCylinder(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+s32 player_isCachedWithinRange(f32 *pos, s32 range);
+s32 player_isCachedInCylinder(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+s32 player_isCachedWithinHorizontalRange(f32 *pos, s32 range);
 f32 func_8010CD28(Actor *);
-f32 func_8010CD50(Actor*, u32);
-s32 func_8010CD88(Actor*, f32, f32);
-s32 func_8010CFBC(f32*, s32, s32);
-void func_8010D09C(s32, f32*, f32);
-void func_8010D1E8();
-s32 func_8010D23C();
-s32 func_8010D248();
-void func_8010D254(f32*);
-s32 func_8010D278();
-s32 func_8010D290(s32);
-s32 func_8010D490(f32*, f32*, f32, f32, s32);
+f32 player_getCharacterYawFromActor(Actor*, u32);
+int player_isInActorViewAngle(Actor*, f32, f32);
+s32 player_isHitSphereNearPoint(f32*, s32, s32);
+void player_predictPosition(s32, f32*, f32);
+void player_cacheActiveState();
+s16 player_hasTarget(void);
+s16 player_canCachedPlayerReadInput(void);
+void player_getCachedCoords(f32*);
+s32 player_getCachedTransformation();
+s32 player_findCharacterNotInMask(s32);
+s32 player_findCharacterInCone(f32*, f32*, f32, f32, s32);
 s32 func_8010D5DC(s32, s32);
 void func_8010D600(f32*);
-void func_8010D690(Actor*);
+void player_pushAllOutOfActorSphere(Actor*);
 
 #endif

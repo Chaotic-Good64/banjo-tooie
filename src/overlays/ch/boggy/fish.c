@@ -9,7 +9,7 @@ typedef struct {
 
 void chboggyfish_update(Actor*);
 s32 chboggyfish_eventHandler(Actor*, s32, s32);
-void func_80800000_chboggyfish(Actor*, unkStructBoggyFish*);
+void chboggyfish_collect(Actor*, unkStructBoggyFish*);
 s32 D_80800210_chboggyfish[4] = { 0,0,0x3F99999A,0x04440049 };
 ActorData D_80800220_chboggyfish =
 {
@@ -20,7 +20,7 @@ ActorData D_80800220_chboggyfish =
 	/*0x8*/ D_80800210_chboggyfish,
 	/*0xC*/ chboggyfish_update,
 	/*0x10*/ func_80105834,
-	/*0x14*/ func_801018A4,
+	/*0x14*/ actor_drawWithOnscreenEvent,
 	/*0x18*/ 0x0000,
 	/*0x1A*/ 0x0000,
 	/*0x1C*/ 0.0f,
@@ -43,7 +43,7 @@ ActorData D_80800220_chboggyfish =
 
 
 
-void func_80800000_chboggyfish(Actor* arg0, unkStructBoggyFish* arg1)
+void chboggyfish_collect(Actor* arg0, unkStructBoggyFish* arg1)
 {
 	if ((arg1->unk24 >> 0x16) == 0)
 	{
@@ -63,24 +63,24 @@ s32 chboggyfish_eventHandler(Actor* arg0, s32 arg1, s32 arg2)
 	switch (arg1)
 	{
 		case EVENT_3E_ACTOR_TOUCHED:
-			func_80800000_chboggyfish(arg0, (unkStructBoggyFish*)arg2);
+			chboggyfish_collect(arg0, (unkStructBoggyFish*)arg2);
 			break;
 			//On Screen
 		case EVENT_1F_ACTOR_ONSCREEN:
-			func_801015D0(arg0);
-			temp_v0 = func_800D731C(arg0->marker->unk14);
+			actor_preDraw(arg0);
+			temp_v0 = asset_getModelVariant(arg0->marker->unk14);
 			if (temp_v0 != 0)
 			{
 				temp_f6 = BOGGYFISH_DATA(arg0)->unk10;
-				func_800DBE60(temp_v0, 0, temp_f6);
-				func_800DBE60(temp_v0, 1, temp_f6);
-				func_800DBE60(temp_v0, 2, temp_f6);
-				func_800DBE60(temp_v0, 3, temp_f6);
+				modelRender_setTextureOffset(temp_v0, 0, temp_f6);
+				modelRender_setTextureOffset(temp_v0, 1, temp_f6);
+				modelRender_setTextureOffset(temp_v0, 2, temp_f6);
+				modelRender_setTextureOffset(temp_v0, 3, temp_f6);
 			}
 			break;
 			//Start
 		case EVENT_95_ACTOR_SPAWNED:
-			if ((flag_getValue(FLAG_438_UNK) != 0) && (_glcutDll_entrypoint_20() == 0))
+			if ((flag_getValue(FLAG_438_UNK) != 0) && (_glcutDll_isSpecialCutsceneActive() == 0))
 			{
 				actor_mark_delete(arg0);
 				return 0;
@@ -112,7 +112,7 @@ void chboggyfish_update(Actor* arg0)
 	}
 }
 
-ActorData* chboggyfish_entrypoint_0()
+ActorData* chboggyfish_getActorData()
 {
     return &D_80800220_chboggyfish;
 }

@@ -29,11 +29,11 @@ void inventory_setup(void)
     inventory_init();
 }
 
-void func_800D154C(void)
+void inventory_relocatePeriodically(void)
 {
     Inventory* sp1C;
 
-    if (func_8001210C(0x3FF) == 0x1FF)
+    if (main_getFrameCountBits(0x3FF) == 0x1FF)
     {
         sp1C = D_8012B250.inventory;
         D_8012B250.unk4++;
@@ -119,7 +119,7 @@ void inventory_incrementValue(s32 inventoryId)
     inventory_addValue(inventoryId,1);
 }
 
-void func_800D1864(u32 inventoryId, u32 valueToSet, u32 arg2)
+void inventory_setValueById(u32 inventoryId, u32 valueToSet, u32 arg2)
 {
     s32 inventoryIndex;
 
@@ -127,18 +127,18 @@ void func_800D1864(u32 inventoryId, u32 valueToSet, u32 arg2)
     inventory_setValue(inventoryIndex, valueToSet);
     if (arg2 != 0)
     {
-        func_800D2498(D_8011AF50[inventoryIndex][0], D_8012B250.inventory->unk0[inventoryIndex] ^ ((s16*)&inventory_getValue)[inventoryIndex * 4], D_8011AF50[inventoryIndex][1]);
+        hud_setItemValue(D_8011AF50[inventoryIndex][0], D_8012B250.inventory->unk0[inventoryIndex] ^ ((s16*)&inventory_getValue)[inventoryIndex * 4], D_8011AF50[inventoryIndex][1]);
         return;
     }
     func_800D2770(D_8011AF50[inventoryIndex][0], D_8012B250.inventory->unk0[inventoryIndex] ^ ((s16*)&inventory_getValue)[inventoryIndex * 4]);
 }
 
-void func_800D192C(s32 inventoryId, u32 arg1)
+void inventory_refreshValue(s32 inventoryId, u32 arg1)
 {
-    func_800D1864(inventoryId, inventory_getValue(inventoryId), arg1);
+    inventory_setValueById(inventoryId, inventory_getValue(inventoryId), arg1);
 }
 
-void func_800D1960(s32 inventoryId, s32 arg1, s32 arg2)
+void inventory_setCapacity(s32 inventoryId, s32 arg1, s32 arg2)
 {
     s32 inventoryIndex;
     u32 valueToSet;
@@ -151,7 +151,7 @@ void func_800D1960(s32 inventoryId, s32 arg1, s32 arg2)
     D_8011AF50[inventoryIndex][1] = arg1;
     if (arg2 != 0)
     {
-        valueToSet = func_800D1A6C(inventoryId);
+        valueToSet = inventory_getCapacity(inventoryId);
     }
     else
     {
@@ -173,7 +173,7 @@ s32 inventory_getValue(s32 inventoryId)
 }
 
 
-u32 func_800D1A6C(u32 inventoryId)
+u32 inventory_getCapacity(u32 inventoryId)
 {
     s32 inventoryIndex;
 
@@ -191,7 +191,26 @@ u32 func_800D1A6C(u32 inventoryId)
     return D_8011AF50[inventoryIndex][1];
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EAAD80/func_800D1ACC.s")
+s32 inventory_getDefaultCapacity(s32 arg0) {
+    switch (arg0) {
+    case 0x40:
+        return 0x64;
+    case 0x41:
+        return 0x32;
+    case 0x42:
+        return 0x32;
+    case 0x43:
+        return 0x19;
+    case 0x44:
+        return 0xA;
+    case 0x46:
+        return 0x64;
+    case 0x47:
+        return 0xA;
+    default:
+        return 0;
+    }
+}
 
 s32 inventory_getInventIdFromPropId(PropId arg0)
 {
@@ -234,7 +253,7 @@ s32 inventory_hasZeroItems(s32 inventoryId)
     return inventory_getValue(inventoryId) == 0;
 }
 
-s32 func_800D1C5C(u32 arg0)
+s32 inventory_getFlagId(u32 arg0)
 {
     return D_8011AE50[arg0][0];
 }
@@ -244,8 +263,49 @@ s32 func_800D1C70()
     return 0x2A;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EAAD80/func_800D1C78.s")
+void func_800D1C78(u8 *arg0, u32 arg1) {
+    s32 i;
+    s32 count;
+    s32 value;
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EAAD80/func_800D1DFC.s")
+    inventory_init();
+    count = arg1 >> 1;
+    if (count > 0x15) {
+        count = 0x15;
+    }
+    for (i = 0; i < count; i++) {
+        value = (arg0[i * 2] << 8) | arg0[i * 2 + 1];
+        D_8012B250.inventory->unk0[i] = ((s16 *)&inventory_getValue)[i * 4] ^ value;
+    }
+}
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EAAD80/func_800D1F34.s")
+// Write the inventory, high byte first.
+void func_800D1DFC(u8 *arg0) {
+    s32 i;
+
+    for (i = 0; i < 0x15; i++) {
+        arg0[i * 2] = ((D_8012B250.inventory->unk0[i] ^ ((s16 *)&inventory_getValue)[i * 4]) >> 8) & 0xFF;
+        arg0[i * 2 + 1] = (D_8012B250.inventory->unk0[i] ^ ((s16 *)&inventory_getValue)[i * 4]) & 0xFF;
+    }
+}
+
+s32 _glgamedata_findSection(u8 *, s32, s32 *, u32 *);
+
+// Read one inventory value from saved game data, or -1.
+s32 inventory_getSavedItemValue(u8 *data, s32 inventoryId) {
+    s32 offset;
+    u32 size;
+    u8 *value;
+    s32 result;
+
+    if (_glgamedata_findSection(data, 4, &offset, &size)) {
+        inventoryId -= 0x40;
+        if ((s32) (size >> 1) < inventoryId) {
+            return -1;
+        }
+        value = data + offset + inventoryId * 2;
+        result = (value[0] << 8) | value[1];
+        return result;
+    }
+    return -1;
+}

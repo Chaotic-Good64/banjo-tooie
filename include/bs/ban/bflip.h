@@ -22,11 +22,11 @@
 #include "core2/1EC8070.h"
 #include "core2/1ECA640.h"
 
-void func_80800000_bsbanbflip(PlayerState *self);
+void bsbanbflip_updateTargetVelocity(PlayerState *self);
 void __bsbanbflip_set_substate(PlayerState *self, BanjoStateId next_state);
 void bsbanbflip_end(PlayerState *self);
 void bsbanbflip_init(PlayerState *self);
 void bsbanbflip_update(PlayerState *self);
-BsScript bsbanbflip_entrypoint_3(BsScriptType type);
+BsScript bsbanbflip_getScript(BsScriptType type);
 
 #endif // __BS_BAN_BFLIP__

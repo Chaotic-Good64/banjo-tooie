@@ -5,14 +5,14 @@
 #include <ultra64.h>
 #include "common.h"
 
-// func_80800000_bsdronevanish
-// func_808000CC_bsdronevanish
-// func_8080019C_bsdronevanish
-// func_808001E4_bsdronevanish
-// func_8080021C_bsdronevanish
-// func_808002A4_bsdronevanish
-// bsdronevanish_entrypoint_0
-// bsdronevanish_entrypoint_1
-// bsdronevanish_entrypoint_2
+// bsdronevanish_setPhase
+// bsdronevanish_updateEmitterPositions
+// bsdronevanish_setEmitterAsset
+// bsdronevanish_freeEmitters
+// bsdronevanish_initEmitters
+// bsdronevanish_updateParticles
+// bsdronevanish_enter
+// bsdronevanish_update
+// bsdronevanish_exit
 
 #endif // __BS_DRONE_VANISH__

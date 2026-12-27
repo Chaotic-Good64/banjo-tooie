@@ -3,17 +3,17 @@
 extern ActorData D_80800380_chjiggypost;
 extern f32 D_808003C8_chjiggypost[];
 
-ActorData* chjiggypost_entrypoint_0(void)
+ActorData* chjiggypost_getActorData(void)
 {
     return &D_80800380_chjiggypost;
 }
 
-void func_8080000C_chjiggypost(s32 arg0) 
+void chjiggypost_init(s32 arg0) 
 {
 
 }
 
-void func_80800014_chjiggypost(Actor* arg0, s32 arg1)
+void chjiggypost_startDialogue(Actor* arg0, s32 arg1)
 {
     u8 var_a2;
 
@@ -25,7 +25,7 @@ void func_80800014_chjiggypost(Actor* arg0, s32 arg1)
     {
         var_a2 = 0xF;
     }
-    _subaddiedialog_entrypoint_11(arg0->marker, arg1, var_a2, arg0->position, 0x97);
+    _subaddiedialog_show(arg0->marker, arg1, var_a2, arg0->position, 0x97);
     func_80101FDC(arg0, 2);
 }
 
@@ -37,15 +37,15 @@ void chjiggypost_update(Actor* arg0)
 
     if (func_800C0638() == 0)
     {
-        func_800D2498(0x10EU, collectable_getCollected(TYPE_1_JIGGY), 0U);
-        temp = _sujiggy_entrypoint_0();
+        hud_setItemValue(0x10EU, collectable_getCollected(TYPE_1_JIGGY), 0U);
+        temp = _sujiggy_getChallengeCount();
         temp_a0 = (arg0->unk74_7) - 0x33;
         if (temp <= temp_a0)
         {
             temp = _world_getJiggyRequirement(temp_a0) - collectable_getCollected(TYPE_1_JIGGY);
             if (temp > 0)
             {
-                func_800D2498(0x106U, temp, 0U);
+                hud_setItemValue(0x106U, temp, 0U);
             }
         }
     }
@@ -53,12 +53,12 @@ void chjiggypost_update(Actor* arg0)
     {
         if (flag_getValue(FLAG_4E8_FTT_ALTAR_OF_KNOWLEDGE) == 0)
         {
-            func_80800014_chjiggypost(arg0, 0x1512);
+            chjiggypost_startDialogue(arg0, 0x1512);
             return;
         }
-        if (_subaddiedialog_entrypoint_5(arg0->position, 0xFAU, 0x3CU, 0U) != 0)
+        if (_subaddiedialog_isPlayerPressingButtonInRange(arg0->position, 0xFAU, 0x3CU, 0U) != 0)
         {
-            if ((((s32)arg0->unk74_7) - 0x33) < _sujiggy_entrypoint_0())
+            if ((((s32)arg0->unk74_7) - 0x33) < _sujiggy_getChallengeCount())
             {
                 temp = 0x1517;
             }
@@ -78,12 +78,12 @@ void chjiggypost_update(Actor* arg0)
                     temp = 0x1514;
                 }
             }
-            func_80800014_chjiggypost(arg0, temp);
+            chjiggypost_startDialogue(arg0, temp);
         }
     }
 }
 
-void func_808001C4_chjiggypost(Actor* arg0, s32 arg1, s32 arg2)
+void chjiggypost_handleDialogueEnded(Actor* arg0, s32 arg1, s32 arg2)
 {
     s32 var_a1;
 
@@ -107,7 +107,7 @@ void func_808001C4_chjiggypost(Actor* arg0, s32 arg1, s32 arg2)
             {
                 var_a1 = 0x1516;
             }
-            func_80800014_chjiggypost(arg0, var_a1);
+            chjiggypost_startDialogue(arg0, var_a1);
         }
         else
         {
@@ -125,7 +125,7 @@ void func_808001C4_chjiggypost(Actor* arg0, s32 arg1, s32 arg2)
     }
     if ((arg1 == 0x1515) && (arg2 == 1))
     {
-        _gcgoto_entrypoint_1(MAP_151_IOH_JIGGYWIGGY_TEMPLE, 4);
+        _gcgoto_warpToMap(MAP_151_IOH_JIGGYWIGGY_TEMPLE, 4);
     }
 
 }
@@ -137,13 +137,13 @@ s32 chjiggypost_eventHandler(Actor* arg0, s32 arg1, s32 arg2)
     {
         //Finished a dialog
         case EVENT_2E_ACTOR_DIALOG_ENDED:
-            func_808001C4_chjiggypost(arg0, split->upper, split->lower);
+            chjiggypost_handleDialogueEnded(arg0, split->upper, split->lower);
         case EVENT_95_ACTOR_SPAWNED:
             break;
         case 0x30:
             return _world_getJiggyRequirement(arg0->unk74_7 - 0x33);
         case 0x52:
-            _gcdialogcamera_entrypoint_3(D_808003C8_chjiggypost, arg0->scale);
+            _gcdialogcamera_setScaledView(D_808003C8_chjiggypost, arg0->scale);
             break;
         default:
             return 0;

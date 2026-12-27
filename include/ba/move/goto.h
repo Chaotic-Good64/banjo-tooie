@@ -11,15 +11,15 @@
 #include "core2/1ECA640.h"
 #include "core2/1ECD170.h"
 
-extern void _bamovegoto_entrypoint_0(PlayerState *self);
-extern f32 _bamovegoto_entrypoint_3(PlayerState*);
-extern s32 _bamovegoto_entrypoint_4(PlayerState *self);
-extern void _bamovegoto_entrypoint_5(PlayerState*);
-extern void _bamovegoto_entrypoint_6(PlayerState*);
-extern void _bamovegoto_entrypoint_7(PlayerState *self, f32);
-extern void _bamovegoto_entrypoint_8(PlayerState*, f32);
-extern void _bamovegoto_entrypoint_11(PlayerState*, s32*, s32*);
-extern void _bamovegoto_entrypoint_12(PlayerState *self, f32 *);
-extern void _bamovegoto_entrypoint_13(PlayerState *self);
-void _bamovegoto_entrypoint_14(PlayerState*);
+extern void _bamovegoto_init(PlayerState *self);
+extern f32 _bamovegoto_getTargetDistance(PlayerState*);
+extern s32 _bamovegoto_isFinished(PlayerState *self);
+extern void _bamovegoto_start(PlayerState*);
+extern void _bamovegoto_resetState(PlayerState*);
+extern void _bamovegoto_setDuration(PlayerState *self, f32);
+extern void _bamovegoto_setSpeed(PlayerState*, f32);
+extern void _bamovegoto_setMovementCallbacks(PlayerState*, s32*, s32*);
+extern void _bamovegoto_setTargetPosition(PlayerState *self, f32 *);
+extern void _bamovegoto_startMovement(PlayerState *self);
+void _bamovegoto_update(PlayerState*);
 #endif // __BA_MOVE_GOTO_H__

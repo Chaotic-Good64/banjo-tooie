@@ -2,20 +2,20 @@
 
 extern s32 D_80800400_bsclaw[];
 
-void bsclaw_entrypoint_0(PlayerState* self)
+void bsclaw_resetAttack(PlayerState* self)
 {
-	func_8009E474(self);
-	func_800C6DA0(0x47);
+	player_restoreHitSpheres(self);
+	ability_markFirstUse(0x47);
 	baflag_clear(self, 0x1F);
 	func_800A0CF4(self, 0);
 }
 
-void bsclaw_entrypoint_1(PlayerState* self)
+void bsclaw_startAttack(PlayerState* self)
 {
 	f32 var_f0;
 
 	baanim_playForDuration_onceSmooth(self, 5, 1.4f);
-	func_8009FFD8(self, 1, 1, 1, 2);
+	player_setUpdateTypes(self, 1, 1, 1, 2);
 	baphysics_set_target_yaw(self, yaw_getIdeal(self));
 	baphysics_set_target_horizontal_velocity(self, 80.0f);
 	baflag_clear(self, 0x1F);
@@ -29,12 +29,12 @@ void bsclaw_entrypoint_1(PlayerState* self)
 		var_f0 = 0.0f;
 	}
 	_batimer_set(self, 0, var_f0);
-	func_8009E4AC(self);
-	func_8009E5A4(self, 2, 3);
-	func_8009E55C(self, 2, 40.0f);
+	player_saveHitSpheres(self);
+	player_setHitSphereModelPoint(self, 2, 3);
+	player_setHitSphereRadius(self, 2, 40.0f);
 }
 
-void bsclaw_entrypoint_2(PlayerState* self)
+void bsclaw_updateAttack(PlayerState* self)
 {
 	AnimCtrl* sp24;
 	BanjoStateId nextState;
@@ -70,13 +70,13 @@ void bsclaw_entrypoint_2(PlayerState* self)
 		baphysics_set_target_horizontal_velocity(self, 0.0f);
 	}
 	if (anctrl_isAt(sp24, 0.118799999f) != 0) {
-		func_8009DE38(self, 0x442C, 1.13f);
+		basfx_play(self, 0x442C, 1.13f);
 	}
 	if (anctrl_isAt(sp24, 0.288800001f) != 0) {
-		func_8009DE38(self, 0x442C, 1.1f);
+		basfx_play(self, 0x442C, 1.1f);
 	}
 	if (anctrl_isAt(sp24, 0.5f) != 0) {
-		func_8009DE38(self, 0x442C, 1.32f);
+		basfx_play(self, 0x442C, 1.32f);
 	}
 	if (anctrl_isStopped(sp24) != 0) {
 		nextState = BS_STATE_1_IDLE;
@@ -90,6 +90,6 @@ void bsclaw_entrypoint_2(PlayerState* self)
 	bs_setState(self, nextState);
 }
 
-s32 bsclaw_entrypoint_3(s32 arg0) {
+s32 bsclaw_getScript(s32 arg0) {
 	return D_80800400_bsclaw[arg0];
 }

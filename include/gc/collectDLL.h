@@ -21,13 +21,13 @@
 
 
 
-void gccollectDll_entrypoint_0(CollectableId);
-void gccollectDll_entrypoint_1();
-void _gccollectDll_entrypoint_2();
+void gccollectDll_clearTypeFlags(CollectableId);
+void gccollectDll_clearAllFlags();
+void _gccollectDll_resetFlags();
 void _gccollectDll_entrypoint_3();
 
-s32 func_808003E0_gccollectDll(s32*, s32*);
-void func_808005BC_gccollectDll(u32, Prop*);
-s32 func_80800660_gccollectDll(s16*, s32*);
-void func_808007D8_gccollectDll(Prop*);
+s32 gccollectDll_saveJiggies(s32*, s32*);
+void gccollectDll_spawnJiggy(u32, Prop*);
+s32 gccollectDll_loadJiggies(s16*, s32*);
+void gccollectDll_updateJiggyProp(Prop*);
 #endif

@@ -5,9 +5,9 @@
 #include "ba/playerstate.h"
 #include "core1/heap.h"
 
-extern void _bastatemem_entrypoint_0(PlayerState *self, s32);
-extern void _bastatemem_entrypoint_1(PlayerState *self);
+extern void _bastatemem_alloc(PlayerState *self, s32);
+extern void _bastatemem_free(PlayerState *self);
 void _bastatemem_entrypoint_2(PlayerState*);
-void _bastatemem_entrypoint_3(PlayerState*);
+void _bastatemem_reset(PlayerState*);
 
 #endif // __BA_STATEMEM_H__

@@ -4,6 +4,6 @@
 #include <ultra64.h>
 #include "common.h"
 
-void _chstinger_entrypoint_0(f32[3], f32[3], f32[3], f32, s32);
+void _chstinger_spawn(f32[3], f32[3], f32[3], f32, s32);
 
 #endif // __Ch_STINGER_H__

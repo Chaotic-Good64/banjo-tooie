@@ -22,3 +22,10 @@ D_B0000040 = 0xB0000040;
 /* IPL3 RSP RDRAM writes */
 D_A02FB1F4 = 0xA02FB1F4;
 D_A02FE1C0 = 0xA02FE1C0;
+
+/* 1E64F00 anim cache bounds: static in C, still referenced by anim_addCacheEntry asm */
+D_80126CC0 = 0x80126CC0;
+D_80126CC4 = 0x80126CC4;
+crash_stackTop = 0x8007E788;
+thread6_stackTop = 0x80045788;
+D_8011B960 = 0x8011B960;

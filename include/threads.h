@@ -17,9 +17,9 @@ enum {
 };
 
 // create_thread
-void func_8001DCB0(OSThread* t, __OSThreadOddFpStorage* fp_storage, s32 id, void (*entry)(void*), void* arg, void* sp, OSPri p);
+void thread_create(OSThread* t, __OSThreadOddFpStorage* fp_storage, s32 id, void (*entry)(void*), void* arg, void* sp, OSPri p);
 // create_thread_with_odd_floats
-void func_8001DD28(OSThread* t, __OSThreadOddFpStorage* fp_storage, s32 id, void (*entry)(void*), void* arg, void* sp, OSPri p);
+void thread_createWithFloatStorage(OSThread* t, __OSThreadOddFpStorage* fp_storage, s32 id, void (*entry)(void*), void* arg, void* sp, OSPri p);
 
 #define IDLE_THREAD_STACK_SIZE 0x200
 #define IDLE_THREAD_STACK_SIZE64 ((IDLE_THREAD_STACK_SIZE) / sizeof(u64))

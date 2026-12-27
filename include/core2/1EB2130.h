@@ -4,8 +4,8 @@
 #include "common.h"
 #include "freelist.h"
 
-f32 func_800D8840(s32);
-void func_800D88C0(void);
-s16* func_800D8F40();
+f32 mapSpline_getVelocityScale(s32);
+void mapRider_defrag(void);
+void * func_800D8F40(void);
 
 #endif

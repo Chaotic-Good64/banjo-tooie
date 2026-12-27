@@ -1,15 +1,15 @@
 #include "buffers.h"
 
 void rom_dma_read(u8*, u8*, u32);
-u8* func_8001A0A8();
-void func_8001A2B0();
-void func_8001C1E0(u8**, u8**);
-s32 func_8001C26C();
-s32 func_8001C28C();
+u8* zbuffer_get();
+void gfxBuffers_sync();
+void overlay_inflate(u8**, u8**);
+s32 overlay_updateCrc1();
+s32 overlay_updateCrc2();
 extern u8* D_8007E994;
 
 // Loads a non-relocatable overlay
-void func_80019EC0(s32 overlay_index, u8* ovl_start, u8* ovl_end, u8* ovl_rom_start, u8* ovl_rom_end, u8* ovl_text_start, u8* ovl_text_end, u8* ovl_rodata_start, u8* ovl_data_end, u8* ovl_bss_start, u8* ovl_bss_end) {
+void overlay_load(s32 overlay_index, u8* ovl_start, u8* ovl_end, u8* ovl_rom_start, u8* ovl_rom_end, u8* ovl_text_start, u8* ovl_text_end, u8* ovl_rodata_start, u8* ovl_data_end, u8* ovl_bss_start, u8* ovl_bss_end) {
     u8* compressed_data;
     s32 crc2;
     s32 crc1;
@@ -29,8 +29,8 @@ void func_80019EC0(s32 overlay_index, u8* ovl_start, u8* ovl_end, u8* ovl_rom_st
 
     // Get the buffer to hold the compressed data. 
     if (overlay_index != 0) {
-        func_8001A2B0();
-        compressed_data = func_8001A0A8();
+        gfxBuffers_sync();
+        compressed_data = zbuffer_get();
     } else {
         compressed_data = D_8007E994;
     }
@@ -39,14 +39,14 @@ void func_80019EC0(s32 overlay_index, u8* ovl_start, u8* ovl_end, u8* ovl_rom_st
     rom_dma_read(compressed_data, ovl_rom_start, ovl_rom_end - ovl_rom_start);
 
     // Decompress the overlay's .text section.
-    func_8001C1E0(&compressed_data, &ovl_start);
+    overlay_inflate(&compressed_data, &ovl_start);
     
     // Get the overlay's .text section checksums.
-    crc1 = func_8001C26C();
-    crc2 = func_8001C28C();
+    crc1 = overlay_updateCrc1();
+    crc2 = overlay_updateCrc2();
     
     // Decompress the overlay's .data/.rodata sections.
-    func_8001C1E0(&compressed_data, &ovl_start);
+    overlay_inflate(&compressed_data, &ovl_start);
 
     // Zero out the overlay's bss if it has a bss section.
     if (ovl_bss_start != NULL) {
@@ -57,7 +57,7 @@ void func_80019EC0(s32 overlay_index, u8* ovl_start, u8* ovl_end, u8* ovl_rom_st
         *ovl_bss++ = crc1;
         *ovl_bss++ = crc2;
         ovl_bss_start += 2; // Needed to match
-        *ovl_bss++ = func_8001C26C();
-        *ovl_bss++ = func_8001C28C();
+        *ovl_bss++ = overlay_updateCrc1();
+        *ovl_bss++ = overlay_updateCrc2();
     }
 }

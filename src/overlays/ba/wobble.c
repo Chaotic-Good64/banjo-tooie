@@ -7,9 +7,9 @@
 #include "core2/1EBA250.h"
 #include "core2/1ECA640.h"
 
-extern Unkfunc_800E0960_1 * func_80092AD8(PlayerState *);
+extern Unkfunc_800E0960_1 * player_getBoneOverrides(PlayerState *);
 
-s32 bawobble_entrypoint_0(void) {
+s32 bawobble_getStructSize(void) {
     return sizeof(BaWobble);
 }
 
@@ -25,7 +25,7 @@ void func_80800008_bawobble(PlayerState *self, s32 arg1) {
     self->wobble->unk1C = arg1;
 }
 
-void func_8080004C_bawobble(PlayerState *self, s32 arg1) {
+void bawobble_setState(PlayerState *self, s32 arg1) {
     if ((arg1 != 1) && (arg1 == 2)) {
         if (self->wobble->unkC == 2) {
             return;
@@ -36,56 +36,56 @@ void func_8080004C_bawobble(PlayerState *self, s32 arg1) {
     self->wobble->unkC = arg1;
 }
 
-void bawobble_entrypoint_1(PlayerState *self) {
+void bawobble_reset(PlayerState *self) {
     self->wobble->unk1D = 0;
     func_80800008_bawobble(self, 1);
-    func_8080004C_bawobble(self, 1);
-    bawobble_entrypoint_4(self, 0.0f, 0.0f);
+    bawobble_setState(self, 1);
+    bawobble_setFadeDurations(self, 0.0f, 0.0f);
 }
 
 void bawobble_entrypoint_2(PlayerState *self) {
-    func_8080004C_bawobble(self, 0);
+    bawobble_setState(self, 0);
 }
 
-void bawobble_entrypoint_3(PlayerState *self) {
+void bawobble_init(PlayerState *self) {
     self->wobble->unkC = 0;
-    func_8080004C_bawobble(self, 1);
-    bawobble_entrypoint_1(self);
+    bawobble_setState(self, 1);
+    bawobble_reset(self);
 }
 
-void bawobble_entrypoint_4(PlayerState *self, f32 arg1, f32 arg2) {
+void bawobble_setFadeDurations(PlayerState *self, f32 arg1, f32 arg2) {
     self->wobble->unk10 = arg1;
     self->wobble->unk14 = arg2;
 }
 
-void bawobble_entrypoint_5(PlayerState *self, f32 arg1, f32 arg2) {
+void bawobble_setScaleRange(PlayerState *self, f32 arg1, f32 arg2) {
     self->wobble->unk4 = arg1;
     self->wobble->unk0 = arg2;
 }
 
 void bawobble_entrypoint_6(PlayerState *self) {
-    func_8080004C_bawobble(self, 2);
+    bawobble_setState(self, 2);
 }
 
-void bawobble_entrypoint_7(PlayerState *self) {
+void bawobble_requestFadeOut(PlayerState *self) {
     self->wobble->unk1D = 1;
 } 
 
-void func_808001C0_bawobble(PlayerState *self, f32 arg1) {
+void bawobble_updateScale(PlayerState *self, f32 arg1) {
     f32 sp4C[3];
-    Unkfunc_800E0960_1 *sp48 = func_80092AD8(self);
+    Unkfunc_800E0960_1 *sp48 = player_getBoneOverrides(self);
     s32 i;
 
-    func_800E0AF0(sp48, 1.0f);
+    boneList_setBlend(sp48, 1.0f);
     timer_countUp(&self->wobble->unk8);
     for (i = 0; i < 3; i++) {
-        sp4C[i] = func_800F101C(self->wobble->unk8 + (0.2f*(f32)i)*0.25f, 0.2f);
+        sp4C[i] = ml_cosWaveNormalized_f(self->wobble->unk8 + (0.2f*(f32)i)*0.25f, 0.2f);
         sp4C[i] = ml_mapNormal_f(sp4C[i], self->wobble->unk0, self->wobble->unk4);
     }
-    func_800E0B8C(sp48, 3, arg1, sp4C[0], sp4C[1], sp4C[2]);
+    boneList_addScale(sp48, 3, arg1, sp4C[0], sp4C[1], sp4C[2]);
 }
 
-void bawobble_entrypoint_8(PlayerState *self) {
+void bawobble_update(PlayerState *self) {
     f32 sp2C;
 
     if(self->wobble->unkC != 2) {
@@ -104,9 +104,9 @@ void bawobble_entrypoint_8(PlayerState *self) {
             timer_reachedZero(&self->wobble->unk18);
             sp2C = ml_map_f(self->wobble->unk18, 0.0f, self->wobble->unk14, 0, 1.0f);
             if ((sp2C == 0.0f)) {
-                func_8080004C_bawobble(self, 1);
+                bawobble_setState(self, 1);
             }
             break;
     }
-    func_808001C0_bawobble(self, sp2C);
+    bawobble_updateScale(self, sp2C);
 }

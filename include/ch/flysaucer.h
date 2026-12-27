@@ -3,6 +3,6 @@
 
 #include "common.h"
 
-void _chflysaucer_entrypoint_0(s32, f32);
+void _chflysaucer_setAnimationTime(s32, f32);
 
 #endif

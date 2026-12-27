@@ -3,15 +3,15 @@
 
 #include "common.h"
 
-void _chexploder_entrypoint_3(void*, void*, u32);
-void _chexploder_entrypoint_4(Actor*, s16*, s32);
-void _chexploder_entrypoint_5(Actor*, s32, f32*, f32, f32, s32);
-void _chexploder_entrypoint_6(Actor*, f32, f32);
-void _chexploder_entrypoint_7(Actor*, f32, f32);
-void _chexploder_entrypoint_9(Actor*, s32, s32);
-void _chexploder_entrypoint_11(Actor*, s32*);
-void _chexploder_entrypoint_12(Actor*, s32);
-void _chexploder_entrypoint_13(s32, u32);
-void _chexploder_entrypoint_15(s32, u32, f32);
+void _chexploder_queueAtPosition(void*, void*, u32);
+void _chexploder_queueAtMarkerPosition(Actor*, s16*, s32);
+void _chexploder_queueModelAtPosition(Actor*, s32, f32*, f32, f32, s32);
+void _chexploder_setVelocityRange(Actor*, f32, f32);
+void _chexploder_setVerticalVelocityRange(Actor*, f32, f32);
+void _chexploder_setAppendageVisibility(Actor*, s32, s32);
+void _chexploder_hidePieces(Actor*, s32*);
+void _chexploder_setScaledCollisionRadius(Actor*, s32);
+void _chexploder_setImpactSoundPreset(s32, u32);
+void _chexploder_setParticleEffect(s32, u32, f32);
 
 #endif

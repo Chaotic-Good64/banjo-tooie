@@ -11,11 +11,11 @@ typedef struct ba_alarm_s {
 s32 baalarm_get_size(void);
 void baalarm_free(PlayerState *self);
 void baalarm_new(PlayerState *self);
-void baalarm_entrypoint_3(PlayerState *self, f32 arg1, f32 arg2);
+void baalarm_update(PlayerState *self, f32 arg1, f32 arg2);
 
-void func_80800294_baalarm(u8 id, s32 arg1);
+void baalarm_setSoundState(u8 id, s32 arg1);
 
-void _baalarm_entrypoint_3(PlayerState *, f32, f32);
+void _baalarm_update(PlayerState *, f32, f32);
 void _baalarm_free(PlayerState *);
 void _baalarm_new(PlayerState *);
 void _batimer_incrementBy(PlayerState *, s32, f32);

@@ -3,9 +3,9 @@
 
 #include "common.h"
 
-void func_800A5654(void);
-void func_800A5800(s32);
-s32 func_800A5854(s32);
-s32 func_800A5904(s32);
+void cadbmgr_reset(void);
+void cadbmgr_setCurrentNode(s32);
+s32 cadbmgr_getNodeType(s32);
+s32 cadbmgr_hasNode(s32);
 
 #endif

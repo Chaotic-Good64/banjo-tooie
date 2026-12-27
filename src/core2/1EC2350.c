@@ -4,13 +4,36 @@ extern FreeList* D_8012D680;
 extern s32 D_80123500;
 extern u16 D_80132560[];
 extern u32 D_80123524;
-extern unkStructD_8012D690 D_8012D690;
+unkStructD_8012D690 D_8012D690;
 extern u8 D_80132650[];
 extern s32 D_80123514[];
 extern s32 D_8012351C[];
 extern s32 D_80123510;
 extern u8 unknown3_ROM_START[];
 extern u8 unknown2_ROM_START[];
+
+
+// Entry in the D_8012D680 free list (fields used so far).
+typedef struct {
+    s16 unk0;
+    s16 unk2;
+    f32 unk4;
+    f32 unk8;
+    f32 unkC;
+    s32 unk10[4];
+    s32 unk20;
+    s32 unk24;
+} Struct_8012D680;
+void func_800E93CC(s32);
+void func_800E9438(s32);
+void func_800E94E4(void);
+
+f32 time_getDelta(void);
+
+extern s16 D_80131CE0;
+
+extern s32 D_80131CF6;
+
 
 
 void func_800E8A60(void) {
@@ -250,7 +273,23 @@ void func_800E9438(s32 arg0) {
     heap_free(buf);
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EC2350/func_800E94E4.s")
+void func_800E94E4(void) {
+    s32 i;
+    s32 j;
+
+    for (i = 0; i < 79; i++) {
+        D_8012D690.unk0[i] = 0;
+        D_8012D690.unk50[i] = 0;
+        D_8012D690.unk190[i] = -1;
+        D_8012D690.unk230[i] = -1;
+    }
+
+    // The next two loops only match on one line (IDO moves the stores otherwise).
+    for (i = 0; i < 4; i++) { if (i < 2) D_8012D690.unk4EC8[i] = 0; } for (j = 0; j < 940; j++) {
+        D_80132650[j * 2] = 0xFF;
+        D_80132650[j * 2 + 1] = 0xFF;
+    }
+}
 
 void func_800E9574(void) {
     func_800E94E4();

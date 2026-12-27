@@ -4,17 +4,17 @@ extern ActorData D_80800770_chjigsaw;
 extern ActorData D_808007B8_chjigsaw;
 
 
-void func_80800000_chjigsaw(Actor* arg0, ActorMarker* arg1)
+void chjigsaw_collect(Actor* arg0, ActorMarker* arg1)
 {
-    if ((func_8010A6B0(arg0, arg1->unk18_5) != 0) && (flag_getValue(FLAG2_665_UNK) == 0))
+    if ((actor_hasLineOfSightToPlayer(arg0, arg1->unk18_5) != 0) && (flag_getValue(FLAG2_665_UNK) == 0))
     {
         func_80108B04(arg0, 0U);
         collectable_collectItem((s32)arg0->unk50, 1U);
-        _suautobaddies_entrypoint_3();
+        _suautobaddies_spawnJiggyGame();
     }
 }
 
-void func_80800070_chjigsaw(Actor* arg0)
+void chjigsaw_initCollectable(Actor* arg0)
 {
     if (collectable_isCollected((u32)(s32)arg0->unk50, 1U) != 0)
     {
@@ -26,10 +26,10 @@ void func_80800070_chjigsaw(Actor* arg0)
     {
         func_800FC6B0(0x18U);
     }
-    func_800D0778((s32)arg0->unk50, 1, arg0->position);
+    collectable_setCoordsForJiggy((s32)arg0->unk50, 1, arg0->position);
 }
 
-void func_8080011C_chjigsaw(Actor* arg0)
+void chjigsaw_updateRotation(Actor* arg0)
 {
     f32 temp_f2;
 
@@ -41,19 +41,19 @@ void func_8080011C_chjigsaw(Actor* arg0)
     }
 }
 
-void func_8080017C_chjigsaw(Actor* arg0)
+void chjigsaw_free(Actor* arg0)
 {
     collectable_setMarkerForJiggy((s32)arg0->unk50, 1, NULL);
     if (arg0->unk6C_0 != 0)
     {
-        func_800C8B84(arg0->unk6C_0);
+        light_free(arg0->unk6C_0);
     }
 }
 
-void func_808001D0_chjigsaw(Actor* arg0)
+void chjigsaw_updatePath(Actor* arg0)
 {
     func_80105834(arg0);
-    func_8080011C_chjigsaw(arg0);
+    chjigsaw_updateRotation(arg0);
 }
 void chjigsaw_update(Actor* arg0)
 {
@@ -68,7 +68,7 @@ void chjigsaw_update(Actor* arg0)
     spA0 = time_getDelta();
     if (arg0->unk7A_3)
     {
-        func_800D0778((s32)arg0->unk50, 1, arg0->position);
+        collectable_setCoordsForJiggy((s32)arg0->unk50, 1, arg0->position);
     }
     else
     {
@@ -78,7 +78,7 @@ void chjigsaw_update(Actor* arg0)
             sp94[1] += 100.0f;
             ml_vec3f_copy(sp88, arg0->position);
             sp88[1] -= 100.0f;
-            if (func_800BEF00(sp94, sp88, sp7C, arg0->unk14) != 0)
+            if (mapModel_checkFloorCollision(sp94, sp88, sp7C, arg0->unk14) != 0)
             {
                 arg0->position[1] = sp88[1];
             }
@@ -94,18 +94,18 @@ void chjigsaw_update(Actor* arg0)
         {
             if (rand_f() < 0.015f)
             {
-                func_80103DFC(arg0, sp70);
+                actor_getCenterPosition(arg0, sp70);
                 ml_translateAngleDist_3D(sp70, rand_fBounded(0.0f, 360.0f), rand_fBounded(0.0f, 360.0f), 40.0f);
-                _fxtwinkle_entrypoint_0(sp70);
+                _fxtwinkle_spawnGold(sp70);
             }
         }
         if (arg0->unk58 > 0.0f)
         {
             if (rand_f() < (2.0f * (arg0->unk58 / 3.0f)))
             {
-                temp_s1 = func_800B5BE4(0x10);
-                func_800BABB8(temp_s1, arg0->position, arg0->position, 1.0f, _fxgenlist_entrypoint_1());
-                func_800BA22C(temp_s1, 1);
+                temp_s1 = graphics_getWeatherEmitter(0x10);
+                func_800BABB8(temp_s1, arg0->position, arg0->position, 1.0f, _fxgenlist_getJigsawCommands());
+                particleEmitter_emitN(temp_s1, 1);
             }
             arg0->unk58 -= spA0;
         }
@@ -120,18 +120,18 @@ void chjigsaw_update(Actor* arg0)
             sp60[1] += 100.0f;
             light_setPosition(arg0->unk6C_0, sp60);
         }
-        func_8080011C_chjigsaw(arg0);
+        chjigsaw_updateRotation(arg0);
     }
 }
 
-void func_808004A0_chjigsaw(Actor* arg0, GraphicsBuffers* arg1)
+void chjigsaw_draw(Actor* arg0, GraphicsBuffers* arg1)
 {
     f32 sp2C[3];
 
     ml_vec3f_assign_value(sp2C, 0.0f, arg0->unk54, 0.0f);
-    func_80101970(arg0);
-    func_800DF47C(func_801015D0, arg0);
-    func_800DE448(arg0->position, sp2C, arg0->scale, NULL, func_8010347C(arg0->marker));
+    actor_setRenderSettings(arg0);
+    modelRender_setPreDrawCallback(actor_preDraw, arg0);
+    modelRender_drawModel(arg0->position, sp2C, arg0->scale, NULL, actor_setSecondaryModel(arg0->marker));
 }
 
 s32 chjigsaw_eventHandler(Actor* arg0, s32 eventId, s32 arg2)
@@ -143,7 +143,7 @@ s32 chjigsaw_eventHandler(Actor* arg0, s32 eventId, s32 arg2)
     switch (eventId)
     {
         case EVENT_3E_ACTOR_TOUCHED:
-            func_80800000_chjigsaw(arg0, (ActorMarker*)arg2);
+            chjigsaw_collect(arg0, (ActorMarker*)arg2);
             break;
         case 0x12:
             arg0->unk64_19 = (u32)arg2;
@@ -162,12 +162,12 @@ s32 chjigsaw_eventHandler(Actor* arg0, s32 eventId, s32 arg2)
             }
             break;
         case 0x3D:
-            _chjigsawcollect_entrypoint_1(&arg0, (s32)arg0->unk50, arg0->unk70_0);
+            _chjigsawcollect_spawn(&arg0, (s32)arg0->unk50, arg0->unk70_0);
             actor_mark_delete(arg0);
             break;
         case 0x55:
             arg0->unk6C_0 = light_createNew();
-            func_800CF9E4((s32)arg0->unk50, 1, arg0->unk6C_0);
+            collectable_setLightParams((s32)arg0->unk50, 1, arg0->unk6C_0);
             ml_vec3f_copy(&sp1C, arg0->position);
             sp1C[1] += 100.0f;
             light_setPosition(arg0->unk6C_0, &sp1C);
@@ -178,26 +178,26 @@ s32 chjigsaw_eventHandler(Actor* arg0, s32 eventId, s32 arg2)
     return 1;
 }
 
-ActorData* chjigsaw_entrypoint_0()
+ActorData* chjigsaw_actor21F_getActorData()
 {
     return &D_80800770_chjigsaw;
 }
 
-void func_808006CC_chjigsaw(Actor* arg0)
+void chjigsaw_showHint(Actor* arg0)
 {
     if (game_isReplayMinigame() != 0)
     {
         actor_mark_delete(arg0);
         return;
     }
-    if ((_subaddiedialog_entrypoint_16() != 0) && (_subaddiedialog_entrypoint_11(NULL, 0xD0AU, 0U, arg0->position, 0x6FU) != 0))
+    if ((_subaddiedialog_isPlayerAvailable() != 0) && (_subaddiedialog_show(NULL, 0xD0AU, 0U, arg0->position, 0x6FU) != 0))
     {
-        _gcfrontend_entrypoint_9(0x85);
+        _gcfrontend_markEntryComplete(0x85);
         actor_mark_delete(arg0);
     }
 }
 
-ActorData* chjigsaw_entrypoint_1()
+ActorData* chjigsaw_actor524_getActorData()
 {
     return &D_808007B8_chjigsaw;
 }

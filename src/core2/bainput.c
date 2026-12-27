@@ -48,7 +48,7 @@ int bainput_should_beak_bust(PlayerState *self) {
 }
 
 int bainput_should_enter_first_person(PlayerState *self) {
-    return bakey_pressed(self, BUTTON_C_UP) && func_8008D9A4(self) && bainput_isEnabled(self, BA_INPUT_2_ENTER_FIRST_PERSON);
+    return bakey_pressed(self, BUTTON_C_UP) && player_canEnterFirstPerson(self) && bainput_isEnabled(self, BA_INPUT_2_ENTER_FIRST_PERSON);
 }
 
 int bainput_func_80097B28(PlayerState *self) {
@@ -80,7 +80,7 @@ int bainput_should_shoot_egg(PlayerState *self) {
 }
 
 int bainput_func_80097C7C(PlayerState *self) {
-    if (!func_800F424C(self)) {
+    if (!player_canReadInput(self)) {
         return 0;
     } 
 
@@ -88,19 +88,19 @@ int bainput_func_80097C7C(PlayerState *self) {
         return 0;
     } 
     
-    if (func_800F8004(self->unk184)) {
+    if (character_isControlsLocked(self->unk184)) {
         return 0;
     }
     
-    if (!func_80091E80(self, 0x40)) {
+    if (!bs_hasControlFlags(self, 0x40)) {
         return 0;
     }
     
-    return bakey_newlyReleased(self, BUTTON_R) && (bakey_func_80091940(self, BUTTON_R, 1) < 9);     
+    return bakey_newlyReleased(self, BUTTON_R) && (bakey_getStateLengthChangesAgo(self, BUTTON_R, 1) < 9);     
 }
 
 int bainput_func_80097D28(PlayerState *self) {
-    if (!func_800F424C(self)) {
+    if (!player_canReadInput(self)) {
         return 0;
     } 
 
@@ -108,12 +108,12 @@ int bainput_func_80097D28(PlayerState *self) {
         return 0;
     } 
     
-    return bakey_newlyReleased(self, BUTTON_R) && (bakey_func_80091940(self, BUTTON_R, 1) < 7);     
+    return bakey_newlyReleased(self, BUTTON_R) && (bakey_getStateLengthChangesAgo(self, BUTTON_R, 1) < 7);     
 }
 
 int bainput_should_feathery_flap(PlayerState *self) {
     return bakey_pressed(self, BUTTON_A)
-        && !func_8008E39C(self)
+        && !player_isWearingSpecialShoes(self)
         && baflag_isFalse(self, BA_FLAG_12_HAS_FLAPPED);
 }
 
@@ -128,7 +128,7 @@ int bainput_should_flap_flip(PlayerState *self) {
 int bainput_func_80097E74(PlayerState *self) {
     return bakey_held(self, BUTTON_Z) 
         && ability_getValue(ABILITY_22_GLIDE)
-        && !func_8008E39C(self);
+        && !player_isWearingSpecialShoes(self);
 }
 
 int bainput_func_80097EC8(PlayerState *self) {
@@ -149,7 +149,7 @@ int bainput_func_80097FB8(PlayerState *self) {
     return bakey_pressed(self, BUTTON_B)
 		&& ability_getValue(ABILITY_1D_WING_WHACK)
         && baflag_isFalse(self,BA_FLAG_5_HAS_PECKED)
-        && !func_8008E39C(self);
+        && !player_isWearingSpecialShoes(self);
 }
 
 s32 bainput_isEnabled(PlayerState *self, BaInputId arg1) {
@@ -159,7 +159,7 @@ s32 bainput_isEnabled(PlayerState *self, BaInputId arg1) {
 int bainput_func_8009803C(PlayerState *self) {
     s32 sp24;
     if (bakey_pressed(self, BUTTON_Z) && player_canTalonTorpedo(self)) {
-        _suinv_entrypoint_0(&sp24, 0, 1,0x46, 5);
+        _suinv_consumeItem(&sp24, 0, 1,0x46, 5);
         return sp24;
     }
     return 0;

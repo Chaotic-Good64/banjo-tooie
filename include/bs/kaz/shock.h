@@ -23,15 +23,15 @@
 #include "core2/1EA0690.h"
 #include "player.h"
 
-extern void _bskazshock_entrypoint_0(PlayerState *self);
-extern void _bskazshock_entrypoint_1(PlayerState *self);
-extern void _bskazshock_entrypoint_2(PlayerState *self);
-extern void _bskazshock_entrypoint_3(PlayerState *self);
-BsScript _bskazshock_entrypoint_4(BsScriptType);
+extern void _bskazshock_spawnImpact(PlayerState *self);
+extern void _bskazshock_enterBounce(PlayerState *self);
+extern void _bskazshock_updateBounce(PlayerState *self);
+extern void _bskazshock_exit(PlayerState *self);
+BsScript _bskazshock_stateC3_getScript(BsScriptType);
 
-extern void _bskazshock_entrypoint_5(PlayerState *self);
-extern void _bskazshock_entrypoint_6(PlayerState *self);
-extern void _bskazshock_entrypoint_7(PlayerState *self);
+extern void _bskazshock_enterSpring(PlayerState *self);
+extern void _bskazshock_updateSpring(PlayerState *self);
+extern void _bskazshock_exitSpring(PlayerState *self);
 BsScript _bskazshock_entrypoint_8(BsScriptType);
 
 #endif // __BS_KAZ_SHOCK_H__

@@ -3,6 +3,6 @@
 
 #include "common.h"
 
-void _glid_entrypoint_0(s32, s32, void* , ActorMarker*);
+void _glid_applyRangeCallbacks(s32, s32, void* , ActorMarker*);
 
 #endif

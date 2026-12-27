@@ -4,8 +4,8 @@
 #include "common.h"
 #include "freelist.h"
 
-void func_80104170();
-void func_801041C8();
-void func_80104328(Actor*);
+void actor_initAnimCtrlList();
+void actor_defragAnimCtrlList();
+void actor_freeAnimCtrl(Actor*);
 
 #endif

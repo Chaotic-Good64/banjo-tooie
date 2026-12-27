@@ -1,15 +1,24 @@
 #include "ch/lavatraindoorswitch.h"
 
-#pragma GLOBAL_ASM("asm/nonmatchings/overlays/ch/lava/traindoorswitch/chlavatraindoorswitch_eventHandler.s")
 
-void func_8080003C_chlavatraindoorswitch(s32 arg0)
+s32 _chswitch_actor33F_eventHandler();
+
+s32 chlavatraindoorswitch_eventHandler(s32 arg0, s32 arg1, s32 arg2) {
+    if (arg1 == 0x7) {
+        _glcutDll_startCutscene(0x129, 0x4D);
+        return 1;
+    }
+    return _chswitch_actor33F_eventHandler(arg0, arg1, arg2);
+}
+
+void chlavatraindoorswitch_init(s32 arg0)
 {
-    _chswitch_entrypoint_7(arg0,FLAG_1D0_STATION_UNLOCKED_HFPL);
+    _chswitch_initWithAnimation(arg0,FLAG_1D0_STATION_UNLOCKED_HFPL);
     _chswitch_entrypoint_9(arg0);
 }
 
 extern ActorData D_80800080_chlavatraindoorswitch;
-ActorData* chlavatraindoorswitch_entrypoint_0()
+ActorData* chlavatraindoorswitch_getActorData()
 {
     return &D_80800080_chlavatraindoorswitch;
 }

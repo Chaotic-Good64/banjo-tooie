@@ -5,6 +5,6 @@
 #include "core2/1E8F430.h"
 #include "core2/1E93440.h"
 
-void _fxmumbo_entrypoint_0(f32*, s32);
+void _fxmumbo_spawn(f32*, s32);
 
 #endif

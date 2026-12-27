@@ -25,7 +25,7 @@
 void bsbeggass_init(PlayerState* arg0);
 void bsbeggass_update(PlayerState* arg0);
 void bsbeggass_end(PlayerState* arg0);
-BsScript bsbeggass_entrypoint_3(s32 arg0);
-BsScript _bsbeggass_entrypoint_3(BsScriptType);
+BsScript bsbeggass_getScript(s32 arg0);
+BsScript _bsbeggass_getScript(BsScriptType);
 
 #endif // __BS_BEGGASS__

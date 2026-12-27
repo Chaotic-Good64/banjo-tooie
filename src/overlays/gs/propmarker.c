@@ -1,14 +1,14 @@
 #include "gs/propmarker.h"
 
-Prop* gspropmarker_entrypoint_0(s16* arg0, s32 arg1)
+Prop* gspropmarker_find(s16* arg0, s32 arg1)
 {
     Prop* var_v1;
     Prop* temp_v0;
 
-    if ((arg0 != NULL) && (func_800E9DC4(arg0) != 0))
+    if ((arg0 != NULL) && (cube_getNodePropCount(arg0) != 0))
     {
-        var_v1 = func_800E9D68(arg0);
-        temp_v0 = func_800E9D90(arg0);
+        var_v1 = cube_getNodeProps(arg0);
+        temp_v0 = cube_getNodePropsEnd(arg0);
         for (var_v1; var_v1 < temp_v0; var_v1++)
         {
             if (((u32)var_v1->unk6_0 == 1 || var_v1->unk6_0 == 0 && var_v1->unk12_8 == 1)
@@ -21,7 +21,7 @@ Prop* gspropmarker_entrypoint_0(s16* arg0, s32 arg1)
     return NULL;
 }
 
-s32 gspropmarker_entrypoint_1(s16* arg0, s32* arg1, s32* arg2, s32 arg3)
+s32 gspropmarker_findPropsByActorIds(s16* arg0, s32* arg1, s32* arg2, s32 arg3)
 {
     s32 var_t0;
     s32 temp;
@@ -36,10 +36,10 @@ s32 gspropmarker_entrypoint_1(s16* arg0, s32* arg1, s32* arg2, s32 arg3)
     }
     if (arg0 != NULL)
     {
-        if (func_800E9DC4(arg0) != 0)
+        if (cube_getNodePropCount(arg0) != 0)
         {
-            currentProp = func_800E9D68(arg0);
-            propListEnd = func_800E9D90(arg0);
+            currentProp = cube_getNodeProps(arg0);
+            propListEnd = cube_getNodePropsEnd(arg0);
             for (currentProp; currentProp < propListEnd && var_t0 < arg3; currentProp++)
             {
                 if ((currentProp->unk6_0 == 1U || currentProp->unk6_0 == 0 && currentProp->unk12_8 == 1)
@@ -60,7 +60,7 @@ s32 gspropmarker_entrypoint_1(s16* arg0, s32* arg1, s32* arg2, s32 arg3)
     return var_t0;
 }
 
-s32 gspropmarker_entrypoint_2(s16* arg0, PropId arg1, f32 arg2[][3], s32 arg3)
+s32 gspropmarker_findPositionsByActorId(s16* arg0, PropId arg1, f32 arg2[][3], s32 arg3)
 {
     s32 var_t0;
     Prop* currentProp;
@@ -70,10 +70,10 @@ s32 gspropmarker_entrypoint_2(s16* arg0, PropId arg1, f32 arg2[][3], s32 arg3)
     if (arg0 != NULL)
     {
         var_t0 = 0;
-        if (func_800E9DC4(arg0) != 0)
+        if (cube_getNodePropCount(arg0) != 0)
         {
-            currentProp = func_800E9D68(arg0);
-            propListEnd = func_800E9D90(arg0);
+            currentProp = cube_getNodeProps(arg0);
+            propListEnd = cube_getNodePropsEnd(arg0);
             for (currentProp; currentProp < propListEnd && arg3 > var_t0; currentProp++)
             {
                 if (((u32)currentProp->unk6_0 == 1 || currentProp->unk6_0 == 0 && currentProp->unk12_8 == 1)
@@ -90,7 +90,7 @@ s32 gspropmarker_entrypoint_2(s16* arg0, PropId arg1, f32 arg2[][3], s32 arg3)
     return var_t0;
 }
 
-f32 gspropmarker_entrypoint_3(s32* arg0)
+f32 gspropmarker_getScale(s32* arg0)
 {
     f32 var_f6;
     u32 temp_t6;

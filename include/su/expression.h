@@ -30,24 +30,24 @@ typedef struct SUEXPRESSION_STRUCT_2 {
 	u8 unk12;
 	u8 unk13;
 }SUEXPRESSION_STRUCT_2;
-f32 _suexpression_entrypoint_0(u8);
-s32 _suexpression_entrypoint_1(u8);
-void _suexpression_entrypoint_2(u8, ActorMarker*, f32[3]);
-void _suexpression_entrypoint_3(s16, s32*, s32*, s32*);
-void _suexpression_entrypoint_4(SUEXPRESSION_STRUCT_2*, s16);
-void _suexpression_entrypoint_5(SUEXPRESSION_STRUCT_2*);
-void _suexpression_entrypoint_6(SUEXPRESSION_STRUCT_2*, s16, s32, s32, s32);
+f32 _suexpression_getTargetHeight(u8);
+s32 _suexpression_getBoneOverrideCapacity(u8);
+void _suexpression_getTargetPosition(u8, ActorMarker*, f32[3]);
+void _suexpression_getBufferSizes(s16, s32*, s32*, s32*);
+void _suexpression_updateAnimation(SUEXPRESSION_STRUCT_2*, s16);
+void _suexpression_resetMorph(SUEXPRESSION_STRUCT_2*, s32);
+void _suexpression_init(SUEXPRESSION_STRUCT_2*, s16, s32, s32, s32);
 //Allocate the extra mem for expressions
-SUEXPRESSION_STRUCT_2* _suexpression_entrypoint_7(Actor*, u32, s16);
+SUEXPRESSION_STRUCT_2* _suexpression_initActorData(Actor*, s32, s16);
 //Deallocate the expression mem if it exists
-void _suexpression_entrypoint_8(Actor*, u32);
-void _suexpression_entrypoint_9(SUEXPRESSION_STRUCT_2*);
-void _suexpression_entrypoint_10(SUEXPRESSION_STRUCT_2*, ActorMarker*, u32);
-void _suexpression_entrypoint_11(SUEXPRESSION_STRUCT_2*);
-void _suexpression_entrypoint_12(SUEXPRESSION_STRUCT_2*, f32, f32);
-void _suexpression_entrypoint_14(SUEXPRESSION_STRUCT_2*, f32, f32);
-void _suexpression_entrypoint_17(SUEXPRESSION_STRUCT_2*, s32);
-void _suexpression_entrypoint_18(SUEXPRESSION_STRUCT_2*, s32);
-void _suexpression_entrypoint_19(SUEXPRESSION_STRUCT_2*, Actor*);
-SUEXPRESSION_STRUCT_2* _suexpression_entrypoint_20(Actor*);
+void _suexpression_free(Actor*, u32);
+void _suexpression_reset(SUEXPRESSION_STRUCT_2*);
+void _suexpression_update(SUEXPRESSION_STRUCT_2*, ActorMarker*, u32);
+void _suexpression_drawMorph(); // called with 1 or 2 args
+void _suexpression_setGazeAngleLimits(SUEXPRESSION_STRUCT_2*, f32, f32);
+void _suexpression_setGazeJointWeights(SUEXPRESSION_STRUCT_2*, f32, f32);
+void _suexpression_setGazeRange(SUEXPRESSION_STRUCT_2*, s32);
+void _suexpression_setPlayerGazeSuppression(SUEXPRESSION_STRUCT_2*, s32);
+void _suexpression_applyJointRotation(SUEXPRESSION_STRUCT_2*, Actor*);
+SUEXPRESSION_STRUCT_2* _suexpression_get(Actor*);
 #endif

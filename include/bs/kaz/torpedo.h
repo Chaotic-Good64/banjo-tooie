@@ -55,13 +55,13 @@
 #include "pl/su.h"
 #include "player.h"
 #include "bs.h"
-BsScript _bskaztorpedo_entrypoint_0(BsScriptType);
-BsScript _bskaztorpedo_entrypoint_1(BsScriptType);
-BsScript _bskaztorpedo_entrypoint_2(BsScriptType);
-BsScript _bskaztorpedo_entrypoint_3(BsScriptType);
-BsScript _bskaztorpedo_entrypoint_4(BsScriptType);
-BsScript _bskaztorpedo_entrypoint_5(BsScriptType);
-BsScript _bskaztorpedo_entrypoint_6(BsScriptType);
-BsScript _bskaztorpedo_entrypoint_7(BsScriptType);
+BsScript _bskaztorpedo_state153_getScript(BsScriptType);
+BsScript _bskaztorpedo_state154_getScript(BsScriptType);
+BsScript _bskaztorpedo_state155_getScript(BsScriptType);
+BsScript _bskaztorpedo_state156_getScript(BsScriptType);
+BsScript _bskaztorpedo_state158_getScript(BsScriptType);
+BsScript _bskaztorpedo_state159_getScript(BsScriptType);
+BsScript _bskaztorpedo_state15A_getScript(BsScriptType);
+BsScript _bskaztorpedo_state168_getScript(BsScriptType);
 
 #endif // __BS_KAZ_TORPEDO_H__

@@ -17,32 +17,32 @@
 #include "ba/playerstate.h"
 #include "bs/state.h"
 
-f32 func_8009E138(PlayerState *, s32);
-void func_8009E154(PlayerState *, s32, f32 *);
+f32 player_getHitSphereRadius(PlayerState *, s32);
+void player_getHitSpherePosition(PlayerState *, s32, f32 *);
 void func_8009E388(s32);
-void func_8009E390(PlayerState*);
-void func_8009E474(PlayerState *);
-void func_8009E4AC(PlayerState *);
-void func_8009E4E0(PlayerState*, s32, void (*)(PlayerState*, s32, s32));
-void func_8009E4FC(PlayerState*, s32, f32, f32, f32);
-void func_8009E53C(PlayerState *, s32, f32);
-void func_8009E55C(PlayerState *, s32, f32);
-void func_8009E5A4(PlayerState *, s32, s32);
-s32 func_8009E5C0(void);
+void player_initHitSpheres(PlayerState*);
+void player_restoreHitSpheres(PlayerState *);
+void player_saveHitSpheres(PlayerState *);
+void player_setHitSpherePositionCallback(PlayerState*, s32, void (*)(PlayerState*, s32, s32));
+void player_setHitSphereAngledOffset(PlayerState*, s32, f32, f32, f32);
+void player_setHitSphereHeightOffset(PlayerState *, s32, f32);
+void player_setHitSphereRadius(PlayerState *, s32, f32);
+void player_setHitSphereModelPoint(PlayerState *, s32, s32);
+s32 bs_getStructSize(void);
 void bs_setState(PlayerState*, BanjoStateId);
-s32 func_8009E674(PlayerState*, s32);
-s32 func_8009E69C(PlayerState *, s32);
-s32 func_8009E6C4(PlayerState *, s32);
-s16 func_8009E6EC(PlayerState *);
+s32 bs_hasCurrentStateFlags(PlayerState*, s32);
+s32 bs_hasNextStateFlags(PlayerState *, s32);
+s32 bs_hasPreviousStateFlags(PlayerState *, s32);
+s16 bs_getInterruptType(PlayerState *);
 BanjoStateId bs_getCurrentState(PlayerState*);
 BanjoStateId bs_getNextState(PlayerState*);
 BanjoStateId bs_getPreviousState(PlayerState*);
 s32 bs_matchesCurrentStateType(PlayerState*, BanjoStateType);
 s32 bs_matchesNextStateType(PlayerState *, BanjoStateType);
 s32 bs_matchesPreviousStateType(PlayerState *, BanjoStateType);
-void func_8009E7AC(PlayerState*);
-s32 func_8009E7C8(PlayerState*, s32);
-void func_8009E830(PlayerState *, s32);
+void bs_resetStates(PlayerState*);
+s32 bs_checkInterrupt(PlayerState*, s32);
+void bs_setInterruptResponse(PlayerState *, s32);
 void bs_stateUpdate(PlayerState*);
 
 #endif // __CORE2_1E77A20_H__

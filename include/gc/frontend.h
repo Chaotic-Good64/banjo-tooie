@@ -3,11 +3,11 @@
 
 #include "common.h"
 
-void _gcfrontend_entrypoint_0();
-void _gcfrontend_entrypoint_9(s32);
-void _gcfrontend_entrypoint_10();
-void _gcfrontend_entrypoint_11();
-void _gcfrontend_entrypoint_12();
-void _gcfrontend_entrypoint_13();
+void _gcfrontend_completeCategoryEntries();
+void _gcfrontend_markEntryComplete(s32);
+void _gcfrontend_resetCurrentAction();
+void _gcfrontend_resetAction();
+void _gcfrontend_resetCollectedJiggies();
+void _gcfrontend_clearSaveSlot();
 
 #endif

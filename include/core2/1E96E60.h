@@ -14,10 +14,10 @@
 #include "memory.h"
 #include "vector.h"
 
-void func_800BD594(GraphicsBuffers*);
-void func_800BD600(void);
-s32 func_800BD97C(s32[3]);
-s32 func_800BDB9C(s32);
-void func_800BE52C(u32*, u32*);
+void cube_draw(s32 arg0);
+void cube_defrag(void);
+s32 cube_findIndex(s32[3]);
+s32 cube_getFromIndex(s32);
+void cube_getRange(s32 *start, s32 *end);
 
 #endif

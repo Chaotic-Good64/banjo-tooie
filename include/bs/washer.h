@@ -48,15 +48,15 @@
 #include "core2/anctrl.h"
 #include "player.h"
 #include "bs.h"
-BsScript _bswasher_entrypoint_1(BsScriptType);
-BsScript _bswasher_entrypoint_3(BsScriptType);
-BsScript _bswasher_entrypoint_4(BsScriptType);
-BsScript _bswasher_entrypoint_5(BsScriptType);
+BsScript _bswasher_state43_getScript(BsScriptType);
+BsScript _bswasher_state36_getScript(BsScriptType);
+BsScript _bswasher_state35_getScript(BsScriptType);
+BsScript _bswasher_state33_getScript(BsScriptType);
 
-BsScript _bswasher_entrypoint_8(BsScriptType);
-BsScript _bswasher_entrypoint_9(BsScriptType);
-BsScript _bswasher_entrypoint_10(BsScriptType);
-BsScript _bswasher_entrypoint_11(BsScriptType);
+BsScript _bswasher_state92_getScript(BsScriptType);
+BsScript _bswasher_state32_getScript(BsScriptType);
+BsScript _bswasher_state37_getScript(BsScriptType);
+BsScript _bswasher_state38_getScript(BsScriptType);
 
 
 #endif // __BS_WASHER__

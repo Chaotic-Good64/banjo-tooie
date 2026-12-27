@@ -50,12 +50,12 @@
 #include "core2/1ECA640.h"
 #include "core2/anctrl.h"
 #include "player.h"
-BsScript _bsbanshack_entrypoint_0(BsScriptType);
-BsScript _bsbanshack_entrypoint_1(BsScriptType);
-BsScript _bsbanshack_entrypoint_2(BsScriptType);
-BsScript _bsbanshack_entrypoint_3(BsScriptType);
-BsScript _bsbanshack_entrypoint_4(BsScriptType);
-BsScript _bsbanshack_entrypoint_5(BsScriptType);
-BsScript _bsbanshack_entrypoint_6(BsScriptType);
+BsScript _bsbanshack_shackPackEnter_getScript(BsScriptType);
+BsScript _bsbanshack_shackPackExit_getScript(BsScriptType);
+BsScript _bsbanshack_shackPackJump_getScript(BsScriptType);
+BsScript _bsbanshack_shackPackWalk_getScript(BsScriptType);
+BsScript _bsbanshack_state5E_getScript(BsScriptType);
+BsScript _bsbanshack_state5F_getScript(BsScriptType);
+BsScript _bsbanshack_shackPackIdle_getScript(BsScriptType);
 
 #endif // __BS_BAN_SHACK__

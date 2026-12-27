@@ -73,6 +73,6 @@
 #include "core2/1EEF790.h"
 
 
-extern void _chdiggerboss_entrypoint_3();
+extern void _chdiggerboss_updateElectricLoop();
 
 #endif

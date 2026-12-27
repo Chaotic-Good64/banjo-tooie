@@ -3,7 +3,7 @@
 // bseggass_init
 void bsbeggass_init(PlayerState* arg0){
     baanim_playForDuration_once(arg0, ASSET_2B_ANIM_BSEGGASS, 1.0f);
-    func_8009FFD8(arg0, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_3_BOUNDED, 1, BA_PHYSICS_3_LOCKED_ROTATION);
+    player_setUpdateTypes(arg0, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_3_BOUNDED, 1, BA_PHYSICS_3_LOCKED_ROTATION);
     yaw_setVelocityBounded(arg0, 350.0f, 14.0f);
     baphysics_set_target_horizontal_velocity(arg0, 0.0f);
     func_800A0CDC(arg0, 1);
@@ -20,15 +20,15 @@ void bsbeggass_update(PlayerState* arg0) {
 
     next_state = BS_STATE_0_INVALID;
     plyr_mvmt = baanim_getAnimCtrlPtr(arg0);
-    has_eggs = func_80094BC0(arg0) != 0;
-    if (bainput_should_poop_egg(arg0) && func_80094B14(arg0)) {
-        arg0->unk15C.word = ml_min_i(arg0->unk15C.word + 1, func_800944E0(arg0, arg0->unk164.word));
+    has_eggs = player_hasEggs(arg0) != 0;
+    if (bainput_should_poop_egg(arg0) && player_canFireEgg(arg0)) {
+        arg0->unk15C.word = ml_min_i(arg0->unk15C.word + 1, player_getEggCapacity(arg0, arg0->unk164.word));
     }
     if (has_eggs) {
         if (anctrl_isAt(plyr_mvmt, 0.3837f)) {
-            _baeggsetup_entrypoint_9(arg0);
-            _baeggsetup_entrypoint_2(arg0, arg0->unk164.word, 60.0f, -18.0f);
-            func_800C6DA0(0x43);
+            _baeggsetup_playRearEggSound(arg0);
+            _baeggsetup_fireRearEgg(arg0, arg0->unk164.word, 60.0f, -18.0f);
+            ability_markFirstUse(0x43);
         }
         if (anctrl_isAt(plyr_mvmt, 0.4885f) && (arg0->unk160.word < arg0->unk15C.word)) {
             anctrl_setStart(plyr_mvmt, 0.349f);
@@ -36,7 +36,7 @@ void bsbeggass_update(PlayerState* arg0) {
             arg0->unk160.word++;
         }
     }
-    if (func_8008DD04(arg0)) {
+    if (player_shouldFall(arg0)) {
         next_state = BS_STATE_2F_FALL;
     }
     if (bakey_held(arg0, BUTTON_Z)) {
@@ -44,7 +44,7 @@ void bsbeggass_update(PlayerState* arg0) {
             next_state = BS_STATE_7_CROUCH;
         }
         if (0.6f < anctrl_getAnimTimer(plyr_mvmt)) {
-            next_state = _bscrouch_entrypoint_4(arg0, next_state);
+            next_state = _bscrouch_getNextState(arg0, next_state);
         }
     } else if (anctrl_isStopped(plyr_mvmt)) {
         next_state = BS_STATE_1_IDLE;
@@ -63,9 +63,9 @@ BsScript D_808002A0_bsbeggass[4] = {
     _bsbeggass_end,
     _bsbeggass_init,
     _bsbeggass_update,
-    func_8009AB78
+    bainterrupt_updateHeldActorResponse
 };
 
-BsScript bsbeggass_entrypoint_3(s32 arg0) {
+BsScript bsbeggass_getScript(s32 arg0) {
     return D_808002A0_bsbeggass[arg0];
 }

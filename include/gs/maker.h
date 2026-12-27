@@ -26,12 +26,12 @@ typedef struct file_s {
 } File;
 #define FILE_DEFAULT_SIZE 0x20
 
-void gsmaker_entrypoint_0(File*);
-File* gsmaker_entrypoint_1(s32);
-void gsmaker_entrypoint_8(File*, u8*, s32);
-void gsmaker_entrypoint_10(File*, f32*, s32);
-void gsmaker_entrypoint_12(File*, s32*, s32);
-void gsmaker_entrypoint_13(File*, void*, s32);
-s32 gsmaker_entrypoint_16(File*, s32);
+void gsmaker_free(File*);
+File* gsmaker_openAsset(s32);
+void gsmaker_readBytes(File*, u8*, s32);
+void gsmaker_readFloats(File*, f32*, s32);
+void gsmaker_readInts(File*, s32*, s32);
+void file_read(File*, void*, s32);
+s32 gsmaker_isExpectedTag(File*, s32);
 
 #endif

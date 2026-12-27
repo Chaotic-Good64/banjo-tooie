@@ -10,13 +10,13 @@
 #include "gc/goto.h"
 #include "gc/cubesearch.h"
 
-f32 func_800C71B0(s32, f32);
-s32 func_800C75A0(s32);
-void func_800C75E8();
-void func_800C7618(s32, s32);
-void func_800C76E8();
-void func_800C775C();
-void func_800C77DC(s32);
-void func_800C78CC(u32);
-void func_800C7900();
+f32 badrone_mapVolume(s32, f32);
+s32 comusic_getTrackForMode(s32);
+void comusic_resetMode();
+void comusic_updateTrackMode(s32, s32);
+void comusic_fadeTrackIn();
+void comusic_fadeTrackOut();
+void comusic_setMode(s32);
+void comusic_updateModeFade(u32);
+void comusic_updateQueuedTrack();
 #endif // __CORE2_1EA0AA0_H__

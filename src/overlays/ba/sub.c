@@ -1,18 +1,22 @@
 #include "ba/sub.h"
 
-void func_80800834_basub(PlayerState*);
+void basub_queueTorpedo(PlayerState*);
 extern s32 D_80800C10_basub;
 extern s32 D_80800C24_basub;
 extern s32 D_80800C30_basub;
 
-void basub_entrypoint_15(PlayerState*, s32);
+void basub_setTorpedoBurstUpgrade(PlayerState*, s32);
 
-s32 basub_entrypoint_0() 
+
+s32 sfxsource_playPooled(s32, s32, f32*, s32*);
+
+
+s32 basub_getStructSize() 
 {
     return sizeof(BaSub);
 }
 
-void func_80800008_basub(PlayerState* self, s32 arg1)
+void basub_setTorpedoBurstPhase(PlayerState* self, s32 arg1)
 {
 
     switch (arg1)
@@ -34,21 +38,21 @@ void func_80800008_basub(PlayerState* self, s32 arg1)
             self->sub->unk5C = (u8)(self->sub->unk5C - 1);
         }
         self->sub->unk54 = (f32)(self->sub->unk54 + self->sub->unk64);
-        func_80800834_basub(self);
+        basub_queueTorpedo(self);
     }
     self->sub->unk5D = (s8)arg1;
 }
 
-void func_808000CC_basub(PlayerState* self) 
+void basub_reset(PlayerState* self) 
 {
     self->sub->unk58 = 0.0f;
     self->sub->unk5E = 0;
     self->sub->unk54 = 0.0f;
     self->sub->unk5D = 0;
-    func_80800008_basub(self, 1);
+    basub_setTorpedoBurstPhase(self, 1);
 }
 
-void func_80800110_basub(PlayerState* self)
+void basub_update(PlayerState* self)
 {
     f32 temp_f0;
 
@@ -70,7 +74,7 @@ void func_80800110_basub(PlayerState* self)
         }
         if ((self->sub->unk54 <= 0) && (self->sub->unk5E != 0))
         {
-            func_80800008_basub(self, 2);
+            basub_setTorpedoBurstPhase(self, 2);
             return;
         }
         return;
@@ -82,19 +86,19 @@ void func_80800110_basub(PlayerState* self)
             {
                 if (self->sub->unk5E != 0)
                 {
-                    func_80800008_basub(self, 2);
+                    basub_setTorpedoBurstPhase(self, 2);
                     return;
                 }
-                func_80800008_basub(self, 1);
+                basub_setTorpedoBurstPhase(self, 1);
                 return;
             }
-            func_80800008_basub(self, 1);
+            basub_setTorpedoBurstPhase(self, 1);
         }
         break;
     }
 }
 
-void func_80800254_basub(PlayerState* self, ActorMarker* arg1)
+void basub_addTorpedo(PlayerState* self, ActorMarker* arg1)
 {
     int index;
     for (index = 0; index < 10; index++)
@@ -108,7 +112,7 @@ void func_80800254_basub(PlayerState* self, ActorMarker* arg1)
     }
 }
 
-void func_80800358_basub(PlayerState* self, ActorMarker* arg1)
+void basub_removeTorpedo(PlayerState* self, ActorMarker* arg1)
 {
     int index;
     for (index = 0; index < 10; index++)
@@ -122,7 +126,7 @@ void func_80800358_basub(PlayerState* self, ActorMarker* arg1)
     }
 }
 
-void func_80800458_basub(PlayerState* self, ActorEventId arg1)
+void basub_sendTorpedoEvent(PlayerState* self, ActorEventId arg1)
 {
     ActorMarker* temp_a0;
     s32 var_s0;
@@ -137,7 +141,7 @@ void func_80800458_basub(PlayerState* self, ActorEventId arg1)
     }
 }
 
-void func_808004C8_basub(PlayerState* self)
+void basub_clearTorpedoes(PlayerState* self)
 {
     s32 var_s0;
 
@@ -148,9 +152,9 @@ void func_808004C8_basub(PlayerState* self)
     self->sub->unk28 = 0;
 }
 
-void basub_entrypoint_1(PlayerState* self)
+void basub_signalTorpedoes(PlayerState* self)
 {
-    func_80800458_basub(self, 0x5);
+    basub_sendTorpedoEvent(self, 0x5);
 }
 
 f32 basub_entrypoint_2(PlayerState* self)
@@ -172,23 +176,23 @@ void basub_entrypoint_3(PlayerState* self, f32 arg1, f32 arg2)
     }
 }
 
-void basub_entrypoint_4(s32 charIndex)
+void basub_spawnPing(s32 charIndex)
 {
-    _chping_entrypoint_0(character_getPlayerState(charIndex)->unk184);
+    _chping_spawn(character_getPlayerState(charIndex)->unk184);
 }
 
-void basub_entrypoint_5(PlayerState* self)
+void basub_startTorpedo(PlayerState* self)
 {
 
     if (self->sub->unk1C == 0.0f)
     {
         self->sub->unk1C = 3.0f;
-        func_8009DB04(self, 0x52A, 1.0f, 0x7FFF);
-        _chbaddiesetup_entrypoint_1(&_basub_entrypoint_4, self->unk184);
+        basfx_playWorldSound(self, 0x52A, 1.0f, 0x7FFF);
+        _chbaddiesetup_addCallbackWithArg(&_basub_spawnPing, self->unk184);
     }
 }
 
-void basub_entrypoint_6(ActorMarker* arg0, s32 arg1, s32 charIndex)
+void basub_handleTorpedoEvent(ActorMarker* arg0, s32 arg1, s32 charIndex)
 {
     f32 sp24[3];
     PlayerState* sp20;
@@ -199,14 +203,14 @@ void basub_entrypoint_6(ActorMarker* arg0, s32 arg1, s32 charIndex)
     case 0x78:
         break;
     case 0x5:
-        func_8008F880(arg0, sp24);
-        func_8010D930(6, -1, sp24, &D_80800C10_basub);
+        player_getActorPosition(arg0, sp24);
+        sfxsource_playPooled(6, -1, sp24, &D_80800C10_basub);
         break;
     }
-    func_80800358_basub(sp20, arg0);
+    basub_removeTorpedo(sp20, arg0);
 }
 
-void basub_entrypoint_7(s32 charIndex, s32 arg1)
+void basub_fireTorpedo(s32 charIndex, s32 arg1)
 {
     f32 sp5C[3];
     f32 sp50[3];
@@ -216,26 +220,26 @@ void basub_entrypoint_7(s32 charIndex, s32 arg1)
     s32 temp_v0_2;
 
     temp_v0 = character_getPlayerState(charIndex);
-    sp40 = func_80092CDC(temp_v0, sp50, 5);
-    temp_v0_2 = func_80092EB0(temp_v0);
+    sp40 = player_getValidReferencePointPosition(temp_v0, sp50, 5);
+    temp_v0_2 = player_isOwnViewportModelEnabled(temp_v0);
     if ((sp40 != 0) && (temp_v0_2 != 0))
     {
-        func_800F3BD0(temp_v0, 5, sp5C);
-        func_800EEC30(sp44, -bapitch_get(temp_v0), yaw_get(temp_v0), temp_v0->sub->unk68);
+        player_getBodyPointPosition(temp_v0, 5, sp5C);
+        ml_getOffsetFromPitchYaw(sp44, -bapitch_get(temp_v0), yaw_get(temp_v0), temp_v0->sub->unk68);
     }
     else
     {
-        _baeggfire_entrypoint_3(temp_v0, sp5C, &sp44);
+        _baeggfire_getAimRay(temp_v0, sp5C, &sp44);
         ml_vec3f_set_length(sp44, 100.0f);
         ml_vec3f_sum(sp50, sp5C, sp44);
         ml_vec3f_set_length(sp44, temp_v0->sub->unk68);
-        _baeggcursor_entrypoint_8(temp_v0);
+        _baeggcursor_ensureValidState(temp_v0);
     }
     temp_v0->sub->unk5E -= 1;
-    func_80800254_basub(temp_v0, _chtorpedo_entrypoint_0(sp50, sp5C, sp44, _basub_entrypoint_6, temp_v0->unk184, player_getWaterHeight(temp_v0)));
+    basub_addTorpedo(temp_v0, _chtorpedo_spawn(sp50, sp5C, sp44, _basub_handleTorpedoEvent, temp_v0->unk184, player_getWaterHeight(temp_v0)));
 }
 
-void basub_entrypoint_8(PlayerState* self, s32 arg1)
+void basub_queueTorpedoRequest(PlayerState* self, s32 arg1)
 {
     if ((self->sub->unk28 + self->sub->unk5E) < 0xA)
     {
@@ -244,44 +248,44 @@ void basub_entrypoint_8(PlayerState* self, s32 arg1)
     }
 }
 
-void func_80800834_basub(PlayerState* self)
+void basub_queueTorpedo(PlayerState* self)
 {
     f32 sp24[1];
     f32 sp18[3];
 
     sp24[0] = 0.0f;
     player_getCoords(self, sp18);
-    func_8010D930(0xB, -1, sp18, &D_80800C24_basub);
-    _chbaddiesetup_entrypoint_2(&_basub_entrypoint_7, (ActorMarker*)self->unk184, ((s32*)sp24)[0]); //I imagine there's a cleaner way to do this
+    sfxsource_playPooled(0xB, -1, sp18, &D_80800C24_basub);
+    _chbaddiesetup_addCallbackWithTwoArgs(&_basub_fireTorpedo, (ActorMarker*)self->unk184, ((s32*)sp24)[0]); //I imagine there's a cleaner way to do this
 }
 
-void basub_entrypoint_9(PlayerState* self)
+void basub_end(PlayerState* self)
 {
-    func_80800458_basub(self, 0x2C);
-    func_800C2FDC(self->sub->unkC);
+    basub_sendTorpedoEvent(self, 0x2C);
+    sfxsource_freeSfxsourceByIndex(self->sub->unkC);
     self->sub->unkC = 0;
     _bawobble_entrypoint_2(self);
 }
 
-void basub_entrypoint_10(PlayerState* self)
+void basub_init(PlayerState* self)
 {
-    _bawobble_entrypoint_3(self);
-    func_808000CC_basub(self);
+    _bawobble_init(self);
+    basub_reset(self);
     self->sub->unk0 = 0.0f;
     self->sub->unk8 = 0.0f;
     self->sub->unk4 = self->sub->unk8;
-    self->sub->unkC = func_8009D454(self, 0, &D_80800C30_basub);
+    self->sub->unkC = basfx_playSoundListAtPlayer(self, 0, &D_80800C30_basub);
     self->sub->unk10 = 1.0f;
     self->sub->unk18 = 0;
     self->sub->unk14 = self->sub->unk18;
     self->sub->unk1C = 0.0f;
     self->sub->unk20 = 0.0f;
     self->sub->unk24 = 0.0f;
-    func_808004C8_basub(self);
-    basub_entrypoint_15(self, 0);
+    basub_clearTorpedoes(self);
+    basub_setTorpedoBurstUpgrade(self, 0);
 }
 
-void basub_entrypoint_11(PlayerState* self, f32 arg1) {
+void basub_setEnginePitch(PlayerState* self, f32 arg1) {
     self->sub->unk10 = arg1;
 }
 
@@ -289,12 +293,12 @@ void basub_entrypoint_12(PlayerState* self, f32 arg1) {
     self->sub->unk18 = arg1;
 }
 
-void basub_entrypoint_13(PlayerState* self, f32 arg1) {
+void basub_setModelSpinSpeed(PlayerState* self, f32 arg1) {
     self->sub->unk24 = arg1;
 }
 
 
-void basub_entrypoint_14(PlayerState* self)
+void basub_updateModel(PlayerState* self)
 {
     f32 temp;
     f32 gameSpeed;
@@ -302,26 +306,26 @@ void basub_entrypoint_14(PlayerState* self)
     Unkfunc_800E0960_1* sp40;
 
     gameSpeed = time_getDelta();
-    sp40 = func_80092AD8(self);
-    func_800E0AF0(sp40, 1.0f);
+    sp40 = player_getBoneOverrides(self);
+    boneList_setBlend(sp40, 1.0f);
     ml_timer_update(&self->sub->unk4, gameSpeed);
     temp = MIN(gameSpeed, self->sub->unk1C);
     self->sub->unk1C -= temp;
     self->sub->unk20 += self->sub->unk24 * gameSpeed;
-    func_800E0AFC(sp40, 0x2AU, 1.0f, 0.0f, 0.0f, self->sub->unk20);
-    self->sub->unk14 = func_800F15F8(self->sub->unk14, self->sub->unk18, 450.0f * gameSpeed);
-    func_800E0AFC(sp40, 0x41U, 1.0f, self->sub->unk14, 0.0f, 0.0f);
-    func_800E0AFC(sp40, 0x43U, 1.0f, self->sub->unk14, 0.0f, 0.0f);
+    boneList_addRotation(sp40, 0x2AU, 1.0f, 0.0f, 0.0f, self->sub->unk20);
+    self->sub->unk14 = ml_moveTowards_f(self->sub->unk14, self->sub->unk18, 450.0f * gameSpeed);
+    boneList_addRotation(sp40, 0x41U, 1.0f, self->sub->unk14, 0.0f, 0.0f);
+    boneList_addRotation(sp40, 0x43U, 1.0f, self->sub->unk14, 0.0f, 0.0f);
     player_getCoords(self, sp44);
-    func_800C35E8(self->sub->unkC, sp44);
+    sfxsource_setPosition(self->sub->unkC, sp44);
     func_800C33DC(self->sub->unkC, 0);
-    func_800C368C(self->sub->unkC, 0);
-    func_800C31DC(self->sub->unkC, self->sub->unk10);
-    func_800C3BDC(self->sub->unkC);
-    func_80800110_basub(self);
+    sfxsource_setPositional(self->sub->unkC, 0);
+    sfxsource_setPitch(self->sub->unkC, self->sub->unk10);
+    sfxsource_play(self->sub->unkC);
+    basub_update(self);
 }
 
-void basub_entrypoint_15(PlayerState* self, s32 arg1) 
+void basub_setTorpedoBurstUpgrade(PlayerState* self, s32 arg1) 
 {
     if (arg1 != 0)
     {

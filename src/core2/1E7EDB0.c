@@ -1,10 +1,21 @@
 #include "common.h"
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1E7EDB0/func_800A54C0.s")
 
-void func_800A54F8(s32 arg0)
-{
-    _ncfixposrot_entrypoint_8(func_8008FFE8(),arg0);
+void camera_copyFixedPosition(s32 arg0) {
+    s32 temp_v0;
+
+    temp_v0 = camera_getFixPosRot(activePlayer_getCameraIndex());
+    if (temp_v0 != 0) {
+        _ncfixposrot_getAnglesToTarget(temp_v0, arg0);
+    }
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1E7EDB0/func_800A5524.s")
+void camera_setFixedPosition(s32 arg0)
+{
+    _ncfixposrot_setTarget(activePlayer_getCameraIndex(),arg0);
+}
+
+
+void camera_clearFixedPositionMode(void) {
+    _ncfixposrot_clearMode(activePlayer_getCameraIndex());
+}

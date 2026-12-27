@@ -1,4 +1,6 @@
 #include "types.h"
+
+typedef struct { u8 pad0[8]; s16 unk8; } Struct_80081A90;
 #include "overlays.h"
 
 extern s32 D_80126CB8;
@@ -20,18 +22,52 @@ extern s32 overlay_syscalls_end;
 s32 D_80117C60 = 0;
 s32 D_80117C64 = 0;
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/overlays/func_800815C0.s")
-
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/overlays/func_800815CC.s")
-
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/overlays/func_8008160C.s")
-
-void func_80081724()
-{
-    func_80081744();
+void func_800815C0(s32 arg0) {
+    D_80126CB8 = arg0;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/overlays/func_80081744.s")
+extern s32 table_addr_ROM_START;
+
+void ovl_init(void) {
+    rom_read_word(&table_addr_ROM_START, &D_80126730);
+    D_80117C60 = 0;
+    D_80117C64 = 0;
+    D_80126CB8 = 0;
+}
+
+void ovl_update(s32 arg0) {
+    s32 temp_s3;
+    s32 i;
+    struct Overlay *ovl;
+
+    temp_s3 = jiggyscore_isMemoryLow();
+    for (i = 0; i < D_80117C60; i++) {
+        ovl = D_80126738[i];
+        if (arg0 == 2) {
+            if (ovl->fields.unk32 >= 3 && (ovl->header.flags & 2) && ovl_unload(ovl, 0)) {
+                i--;
+            }
+        } else {
+            ovl->fields.unk32++;
+            if (ovl->fields.unk32 >= 31 && ((temp_s3 == 0 && ovl->fields.unk32 >= 6) || ovl->fields.unk32 >= 31) && ovl_unload(ovl, 0)) {
+                i--;
+            }
+        }
+    }
+}
+
+void ovl_unloadLoaded(void);
+
+void ovl_unloadAll()
+{
+    ovl_unloadLoaded();
+}
+
+void ovl_unloadLoaded(void) {
+    while (D_80117C60) {
+        ovl_unload(D_80126738[0], 1);
+    }
+}
 
 struct Overlay* ovl_load(s32 overlay_index, s32 arg1, s32 arg2) {
     s32 overlay_size;
@@ -96,11 +132,11 @@ struct Overlay* ovl_load(s32 overlay_index, s32 arg1, s32 arg2) {
 
         // Copy the overlay header as-is and decompress the rest of the overlay
         bcopy(compressed_buffer, overlay, sizeof(struct OverlayHeader));
-        func_8001C2AC(compressed_buffer + sizeof(struct OverlayHeader), (u8*)overlay + sizeof(struct OverlayHeader));
+        overlay_inflateData(compressed_buffer + sizeof(struct OverlayHeader), (u8*)overlay + sizeof(struct OverlayHeader));
         
         // Get the decompressed CRCs
-        crc1 = func_8001C26C();
-        crc2 = func_8001C28C();
+        crc1 = overlay_updateCrc1();
+        crc2 = overlay_updateCrc2();
         
         // Undo xor obfuscation
         *(s32*)((u8*)overlay + 0x0) ^= crc1;
@@ -123,7 +159,7 @@ struct Overlay* ovl_load(s32 overlay_index, s32 arg1, s32 arg2) {
 
 struct Overlay* func_80081AA4(Syscall*);
 
-void func_800819B4(Syscall* arg0)
+void ovl_unloadSyscall(Syscall* arg0)
 {
     struct Overlay* ovl;
 
@@ -167,9 +203,35 @@ s32 ovl_unload(struct Overlay* ovl, s32 arg1) {
     return 1;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/overlays/func_80081A90.s")
+void *func_80081A90(Struct_80081A90 *arg0) {
+    u8 *p = (u8 *)arg0 + arg0->unk8 * 4;
+    return p + 0x38;
+}
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/overlays/func_80081AA4.s")
+struct Overlay *func_80081AA4(Syscall *arg0)
+{
+  s32 i;
+  struct Overlay *ovl;
+  u32 addr;
+  u32 end;
+  addr = (u32) arg0;
+  i = (u32) overlay_syscalls;
+  if ((addr >= ((u32) overlay_syscalls)) && (addr < ((u32) (&overlay_syscalls_end))))
+  {
+ do { arg0 = (Syscall *) (((addr - i) & (~7)) + i); if (((*arg0).unk0 & 0xFC00003F) == 0xC) { return NULL; } ovl = *((struct Overlay **) arg0); return (struct Overlay *) (((((((u32) ovl) & 0x03FFFFFF) << 1) << 1) | 0x80000000) - 0x10); } while (0);
+  }
+  for (i = 0; i < D_80117C60; i++)
+  {
+    ovl = D_80126738[i];
+    end = heap_get_allocation_size(ovl) + ((u32) ovl);
+    if ((addr >= ((u32) ovl)) && (end >= addr))
+    {
+      return ovl;
+    }
+  }
+
+  return NULL;
+}
 
 s32 func_80081BC0(s32* arg0)
 {
@@ -219,7 +281,7 @@ s32 func_80081D28()
     return D_80126CBC;
 }
 
-s32 func_80081D34(void* syscallAddress)
+s32 ovl_getSyscallIndex(void* syscallAddress)
 {
     s32 syscallIndex;
 
@@ -235,7 +297,7 @@ s32 func_80081D34(void* syscallAddress)
     return syscallIndex;
 }
 
-s32 func_80081D80(s32 syscallIndex)
+s32 ovl_getSyscallState(s32 syscallIndex)
 {
     struct Overlay* overlayAddress;
     if ((overlay_syscalls[syscallIndex].unk0 & 0xFC00003F) == 0xC)

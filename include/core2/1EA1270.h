@@ -10,11 +10,13 @@ typedef struct Unk800C7A68 {
     s32 unk14;
 } Unk800C7A68;
 
+#ifndef MERGE_OWN_func_800C79EC
 void (*func_800C79EC(Unk800C7A68 *))(f32, u8, s32*, f32[3]);
-void func_800C7A68(Unk800C7A68*, f32, f32[3]);
-f32 func_800C7B7C(Unk800C7A68 *, f32, f32, f32);
-f32 func_800C7FD4(Unk800C7A68*, f32, f32);
-void func_800C810C(void*, f32, f32*, f32*);
-f32 func_800C82CC(Unk800C7A68*, f32*);
+#endif
+void spline_getPointAtProgress(Unk800C7A68*, f32, f32[3]);
+f32 spline_getDistance(Unk800C7A68 *, f32, f32, f32);
+f32 spline_advanceProgress(s32 arg0, f32 arg1, f32 arg2);
+void spline_getFacing(Unk800C7A68 *arg0, f32 arg1, f32 *arg2, f32 *arg3);
+f32 spline_findProgressAtPosition(Unk800C7A68*, f32*);
 
 #endif

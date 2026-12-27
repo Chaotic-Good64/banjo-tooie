@@ -142,6 +142,7 @@ segments:
       - [0x1E2D890, c, 1E2D890]
       - [0x1E2E730, c, 1E2E730]
       - [0x1E2F380, c, 1E2F380]
+      - [0x1E2FAF0, c, 1E2FAF0]
       - [0x1E30600, c, mlmtx]
       - [0x1E315D0, hasm, mtx_asm]
       - [0x1E319A0, hasm, memory_asm]
@@ -183,16 +184,19 @@ segments:
       - [0x1E3ECA0, c, 1E3ECA0]
       - [0x1E3ED50, c, 1E3ED50]
       - [0x1E3EDE0, c, 1E3EDE0]
+      - [0x1E403F0, c, 1E403F0]
       - [0x1E41100, c, 1E41100]
       - [0x1E411A0, c, 1E411A0]
       - [0x1E42660, c, 1E42660]
       - [0x1E42810, c, 1E42810]
+      - [0x1E43870, c, 1E43870]
       - [0x1E43D60, c, 1E43D60]
       - [0x1E440D0, c, 1E440D0]
       - [0x1E440F0, c, 1E440F0]
       - [0x1E44B60, c, 1E44B60]
       - [0x1E44F80, c, 1E44F80]
-      - [0x1E45210, hasm, ../../src/core1/core1bss1_0]
+      - [0x1E45210, hasm, ../../src/core1/core1bss1_0_1]
+      - [0x1E45210, hasm, ../../src/core1/core1bss1_0_2]
       - [0x1E45210, hasm, ../../src/core1/core1bss1_1]
       - [0x1E45210, hasm, ../../src/core1/core1bss1_2]
       - [0x1E45210, c, core1bss2]
@@ -337,8 +341,23 @@ segments:
       - [0x1E59130, lib, libultra_rom, vimodempallan1, .data]
       - [0x1E59180, lib, libultra_rom, vimodentsclan1, .data]
       - [0x1E591D0, rodata]
+      - [0x1E59250, .rodata, 1E2F380]
+      - [0x1E59260, .rodata, 1E2FAF0]
       - [0x1E59270, .rodata, mlmtx]
       - [0x1E59280, rodata]
+      - [0x1E59450, .rodata, 1E35DD0]
+      - [0x1E59470, .rodata, 1E36640]
+      - [0x1E594B0, .rodata, 1E38AA0]
+      - [0x1E594C0, .rodata, 1E39740]
+      - [0x1E594D0, .rodata, 1E39CE0]
+      - [0x1E59800, .rodata, 1E3ECA0]
+      - [0x1E59810, .rodata, 1E3EDE0]
+      - [0x1E59840, .rodata, 1E403F0]
+      - [0x1E59860, .rodata, 1E411A0]
+      - [0x1E59870, .rodata, 1E42810]
+      - [0x1E598C0, .rodata, 1E43870]
+      - [0x1E598D0, .rodata, 1E44B60]
+      - [0x1E598E0, .rodata, 1E44F80]
       - [0x1E598F0, lib, libultra_rom, setintmask, .rodata]
       - [0x1E59970, lib, libultra_rom, xprintf, .rodata]
       - [0x1E59A70, lib, libultra_rom, exceptasm, .rodata]
@@ -349,7 +368,14 @@ segments:
       - [0x1E5A280, rodatabin, gspF3DEX2.NoN.fifo]
       - [0x1E5A6A0, rodatabin, gspF3DEX2.fifo]
       - [0x1E5AAC0, rodatabin, gspL3DEX2.fifo]
-      - [0x1E5AEB0, .bss, ../../src/core1/core1bss1_0]
+      - [0x1E5AEB0, .bss, 1E29B60]
+      - [0x1E5AEB0, .bss, 1E2A0E0]
+      - [0x1E5AEB0, .bss, ../../src/core1/core1bss1_0_1]
+      - [0x1E5AEB0, .bss, 1E2C940]
+      - [0x1E5AEB0, .bss, ../../src/core1/core1bss1_0_2]
+      - [0x1E5AEB0, .bss, 1E2E730]
+      - [0x1E5AEB0, .bss, 1E2F380]
+      - [0x1E5AEB0, .bss, 1E2FAF0]
       - [0x1E5AEB0, .bss, mlmtx]
       - [0x1E5AEB0, .bss, ../../src/core1/core1bss1_1]
       - [0x1E5AEB0, .bss, defrag]
@@ -481,12 +507,14 @@ segments:
       - [0x1EA5180, c, 1EA5180]
       - [0x1EA6B20, c, 1EA6B20]
       - [0x1EA78C0, c, 1EA78C0]
+      - [0x1EA7CD0, c, 1EA7CD0]
       - [0x1EA9160, c, 1EA9160]
       - [0x1EAAD80, c, 1EAAD80]
       - [0x1EAB8B0, c, 1EAB8B0]
       - [0x1EABAC0, c, 1EABAC0]
       - [0x1EAC200, c, 1EAC200]
       - [0x1EAC810, c, 1EAC810]
+      - [0x1EACD90, c, 1EACD90]
       - [0x1EAD060, c, 1EAD060]
       - [0x1EAD6C0, c, 1EAD6C0]
       - [0x1EADCF0, c, 1EADCF0]
@@ -535,6 +563,7 @@ segments:
       - [0x1ECD070, c, 1ECD070]
       - [0x1ECD170, c, 1ECD170]
       - [0x1ECE0B0, c, 1ECE0B0]
+      - [0x1ECFA30, c, 1ECFA30]
       - [0x1ED37B0, c, 1ED37B0]
       - [0x1ED3880, c, 1ED3880]
       - [0x1ED3900, c, 1ED3900]
@@ -571,51 +600,95 @@ segments:
       - [0x1EE8B70, c, 1EE8B70]
       - [0x1EE92B0, c, 1EE92B0]
       - [0x1EE9AB0, c, 1EE9AB0]
+      - [0x1EEAC30, c, 1EEAC30]
       - [0x1EEBA50, c, 1EEBA50]
       - [0x1EEBEA0, c, 1EEBEA0]
       - [0x1EEC090, c, 1EEC090]
+      - [0x1EEC780, c, 1EEC780]
+      - [0x1EED8E0, c, 1EED8E0]
       - [0x1EEE680, c, 1EEE680]
       - [0x1EEE770, c, 1EEE770]
       - [0x1EEEC40, c, 1EEEC40]
       - [0x1EEEF00, c, 1EEEF00]
       - [0x1EEF790, c, 1EEF790]
+      - [0x1EEFCA0, c, 1EEFCA0]
       - [0x1EF0140, c, 1EF0140]
       - [0x1EF01E0, c, 1EF01E0]
       - [0x1EF0820, hasm]
       - [0x1EF1550, hasm, ../../src/core2/core2bss1]
+      - [0x1EF1550, hasm, ../../src/core2/core2bss1_1]
+      - [0x1EF1550, hasm, ../../src/core2/core2bss1_2]
+      - [0x1EF1550, hasm, ../../src/core2/core2bss1_2_0]
+      - [0x1EF1550, hasm, ../../src/core2/core2bss1_2_1]
+      - [0x1EF1550, hasm, ../../src/core2/core2bss1_3]
+      - [0x1EF1550, hasm, ../../src/core2/core2bss1_3_1]
+      - [0x1EF1550, hasm, ../../src/core2/core2bss1_3_1_1]
       - [0x1EF1550, hasm, ../../src/core2/core2bss2]
+      - [0x1EF1550, hasm, ../../src/core2/core2bss2_1]
+      - [0x1EF1550, hasm, ../../src/core2/core2bss2_1_1]
+      - [0x1EF1550, hasm, ../../src/core2/core2bss2_2]
+      - [0x1EF1550, hasm, ../../src/core2/core2bss2_2_1]
       - [0x1EF1550, .data, overlays]
       - [0x1EF1560, .data, baanim]
       - [0x1EF1590, data]
       - [0x1EF1820, .data, 1E76360]
       - [0x1EF2AF0, data]
+      - [0x1EF4E50, .data, 1EACD90]
+      - [0x1EF4EB0, data]
+      - [0x1EF5200, .data, 1EAF950]
+      - [0x1EF5210, data]
       - [0x1EF5280, .data, 1EB3750]
       - [0x1EF5290, data]
-      - [0x1EFE380, rodata]
+      - [0x1EFE380, .rodata, anctrl]
       - [0x1EFE3A0, .rodata, baanim]
-      - [0x1EFE3C0, rodata]
+      - [0x1EFE3C0, .rodata, 1E66990]
+      - [0x1EFE460, .rodata, 1E67DA0]
+      - [0x1EFE470, .rodata, 1E68670]
+      - [0x1EFE5F0, .rodata, 1E6A730]
+      - [0x1EFE630, rodata]
+      - [0x1EFE640, .rodata, 1E6E870]
+      - [0x1EFE660, .rodata, 1E6EC70]
       - [0x1EFE6B0, .rodata, 1E6F080]
       - [0x1EFE6E0, .rodata, 1E700B0]
-      - [0x1EFE710, rodata]
+      - [0x1EFE710, .rodata, 1E71B00]
       - [0x1EFE720, .rodata, 1E72180]
-      - [0x1EFE760, rodata]
+      - [0x1EFE760, .rodata, 1E72EA0]
       - [0x1EFEB90, .rodata, baphysics]
       - [0x1EFEC30, .rodata, baroll]
-      - [0x1EFEC40, rodata]
+      - [0x1EFEC40, .rodata, 1E76880]
+      - [0x1EFEC70, .rodata, 1E76CC0]
+      - [0x1EFEC90, .rodata, 1E78BF0]
       - [0x1EFECA0, .rodata, 1E79FD0]
       - [0x1EFED80, rodata]
+      - [0x1EFED90, .rodata, 1E7B250]
+      - [0x1EFEDB0, .rodata, 1E7BFA0]
       - [0x1EFEE60, .rodata, 1E7D460]
-      - [0x1EFEEB0, rodata]
+      - [0x1EFEEB0, .rodata, 1E7EC10]
+      - [0x1EFEEC0, .rodata, 1E7F6A0]
+      - [0x1EFEEE0, .rodata, 1E80A70]
+      - [0x1EFEEF0, .rodata, 1E82660]
+      - [0x1EFEF00, .rodata, 1E83B90]
+      - [0x1EFEF20, .rodata, 1E8DFA0]
+      - [0x1EFEF30, .rodata, 1E8F430]
+      - [0x1EFEF90, .rodata, 1E91790]
+      - [0x1EFEFB0, .rodata, 1E93440]
+      - [0x1EFF0A0, .rodata, 1E97EF0]
       - [0x1EFF0B0, .rodata, 1E9A960]
-      - [0x1EFF180, rodata]
+      - [0x1EFF180, .rodata, 1E9E480]
+      - [0x1EFF190, rodata]
+      - [0x1EFF1A0, .rodata, 1EA0690]
+      - [0x1EFF1D0, .rodata, 1EA0AA0]
+      - [0x1EFF210, .rodata, 1EA1270]
       - [0x1EFF220, .rodata, 1EA1DA0]
       - [0x1EFF260, .rodata, 1EA3AA0]
       - [0x1EFF280, .rodata, 1EA5180]
       - [0x1EFF290, .rodata, 1EA6B20]
       - [0x1EFF2A0, .rodata, 1EA78C0]
+      - [0x1EFF2B0, .rodata, 1EA7CD0]
       - [0x1EFF2C0, .rodata, 1EA9160]
       - [0x1EFF3D0, .rodata, 1EAAD80]
       - [0x1EFF3F0, .rodata, 1EAC810]
+      - [0x1EFF400, .rodata, 1EACD90]
       - [0x1EFF410, .rodata, 1EADCF0]
       - [0x1EFF430, .rodata, 1EAE6C0]
       - [0x1EFF520, .rodata, 1EAF950]
@@ -641,6 +714,7 @@ segments:
       - [0x1EFF7E0, .rodata, 1ECBCC0]
       - [0x1EFF7F0, .rodata, 1ECD170]
       - [0x1EFF960, .rodata, 1ECE0B0]
+      - [0x1EFF980, .rodata, 1ECFA30]
       - [0x1EFFA30, .rodata, 1ED4440]
       - [0x1EFFA40, .rodata, 1ED4E30]
       - [0x1EFFA50, .rodata, 1ED68A0]
@@ -651,19 +725,45 @@ segments:
       - [0x1EFFE00, .rodata, 1EE4270]
       - [0x1EFFE20, .rodata, 1EE5DF0]
       - [0x1EFFE30, .rodata, 1EE9AB0]
+      - [0x1EFFE40, .rodata, 1EEAC30]
       - [0x1EFFE50, .rodata, 1EEBA50]
       - [0x1EFFE70, .rodata, 1EEBEA0]
       - [0x1EFFE80, .rodata, 1EEC090]
+      - [0x1EFFEA0, .rodata, 1EEC780]
+      - [0x1EFFED0, .rodata, 1EED8E0]
       - [0x1EFFEF0, .rodata, 1EEE770]
       - [0x1EFFF00, .rodata, 1EEEF00]
       - [0x1EFFF10, .rodata, 1EEF790]
+      - [0x1EFFF20, .rodata, 1EEFCA0]
       - [0x1EFFF30, rodata]
       - [0x1F00020, .bss, ../../src/core2/core2bss1]
+      - [0x1F00020, .bss, 1E64F00]
       - [0x1F00020, .bss, baanim]
+      - [0x1F00020, .bss, ../../src/core2/core2bss1_1]
+      - [0x1F00020, .bss, 1E78170]
+      - [0x1F00020, .bss, ../../src/core2/core2bss1_2]
+      - [0x1F00020, .bss, 1E837B0]
+      - [0x1F00020, .bss, ../../src/core2/core2bss1_2_0]
+      - [0x1F00020, .bss, 1E9E480]
+      - [0x1F00020, .bss, ../../src/core2/core2bss1_2_1]
+      - [0x1F00020, .bss, 1EA0690]
+      - [0x1F00020, .bss, ../../src/core2/core2bss1_3]
+      - [0x1F00020, .bss, 1EA7CD0]
+      - [0x1F00020, .bss, ../../src/core2/core2bss1_3_1]
+      - [0x1F00020, .bss, 1EAB8B0]
+      - [0x1F00020, .bss, ../../src/core2/core2bss1_3_1_1]
       - [0x1F00020, .bss, 1EB3750]
       - [0x1F00020, .bss, 1EB45C0]
       - [0x1F00020, .bss, 1EB52C0]
       - [0x1F00020, .bss, ../../src/core2/core2bss2]
+      - [0x1F00020, .bss, 1EB5E70]
+      - [0x1F00020, .bss, ../../src/core2/core2bss2_1]
+      - [0x1F00020, .bss, 1EC2350]
+      - [0x1F00020, .bss, ../../src/core2/core2bss2_1_1]
+      - [0x1F00020, .bss, 1EC4CC0]
+      - [0x1F00020, .bss, ../../src/core2/core2bss2_2]
+      - [0x1F00020, .bss, 1ED68A0]
+      - [0x1F00020, .bss, ../../src/core2/core2bss2_2_1]
   # Generated from overlay decompression tool
   - name: overlay_table
     type: bin
@@ -845,7 +945,7 @@ segments:
     subsegments: 
       - [0x01F06E30, c, bbarge]
       - [0x01F07430, .rodata, bbarge]
-      - [0x01F07460, data, bbarge]
+      - [0x01F07460, .data, bbarge]
       - [0x01F07470, bss, bbarge]
   - name: bsbbilldrill_header
     dir: overlays/bsbbilldrill
@@ -896,7 +996,7 @@ segments:
     subsegments: 
       - [0x01F08A60, c, babykaz]
       - [0x01F0A060, .rodata, babykaz]
-      - [0x01F0A190, data, babykaz]
+      - [0x01F0A190, .data, babykaz]
       - [0x01F0A210, bss, babykaz]
   - name: bsbee_header
     dir: overlays/bsbee
@@ -1157,7 +1257,7 @@ segments:
     subsegments: 
       - [0x01F14F50, c, btrot]
       - [0x01F17D30, .rodata, btrot]
-      - [0x01F17DA0, data, btrot]
+      - [0x01F17DA0, .data, btrot]
       - [0x01F17E80, bss, btrot]
   - name: bsbwhirl_header
     dir: overlays/bsbwhirl
@@ -1550,7 +1650,7 @@ segments:
     subsegments: 
       - [0x01F1F200, c, xform]
       - [0x01F20370, .rodata, xform]
-      - [0x01F203F0, data, xform]
+      - [0x01F203F0, .data, xform]
       - [0x01F20570, bss, xform]
   - name: bsjig_header
     dir: overlays/bsjig
@@ -1950,7 +2050,7 @@ segments:
     subsegments: 
       - [0x01F2C460, c, torpedo]
       - [0x01F2DB00, .rodata, torpedo]
-      - [0x01F2DB90, data, torpedo]
+      - [0x01F2DB90, .data, torpedo]
       - [0x01F2DD20, bss, torpedo]
   - name: bskazwingwhack_header
     dir: overlays/bskazwingwhack
@@ -2197,7 +2297,7 @@ segments:
     subsegments: 
       - [0x01F344E0, c, ride]
       - [0x01F34E90, .rodata, ride]
-      - [0x01F34EA0, data, ride]
+      - [0x01F34EA0, .data, ride]
       - [0x01F34F80, bss, ride]
   - name: bssilowait_header
     dir: overlays/bssilowait
@@ -2349,7 +2449,7 @@ segments:
     subsegments: 
       - [0x01F3AEB0, c, sub]
       - [0x01F3C560, .rodata, sub]
-      - [0x01F3C590, data, sub]
+      - [0x01F3C590, .data, sub]
       - [0x01F3C7C0, bss, sub]
   - name: bsswim_header
     dir: overlays/bsswim
@@ -2622,7 +2722,7 @@ segments:
     subsegments: 
       - [0x01F4BE90, c, firstp]
       - [0x01F56250, .rodata, firstp]
-      - [0x01F56440, data, firstp]
+      - [0x01F56440, .data, firstp]
       - [0x01F57470, bss, firstp]
   - name: bswasher_header
     dir: overlays/bswasher
@@ -2641,7 +2741,7 @@ segments:
     subsegments: 
       - [0x01F57640, c, washer]
       - [0x01F59330, .rodata, washer]
-      - [0x01F593A0, data, washer]
+      - [0x01F593A0, .data, washer]
       - [0x01F59530, bss, washer]
   - name: baalarm_header
     dir: overlays/baalarm
@@ -3677,7 +3777,7 @@ segments:
     subsegments: 
       - [0x01F704E0, c, dbmgrDll]
       - [0x01F70B10, .rodata, dbmgrDll]
-      - [0x01F70B10, data, dbmgrDll]
+      - [0x01F70B10, .data, dbmgrDll]
       - [0x01F70B20, bss, dbmgrDll]
   - name: cadbio_header
     dir: overlays/cadbio
@@ -3772,7 +3872,7 @@ segments:
     subsegments: 
       - [0x01F72D20, c, shad]
       - [0x01F73720, .rodata, shad]
-      - [0x01F73730, data, shad]
+      - [0x01F73730, .data, shad]
       - [0x01F73780, bss, shad]
   - name: chshockjump_header
     dir: overlays/chshockjump
@@ -3829,7 +3929,7 @@ segments:
     subsegments: 
       - [0x01F74220, c, swit]
       - [0x01F74FC0, .rodata, swit]
-      - [0x01F74FD0, data, swit]
+      - [0x01F74FD0, .data, swit]
       - [0x01F75010, bss, swit]
   - name: chpickups_header
     dir: overlays/chpickups
@@ -3886,7 +3986,7 @@ segments:
     subsegments: 
       - [0x01F764D0, c, dance]
       - [0x01F76910, .rodata, dance]
-      - [0x01F76930, data, dance]
+      - [0x01F76930, .data, dance]
       - [0x01F769A0, bss, dance]
   - name: chbounce_header
     dir: overlays/chbounce
@@ -3905,7 +4005,7 @@ segments:
     subsegments: 
       - [0x01F76A70, c, bounce]
       - [0x01F77A20, .rodata, bounce]
-      - [0x01F77A50, data, bounce]
+      - [0x01F77A50, .data, bounce]
       - [0x01F77F30, bss, bounce]
   - name: chbaddieDll_header
     dir: overlays/chbaddieDll
@@ -3943,7 +4043,7 @@ segments:
     subsegments: 
       - [0x01F78250, c, usefeather]
       - [0x01F78580, .rodata, usefeather]
-      - [0x01F78590, data, usefeather]
+      - [0x01F78590, .data, usefeather]
       - [0x01F78650, bss, usefeather]
   - name: chgoldsnakehead_header
     dir: overlays/chgoldsnakehead
@@ -3962,7 +4062,7 @@ segments:
     subsegments: 
       - [0x01F786D0, c, snakehead]
       - [0x01F78BC0, .rodata, snakehead]
-      - [0x01F78BC0, data, snakehead]
+      - [0x01F78BC0, .data, snakehead]
       - [0x01F78CB0, bss, snakehead]
   - name: chanim_header
     dir: overlays/chanim
@@ -4000,7 +4100,7 @@ segments:
     subsegments: 
       - [0x01F79180, c, weather]
       - [0x01F79580, .rodata, weather]
-      - [0x01F79590, data, weather]
+      - [0x01F79590, .data, weather]
       - [0x01F79800, bss, weather]
   - name: chidgoldhorde_header
     dir: overlays/chidgoldhorde
@@ -4019,7 +4119,7 @@ segments:
     subsegments: 
       - [0x01F79860, c, idgoldhorde]
       - [0x01F79A40, .rodata, idgoldhorde]
-      - [0x01F79A50, data, idgoldhorde]
+      - [0x01F79A50, .data, idgoldhorde]
       - [0x01F79AA0, bss, idgoldhorde]
   - name: chfishshootgame_header
     dir: overlays/chfishshootgame
@@ -4038,7 +4138,7 @@ segments:
     subsegments: 
       - [0x01F79C10, c, fishshootgame]
       - [0x01F7B3C0, .rodata, fishshootgame]
-      - [0x01F7B450, data, fishshootgame]
+      - [0x01F7B450, .data, fishshootgame]
       - [0x01F7B6E0, bss, fishshootgame]
   - name: chlagoonufoext_header
     dir: overlays/chlagoonufoext
@@ -4076,7 +4176,7 @@ segments:
     subsegments: 
       - [0x01F7BE80, c, ufoint]
       - [0x01F7D760, .rodata, ufoint]
-      - [0x01F7D7C0, data, ufoint]
+      - [0x01F7D7C0, .data, ufoint]
       - [0x01F7DA50, bss, ufoint]
   - name: chnests_header
     dir: overlays/chnests
@@ -4108,7 +4208,7 @@ segments:
     subsegments: 
       - [0x01F7F210, c, banjocurrent]
       - [0x01F7F9C0, .rodata, banjocurrent]
-      - [0x01F7F9E0, data, banjocurrent]
+      - [0x01F7F9E0, .data, banjocurrent]
       - [0x01F7FA70, bss, banjocurrent]
   - name: chnastycavemen_header
     dir: overlays/chnastycavemen
@@ -4127,7 +4227,7 @@ segments:
     subsegments: 
       - [0x01F7FB60, c, nastycavemen]
       - [0x01F80BC0, .rodata, nastycavemen]
-      - [0x01F80C10, data, nastycavemen]
+      - [0x01F80C10, .data, nastycavemen]
       - [0x01F80D90, bss, nastycavemen]
   - name: chcamwaypoint_header
     dir: overlays/chcamwaypoint
@@ -4146,7 +4246,7 @@ segments:
     subsegments: 
       - [0x01F80DF0, c, camwaypoint]
       - [0x01F80F20, .rodata, camwaypoint]
-      - [0x01F80F20, data, camwaypoint]
+      - [0x01F80F20, .data, camwaypoint]
       - [0x01F80F70, bss, camwaypoint]
   - name: chmasterjiggy_header
     dir: overlays/chmasterjiggy
@@ -4165,7 +4265,7 @@ segments:
     subsegments: 
       - [0x01F810E0, c, masterjiggy]
       - [0x01F82610, .rodata, masterjiggy]
-      - [0x01F826A0, data, masterjiggy]
+      - [0x01F826A0, .data, masterjiggy]
       - [0x01F828D0, bss, masterjiggy]
   - name: chjiggygamenew_header
     dir: overlays/chjiggygamenew
@@ -4184,7 +4284,7 @@ segments:
     subsegments: 
       - [0x01F82BA0, c, gamenew]
       - [0x01F86540, .rodata, gamenew]
-      - [0x01F86680, data, gamenew]
+      - [0x01F86680, .data, gamenew]
       - [0x01F86AD0, bss, gamenew]
   - name: chwaspnestgame_header
     dir: overlays/chwaspnestgame
@@ -4203,7 +4303,7 @@ segments:
     subsegments: 
       - [0x01F86C40, c, waspnestgame]
       - [0x01F88AA0, .rodata, waspnestgame]
-      - [0x01F88B70, data, waspnestgame]
+      - [0x01F88B70, .data, waspnestgame]
       - [0x01F88CD0, bss, waspnestgame]
   - name: chwarppad_header
     dir: overlays/chwarppad
@@ -4241,7 +4341,7 @@ segments:
     subsegments: 
       - [0x01F8A1B0, c, temple]
       - [0x01F8AA60, .rodata, temple]
-      - [0x01F8AA60, data, temple]
+      - [0x01F8AA60, .data, temple]
       - [0x01F8AC10, bss, temple]
   - name: chscreenadjust_header
     dir: overlays/chscreenadjust
@@ -4279,7 +4379,7 @@ segments:
     subsegments: 
       - [0x01F8B1E0, c, minisubgame]
       - [0x01F8C550, .rodata, minisubgame]
-      - [0x01F8C5E0, data, minisubgame]
+      - [0x01F8C5E0, .data, minisubgame]
       - [0x01F8C770, bss, minisubgame]
   - name: chjiggypost_header
     dir: overlays/chjiggypost
@@ -4336,7 +4436,7 @@ segments:
     subsegments: 
       - [0x01F8E370, c, gameselect]
       - [0x01F95FB0, .rodata, gameselect]
-      - [0x01F96120, data, gameselect]
+      - [0x01F96120, .data, gameselect]
       - [0x01F968C0, bss, gameselect]
   - name: chjiggybeam_header
     dir: overlays/chjiggybeam
@@ -4431,7 +4531,7 @@ segments:
     subsegments: 
       - [0x01F97300, c, cactusofstrength]
       - [0x01F97FC0, .rodata, cactusofstrength]
-      - [0x01F97FE0, data, cactusofstrength]
+      - [0x01F97FE0, .data, cactusofstrength]
       - [0x01F98170, bss, cactusofstrength]
   - name: chcaveofhorrorsdoors_header
     dir: overlays/chcaveofhorrorsdoors
@@ -4469,7 +4569,7 @@ segments:
     subsegments: 
       - [0x01F986D0, c, inflatableboss]
       - [0x01F9B210, .rodata, inflatableboss]
-      - [0x01F9B450, data, inflatableboss]
+      - [0x01F9B450, .data, inflatableboss]
       - [0x01F9B6F0, bss, inflatableboss]
   - name: chballoonbomb_header
     dir: overlays/chballoonbomb
@@ -4488,7 +4588,7 @@ segments:
     subsegments: 
       - [0x01F9B770, c, balloonbomb]
       - [0x01F9BC10, .rodata, balloonbomb]
-      - [0x01F9BC20, data, balloonbomb]
+      - [0x01F9BC20, .data, balloonbomb]
       - [0x01F9BD10, bss, balloonbomb]
   - name: chfairgroundworker_header
     dir: overlays/chfairgroundworker
@@ -4507,7 +4607,7 @@ segments:
     subsegments: 
       - [0x01F9BDB0, c, groundworker]
       - [0x01F9C010, .rodata, groundworker]
-      - [0x01F9C020, data, groundworker]
+      - [0x01F9C020, .data, groundworker]
       - [0x01F9C220, bss, groundworker]
   - name: chgobiwitchy_header
     dir: overlays/chgobiwitchy
@@ -4564,7 +4664,7 @@ segments:
     subsegments: 
       - [0x01F9D080, c, hillbilly]
       - [0x01F9DAF0, .rodata, hillbilly]
-      - [0x01F9DBC0, data, hillbilly]
+      - [0x01F9DBC0, .data, hillbilly]
       - [0x01F9DDB0, bss, hillbilly]
   - name: chdiggerground_header
     dir: overlays/chdiggerground
@@ -4602,7 +4702,7 @@ segments:
     subsegments: 
       - [0x01F9E330, c, groundgen]
       - [0x01F9E810, .rodata, groundgen]
-      - [0x01F9E830, data, groundgen]
+      - [0x01F9E830, .data, groundgen]
       - [0x01F9E890, bss, groundgen]
   - name: chdiggerfly_header
     dir: overlays/chdiggerfly
@@ -4659,7 +4759,7 @@ segments:
     subsegments: 
       - [0x01F9FB30, c, eatopage]
       - [0x01F9FE60, .rodata, eatopage]
-      - [0x01F9FE60, data, eatopage]
+      - [0x01F9FE60, .data, eatopage]
       - [0x01F9FEB0, bss, eatopage]
   - name: chwarriorbaddy_header
     dir: overlays/chwarriorbaddy
@@ -4729,7 +4829,7 @@ segments:
     subsegments: 
       - [0x01FA1890, c, mrsboggy]
       - [0x01FA2250, .rodata, mrsboggy]
-      - [0x01FA22B0, data, mrsboggy]
+      - [0x01FA22B0, .data, mrsboggy]
       - [0x01FA23D0, bss, mrsboggy]
   - name: chmineprospector_header
     dir: overlays/chmineprospector
@@ -4748,7 +4848,7 @@ segments:
     subsegments: 
       - [0x01FA2560, c, prospector]
       - [0x01FA33A0, .rodata, prospector]
-      - [0x01FA3480, data, prospector]
+      - [0x01FA3480, .data, prospector]
       - [0x01FA3720, bss, prospector]
   - name: chonearmbandit_header
     dir: overlays/chonearmbandit
@@ -4767,7 +4867,7 @@ segments:
     subsegments: 
       - [0x01FA3830, c, onearmbandit]
       - [0x01FA49F0, .rodata, onearmbandit]
-      - [0x01FA4A20, data, onearmbandit]
+      - [0x01FA4A20, .data, onearmbandit]
       - [0x01FA4C50, bss, onearmbandit]
   - name: chtntblockage_header
     dir: overlays/chtntblockage
@@ -4786,7 +4886,7 @@ segments:
     subsegments: 
       - [0x01FA4CC0, c, blockage]
       - [0x01FA4F00, .rodata, blockage]
-      - [0x01FA4F00, data, blockage]
+      - [0x01FA4F00, .data, blockage]
       - [0x01FA4FD0, bss, blockage]
   - name: chtntdetonator_header
     dir: overlays/chtntdetonator
@@ -4805,7 +4905,7 @@ segments:
     subsegments: 
       - [0x01FA5060, c, detonator]
       - [0x01FA56E0, .rodata, detonator]
-      - [0x01FA56F0, data, detonator]
+      - [0x01FA56F0, .data, detonator]
       - [0x01FA5810, bss, detonator]
   - name: chtnthut_header
     dir: overlays/chtnthut
@@ -4824,7 +4924,7 @@ segments:
     subsegments: 
       - [0x01FA5880, c, hut]
       - [0x01FA5A90, .rodata, hut]
-      - [0x01FA5AA0, data, hut]
+      - [0x01FA5AA0, .data, hut]
       - [0x01FA5B70, bss, hut]
   - name: chtntminecelldoor_header
     dir: overlays/chtntminecelldoor
@@ -4843,7 +4943,7 @@ segments:
     subsegments: 
       - [0x01FA5BD0, c, minecelldoor]
       - [0x01FA5D10, .rodata, minecelldoor]
-      - [0x01FA5D10, data, minecelldoor]
+      - [0x01FA5D10, .data, minecelldoor]
       - [0x01FA5DA0, bss, minecelldoor]
   - name: chmadamegrunty_header
     dir: overlays/chmadamegrunty
@@ -4862,7 +4962,7 @@ segments:
     subsegments: 
       - [0x01FA5E80, c, madamegrunty]
       - [0x01FA6920, .rodata, madamegrunty]
-      - [0x01FA6970, data, madamegrunty]
+      - [0x01FA6970, .data, madamegrunty]
       - [0x01FA6AE0, bss, madamegrunty]
   - name: chlightdemon_header
     dir: overlays/chlightdemon
@@ -4938,7 +5038,7 @@ segments:
     subsegments: 
       - [0x01FA9960, c, boss]
       - [0x01FAC1F0, .rodata, boss]
-      - [0x01FAC400, data, boss]
+      - [0x01FAC400, .data, boss]
       - [0x01FAC8D0, bss, boss]
   - name: chburgerstand_header
     dir: overlays/chburgerstand
@@ -4957,7 +5057,7 @@ segments:
     subsegments: 
       - [0x01FACA10, c, burgerstand]
       - [0x01FAD520, .rodata, burgerstand]
-      - [0x01FAD5D0, data, burgerstand]
+      - [0x01FAD5D0, .data, burgerstand]
       - [0x01FAD840, bss, burgerstand]
   - name: chfriesstand_header
     dir: overlays/chfriesstand
@@ -4976,7 +5076,7 @@ segments:
     subsegments: 
       - [0x01FAD990, c, friesstand]
       - [0x01FAE710, .rodata, friesstand]
-      - [0x01FAE7E0, data, friesstand]
+      - [0x01FAE7E0, .data, friesstand]
       - [0x01FAEA30, bss, friesstand]
   - name: chboxingglove_header
     dir: overlays/chboxingglove
@@ -4995,7 +5095,7 @@ segments:
     subsegments: 
       - [0x01FAEAB0, c, boxingglove]
       - [0x01FAF190, .rodata, boxingglove]
-      - [0x01FAF190, data, boxingglove]
+      - [0x01FAF190, .data, boxingglove]
       - [0x01FAF260, bss, boxingglove]
   - name: chconga_header
     dir: overlays/chconga
@@ -5052,7 +5152,7 @@ segments:
     subsegments: 
       - [0x01FAFE40, c, star]
       - [0x01FB04E0, .rodata, star]
-      - [0x01FB04F0, data, star]
+      - [0x01FB04F0, .data, star]
       - [0x01FB0550, bss, star]
   - name: chstarspinnerctrl_header
     dir: overlays/chstarspinnerctrl
@@ -5090,7 +5190,7 @@ segments:
     subsegments: 
       - [0x01FB11C0, c, hellterskelter]
       - [0x01FB1960, .rodata, hellterskelter]
-      - [0x01FB1970, data, hellterskelter]
+      - [0x01FB1970, .data, hellterskelter]
       - [0x01FB1B50, bss, hellterskelter]
   - name: chcablespark_header
     dir: overlays/chcablespark
@@ -5109,7 +5209,7 @@ segments:
     subsegments: 
       - [0x01FB1BF0, c, cablespark]
       - [0x01FB2740, .rodata, cablespark]
-      - [0x01FB2760, data, cablespark]
+      - [0x01FB2760, .data, cablespark]
       - [0x01FB27E0, bss, cablespark]
   - name: chcablecar_header
     dir: overlays/chcablecar
@@ -5128,7 +5228,7 @@ segments:
     subsegments: 
       - [0x01FB28D0, c, cablecar]
       - [0x01FB3730, .rodata, cablecar]
-      - [0x01FB3780, data, cablecar]
+      - [0x01FB3780, .data, cablecar]
       - [0x01FB3850, bss, cablecar]
   - name: chhellterskeltermouth_header
     dir: overlays/chhellterskeltermouth
@@ -5147,7 +5247,7 @@ segments:
     subsegments: 
       - [0x01FB38E0, c, hellterskeltermouth]
       - [0x01FB3BF0, .rodata, hellterskeltermouth]
-      - [0x01FB3C10, data, hellterskeltermouth]
+      - [0x01FB3C10, .data, hellterskeltermouth]
       - [0x01FB3C80, bss, hellterskeltermouth]
   - name: charea51gate_header
     dir: overlays/charea51gate
@@ -5185,7 +5285,7 @@ segments:
     subsegments: 
       - [0x01FB4030, c, ghostdoor]
       - [0x01FB4250, .rodata, ghostdoor]
-      - [0x01FB4250, data, ghostdoor]
+      - [0x01FB4250, .data, ghostdoor]
       - [0x01FB42E0, bss, ghostdoor]
   - name: chfloater_header
     dir: overlays/chfloater
@@ -5204,7 +5304,7 @@ segments:
     subsegments: 
       - [0x01FB4340, c, floater]
       - [0x01FB45D0, .rodata, floater]
-      - [0x01FB45E0, data, floater]
+      - [0x01FB45E0, .data, floater]
       - [0x01FB4630, bss, floater]
   - name: chpumproomgrill_header
     dir: overlays/chpumproomgrill
@@ -5261,7 +5361,7 @@ segments:
     subsegments: 
       - [0x01FB4D40, c, bouncycastle]
       - [0x01FB5630, .rodata, bouncycastle]
-      - [0x01FB5650, data, bouncycastle]
+      - [0x01FB5650, .data, bouncycastle]
       - [0x01FB57B0, bss, bouncycastle]
   - name: chspotlight_header
     dir: overlays/chspotlight
@@ -5280,7 +5380,7 @@ segments:
     subsegments: 
       - [0x01FB5840, c, spotlight]
       - [0x01FB61B0, .rodata, spotlight]
-      - [0x01FB61D0, data, spotlight]
+      - [0x01FB61D0, .data, spotlight]
       - [0x01FB6240, bss, spotlight]
   - name: chballoonburst_header
     dir: overlays/chballoonburst
@@ -5299,7 +5399,7 @@ segments:
     subsegments: 
       - [0x01FB6350, c, balloonburst]
       - [0x01FB7F30, .rodata, balloonburst]
-      - [0x01FB7F90, data, balloonburst]
+      - [0x01FB7F90, .data, balloonburst]
       - [0x01FB8170, bss, balloonburst]
   - name: chpawnbroker_header
     dir: overlays/chpawnbroker
@@ -5337,7 +5437,7 @@ segments:
     subsegments: 
       - [0x01FB94E0, c, hoopswoop]
       - [0x01FBB340, .rodata, hoopswoop]
-      - [0x01FBB3A0, data, hoopswoop]
+      - [0x01FBB3A0, .data, hoopswoop]
       - [0x01FBB4E0, bss, hoopswoop]
   - name: chtiptup_header
     dir: overlays/chtiptup
@@ -5356,7 +5456,7 @@ segments:
     subsegments: 
       - [0x01FBB610, c, tiptup]
       - [0x01FBC950, .rodata, tiptup]
-      - [0x01FBC970, data, tiptup]
+      - [0x01FBC970, .data, tiptup]
       - [0x01FBCCD0, bss, tiptup]
   - name: chseaweedbaddy_header
     dir: overlays/chseaweedbaddy
@@ -5375,7 +5475,7 @@ segments:
     subsegments: 
       - [0x01FBCDC0, c, seaweedbaddy]
       - [0x01FBDBA0, .rodata, seaweedbaddy]
-      - [0x01FBDC00, data, seaweedbaddy]
+      - [0x01FBDC00, .data, seaweedbaddy]
       - [0x01FBDD80, bss, seaweedbaddy]
   - name: choctopus_header
     dir: overlays/choctopus
@@ -5394,7 +5494,7 @@ segments:
     subsegments: 
       - [0x01FBDE70, c, octopus]
       - [0x01FBE690, .rodata, octopus]
-      - [0x01FBE730, data, octopus]
+      - [0x01FBE730, .data, octopus]
       - [0x01FBE820, bss, octopus]
   - name: chanemone_header
     dir: overlays/chanemone
@@ -5413,7 +5513,7 @@ segments:
     subsegments: 
       - [0x01FBE8A0, c, anemone]
       - [0x01FBF140, .rodata, anemone]
-      - [0x01FBF150, data, anemone]
+      - [0x01FBF150, .data, anemone]
       - [0x01FBF220, bss, anemone]
   - name: chjollyroger_header
     dir: overlays/chjollyroger
@@ -5432,7 +5532,7 @@ segments:
     subsegments: 
       - [0x01FBF320, c, jollyroger]
       - [0x01FC04F0, .rodata, jollyroger]
-      - [0x01FC0520, data, jollyroger]
+      - [0x01FC0520, .data, jollyroger]
       - [0x01FC07D0, bss, jollyroger]
   - name: chdinofoot_header
     dir: overlays/chdinofoot
@@ -5451,7 +5551,7 @@ segments:
     subsegments: 
       - [0x01FC0880, c, foot]
       - [0x01FC1020, .rodata, foot]
-      - [0x01FC1060, data, foot]
+      - [0x01FC1060, .data, foot]
       - [0x01FC1170, bss, foot]
   - name: chfreezy_header
     dir: overlays/chfreezy
@@ -5470,7 +5570,7 @@ segments:
     subsegments: 
       - [0x01FC11F0, c, freezy]
       - [0x01FC18E0, .rodata, freezy]
-      - [0x01FC18F0, data, freezy]
+      - [0x01FC18F0, .data, freezy]
       - [0x01FC1950, bss, freezy]
   - name: chdinoswitches_header
     dir: overlays/chdinoswitches
@@ -5489,7 +5589,7 @@ segments:
     subsegments: 
       - [0x01FC1A20, c, switches]
       - [0x01FC2540, .rodata, switches]
-      - [0x01FC2540, data, switches]
+      - [0x01FC2540, .data, switches]
       - [0x01FC2770, bss, switches]
   - name: chlagoonbits_header
     dir: overlays/chlagoonbits
@@ -5508,7 +5608,7 @@ segments:
     subsegments: 
       - [0x01FC2860, c, bits]
       - [0x01FC3010, .rodata, bits]
-      - [0x01FC3030, data, bits]
+      - [0x01FC3030, .data, bits]
       - [0x01FC3300, bss, bits]
   - name: chbigterrysbits_header
     dir: overlays/chbigterrysbits
@@ -5546,7 +5646,7 @@ segments:
     subsegments: 
       - [0x01FC3A80, c, boss]
       - [0x01FC6360, .rodata, boss]
-      - [0x01FC64A0, data, boss]
+      - [0x01FC64A0, .data, boss]
       - [0x01FC6740, bss, boss]
   - name: chphlegm_header
     dir: overlays/chphlegm
@@ -5565,7 +5665,7 @@ segments:
     subsegments: 
       - [0x01FC67F0, c, phlegm]
       - [0x01FC7320, .rodata, phlegm]
-      - [0x01FC7330, data, phlegm]
+      - [0x01FC7330, .data, phlegm]
       - [0x01FC74E0, bss, phlegm]
   - name: chlilterry_header
     dir: overlays/chlilterry
@@ -5622,7 +5722,7 @@ segments:
     subsegments: 
       - [0x01FC7CB0, c, powerhut]
       - [0x01FC85F0, .rodata, powerhut]
-      - [0x01FC8600, data, powerhut]
+      - [0x01FC8600, .data, powerhut]
       - [0x01FC86B0, bss, powerhut]
   - name: chpowerhutwitchy_header
     dir: overlays/chpowerhutwitchy
@@ -5660,7 +5760,7 @@ segments:
     subsegments: 
       - [0x01FC9470, c, id]
       - [0x01FCA160, .rodata, id]
-      - [0x01FCA170, data, id]
+      - [0x01FCA170, .data, id]
       - [0x01FCA270, bss, id]
   - name: chflamer_header
     dir: overlays/chflamer
@@ -5679,7 +5779,7 @@ segments:
     subsegments: 
       - [0x01FCA2F0, c, flamer]
       - [0x01FCAE00, .rodata, flamer]
-      - [0x01FCAE10, data, flamer]
+      - [0x01FCAE10, .data, flamer]
       - [0x01FCAE80, bss, flamer]
   - name: chpoolkids_header
     dir: overlays/chpoolkids
@@ -5698,7 +5798,7 @@ segments:
     subsegments: 
       - [0x01FCAFC0, c, poolkids]
       - [0x01FCC220, .rodata, poolkids]
-      - [0x01FCC270, data, poolkids]
+      - [0x01FCC270, .data, poolkids]
       - [0x01FCC5C0, bss, poolkids]
   - name: chnicecavemen_header
     dir: overlays/chnicecavemen
@@ -5717,7 +5817,7 @@ segments:
     subsegments: 
       - [0x01FCC7A0, c, nicecavemen]
       - [0x01FCDF10, .rodata, nicecavemen]
-      - [0x01FCDFB0, data, nicecavemen]
+      - [0x01FCDFB0, .data, nicecavemen]
       - [0x01FCE570, bss, nicecavemen]
   - name: chfactorylight_header
     dir: overlays/chfactorylight
@@ -5736,7 +5836,7 @@ segments:
     subsegments: 
       - [0x01FCE600, c, light]
       - [0x01FCF150, .rodata, light]
-      - [0x01FCF190, data, light]
+      - [0x01FCF190, .data, light]
       - [0x01FCF1E0, bss, light]
   - name: chfirefx_header
     dir: overlays/chfirefx
@@ -5755,7 +5855,7 @@ segments:
     subsegments: 
       - [0x01FCF290, c, fx]
       - [0x01FD0460, .rodata, fx]
-      - [0x01FD0490, data, fx]
+      - [0x01FD0490, .data, fx]
       - [0x01FD0550, bss, fx]
   - name: chbonfirecavern_header
     dir: overlays/chbonfirecavern
@@ -5774,7 +5874,7 @@ segments:
     subsegments: 
       - [0x01FD05B0, c, bonfirecavern]
       - [0x01FD07B0, .rodata, bonfirecavern]
-      - [0x01FD07B0, data, bonfirecavern]
+      - [0x01FD07B0, .data, bonfirecavern]
       - [0x01FD0870, bss, bonfirecavern]
   - name: chterryegg_header
     dir: overlays/chterryegg
@@ -5793,7 +5893,7 @@ segments:
     subsegments: 
       - [0x01FD0980, c, terryegg]
       - [0x01FD1B90, .rodata, terryegg]
-      - [0x01FD1BE0, data, terryegg]
+      - [0x01FD1BE0, .data, terryegg]
       - [0x01FD1DE0, bss, terryegg]
   - name: charmouredcaveman_header
     dir: overlays/charmouredcaveman
@@ -5812,7 +5912,7 @@ segments:
     subsegments: 
       - [0x01FD1EF0, c, armouredcaveman]
       - [0x01FD2910, .rodata, armouredcaveman]
-      - [0x01FD29D0, data, armouredcaveman]
+      - [0x01FD29D0, .data, armouredcaveman]
       - [0x01FD2B20, bss, armouredcaveman]
   - name: chintrotext_header
     dir: overlays/chintrotext
@@ -5850,7 +5950,7 @@ segments:
     subsegments: 
       - [0x01FD3490, c, prop]
       - [0x01FD4080, .rodata, prop]
-      - [0x01FD40B0, data, prop]
+      - [0x01FD40B0, .data, prop]
       - [0x01FD41D0, bss, prop]
   - name: chtrashcompactor_header
     dir: overlays/chtrashcompactor
@@ -5869,7 +5969,7 @@ segments:
     subsegments: 
       - [0x01FD4280, c, trashcompactor]
       - [0x01FD4B10, .rodata, trashcompactor]
-      - [0x01FD4B50, data, trashcompactor]
+      - [0x01FD4B50, .data, trashcompactor]
       - [0x01FD4CB0, bss, trashcompactor]
   - name: chfactoryliftdoor_header
     dir: overlays/chfactoryliftdoor
@@ -5907,7 +6007,7 @@ segments:
     subsegments: 
       - [0x01FD4FA0, c, crusher]
       - [0x01FD59C0, .rodata, crusher]
-      - [0x01FD59F0, data, crusher]
+      - [0x01FD59F0, .data, crusher]
       - [0x01FD5AA0, bss, crusher]
   - name: chfactoryrobot_header
     dir: overlays/chfactoryrobot
@@ -5945,7 +6045,7 @@ segments:
     subsegments: 
       - [0x01FD87F0, c, mermaidstatue]
       - [0x01FD8B20, .rodata, mermaidstatue]
-      - [0x01FD8B20, data, mermaidstatue]
+      - [0x01FD8B20, .data, mermaidstatue]
       - [0x01FD8BE0, bss, mermaidstatue]
   - name: chdoor_header
     dir: overlays/chdoor
@@ -5964,7 +6064,7 @@ segments:
     subsegments: 
       - [0x01FD8CF0, c, door]
       - [0x01FDA200, .rodata, door]
-      - [0x01FDA2A0, data, door]
+      - [0x01FDA2A0, .data, door]
       - [0x01FDA2B0, bss, door]
   - name: chfactorygoblin_header
     dir: overlays/chfactorygoblin
@@ -6002,7 +6102,7 @@ segments:
     subsegments: 
       - [0x01FDA6E0, c, toxicpools]
       - [0x01FDB010, .rodata, toxicpools]
-      - [0x01FDB020, data, toxicpools]
+      - [0x01FDB020, .data, toxicpools]
       - [0x01FDB1C0, bss, toxicpools]
   - name: chbigtopticket_header
     dir: overlays/chbigtopticket
@@ -6053,7 +6153,7 @@ segments:
     subsegments: 
       - [0x01FDB5B0, c, vandoor]
       - [0x01FDBBE0, .rodata, vandoor]
-      - [0x01FDBBF0, data, vandoor]
+      - [0x01FDBBF0, .data, vandoor]
       - [0x01FDBC40, bss, vandoor]
   - name: chcoderoombits_header
     dir: overlays/chcoderoombits
@@ -6072,7 +6172,7 @@ segments:
     subsegments: 
       - [0x01FDBD40, c, coderoombits]
       - [0x01FDCD80, .rodata, coderoombits]
-      - [0x01FDCEB0, data, coderoombits]
+      - [0x01FDCEB0, .data, coderoombits]
       - [0x01FDD060, bss, coderoombits]
   - name: chdingpot_header
     dir: overlays/chdingpot
@@ -6091,7 +6191,7 @@ segments:
     subsegments: 
       - [0x01FDD0F0, c, dingpot]
       - [0x01FDD590, .rodata, dingpot]
-      - [0x01FDD5A0, data, dingpot]
+      - [0x01FDD5A0, .data, dingpot]
       - [0x01FDD6E0, bss, dingpot]
   - name: chelectricfence_header
     dir: overlays/chelectricfence
@@ -6110,7 +6210,7 @@ segments:
     subsegments: 
       - [0x01FDD770, c, electricfence]
       - [0x01FDDC20, .rodata, electricfence]
-      - [0x01FDDC30, data, electricfence]
+      - [0x01FDDC30, .data, electricfence]
       - [0x01FDDD50, bss, electricfence]
   - name: chfactorysmoke_header
     dir: overlays/chfactorysmoke
@@ -6129,7 +6229,7 @@ segments:
     subsegments: 
       - [0x01FDDDC0, c, smoke]
       - [0x01FDDEB0, .rodata, smoke]
-      - [0x01FDDEC0, data, smoke]
+      - [0x01FDDEC0, .data, smoke]
       - [0x01FDDF70, bss, smoke]
   - name: chappearfx_header
     dir: overlays/chappearfx
@@ -6148,7 +6248,7 @@ segments:
     subsegments: 
       - [0x01FDE000, c, appearfx]
       - [0x01FDE950, .rodata, appearfx]
-      - [0x01FDE970, data, appearfx]
+      - [0x01FDE970, .data, appearfx]
       - [0x01FDE9F0, bss, appearfx]
   - name: chbilldrillplate_header
     dir: overlays/chbilldrillplate
@@ -6167,7 +6267,7 @@ segments:
     subsegments: 
       - [0x01FDEAD0, c, billdrillplate]
       - [0x01FDFB50, .rodata, billdrillplate]
-      - [0x01FDFB70, data, billdrillplate]
+      - [0x01FDFB70, .data, billdrillplate]
       - [0x01FDFD50, bss, billdrillplate]
   - name: chrainripples_header
     dir: overlays/chrainripples
@@ -6186,7 +6286,7 @@ segments:
     subsegments: 
       - [0x01FDFDB0, c, rainripples]
       - [0x01FE0030, .rodata, rainripples]
-      - [0x01FE0040, data, rainripples]
+      - [0x01FE0040, .data, rainripples]
       - [0x01FE00B0, bss, rainripples]
   - name: chdumbwaiterlift_header
     dir: overlays/chdumbwaiterlift
@@ -6205,7 +6305,7 @@ segments:
     subsegments: 
       - [0x01FE0180, c, dumbwaiterlift]
       - [0x01FE0D20, .rodata, dumbwaiterlift]
-      - [0x01FE0D40, data, dumbwaiterlift]
+      - [0x01FE0D40, .data, dumbwaiterlift]
       - [0x01FE0DD0, bss, dumbwaiterlift]
   - name: chmrsicecube_header
     dir: overlays/chmrsicecube
@@ -6281,7 +6381,7 @@ segments:
     subsegments: 
       - [0x01FE2520, c, biggafoot]
       - [0x01FE3400, .rodata, biggafoot]
-      - [0x01FE3550, data, biggafoot]
+      - [0x01FE3550, .data, biggafoot]
       - [0x01FE3790, bss, biggafoot]
   - name: chicestationbits_header
     dir: overlays/chicestationbits
@@ -6338,7 +6438,7 @@ segments:
     subsegments: 
       - [0x01FE4660, c, iciclebits]
       - [0x01FE49F0, .rodata, iciclebits]
-      - [0x01FE4A00, data, iciclebits]
+      - [0x01FE4A00, .data, iciclebits]
       - [0x01FE4B40, bss, iciclebits]
   - name: chsabreman_header
     dir: overlays/chsabreman
@@ -6357,7 +6457,7 @@ segments:
     subsegments: 
       - [0x01FE4DA0, c, sabreman]
       - [0x01FE67B0, .rodata, sabreman]
-      - [0x01FE6980, data, sabreman]
+      - [0x01FE6980, .data, sabreman]
       - [0x01FE6D50, bss, sabreman]
   - name: chbanjoctrl_header
     dir: overlays/chbanjoctrl
@@ -6376,7 +6476,7 @@ segments:
     subsegments: 
       - [0x01FE6E40, c, banjoctrl]
       - [0x01FE8060, .rodata, banjoctrl]
-      - [0x01FE80B0, data, banjoctrl]
+      - [0x01FE80B0, .data, banjoctrl]
       - [0x01FE8140, bss, banjoctrl]
   - name: chklungo_header
     dir: overlays/chklungo
@@ -6395,7 +6495,7 @@ segments:
     subsegments: 
       - [0x01FE8580, c, klungo]
       - [0x01FEBB10, .rodata, klungo]
-      - [0x01FEBE20, data, klungo]
+      - [0x01FEBE20, .data, klungo]
       - [0x01FEC2D0, bss, klungo]
   - name: chklungophial_header
     dir: overlays/chklungophial
@@ -6414,7 +6514,7 @@ segments:
     subsegments: 
       - [0x01FEC3A0, c, phial]
       - [0x01FECF90, .rodata, phial]
-      - [0x01FECFD0, data, phial]
+      - [0x01FECFD0, .data, phial]
       - [0x01FED180, bss, phial]
   - name: chklungoforcefield_header
     dir: overlays/chklungoforcefield
@@ -6433,7 +6533,7 @@ segments:
     subsegments: 
       - [0x01FED1F0, c, forcefield]
       - [0x01FED5E0, .rodata, forcefield]
-      - [0x01FED5F0, data, forcefield]
+      - [0x01FED5F0, .data, forcefield]
       - [0x01FED670, bss, forcefield]
   - name: chklungodoors_header
     dir: overlays/chklungodoors
@@ -6452,7 +6552,7 @@ segments:
     subsegments: 
       - [0x01FED700, c, doors]
       - [0x01FEDB80, .rodata, doors]
-      - [0x01FEDB90, data, doors]
+      - [0x01FEDB90, .data, doors]
       - [0x01FEDC70, bss, doors]
   - name: chklungoleave_header
     dir: overlays/chklungoleave
@@ -6471,7 +6571,7 @@ segments:
     subsegments: 
       - [0x01FEDCD0, c, leave]
       - [0x01FEDDF0, .rodata, leave]
-      - [0x01FEDDF0, data, leave]
+      - [0x01FEDDF0, .data, leave]
       - [0x01FEDE60, bss, leave]
   - name: chlightfader_header
     dir: overlays/chlightfader
@@ -6509,7 +6609,7 @@ segments:
     subsegments: 
       - [0x01FEE3B0, c, volcanobits]
       - [0x01FEF470, .rodata, volcanobits]
-      - [0x01FEF4B0, data, volcanobits]
+      - [0x01FEF4B0, .data, volcanobits]
       - [0x01FEF6B0, bss, volcanobits]
   - name: chhotwaterpoolbits_header
     dir: overlays/chhotwaterpoolbits
@@ -6547,7 +6647,7 @@ segments:
     subsegments: 
       - [0x01FF0370, c, nicecavemenguard]
       - [0x01FF0BB0, .rodata, nicecavemenguard]
-      - [0x01FF0C30, data, nicecavemenguard]
+      - [0x01FF0C30, .data, nicecavemenguard]
       - [0x01FF0D80, bss, nicecavemenguard]
   - name: chscorepoints_header
     dir: overlays/chscorepoints
@@ -6566,7 +6666,7 @@ segments:
     subsegments: 
       - [0x01FF0DF0, c, scorepoints]
       - [0x01FF11A0, .rodata, scorepoints]
-      - [0x01FF11B0, data, scorepoints]
+      - [0x01FF11B0, .data, scorepoints]
       - [0x01FF1200, bss, scorepoints]
   - name: chicywind_header
     dir: overlays/chicywind
@@ -6661,7 +6761,7 @@ segments:
     subsegments: 
       - [0x01FF3BE0, c, kingjinjo]
       - [0x01FF4BB0, .rodata, kingjinjo]
-      - [0x01FF4D10, data, kingjinjo]
+      - [0x01FF4D10, .data, kingjinjo]
       - [0x01FF4EF0, bss, kingjinjo]
   - name: chbottlesfamily_header
     dir: overlays/chbottlesfamily
@@ -6699,7 +6799,7 @@ segments:
     subsegments: 
       - [0x01FF60D0, c, nutsnbolts]
       - [0x01FF6D30, .rodata, nutsnbolts]
-      - [0x01FF6D90, data, nutsnbolts]
+      - [0x01FF6D90, .data, nutsnbolts]
       - [0x01FF7040, bss, nutsnbolts]
   - name: chfactorytwinklies_header
     dir: overlays/chfactorytwinklies
@@ -6718,7 +6818,7 @@ segments:
     subsegments: 
       - [0x01FF71E0, c, twinklies]
       - [0x01FF92B0, .rodata, twinklies]
-      - [0x01FF93A0, data, twinklies]
+      - [0x01FF93A0, .data, twinklies]
       - [0x01FF9660, bss, twinklies]
   - name: chstatueboss_header
     dir: overlays/chstatueboss
@@ -6737,7 +6837,7 @@ segments:
     subsegments: 
       - [0x01FF98E0, c, statueboss]
       - [0x01FFBCE0, .rodata, statueboss]
-      - [0x01FFBEA0, data, statueboss]
+      - [0x01FFBEA0, .data, statueboss]
       - [0x01FFC180, bss, statueboss]
   - name: chproplighter_header
     dir: overlays/chproplighter
@@ -6775,7 +6875,7 @@ segments:
     subsegments: 
       - [0x01FFC5A0, c, monsterinterior]
       - [0x01FFE270, .rodata, monsterinterior]
-      - [0x01FFE3F0, data, monsterinterior]
+      - [0x01FFE3F0, .data, monsterinterior]
       - [0x01FFE640, bss, monsterinterior]
   - name: chalienkids_header
     dir: overlays/chalienkids
@@ -6794,7 +6894,7 @@ segments:
     subsegments: 
       - [0x01FFE880, c, alienkids]
       - [0x020004D0, .rodata, alienkids]
-      - [0x020006E0, data, alienkids]
+      - [0x020006E0, .data, alienkids]
       - [0x02000B20, bss, alienkids]
   - name: chlifeforcespell_header
     dir: overlays/chlifeforcespell
@@ -6813,7 +6913,7 @@ segments:
     subsegments: 
       - [0x02000BA0, c, lifeforcespell]
       - [0x02000FF0, .rodata, lifeforcespell]
-      - [0x02001000, data, lifeforcespell]
+      - [0x02001000, .data, lifeforcespell]
       - [0x02001070, bss, lifeforcespell]
   - name: changlerboss_header
     dir: overlays/changlerboss
@@ -6832,7 +6932,7 @@ segments:
     subsegments: 
       - [0x02001380, c, anglerboss]
       - [0x02003E90, .rodata, anglerboss]
-      - [0x02004120, data, anglerboss]
+      - [0x02004120, .data, anglerboss]
       - [0x02004430, bss, anglerboss]
   - name: changlerbossflare_header
     dir: overlays/changlerbossflare
@@ -6889,7 +6989,7 @@ segments:
     subsegments: 
       - [0x020051C0, c, zubba]
       - [0x02005280, .rodata, zubba]
-      - [0x020052B0, data, zubba]
+      - [0x020052B0, .data, zubba]
       - [0x020053A0, bss, zubba]
   - name: chfireimp_header
     dir: overlays/chfireimp
@@ -6927,7 +7027,7 @@ segments:
     subsegments: 
       - [0x020056E0, c, skulls]
       - [0x020057A0, .rodata, skulls]
-      - [0x020057A0, data, skulls]
+      - [0x020057A0, .data, skulls]
       - [0x020057F0, bss, skulls]
   - name: ch2dbaddy_header
     dir: overlays/ch2dbaddy
@@ -6946,7 +7046,7 @@ segments:
     subsegments: 
       - [0x020058F0, c, 2dbaddy]
       - [0x02006190, .rodata, 2dbaddy]
-      - [0x02006260, data, 2dbaddy]
+      - [0x02006260, .data, 2dbaddy]
       - [0x02006400, bss, 2dbaddy]
   - name: chweldarboss_header
     dir: overlays/chweldarboss
@@ -6965,7 +7065,7 @@ segments:
     subsegments: 
       - [0x02006880, c, weldarboss]
       - [0x0200AB00, .rodata, weldarboss]
-      - [0x0200AE70, data, weldarboss]
+      - [0x0200AE70, .data, weldarboss]
       - [0x0200B360, bss, weldarboss]
   - name: chaliendad_header
     dir: overlays/chaliendad
@@ -6984,7 +7084,7 @@ segments:
     subsegments: 
       - [0x0200B550, c, aliendad]
       - [0x0200D9D0, .rodata, aliendad]
-      - [0x0200DB10, data, aliendad]
+      - [0x0200DB10, .data, aliendad]
       - [0x0200DDA0, bss, aliendad]
   - name: chalienbeam_header
     dir: overlays/chalienbeam
@@ -7022,7 +7122,7 @@ segments:
     subsegments: 
       - [0x0200E060, c, doors]
       - [0x0200E2D0, .rodata, doors]
-      - [0x0200E2D0, data, doors]
+      - [0x0200E2D0, .data, doors]
       - [0x0200E360, bss, doors]
   - name: chweldarbossfireball_header
     dir: overlays/chweldarbossfireball
@@ -7060,7 +7160,7 @@ segments:
     subsegments: 
       - [0x0200E970, c, fusebox]
       - [0x0200EFC0, .rodata, fusebox]
-      - [0x0200EFD0, data, fusebox]
+      - [0x0200EFD0, .data, fusebox]
       - [0x0200F160, bss, fusebox]
   - name: chcrystalbaddie_header
     dir: overlays/chcrystalbaddie
@@ -7098,7 +7198,7 @@ segments:
     subsegments: 
       - [0x0200F9B0, c, flowerbaddie]
       - [0x02010500, .rodata, flowerbaddie]
-      - [0x02010520, data, flowerbaddie]
+      - [0x02010520, .data, flowerbaddie]
       - [0x020106F0, bss, flowerbaddie]
   - name: chexploder_header
     dir: overlays/chexploder
@@ -7155,7 +7255,7 @@ segments:
     subsegments: 
       - [0x02012B30, c, mrsboggyhome]
       - [0x02012CE0, .rodata, mrsboggyhome]
-      - [0x02012CE0, data, mrsboggyhome]
+      - [0x02012CE0, .data, mrsboggyhome]
       - [0x02012D80, bss, mrsboggyhome]
   - name: chweldarhead_header
     dir: overlays/chweldarhead
@@ -7174,7 +7274,7 @@ segments:
     subsegments: 
       - [0x02012E40, c, weldarhead]
       - [0x02013270, .rodata, weldarhead]
-      - [0x02013320, data, weldarhead]
+      - [0x02013320, .data, weldarhead]
       - [0x020133A0, bss, weldarhead]
   - name: chcamerawibble_header
     dir: overlays/chcamerawibble
@@ -7193,7 +7293,7 @@ segments:
     subsegments: 
       - [0x02013400, c, camerawibble]
       - [0x020134E0, .rodata, camerawibble]
-      - [0x020134E0, data, camerawibble]
+      - [0x020134E0, .data, camerawibble]
       - [0x02013530, bss, camerawibble]
   - name: changlerbossdoor_header
     dir: overlays/changlerbossdoor
@@ -7269,7 +7369,7 @@ segments:
     subsegments: 
       - [0x02013B20, c, statuebossbits]
       - [0x02014200, .rodata, statuebossbits]
-      - [0x02014210, data, statuebossbits]
+      - [0x02014210, .data, statuebossbits]
       - [0x020143B0, bss, statuebossbits]
   - name: chhotwatersteam_header
     dir: overlays/chhotwatersteam
@@ -7288,7 +7388,7 @@ segments:
     subsegments: 
       - [0x02014420, c, watersteam]
       - [0x02014650, .rodata, watersteam]
-      - [0x02014660, data, watersteam]
+      - [0x02014660, .data, watersteam]
       - [0x020146E0, bss, watersteam]
   - name: chcastleshockpadswitch_header
     dir: overlays/chcastleshockpadswitch
@@ -7307,7 +7407,7 @@ segments:
     subsegments: 
       - [0x02014740, c, castleshockpadswit]
       - [0x020148B0, .rodata, castleshockpadswit]
-      - [0x020148B0, data, castleshockpadswit]
+      - [0x020148B0, .data, castleshockpadswit]
       - [0x02014900, bss, castleshockpadswit]
   - name: chtalontorpedoboulder_header
     dir: overlays/chtalontorpedoboulder
@@ -7326,7 +7426,7 @@ segments:
     subsegments: 
       - [0x02014980, c, talontorpedoboulder]
       - [0x02014BC0, .rodata, talontorpedoboulder]
-      - [0x02014BC0, data, talontorpedoboulder]
+      - [0x02014BC0, .data, talontorpedoboulder]
       - [0x02014CA0, bss, talontorpedoboulder]
   - name: chexplodingchainlinks_header
     dir: overlays/chexplodingchainlinks
@@ -7345,7 +7445,7 @@ segments:
     subsegments: 
       - [0x02014D10, c, explodingainlinks]
       - [0x02014E80, .rodata, explodingainlinks]
-      - [0x02014E80, data, explodingainlinks]
+      - [0x02014E80, .data, explodingainlinks]
       - [0x02014F00, bss, explodingainlinks]
   - name: chlagoonbilldrillcover_header
     dir: overlays/chlagoonbilldrillcover
@@ -7396,7 +7496,7 @@ segments:
     subsegments: 
       - [0x020156C0, c, shockpadswitch]
       - [0x02015830, .rodata, shockpadswitch]
-      - [0x02015830, data, shockpadswitch]
+      - [0x02015830, .data, shockpadswitch]
       - [0x02015880, bss, shockpadswitch]
   - name: chsquits_header
     dir: overlays/chsquits
@@ -7415,7 +7515,7 @@ segments:
     subsegments: 
       - [0x02015920, c, squits]
       - [0x02015EC0, .rodata, squits]
-      - [0x02015ED0, data, squits]
+      - [0x02015ED0, .data, squits]
       - [0x02016050, bss, squits]
   - name: chbottlesplantgrill_header
     dir: overlays/chbottlesplantgrill
@@ -7453,7 +7553,7 @@ segments:
     subsegments: 
       - [0x020162B0, c, kingjinjobits]
       - [0x02016C90, .rodata, kingjinjobits]
-      - [0x02016D30, data, kingjinjobits]
+      - [0x02016D30, .data, kingjinjobits]
       - [0x02016D90, bss, kingjinjobits]
   - name: chklungospiral_header
     dir: overlays/chklungospiral
@@ -7472,7 +7572,7 @@ segments:
     subsegments: 
       - [0x02016E60, c, spiral]
       - [0x020173C0, .rodata, spiral]
-      - [0x02017450, data, spiral]
+      - [0x02017450, .data, spiral]
       - [0x02017500, bss, spiral]
   - name: chfactoryposter_header
     dir: overlays/chfactoryposter
@@ -7510,7 +7610,7 @@ segments:
     subsegments: 
       - [0x02017740, c, collect]
       - [0x02017DA0, .rodata, collect]
-      - [0x02017DB0, data, collect]
+      - [0x02017DB0, .data, collect]
       - [0x02017E40, bss, collect]
   - name: chdiggerboss_header
     dir: overlays/chdiggerboss
@@ -7586,7 +7686,7 @@ segments:
     subsegments: 
       - [0x02023760, c, bossshell]
       - [0x02023CB0, .rodata, bossshell]
-      - [0x02023CC0, data, bossshell]
+      - [0x02023CC0, .data, bossshell]
       - [0x02023DA0, bss, bossshell]
   - name: chdiggerbossbattery_header
     dir: overlays/chdiggerbossbattery
@@ -7643,7 +7743,7 @@ segments:
     subsegments: 
       - [0x02024A40, c, bossinterior]
       - [0x02024C70, .rodata, bossinterior]
-      - [0x02024C70, data, bossinterior]
+      - [0x02024C70, .data, bossinterior]
       - [0x02024CD0, bss, bossinterior]
   - name: chbottlesparty_header
     dir: overlays/chbottlesparty
@@ -7681,7 +7781,7 @@ segments:
     subsegments: 
       - [0x020252D0, c, fall]
       - [0x02025380, .rodata, fall]
-      - [0x02025380, data, fall]
+      - [0x02025380, .data, fall]
       - [0x020253D0, bss, fall]
   - name: chnewshovel_header
     dir: overlays/chnewshovel
@@ -7700,7 +7800,7 @@ segments:
     subsegments: 
       - [0x02025560, c, newshovel]
       - [0x02026360, .rodata, newshovel]
-      - [0x020264B0, data, newshovel]
+      - [0x020264B0, .data, newshovel]
       - [0x02026630, bss, newshovel]
   - name: chspiralgrill_header
     dir: overlays/chspiralgrill
@@ -7776,7 +7876,7 @@ segments:
     subsegments: 
       - [0x02027FC0, c, boy]
       - [0x02028AD0, .rodata, boy]
-      - [0x02028BC0, data, boy]
+      - [0x02028BC0, .data, boy]
       - [0x02028CF0, bss, boy]
   - name: chboggygirl_header
     dir: overlays/chboggygirl
@@ -7795,7 +7895,7 @@ segments:
     subsegments: 
       - [0x02028DE0, c, girl]
       - [0x02029990, .rodata, girl]
-      - [0x02029A30, data, girl]
+      - [0x02029A30, .data, girl]
       - [0x02029B50, bss, girl]
   - name: chboggyfatboy_header
     dir: overlays/chboggyfatboy
@@ -7814,7 +7914,7 @@ segments:
     subsegments: 
       - [0x02029CA0, c, fatboy]
       - [0x0202ACD0, .rodata, fatboy]
-      - [0x0202ADC0, data, fatboy]
+      - [0x0202ADC0, .data, fatboy]
       - [0x0202AFA0, bss, fatboy]
   - name: chdoormake_header
     dir: overlays/chdoormake
@@ -7833,7 +7933,7 @@ segments:
     subsegments: 
       - [0x0202B050, c, doormake]
       - [0x0202B9E0, .rodata, doormake]
-      - [0x0202B9F0, data, doormake]
+      - [0x0202B9F0, .data, doormake]
       - [0x0202BBD0, bss, doormake]
   - name: chchompaslunch_header
     dir: overlays/chchompaslunch
@@ -7890,7 +7990,7 @@ segments:
     subsegments: 
       - [0x0202C310, c, y]
       - [0x0202CD10, .rodata, y]
-      - [0x0202CDA0, data, y]
+      - [0x0202CDA0, .data, y]
       - [0x0202CF70, bss, y]
   - name: chmolehill_header
     dir: overlays/chmolehill
@@ -7966,7 +8066,7 @@ segments:
     subsegments: 
       - [0x020323B0, c, canarymarycage]
       - [0x020329C0, .rodata, canarymarycage]
-      - [0x020329C0, data, canarymarycage]
+      - [0x020329C0, .data, canarymarycage]
       - [0x02032A70, bss, canarymarycage]
   - name: chbadjinjo_header
     dir: overlays/chbadjinjo
@@ -8023,7 +8123,7 @@ segments:
     subsegments: 
       - [0x02034420, c, newmumbo]
       - [0x02035CA0, .rodata, newmumbo]
-      - [0x02035DB0, data, newmumbo]
+      - [0x02035DB0, .data, newmumbo]
       - [0x02035F80, bss, newmumbo]
   - name: chfiregen_header
     dir: overlays/chfiregen
@@ -8042,7 +8142,7 @@ segments:
     subsegments: 
       - [0x02036200, c, gen]
       - [0x02037640, .rodata, gen]
-      - [0x02037770, data, gen]
+      - [0x02037770, .data, gen]
       - [0x02037D20, bss, gen]
   - name: chtimetable_header
     dir: overlays/chtimetable
@@ -8061,7 +8161,7 @@ segments:
     subsegments: 
       - [0x02037DF0, c, timetable]
       - [0x020384D0, .rodata, timetable]
-      - [0x02038520, data, timetable]
+      - [0x02038520, .data, timetable]
       - [0x02038610, bss, timetable]
   - name: chmole_maya_header
     dir: overlays/chmole_maya
@@ -8112,7 +8212,7 @@ segments:
     subsegments: 
       - [0x02038C20, c, _training]
       - [0x020398E0, .rodata, _training]
-      - [0x02039A50, data, _training]
+      - [0x02039A50, .data, _training]
       - [0x02039BA0, bss, _training]
   - name: chstoneballcontrol_header
     dir: overlays/chstoneballcontrol
@@ -8131,7 +8231,7 @@ segments:
     subsegments: 
       - [0x02039F40, c, stoneballcontrol]
       - [0x0203ED40, .rodata, stoneballcontrol]
-      - [0x0203EF00, data, stoneballcontrol]
+      - [0x0203EF00, .data, stoneballcontrol]
       - [0x0203F3C0, bss, stoneballcontrol]
   - name: chmayafarmer_header
     dir: overlays/chmayafarmer
@@ -8169,7 +8269,7 @@ segments:
     subsegments: 
       - [0x020408B0, c, stoneballcoa]
       - [0x02040C50, .rodata, stoneballcoa]
-      - [0x02040C50, data, stoneballcoa]
+      - [0x02040C50, .data, stoneballcoa]
       - [0x02040CD0, bss, stoneballcoa]
   - name: chfog_header
     dir: overlays/chfog
@@ -8188,7 +8288,7 @@ segments:
     subsegments: 
       - [0x02040D70, c, fog]
       - [0x020417B0, .rodata, fog]
-      - [0x02041800, data, fog]
+      - [0x02041800, .data, fog]
       - [0x02041850, bss, fog]
   - name: chcrusher_header
     dir: overlays/chcrusher
@@ -8207,7 +8307,7 @@ segments:
     subsegments: 
       - [0x02041920, c, crusher]
       - [0x02042430, .rodata, crusher]
-      - [0x02042450, data, crusher]
+      - [0x02042450, .data, crusher]
       - [0x020426D0, bss, crusher]
   - name: chglowbo_header
     dir: overlays/chglowbo
@@ -8258,7 +8358,7 @@ segments:
     subsegments: 
       - [0x02049250, c, credits]
       - [0x0204A400, .rodata, credits]
-      - [0x0204A450, data, credits]
+      - [0x0204A450, .data, credits]
       - [0x0204A840, bss, credits]
   - name: chcrusherboulder_header
     dir: overlays/chcrusherboulder
@@ -8277,7 +8377,7 @@ segments:
     subsegments: 
       - [0x0204A9D0, c, crusherboulder]
       - [0x0204BC50, .rodata, crusherboulder]
-      - [0x0204BD30, data, crusherboulder]
+      - [0x0204BD30, .data, crusherboulder]
       - [0x0204BF10, bss, crusherboulder]
   - name: chjigsawbitcont_header
     dir: overlays/chjigsawbitcont
@@ -8404,7 +8504,7 @@ segments:
     subsegments: 
       - [0x0204E1E0, c, honey]
       - [0x0204F150, .rodata, honey]
-      - [0x0204F200, data, honey]
+      - [0x0204F200, .data, honey]
       - [0x0204F300, bss, honey]
   - name: chjinjo_header
     dir: overlays/chjinjo
@@ -8442,7 +8542,7 @@ segments:
     subsegments: 
       - [0x02050D30, c, evilmumbo]
       - [0x02054A30, .rodata, evilmumbo]
-      - [0x02054DC0, data, evilmumbo]
+      - [0x02054DC0, .data, evilmumbo]
       - [0x02055310, bss, evilmumbo]
   - name: chmole_witchy_header
     dir: overlays/chmole_witchy
@@ -8474,7 +8574,7 @@ segments:
     subsegments: 
       - [0x02055510, c, sounder]
       - [0x020555B0, .rodata, sounder]
-      - [0x020555B0, data, sounder]
+      - [0x020555B0, .data, sounder]
       - [0x02055620, bss, sounder]
   - name: chhumba_header
     dir: overlays/chhumba
@@ -8512,7 +8612,7 @@ segments:
     subsegments: 
       - [0x020585B0, c, flysaucer]
       - [0x0205C3E0, .rodata, flysaucer]
-      - [0x0205C810, data, flysaucer]
+      - [0x0205C810, .data, flysaucer]
       - [0x0205CD10, bss, flysaucer]
   - name: chflysaucercrate_header
     dir: overlays/chflysaucercrate
@@ -8531,7 +8631,7 @@ segments:
     subsegments: 
       - [0x0205CE60, c, flysaucercrate]
       - [0x0205DA80, .rodata, flysaucercrate]
-      - [0x0205DB50, data, flysaucercrate]
+      - [0x0205DB50, .data, flysaucercrate]
       - [0x0205DCB0, bss, flysaucercrate]
   - name: chchuffy_header
     dir: overlays/chchuffy
@@ -8569,7 +8669,7 @@ segments:
     subsegments: 
       - [0x020606C0, c, uffycont]
       - [0x020611D0, .rodata, uffycont]
-      - [0x020611E0, data, uffycont]
+      - [0x020611E0, .data, uffycont]
       - [0x02061290, bss, uffycont]
   - name: chcheatomenu_header
     dir: overlays/chcheatomenu
@@ -8588,7 +8688,7 @@ segments:
     subsegments: 
       - [0x02061320, c, eatomenu]
       - [0x02061B90, .rodata, eatomenu]
-      - [0x02061BA0, data, eatomenu]
+      - [0x02061BA0, .data, eatomenu]
       - [0x02061C20, bss, eatomenu]
   - name: chstatictorch_header
     dir: overlays/chstatictorch
@@ -8607,7 +8707,7 @@ segments:
     subsegments: 
       - [0x02061C90, c, statictor]
       - [0x02061EB0, .rodata, statictor]
-      - [0x02061EC0, data, statictor]
+      - [0x02061EC0, .data, statictor]
       - [0x02061F20, bss, statictor]
   - name: chfloorbubbles_header
     dir: overlays/chfloorbubbles
@@ -8645,7 +8745,7 @@ segments:
     subsegments: 
       - [0x02062460, c, pad]
       - [0x020632B0, .rodata, pad]
-      - [0x020634C0, data, pad]
+      - [0x020634C0, .data, pad]
       - [0x020635C0, bss, pad]
   - name: chhoneycarrier_header
     dir: overlays/chhoneycarrier
@@ -8677,7 +8777,7 @@ segments:
     subsegments: 
       - [0x02063AE0, c, jujubagfx]
       - [0x02063F40, .rodata, jujubagfx]
-      - [0x02063F50, data, jujubagfx]
+      - [0x02063F50, .data, jujubagfx]
       - [0x02063FB0, bss, jujubagfx]
   - name: chintrochar_header
     dir: overlays/chintrochar
@@ -8696,7 +8796,7 @@ segments:
     subsegments: 
       - [0x02064300, c, char]
       - [0x02068670, .rodata, char]
-      - [0x02068A90, data, char]
+      - [0x02068A90, .data, char]
       - [0x020696A0, bss, char]
   - name: chintrocam_header
     dir: overlays/chintrocam
@@ -8715,7 +8815,7 @@ segments:
     subsegments: 
       - [0x020697C0, c, cam]
       - [0x0206A0D0, .rodata, cam]
-      - [0x0206A1E0, data, cam]
+      - [0x0206A1E0, .data, cam]
       - [0x0206A230, bss, cam]
   - name: chminelightswitch_header
     dir: overlays/chminelightswitch
@@ -8734,7 +8834,7 @@ segments:
     subsegments: 
       - [0x0206A290, c, lightswitch]
       - [0x0206A350, .rodata, lightswitch]
-      - [0x0206A350, data, lightswitch]
+      - [0x0206A350, .data, lightswitch]
       - [0x0206A3A0, bss, lightswitch]
   - name: chminelight_header
     dir: overlays/chminelight
@@ -8753,7 +8853,7 @@ segments:
     subsegments: 
       - [0x0206A430, c, light]
       - [0x0206AA70, .rodata, light]
-      - [0x0206AA90, data, light]
+      - [0x0206AA90, .data, light]
       - [0x0206AB30, bss, light]
   - name: chlakemonster_header
     dir: overlays/chlakemonster
@@ -8772,7 +8872,7 @@ segments:
     subsegments: 
       - [0x0206AD00, c, lakemonster]
       - [0x0206CC50, .rodata, lakemonster]
-      - [0x0206CCF0, data, lakemonster]
+      - [0x0206CCF0, .data, lakemonster]
       - [0x0206D070, bss, lakemonster]
   - name: chdodgemcontrol_header
     dir: overlays/chdodgemcontrol
@@ -8791,7 +8891,7 @@ segments:
     subsegments: 
       - [0x0206D490, c, dodgemcontrol]
       - [0x02071E40, .rodata, dodgemcontrol]
-      - [0x02072190, data, dodgemcontrol]
+      - [0x02072190, .data, dodgemcontrol]
       - [0x02072490, bss, dodgemcontrol]
   - name: chdodgemdoors_header
     dir: overlays/chdodgemdoors
@@ -8810,7 +8910,7 @@ segments:
     subsegments: 
       - [0x02072500, c, dodgemdoors]
       - [0x02072850, .rodata, dodgemdoors]
-      - [0x02072860, data, dodgemdoors]
+      - [0x02072860, .data, dodgemdoors]
       - [0x020728C0, bss, dodgemdoors]
   - name: chbadbeehive_header
     dir: overlays/chbadbeehive
@@ -8848,7 +8948,7 @@ segments:
     subsegments: 
       - [0x02073620, c, flysaucerdoor]
       - [0x02073780, .rodata, flysaucerdoor]
-      - [0x02073780, data, flysaucerdoor]
+      - [0x02073780, .data, flysaucerdoor]
       - [0x02073810, bss, flysaucerdoor]
   - name: chbaddiesetup_header
     dir: overlays/chbaddiesetup
@@ -8886,7 +8986,7 @@ segments:
     subsegments: 
       - [0x02073FC0, c, uffyglow]
       - [0x020744E0, .rodata, uffyglow]
-      - [0x020744F0, data, uffyglow]
+      - [0x020744F0, .data, uffyglow]
       - [0x020745C0, bss, uffyglow]
   - name: chtoothyfish_header
     dir: overlays/chtoothyfish
@@ -8905,7 +9005,7 @@ segments:
     subsegments: 
       - [0x02074760, c, toothyfish]
       - [0x02075D80, .rodata, toothyfish]
-      - [0x02075EC0, data, toothyfish]
+      - [0x02075EC0, .data, toothyfish]
       - [0x020760C0, bss, toothyfish]
   - name: chmole_lagoon_header
     dir: overlays/chmole_lagoon
@@ -8956,7 +9056,7 @@ segments:
     subsegments: 
       - [0x020765D0, c, quizremotectrl]
       - [0x02076BF0, .rodata, quizremotectrl]
-      - [0x02076C20, data, quizremotectrl]
+      - [0x02076C20, .data, quizremotectrl]
       - [0x02076C80, bss, quizremotectrl]
   - name: cheel_header
     dir: overlays/cheel
@@ -8975,7 +9075,7 @@ segments:
     subsegments: 
       - [0x02076D90, c, eel]
       - [0x02078280, .rodata, eel]
-      - [0x020782F0, data, eel]
+      - [0x020782F0, .data, eel]
       - [0x02078420, bss, eel]
   - name: chblackeye_header
     dir: overlays/chblackeye
@@ -8994,7 +9094,7 @@ segments:
     subsegments: 
       - [0x02078520, c, blackeye]
       - [0x020792E0, .rodata, blackeye]
-      - [0x02079300, data, blackeye]
+      - [0x02079300, .data, blackeye]
       - [0x020795C0, bss, blackeye]
   - name: chlagoonfish_header
     dir: overlays/chlagoonfish
@@ -9013,7 +9113,7 @@ segments:
     subsegments: 
       - [0x02079650, c, fish]
       - [0x0207A1A0, .rodata, fish]
-      - [0x0207A1C0, data, fish]
+      - [0x0207A1C0, .data, fish]
       - [0x0207A210, bss, fish]
   - name: chpiranha_header
     dir: overlays/chpiranha
@@ -9070,7 +9170,7 @@ segments:
     subsegments: 
       - [0x0207D2B0, c, newfreezy]
       - [0x0207EBD0, .rodata, newfreezy]
-      - [0x0207EC00, data, newfreezy]
+      - [0x0207EC00, .data, newfreezy]
       - [0x0207EC70, bss, newfreezy]
   - name: chdrips_header
     dir: overlays/chdrips
@@ -9089,7 +9189,7 @@ segments:
     subsegments: 
       - [0x0207ECF0, c, drips]
       - [0x0207F2E0, .rodata, drips]
-      - [0x0207F300, data, drips]
+      - [0x0207F300, .data, drips]
       - [0x0207F3B0, bss, drips]
   - name: chsilo_header
     dir: overlays/chsilo
@@ -9108,7 +9208,7 @@ segments:
     subsegments: 
       - [0x0207F4E0, c, silo]
       - [0x02080710, .rodata, silo]
-      - [0x020807A0, data, silo]
+      - [0x020807A0, .data, silo]
       - [0x020808B0, bss, silo]
   - name: chmusicmenu_header
     dir: overlays/chmusicmenu
@@ -9127,7 +9227,7 @@ segments:
     subsegments: 
       - [0x020809D0, c, musicmenu]
       - [0x02081C20, .rodata, musicmenu]
-      - [0x02081C70, data, musicmenu]
+      - [0x02081C70, .data, musicmenu]
       - [0x02082030, bss, musicmenu]
   - name: chmole_hailfire_header
     dir: overlays/chmole_hailfire
@@ -9191,7 +9291,7 @@ segments:
     subsegments: 
       - [0x02082840, c, collballcontrol]
       - [0x02087350, .rodata, collballcontrol]
-      - [0x02087490, data, collballcontrol]
+      - [0x02087490, .data, collballcontrol]
       - [0x02087960, bss, collballcontrol]
   - name: chcolldoors_header
     dir: overlays/chcolldoors
@@ -9242,7 +9342,7 @@ segments:
     subsegments: 
       - [0x02088320, c, dragonbrothers]
       - [0x0208D2F0, .rodata, dragonbrothers]
-      - [0x0208D6C0, data, dragonbrothers]
+      - [0x0208D6C0, .data, dragonbrothers]
       - [0x0208DDD0, bss, dragonbrothers]
   - name: chwallsnakebaddy_header
     dir: overlays/chwallsnakebaddy
@@ -9261,7 +9361,7 @@ segments:
     subsegments: 
       - [0x0208DE80, c, wallsnakebaddy]
       - [0x0208E500, .rodata, wallsnakebaddy]
-      - [0x0208E520, data, wallsnakebaddy]
+      - [0x0208E520, .data, wallsnakebaddy]
       - [0x0208E680, bss, wallsnakebaddy]
   - name: chamazongoldhordeofficial_header
     dir: overlays/chamazongoldhordeofficial
@@ -9280,7 +9380,7 @@ segments:
     subsegments: 
       - [0x0208E7E0, c, amazongoldhordeofficial]
       - [0x0208F8C0, .rodata, amazongoldhordeofficial]
-      - [0x0208F9A0, data, amazongoldhordeofficial]
+      - [0x0208F9A0, .data, amazongoldhordeofficial]
       - [0x0208FB70, bss, amazongoldhordeofficial]
   - name: chlavatraindoor_header
     dir: overlays/chlavatraindoor
@@ -9337,7 +9437,7 @@ segments:
     subsegments: 
       - [0x02090900, c, stonedartgunhead]
       - [0x020916B0, .rodata, stonedartgunhead]
-      - [0x02091720, data, stonedartgunhead]
+      - [0x02091720, .data, stonedartgunhead]
       - [0x02091900, bss, stonedartgunhead]
   - name: chfriendlystonehead_header
     dir: overlays/chfriendlystonehead
@@ -9432,7 +9532,7 @@ segments:
     subsegments: 
       - [0x02092910, c, box]
       - [0x020931C0, .rodata, box]
-      - [0x020931E0, data, box]
+      - [0x020931E0, .data, box]
       - [0x020933F0, bss, box]
   - name: chquicksandbaddy_header
     dir: overlays/chquicksandbaddy
@@ -9470,7 +9570,7 @@ segments:
     subsegments: 
       - [0x020949B0, c, amazonstadiumguard]
       - [0x02095030, .rodata, amazonstadiumguard]
-      - [0x02095060, data, amazonstadiumguard]
+      - [0x02095060, .data, amazonstadiumguard]
       - [0x02095190, bss, amazonstadiumguard]
   - name: chlavatraindoorswitch_header
     dir: overlays/chlavatraindoorswitch
@@ -9622,7 +9722,7 @@ segments:
     subsegments: 
       - [0x02096C00, c, prisonbits]
       - [0x02097AF0, .rodata, prisonbits]
-      - [0x02097B20, data, prisonbits]
+      - [0x02097B20, .data, prisonbits]
       - [0x02097D50, bss, prisonbits]
   - name: chwaterfallgrillswitch_header
     dir: overlays/chwaterfallgrillswitch
@@ -9679,7 +9779,7 @@ segments:
     subsegments: 
       - [0x020982E0, c, columns]
       - [0x02098530, .rodata, columns]
-      - [0x02098530, data, columns]
+      - [0x02098530, .data, columns]
       - [0x02098590, bss, columns]
   - name: chcoderoomdoor_header
     dir: overlays/chcoderoomdoor
@@ -9736,7 +9836,7 @@ segments:
     subsegments: 
       - [0x02098960, c, archgrill]
       - [0x02098F30, .rodata, archgrill]
-      - [0x02098F70, data, archgrill]
+      - [0x02098F70, .data, archgrill]
       - [0x02099050, bss, archgrill]
   - name: chmumboskullfakearchpanellava_header
     dir: overlays/chmumboskullfakearchpanellava
@@ -9793,7 +9893,7 @@ segments:
     subsegments: 
       - [0x020995B0, c, entrygate]
       - [0x02099700, .rodata, entrygate]
-      - [0x02099700, data, entrygate]
+      - [0x02099700, .data, entrygate]
       - [0x02099750, bss, entrygate]
   - name: chhagstraindoor_header
     dir: overlays/chhagstraindoor
@@ -9812,7 +9912,7 @@ segments:
     subsegments: 
       - [0x020997B0, c, hagstraindoor]
       - [0x02099900, .rodata, hagstraindoor]
-      - [0x02099900, data, hagstraindoor]
+      - [0x02099900, .data, hagstraindoor]
       - [0x02099950, bss, hagstraindoor]
   - name: chhagstraindoorswitch_header
     dir: overlays/chhagstraindoorswitch
@@ -9850,7 +9950,7 @@ segments:
     subsegments: 
       - [0x02099B00, c, entrancebridge]
       - [0x02099D10, .rodata, entrancebridge]
-      - [0x02099D20, data, entrancebridge]
+      - [0x02099D20, .data, entrancebridge]
       - [0x02099D80, bss, entrancebridge]
   - name: chlavaentrancebridgeswitch_header
     dir: overlays/chlavaentrancebridgeswitch
@@ -9958,7 +10058,7 @@ segments:
     subsegments: 
       - [0x0209A6F0, c, cauldronentrydoor]
       - [0x0209AC00, .rodata, cauldronentrydoor]
-      - [0x0209AC10, data, cauldronentrydoor]
+      - [0x0209AC10, .data, cauldronentrydoor]
       - [0x0209ACD0, bss, cauldronentrydoor]
   - name: chterryteeth_header
     dir: overlays/chterryteeth
@@ -10034,7 +10134,7 @@ segments:
     subsegments: 
       - [0x0209B6C0, c, LagoonInnBlockedWall]
       - [0x0209BAA0, .rodata, LagoonInnBlockedWall]
-      - [0x0209BAC0, data, LagoonInnBlockedWall]
+      - [0x0209BAC0, .data, LagoonInnBlockedWall]
       - [0x0209BC80, bss, LagoonInnBlockedWall]
   - name: chcauldronenergybars_header
     dir: overlays/chcauldronenergybars
@@ -10072,7 +10172,7 @@ segments:
     subsegments: 
       - [0x0209C090, c, jinjovillagecamera1]
       - [0x0209C500, .rodata, jinjovillagecamera1]
-      - [0x0209C500, data, jinjovillagecamera1]
+      - [0x0209C500, .data, jinjovillagecamera1]
       - [0x0209C570, bss, jinjovillagecamera1]
   - name: chlagoonlockerdoorhits_header
     dir: overlays/chlagoonlockerdoorhits
@@ -10091,7 +10191,7 @@ segments:
     subsegments: 
       - [0x0209C5F0, c, lockerdoorhits]
       - [0x0209C980, .rodata, lockerdoorhits]
-      - [0x0209C990, data, lockerdoorhits]
+      - [0x0209C990, .data, lockerdoorhits]
       - [0x0209CAA0, bss, lockerdoorhits]
   - name: chlavaarchgrill3switches_header
     dir: overlays/chlavaarchgrill3switches
@@ -10148,7 +10248,7 @@ segments:
     subsegments: 
       - [0x0209CFA0, c, ufoextdoor]
       - [0x0209D0A0, .rodata, ufoextdoor]
-      - [0x0209D0A0, data, ufoextdoor]
+      - [0x0209D0A0, .data, ufoextdoor]
       - [0x0209D130, bss, ufoextdoor]
   - name: chdinotraindoor_header
     dir: overlays/chdinotraindoor
@@ -10262,7 +10362,7 @@ segments:
     subsegments: 
       - [0x0209DE20, c, explodbuild]
       - [0x0209E0B0, .rodata, explodbuild]
-      - [0x0209E0B0, data, explodbuild]
+      - [0x0209E0B0, .data, explodbuild]
       - [0x0209E150, bss, explodbuild]
   - name: chboggy_header
     dir: overlays/chboggy
@@ -10281,7 +10381,7 @@ segments:
     subsegments: 
       - [0x0209E210, c, boggy]
       - [0x0209E8A0, .rodata, boggy]
-      - [0x0209E8B0, data, boggy]
+      - [0x0209E8B0, .data, boggy]
       - [0x0209EAE0, bss, boggy]
   - name: chboggyfish_header
     dir: overlays/chboggyfish
@@ -10313,7 +10413,7 @@ segments:
     subsegments: 
       - [0x0209EE10, c, jrinnlight]
       - [0x0209EF00, .rodata, jrinnlight]
-      - [0x0209EF00, data, jrinnlight]
+      - [0x0209EF00, .data, jrinnlight]
       - [0x0209EF50, bss, jrinnlight]
   - name: chfoodwarn_header
     dir: overlays/chfoodwarn
@@ -10370,7 +10470,7 @@ segments:
     subsegments: 
       - [0x0209F4E0, c, perspexboxswit]
       - [0x0209F5B0, .rodata, perspexboxswit]
-      - [0x0209F5B0, data, perspexboxswit]
+      - [0x0209F5B0, .data, perspexboxswit]
       - [0x0209F600, bss, perspexboxswit]
   - name: chminegrilldoor_header
     dir: overlays/chminegrilldoor
@@ -10524,7 +10624,7 @@ segments:
     subsegments: 
       - [0x020A2050, c, coinbox]
       - [0x020A24A0, .rodata, coinbox]
-      - [0x020A24C0, data, coinbox]
+      - [0x020A24C0, .data, coinbox]
       - [0x020A2560, bss, coinbox]
   - name: chgoldstatue_header
     dir: overlays/chgoldstatue
@@ -10562,7 +10662,7 @@ segments:
     subsegments: 
       - [0x020A3080, c, laundry]
       - [0x020A3470, .rodata, laundry]
-      - [0x020A3480, data, laundry]
+      - [0x020A3480, .data, laundry]
       - [0x020A3530, bss, laundry]
   - name: chping_header
     dir: overlays/chping
@@ -10619,7 +10719,7 @@ segments:
     subsegments: 
       - [0x020A4070, c, stinger]
       - [0x020A4830, .rodata, stinger]
-      - [0x020A4840, data, stinger]
+      - [0x020A4840, .data, stinger]
       - [0x020A4930, bss, stinger]
   - name: chswappy_header
     dir: overlays/chswappy
@@ -10638,7 +10738,7 @@ segments:
     subsegments: 
       - [0x020A49B0, c, swappy]
       - [0x020A5030, .rodata, swappy]
-      - [0x020A5040, data, swappy]
+      - [0x020A5040, .data, swappy]
       - [0x020A50D0, bss, swappy]
   - name: chtorpedo_header
     dir: overlays/chtorpedo
@@ -10657,7 +10757,7 @@ segments:
     subsegments: 
       - [0x020A5150, c, torpedo]
       - [0x020A5990, .rodata, torpedo]
-      - [0x020A5990, data, torpedo]
+      - [0x020A5990, .data, torpedo]
       - [0x020A5B00, bss, torpedo]
   - name: chwandglow_header
     dir: overlays/chwandglow
@@ -10676,7 +10776,7 @@ segments:
     subsegments: 
       - [0x020A5B80, c, wandglow]
       - [0x020A5F80, .rodata, wandglow]
-      - [0x020A5F90, data, wandglow]
+      - [0x020A5F90, .data, wandglow]
       - [0x020A5FE0, bss, wandglow]
   - name: chfactoryworkerdirty_header
     dir: overlays/chfactoryworkerdirty
@@ -10695,7 +10795,7 @@ segments:
     subsegments: 
       - [0x020A6160, c, workerdirty]
       - [0x020A6F50, .rodata, workerdirty]
-      - [0x020A7030, data, workerdirty]
+      - [0x020A7030, .data, workerdirty]
       - [0x020A71B0, bss, workerdirty]
   - name: chfactoryworkerwear_header
     dir: overlays/chfactoryworkerwear
@@ -10714,7 +10814,7 @@ segments:
     subsegments: 
       - [0x020A7230, c, workerwear]
       - [0x020A7630, .rodata, workerwear]
-      - [0x020A7640, data, workerwear]
+      - [0x020A7640, .data, workerwear]
       - [0x020A76E0, bss, workerwear]
   - name: cheggsplode_header
     dir: overlays/cheggsplode
@@ -10809,7 +10909,7 @@ segments:
     subsegments: 
       - [0x020A8B70, c, lobbydoor]
       - [0x020A8F00, .rodata, lobbydoor]
-      - [0x020A8F10, data, lobbydoor]
+      - [0x020A8F10, .data, lobbydoor]
       - [0x020A8F80, bss, lobbydoor]
   - name: chminelobbydoor_header
     dir: overlays/chminelobbydoor
@@ -10828,7 +10928,7 @@ segments:
     subsegments: 
       - [0x020A8FF0, c, lobbydoor]
       - [0x020A91E0, .rodata, lobbydoor]
-      - [0x020A91E0, data, lobbydoor]
+      - [0x020A91E0, .data, lobbydoor]
       - [0x020A9250, bss, lobbydoor]
   - name: chtransparencypot_header
     dir: overlays/chtransparencypot
@@ -10847,7 +10947,7 @@ segments:
     subsegments: 
       - [0x020A92C0, c, transparencypot]
       - [0x020A9470, .rodata, transparencypot]
-      - [0x020A9470, data, transparencypot]
+      - [0x020A9470, .data, transparencypot]
       - [0x020A94D0, bss, transparencypot]
   - name: chtntmineshoot_header
     dir: overlays/chtntmineshoot
@@ -10866,7 +10966,7 @@ segments:
     subsegments: 
       - [0x020A96C0, c, mineshoot]
       - [0x020ABB10, .rodata, mineshoot]
-      - [0x020ABC10, data, mineshoot]
+      - [0x020ABC10, .data, mineshoot]
       - [0x020ABFF0, bss, mineshoot]
   - name: chclinker_header
     dir: overlays/chclinker
@@ -10885,7 +10985,7 @@ segments:
     subsegments: 
       - [0x020AC150, c, clinker]
       - [0x020AD440, .rodata, clinker]
-      - [0x020AD540, data, clinker]
+      - [0x020AD540, .data, clinker]
       - [0x020AD730, bss, clinker]
   - name: chfactorylobbydoor_header
     dir: overlays/chfactorylobbydoor
@@ -10923,7 +11023,7 @@ segments:
     subsegments: 
       - [0x020ADAB0, c, fpsgame]
       - [0x020AFB90, .rodata, fpsgame]
-      - [0x020AFC50, data, fpsgame]
+      - [0x020AFC50, .data, fpsgame]
       - [0x020AFCA0, bss, fpsgame]
   - name: cheggproximity_header
     dir: overlays/cheggproximity
@@ -10942,7 +11042,7 @@ segments:
     subsegments: 
       - [0x020AFD60, c, proximity]
       - [0x020B0A00, .rodata, proximity]
-      - [0x020B0A40, data, proximity]
+      - [0x020B0A40, .data, proximity]
       - [0x020B0AA0, bss, proximity]
   - name: ch1pfreeze_header
     dir: overlays/ch1pfreeze
@@ -10961,7 +11061,7 @@ segments:
     subsegments: 
       - [0x020B0B00, c, 1pfreeze]
       - [0x020B0F20, .rodata, 1pfreeze]
-      - [0x020B0F20, data, 1pfreeze]
+      - [0x020B0F20, .data, 1pfreeze]
       - [0x020B0F70, bss, 1pfreeze]
   - name: chcaptainblubber_header
     dir: overlays/chcaptainblubber
@@ -10980,7 +11080,7 @@ segments:
     subsegments: 
       - [0x020B10F0, c, captainblubber]
       - [0x020B25F0, .rodata, captainblubber]
-      - [0x020B2740, data, captainblubber]
+      - [0x020B2740, .data, captainblubber]
       - [0x020B28B0, bss, captainblubber]
   - name: chtransparentfish_header
     dir: overlays/chtransparentfish
@@ -10999,7 +11099,7 @@ segments:
     subsegments: 
       - [0x020B2980, c, transparentfish]
       - [0x020B38E0, .rodata, transparentfish]
-      - [0x020B3900, data, transparentfish]
+      - [0x020B3900, .data, transparentfish]
       - [0x020B3A60, bss, transparentfish]
   - name: chdummyjigsaw_header
     dir: overlays/chdummyjigsaw
@@ -11037,7 +11137,7 @@ segments:
     subsegments: 
       - [0x020B3DA0, c, pufferfish]
       - [0x020B4EB0, .rodata, pufferfish]
-      - [0x020B4F00, data, pufferfish]
+      - [0x020B4F00, .data, pufferfish]
       - [0x020B5090, bss, pufferfish]
   - name: chsunlightspell_header
     dir: overlays/chsunlightspell
@@ -11056,7 +11156,7 @@ segments:
     subsegments: 
       - [0x020B5160, c, sunlightspell]
       - [0x020B59A0, .rodata, sunlightspell]
-      - [0x020B59F0, data, sunlightspell]
+      - [0x020B59F0, .data, sunlightspell]
       - [0x020B5A70, bss, sunlightspell]
   - name: chlinkpipefan_header
     dir: overlays/chlinkpipefan
@@ -11075,7 +11175,7 @@ segments:
     subsegments: 
       - [0x020B5B10, c, linkpipefan]
       - [0x020B6400, .rodata, linkpipefan]
-      - [0x020B6420, data, linkpipefan]
+      - [0x020B6420, .data, linkpipefan]
       - [0x020B6520, bss, linkpipefan]
   - name: chfactorydrums_header
     dir: overlays/chfactorydrums
@@ -11094,7 +11194,7 @@ segments:
     subsegments: 
       - [0x020B6640, c, drums]
       - [0x020B75B0, .rodata, drums]
-      - [0x020B7620, data, drums]
+      - [0x020B7620, .data, drums]
       - [0x020B78F0, bss, drums]
   - name: chdoubloon_header
     dir: overlays/chdoubloon
@@ -11126,7 +11226,7 @@ segments:
     subsegments: 
       - [0x020B7CE0, c, familymissing]
       - [0x020B8320, .rodata, familymissing]
-      - [0x020B8340, data, familymissing]
+      - [0x020B8340, .data, familymissing]
       - [0x020B8410, bss, familymissing]
   - name: chsmalltrexdoor_header
     dir: overlays/chsmalltrexdoor
@@ -11145,7 +11245,7 @@ segments:
     subsegments: 
       - [0x020B8470, c, smalltrexdoor]
       - [0x020B8750, .rodata, smalltrexdoor]
-      - [0x020B8750, data, smalltrexdoor]
+      - [0x020B8750, .data, smalltrexdoor]
       - [0x020B87A0, bss, smalltrexdoor]
   - name: chswampplatform_header
     dir: overlays/chswampplatform
@@ -11164,7 +11264,7 @@ segments:
     subsegments: 
       - [0x020B8820, c, swampplatform]
       - [0x020B91D0, .rodata, swampplatform]
-      - [0x020B91F0, data, swampplatform]
+      - [0x020B91F0, .data, swampplatform]
       - [0x020B9260, bss, swampplatform]
   - name: chwumbawigwam_header
     dir: overlays/chwumbawigwam
@@ -11183,7 +11283,7 @@ segments:
     subsegments: 
       - [0x020B9340, c, wumbawigwam]
       - [0x020BA3C0, .rodata, wumbawigwam]
-      - [0x020BA420, data, wumbawigwam]
+      - [0x020BA420, .data, wumbawigwam]
       - [0x020BA500, bss, wumbawigwam]
   - name: chfactorybattery_header
     dir: overlays/chfactorybattery
@@ -11202,7 +11302,7 @@ segments:
     subsegments: 
       - [0x020BA730, c, battery]
       - [0x020BBFC0, .rodata, battery]
-      - [0x020BC1E0, data, battery]
+      - [0x020BC1E0, .data, battery]
       - [0x020BC370, bss, battery]
   - name: chfactoryroofbits_header
     dir: overlays/chfactoryroofbits
@@ -11221,7 +11321,7 @@ segments:
     subsegments: 
       - [0x020BC440, c, roofbits]
       - [0x020BCD50, .rodata, roofbits]
-      - [0x020BCD60, data, roofbits]
+      - [0x020BCD60, .data, roofbits]
       - [0x020BCFC0, bss, roofbits]
   - name: chfactorymagnet_header
     dir: overlays/chfactorymagnet
@@ -11278,7 +11378,7 @@ segments:
     subsegments: 
       - [0x020C01F0, c, bosskogsdoor]
       - [0x020C0A70, .rodata, bosskogsdoor]
-      - [0x020C0AA0, data, bosskogsdoor]
+      - [0x020C0AA0, .data, bosskogsdoor]
       - [0x020C0C30, bss, bosskogsdoor]
   - name: chlensflare_header
     dir: overlays/chlensflare
@@ -11297,7 +11397,7 @@ segments:
     subsegments: 
       - [0x020C0CC0, c, lensflare]
       - [0x020C1350, .rodata, lensflare]
-      - [0x020C1370, data, lensflare]
+      - [0x020C1370, .data, lensflare]
       - [0x020C1630, bss, lensflare]
   - name: chfactorytoxiccloud_header
     dir: overlays/chfactorytoxiccloud
@@ -11316,7 +11416,7 @@ segments:
     subsegments: 
       - [0x020C1700, c, toxiccloud]
       - [0x020C2AE0, .rodata, toxiccloud]
-      - [0x020C2B20, data, toxiccloud]
+      - [0x020C2B20, .data, toxiccloud]
       - [0x020C2CB0, bss, toxiccloud]
   - name: chfactoryempspell_header
     dir: overlays/chfactoryempspell
@@ -11335,7 +11435,7 @@ segments:
     subsegments: 
       - [0x020C2EF0, c, empspell]
       - [0x020C4F30, .rodata, empspell]
-      - [0x020C5060, data, empspell]
+      - [0x020C5060, .data, empspell]
       - [0x020C5350, bss, empspell]
   - name: chtoxicroombits_header
     dir: overlays/chtoxicroombits
@@ -11354,7 +11454,7 @@ segments:
     subsegments: 
       - [0x020C5420, c, toxicroombits]
       - [0x020C6300, .rodata, toxicroombits]
-      - [0x020C6320, data, toxicroombits]
+      - [0x020C6320, .data, toxicroombits]
       - [0x020C64A0, bss, toxicroombits]
   - name: chgoldfish_header
     dir: overlays/chgoldfish
@@ -11373,7 +11473,7 @@ segments:
     subsegments: 
       - [0x020C6570, c, fish]
       - [0x020C71C0, .rodata, fish]
-      - [0x020C7230, data, fish]
+      - [0x020C7230, .data, fish]
       - [0x020C7350, bss, fish]
   - name: chfactorylinkgrill_header
     dir: overlays/chfactorylinkgrill
@@ -11392,7 +11492,7 @@ segments:
     subsegments: 
       - [0x020C73D0, c, linkgrill]
       - [0x020C75D0, .rodata, linkgrill]
-      - [0x020C75D0, data, linkgrill]
+      - [0x020C75D0, .data, linkgrill]
       - [0x020C7700, bss, linkgrill]
   - name: chfactorymaindoor_header
     dir: overlays/chfactorymaindoor
@@ -11411,7 +11511,7 @@ segments:
     subsegments: 
       - [0x020C7790, c, maindoor]
       - [0x020C7C30, .rodata, maindoor]
-      - [0x020C7C50, data, maindoor]
+      - [0x020C7C50, .data, maindoor]
       - [0x020C7D40, bss, maindoor]
   - name: chlavagargoyle_header
     dir: overlays/chlavagargoyle
@@ -11430,7 +11530,7 @@ segments:
     subsegments: 
       - [0x020C7E10, c, gargoyle]
       - [0x020C8AD0, .rodata, gargoyle]
-      - [0x020C8B00, data, gargoyle]
+      - [0x020C8B00, .data, gargoyle]
       - [0x020C8D80, bss, gargoyle]
   - name: chfactorytrashbelt_header
     dir: overlays/chfactorytrashbelt
@@ -11449,7 +11549,7 @@ segments:
     subsegments: 
       - [0x020C8DF0, c, trashbelt]
       - [0x020C93B0, .rodata, trashbelt]
-      - [0x020C93B0, data, trashbelt]
+      - [0x020C93B0, .data, trashbelt]
       - [0x020C9430, bss, trashbelt]
   - name: chlavahand_header
     dir: overlays/chlavahand
@@ -11468,7 +11568,7 @@ segments:
     subsegments: 
       - [0x020C9530, c, hand]
       - [0x020CA760, .rodata, hand]
-      - [0x020CA7F0, data, hand]
+      - [0x020CA7F0, .data, hand]
       - [0x020CA990, bss, hand]
   - name: chpotogoldgame_header
     dir: overlays/chpotogoldgame
@@ -11487,7 +11587,7 @@ segments:
     subsegments: 
       - [0x020CABE0, c, potogoldgame]
       - [0x020CCEB0, .rodata, potogoldgame]
-      - [0x020CD0D0, data, potogoldgame]
+      - [0x020CD0D0, .data, potogoldgame]
       - [0x020CD1A0, bss, potogoldgame]
   - name: chfactorystationdoors_header
     dir: overlays/chfactorystationdoors
@@ -11525,7 +11625,7 @@ segments:
     subsegments: 
       - [0x020CD5A0, c, potogoldbits]
       - [0x020CDE80, .rodata, potogoldbits]
-      - [0x020CDEC0, data, potogoldbits]
+      - [0x020CDEC0, .data, potogoldbits]
       - [0x020CDFC0, bss, potogoldbits]
   - name: chfantasydrillfield_header
     dir: overlays/chfantasydrillfield
@@ -11544,7 +11644,7 @@ segments:
     subsegments: 
       - [0x020CE070, c, drillfield]
       - [0x020CE920, .rodata, drillfield]
-      - [0x020CE920, data, drillfield]
+      - [0x020CE920, .data, drillfield]
       - [0x020CEA80, bss, drillfield]
   - name: chfantasytrashcanbits_header
     dir: overlays/chfantasytrashcanbits
@@ -11582,7 +11682,7 @@ segments:
     subsegments: 
       - [0x020CEE80, c, beanstalkseed]
       - [0x020CFA00, .rodata, beanstalkseed]
-      - [0x020CFA50, data, beanstalkseed]
+      - [0x020CFA50, .data, beanstalkseed]
       - [0x020CFB20, bss, beanstalkseed]
   - name: chrainbow_header
     dir: overlays/chrainbow
@@ -11601,7 +11701,7 @@ segments:
     subsegments: 
       - [0x020CFC00, c, rainbow]
       - [0x020D0B50, .rodata, rainbow]
-      - [0x020D0BD0, data, rainbow]
+      - [0x020D0BD0, .data, rainbow]
       - [0x020D0C60, bss, rainbow]
   - name: chwaspstatue_header
     dir: overlays/chwaspstatue
@@ -11658,7 +11758,7 @@ segments:
     subsegments: 
       - [0x020D23A0, c, sparkroom]
       - [0x020D33D0, .rodata, sparkroom]
-      - [0x020D3400, data, sparkroom]
+      - [0x020D3400, .data, sparkroom]
       - [0x020D3550, bss, sparkroom]
   - name: chfantasylakebits_header
     dir: overlays/chfantasylakebits
@@ -11677,7 +11777,7 @@ segments:
     subsegments: 
       - [0x020D3620, c, lakebits]
       - [0x020D3F20, .rodata, lakebits]
-      - [0x020D3F40, data, lakebits]
+      - [0x020D3F40, .data, lakebits]
       - [0x020D4160, bss, lakebits]
   - name: chfantasysafe_header
     dir: overlays/chfantasysafe
@@ -11696,7 +11796,7 @@ segments:
     subsegments: 
       - [0x020D4200, c, safe]
       - [0x020D4B40, .rodata, safe]
-      - [0x020D4B60, data, safe]
+      - [0x020D4B60, .data, safe]
       - [0x020D4D30, bss, safe]
   - name: chtrashcangame_header
     dir: overlays/chtrashcangame
@@ -11715,7 +11815,7 @@ segments:
     subsegments: 
       - [0x020D50A0, c, trashcangame]
       - [0x020D7DD0, .rodata, trashcangame]
-      - [0x020D8090, data, trashcangame]
+      - [0x020D8090, .data, trashcangame]
       - [0x020D8520, bss, trashcangame]
   - name: chfantasyathlete_header
     dir: overlays/chfantasyathlete
@@ -11734,7 +11834,7 @@ segments:
     subsegments: 
       - [0x020D8810, c, athlete]
       - [0x020DB600, .rodata, athlete]
-      - [0x020DB840, data, athlete]
+      - [0x020DB840, .data, athlete]
       - [0x020DBA10, bss, athlete]
   - name: chfantasycannon_header
     dir: overlays/chfantasycannon
@@ -11753,7 +11853,7 @@ segments:
     subsegments: 
       - [0x020DBAD0, c, cannon]
       - [0x020DC750, .rodata, cannon]
-      - [0x020DC790, data, cannon]
+      - [0x020DC790, .data, cannon]
       - [0x020DC890, bss, cannon]
   - name: chfantasyonion_header
     dir: overlays/chfantasyonion
@@ -11772,7 +11872,7 @@ segments:
     subsegments: 
       - [0x020DC900, c, onion]
       - [0x020DD030, .rodata, onion]
-      - [0x020DD030, data, onion]
+      - [0x020DD030, .data, onion]
       - [0x020DD0A0, bss, onion]
   - name: chfantasyeyeball_header
     dir: overlays/chfantasyeyeball
@@ -11810,7 +11910,7 @@ segments:
     subsegments: 
       - [0x020DF370, c, familysmall]
       - [0x020E01A0, .rodata, familysmall]
-      - [0x020E0200, data, familysmall]
+      - [0x020E0200, .data, familysmall]
       - [0x020E02E0, bss, familysmall]
   - name: chdinofamilysick_header
     dir: overlays/chdinofamilysick
@@ -11829,7 +11929,7 @@ segments:
     subsegments: 
       - [0x020E0400, c, familysick]
       - [0x020E1170, .rodata, familysick]
-      - [0x020E1260, data, familysick]
+      - [0x020E1260, .data, familysick]
       - [0x020E13C0, bss, familysick]
   - name: choildrill_header
     dir: overlays/choildrill
@@ -11848,7 +11948,7 @@ segments:
     subsegments: 
       - [0x020E14D0, c, oildrill]
       - [0x020E2710, .rodata, oildrill]
-      - [0x020E2780, data, oildrill]
+      - [0x020E2780, .data, oildrill]
       - [0x020E2A10, bss, oildrill]
   - name: chfloaty_header
     dir: overlays/chfloaty
@@ -11867,7 +11967,7 @@ segments:
     subsegments: 
       - [0x020E2AC0, c, floaty]
       - [0x020E3880, .rodata, floaty]
-      - [0x020E38C0, data, floaty]
+      - [0x020E38C0, .data, floaty]
       - [0x020E3A00, bss, floaty]
   - name: chdinofamilymother_header
     dir: overlays/chdinofamilymother
@@ -11886,7 +11986,7 @@ segments:
     subsegments: 
       - [0x020E3B70, c, familymother]
       - [0x020E4DE0, .rodata, familymother]
-      - [0x020E4EB0, data, familymother]
+      - [0x020E4EB0, .data, familymother]
       - [0x020E5030, bss, familymother]
   - name: chmumbohealspell_header
     dir: overlays/chmumbohealspell
@@ -11905,7 +12005,7 @@ segments:
     subsegments: 
       - [0x020E50F0, c, healspell]
       - [0x020E5960, .rodata, healspell]
-      - [0x020E59C0, data, healspell]
+      - [0x020E59C0, .data, healspell]
       - [0x020E5A40, bss, healspell]
   - name: chdinofamilyfx_header
     dir: overlays/chdinofamilyfx
@@ -11924,7 +12024,7 @@ segments:
     subsegments: 
       - [0x020E5B40, c, familyfx]
       - [0x020E66E0, .rodata, familyfx]
-      - [0x020E6700, data, familyfx]
+      - [0x020E6700, .data, familyfx]
       - [0x020E6790, bss, familyfx]
   - name: chlighthalo_header
     dir: overlays/chlighthalo
@@ -11943,7 +12043,7 @@ segments:
     subsegments: 
       - [0x020E6820, c, halo]
       - [0x020E6E70, .rodata, halo]
-      - [0x020E6EC0, data, halo]
+      - [0x020E6EC0, .data, halo]
       - [0x020E6F10, bss, halo]
   - name: chbubble_header
     dir: overlays/chbubble
@@ -12019,7 +12119,7 @@ segments:
     subsegments: 
       - [0x020E79B0, c, footwear]
       - [0x020E8070, .rodata, footwear]
-      - [0x020E8090, data, footwear]
+      - [0x020E8090, .data, footwear]
       - [0x020E82A0, bss, footwear]
   - name: chicekey_header
     dir: overlays/chicekey
@@ -12095,7 +12195,7 @@ segments:
     subsegments: 
       - [0x020EA970, c, bkcart]
       - [0x020EB0D0, .rodata, bkcart]
-      - [0x020EB170, data, bkcart]
+      - [0x020EB170, .data, bkcart]
       - [0x020EB240, bss, bkcart]
   - name: chicekeydoor_header
     dir: overlays/chicekeydoor
@@ -12114,7 +12214,7 @@ segments:
     subsegments: 
       - [0x020EB2D0, c, icekeydoor]
       - [0x020EBBB0, .rodata, icekeydoor]
-      - [0x020EBBF0, data, icekeydoor]
+      - [0x020EBBF0, .data, icekeydoor]
       - [0x020EBCA0, bss, icekeydoor]
   - name: chsecreteggs_header
     dir: overlays/chsecreteggs
@@ -12152,7 +12252,7 @@ segments:
     subsegments: 
       - [0x020EC340, c, worlddoors]
       - [0x020ECC80, .rodata, worlddoors]
-      - [0x020ECCD0, data, worlddoors]
+      - [0x020ECCD0, .data, worlddoors]
       - [0x020ECD90, bss, worlddoors]
   - name: chfantasysafeswitch_header
     dir: overlays/chfantasysafeswitch
@@ -12190,7 +12290,7 @@ segments:
     subsegments: 
       - [0x020ED950, c, quiz]
       - [0x020F3EA0, .rodata, quiz]
-      - [0x020F4650, data, quiz]
+      - [0x020F4650, .data, quiz]
       - [0x020F5020, bss, quiz]
   - name: chquizexitdoor_header
     dir: overlays/chquizexitdoor
@@ -12228,7 +12328,7 @@ segments:
     subsegments: 
       - [0x020F5320, c, toxicroomprops]
       - [0x020F5C90, .rodata, toxicroomprops]
-      - [0x020F5CC0, data, toxicroomprops]
+      - [0x020F5CC0, .data, toxicroomprops]
       - [0x020F5DF0, bss, toxicroomprops]
   - name: chbobpanel_header
     dir: overlays/chbobpanel
@@ -12760,7 +12860,7 @@ segments:
     subsegments: 
       - [0x02106940, c, lightsDll]
       - [0x02106EA0, .rodata, lightsDll]
-      - [0x02106EA0, data, lightsDll]
+      - [0x02106EA0, .data, lightsDll]
       - [0x02106ED0, bss, lightsDll]
   - name: gcboundDll_header
     dir: overlays/gcboundDll
@@ -12779,7 +12879,7 @@ segments:
     subsegments: 
       - [0x02106FD0, c, boundDll]
       - [0x02108570, .rodata, boundDll]
-      - [0x02108580, data, boundDll]
+      - [0x02108580, .data, boundDll]
       - [0x021085A0, bss, boundDll]
   - name: gcmapsects_header
     dir: overlays/gcmapsects
@@ -12798,7 +12898,7 @@ segments:
     subsegments: 
       - [0x02108690, c, mapsects]
       - [0x0210B030, .rodata, mapsects]
-      - [0x0210B040, data, mapsects]
+      - [0x0210B040, .data, mapsects]
       - [0x0210B050, bss, mapsects]
   - name: gcmapsects_lagoontop_header
     dir: overlays/gcmapsects_lagoontop
@@ -12817,7 +12917,7 @@ segments:
     subsegments: 
       - [0x0210B100, c, _lagoontop]
       - [0x0210B700, .rodata, _lagoontop]
-      - [0x0210B730, data, _lagoontop]
+      - [0x0210B730, .data, _lagoontop]
       - [0x0210B850, bss, _lagoontop]
   - name: gcmapsects_lagoonmid_header
     dir: overlays/gcmapsects_lagoonmid
@@ -12887,7 +12987,7 @@ segments:
     subsegments: 
       - [0x0210CCF0, c, skyDll]
       - [0x0210D200, .rodata, skyDll]
-      - [0x0210D200, data, skyDll]
+      - [0x0210D200, .data, skyDll]
       - [0x0210D810, bss, skyDll]
   - name: gcdialogcamera_header
     dir: overlays/gcdialogcamera
@@ -12906,7 +13006,7 @@ segments:
     subsegments: 
       - [0x0210D8B0, c, camera]
       - [0x0210E070, .rodata, camera]
-      - [0x0210E070, data, camera]
+      - [0x0210E070, .data, camera]
       - [0x0210E1C0, bss, camera]
   - name: gcaudiolist_header
     dir: overlays/gcaudiolist
@@ -12963,7 +13063,7 @@ segments:
     subsegments: 
       - [0x0210EB30, c, mapDll]
       - [0x0210F850, .rodata, mapDll]
-      - [0x0210FA40, data, mapDll]
+      - [0x0210FA40, .data, mapDll]
       - [0x02110780, bss, mapDll]
   - name: gcfrontend_header
     dir: overlays/gcfrontend
@@ -13001,7 +13101,7 @@ segments:
     subsegments: 
       - [0x02111830, c, transitionDll]
       - [0x021124B0, .rodata, transitionDll]
-      - [0x021124E0, data, transitionDll]
+      - [0x021124E0, .data, transitionDll]
       - [0x02112920, bss, transitionDll]
   - name: gcnewpause_header
     dir: overlays/gcnewpause
@@ -13280,7 +13380,7 @@ segments:
     subsegments: 
       - [0x0211AAF0, c, Dll]
       - [0x0211BAB0, .rodata, Dll]
-      - [0x0211BAB0, data, Dll]
+      - [0x0211BAB0, .data, Dll]
       - [0x0211BB20, bss, Dll]
   - name: glsplinenode_header
     dir: overlays/glsplinenode
@@ -13299,7 +13399,7 @@ segments:
     subsegments: 
       - [0x0211BBA0, c, node]
       - [0x0211C510, .rodata, node]
-      - [0x0211C550, data, node]
+      - [0x0211C550, .data, node]
       - [0x0211C560, bss, node]
   - name: gleeprom_header
     dir: overlays/gleeprom
@@ -13375,7 +13475,7 @@ segments:
     subsegments: 
       - [0x0211D530, c, obaldata]
       - [0x0211D760, .rodata, obaldata]
-      - [0x0211D760, data, obaldata]
+      - [0x0211D760, .data, obaldata]
       - [0x0211D770, bss, obaldata]
   - name: glintrosyncDll_header
     dir: overlays/glintrosyncDll
@@ -13413,7 +13513,7 @@ segments:
     subsegments: 
       - [0x0211DEC0, c, hittableDll]
       - [0x0211E3F0, .rodata, hittableDll]
-      - [0x0211E3F0, data, hittableDll]
+      - [0x0211E3F0, .data, hittableDll]
       - [0x02120DA0, bss, hittableDll]
   - name: glid_header
     dir: overlays/glid
@@ -13470,7 +13570,7 @@ segments:
     subsegments: 
       - [0x02121620, c, obalsettings]
       - [0x02121B80, .rodata, obalsettings]
-      - [0x02121B80, data, obalsettings]
+      - [0x02121B80, .data, obalsettings]
       - [0x02121B90, bss, obalsettings]
   - name: glcrc_header
     dir: overlays/glcrc
@@ -13825,7 +13925,7 @@ segments:
     subsegments: 
       - [0x021262A0, c, step]
       - [0x02126AC0, .rodata, step]
-      - [0x02126AD0, data, step]
+      - [0x02126AD0, .data, step]
       - [0x02126EB0, bss, step]
   - name: fxegg_header
     dir: overlays/fxegg
@@ -14104,7 +14204,7 @@ segments:
     subsegments: 
       - [0x0212A700, c, bounce]
       - [0x0212B530, .rodata, bounce]
-      - [0x0212B550, data, bounce]
+      - [0x0212B550, .data, bounce]
       - [0x0212B730, bss, bounce]
   - name: idglow_header
     dir: overlays/idglow
@@ -14332,7 +14432,7 @@ segments:
     subsegments: 
       - [0x0212E3E0, c, wibble]
       - [0x0212EB40, .rodata, wibble]
-      - [0x0212EB50, data, wibble]
+      - [0x0212EB50, .data, wibble]
       - [0x0212EBB0, bss, wibble]
   - name: idtwinklea_header
     dir: overlays/idtwinklea
@@ -14370,7 +14470,7 @@ segments:
     subsegments: 
       - [0x0212EE50, c, twinklecolour]
       - [0x0212F7C0, .rodata, twinklecolour]
-      - [0x0212F7C0, data, twinklecolour]
+      - [0x0212F7C0, .data, twinklecolour]
       - [0x0212F7D0, bss, twinklecolour]
   - name: idworld_header
     dir: overlays/idworld
@@ -14427,7 +14527,7 @@ segments:
     subsegments: 
       - [0x02131130, c, antab]
       - [0x02137870, .rodata, antab]
-      - [0x02137BC0, data, antab]
+      - [0x02137BC0, .data, antab]
       - [0x021388B0, bss, antab]
   - name: indrv_lights_header
     dir: overlays/indrv_lights
@@ -14465,7 +14565,7 @@ segments:
     subsegments: 
       - [0x02138D30, c, drv_fx]
       - [0x02139260, .rodata, drv_fx]
-      - [0x021392E0, data, drv_fx]
+      - [0x021392E0, .data, drv_fx]
       - [0x02139C30, bss, drv_fx]
   - name: indrv_audio_header
     dir: overlays/indrv_audio
@@ -14636,7 +14736,7 @@ segments:
     subsegments: 
       - [0x0213E690, c, module]
       - [0x0213EF50, .rodata, module]
-      - [0x0213EF50, data, module]
+      - [0x0213EF50, .data, module]
       - [0x0213EFC0, bss, module]
   - name: mlspline_header
     dir: overlays/mlspline
@@ -15225,7 +15325,7 @@ segments:
     subsegments: 
       - [0x0214BF10, c, radar]
       - [0x0214CD20, .rodata, radar]
-      - [0x0214CD40, data, radar]
+      - [0x0214CD40, .data, radar]
       - [0x0214CD60, bss, radar]
   - name: gemarkersDll_header
     dir: overlays/gemarkersDll
@@ -15257,7 +15357,7 @@ segments:
     subsegments: 
       - [0x0214E1D0, c, expressjoint]
       - [0x0214EC10, .rodata, expressjoint]
-      - [0x0214EC30, data, expressjoint]
+      - [0x0214EC30, .data, expressjoint]
       - [0x0214FB50, bss, expressjoint]
   - name: suexpression_header
     dir: overlays/suexpression
@@ -15314,7 +15414,7 @@ segments:
     subsegments: 
       - [0x02151100, c, mumbofx]
       - [0x02152570, .rodata, mumbofx]
-      - [0x021525D0, data, mumbofx]
+      - [0x021525D0, .data, mumbofx]
       - [0x021525F0, bss, mumbofx]
   - name: suflamefx_header
     dir: overlays/suflamefx
@@ -15352,7 +15452,7 @@ segments:
     subsegments: 
       - [0x02152C90, c, multiscore]
       - [0x021540D0, .rodata, multiscore]
-      - [0x02154140, data, multiscore]
+      - [0x02154140, .data, multiscore]
       - [0x02154160, bss, multiscore]
   - name: sumole_header
     dir: overlays/sumole
@@ -15371,7 +15471,7 @@ segments:
     subsegments: 
       - [0x02154460, c, mole]
       - [0x021566A0, .rodata, mole]
-      - [0x02156970, data, mole]
+      - [0x02156970, .data, mole]
       - [0x02156A40, bss, mole]
   - name: subaddiebounce_header
     dir: overlays/subaddiebounce
@@ -15409,7 +15509,7 @@ segments:
     subsegments: 
       - [0x02156E10, c, kickball]
       - [0x02157FE0, .rodata, kickball]
-      - [0x02158010, data, kickball]
+      - [0x02158010, .data, kickball]
       - [0x02158060, bss, kickball]
   - name: suexpressmorph_header
     dir: overlays/suexpressmorph
@@ -15428,7 +15528,7 @@ segments:
     subsegments: 
       - [0x02158120, c, expressmorph]
       - [0x021588F0, .rodata, expressmorph]
-      - [0x02158900, data, expressmorph]
+      - [0x02158900, .data, expressmorph]
       - [0x02159510, bss, expressmorph]
   - name: sufreezy_header
     dir: overlays/sufreezy
@@ -15542,7 +15642,7 @@ segments:
     subsegments: 
       - [0x0215B190, c, audioquick]
       - [0x0215B360, .rodata, audioquick]
-      - [0x0215B360, data, audioquick]
+      - [0x0215B360, .data, audioquick]
       - [0x0215B370, bss, audioquick]
   - name: subaddieaudioloop_header
     dir: overlays/subaddieaudioloop
@@ -15561,7 +15661,7 @@ segments:
     subsegments: 
       - [0x0215B400, c, audioloop]
       - [0x0215B7B0, .rodata, audioloop]
-      - [0x0215B7C0, data, audioloop]
+      - [0x0215B7C0, .data, audioloop]
       - [0x0215B7F0, bss, audioloop]
   - name: suspline_header
     dir: overlays/suspline
@@ -15789,7 +15889,7 @@ segments:
     subsegments: 
       - [0x021650F0, c, customhits]
       - [0x02165430, .rodata, customhits]
-      - [0x02165440, data, customhits]
+      - [0x02165440, .data, customhits]
       - [0x02165450, bss, customhits]
   - name: subaddielink_header
     dir: overlays/subaddielink
@@ -15827,7 +15927,7 @@ segments:
     subsegments: 
       - [0x02165670, c, fx]
       - [0x02165B40, .rodata, fx]
-      - [0x02165B50, data, fx]
+      - [0x02165B50, .data, fx]
       - [0x02165B80, bss, fx]
   - name: subaddiepalette_header
     dir: overlays/subaddiepalette
@@ -15960,7 +16060,7 @@ segments:
     subsegments: 
       - [0x0216AAE0, c, data]
       - [0x0216AE10, .rodata, data]
-      - [0x0216AEA0, data, data]
+      - [0x0216AEA0, .data, data]
       - [0x0216B4D0, bss, data]
   - name: sucoasterflydata_header
     dir: overlays/sucoasterflydata
@@ -15979,7 +16079,7 @@ segments:
     subsegments: 
       - [0x0216B590, c, flydata]
       - [0x0216B7D0, .rodata, flydata]
-      - [0x0216B820, data, flydata]
+      - [0x0216B820, .data, flydata]
       - [0x0216BA20, bss, flydata]
   - name: sudialog_header
     dir: overlays/sudialog
@@ -16017,7 +16117,7 @@ segments:
     subsegments: 
       - [0x0216BC50, c, bgame]
       - [0x0216C5C0, .rodata, bgame]
-      - [0x0216C5C0, data, bgame]
+      - [0x0216C5C0, .data, bgame]
       - [0x0216C5D0, bss, bgame]
   - name: sucoasterplayer_header
     dir: overlays/sucoasterplayer
@@ -16055,7 +16155,7 @@ segments:
     subsegments: 
       - [0x0216CF50, c, hit]
       - [0x0216DBF0, .rodata, hit]
-      - [0x0216DC00, data, hit]
+      - [0x0216DC00, .data, hit]
       - [0x0216DC80, bss, hit]
   - name: sueggmisc_header
     dir: overlays/sueggmisc
@@ -16150,7 +16250,7 @@ segments:
     subsegments: 
       - [0x0216E760, c, egg]
       - [0x0216F590, .rodata, egg]
-      - [0x0216F5A0, data, egg]
+      - [0x0216F5A0, .data, egg]
       - [0x0216F5E0, bss, egg]
   - name: sueggmove_header
     dir: overlays/sueggmove
@@ -16207,7 +16307,7 @@ segments:
     subsegments: 
       - [0x02170120, c, taxi]
       - [0x02170E30, .rodata, taxi]
-      - [0x02170E70, data, taxi]
+      - [0x02170E70, .data, taxi]
       - [0x02170F00, bss, taxi]
   - name: scinfobar_header
     dir: overlays/scinfobar
@@ -16378,7 +16478,7 @@ segments:
     subsegments: 
       - [0x02173D80, c, quiz]
       - [0x02174C80, .rodata, quiz]
-      - [0x02174CF0, data, quiz]
+      - [0x02174CF0, .data, quiz]
       - [0x02174FD0, bss, quiz]
   - name: sulights_header
     dir: overlays/sulights
@@ -16397,7 +16497,7 @@ segments:
     subsegments: 
       - [0x02175080, c, lights]
       - [0x02175A60, .rodata, lights]
-      - [0x02175A80, data, lights]
+      - [0x02175A80, .data, lights]
       - [0x02175AB0, bss, lights]
   - name: sufade_header
     dir: overlays/sufade
@@ -16492,7 +16592,7 @@ segments:
     subsegments: 
       - [0x02177340, c, reg]
       - [0x021778E0, .rodata, reg]
-      - [0x021781E0, data, reg]
+      - [0x021781E0, .data, reg]
       - [0x02178710, bss, reg]
   - name: gzthread_header
     dir: overlays/gzthread
@@ -16511,7 +16611,7 @@ segments:
     subsegments: 
       - [0x021787C0, c, thread]
       - [0x02178A70, .rodata, thread]
-      - [0x02178B40, data, thread]
+      - [0x02178B40, .data, thread]
       - [0x02178B70, bss, thread]
   - name: gzpublic_header
     dir: overlays/gzpublic

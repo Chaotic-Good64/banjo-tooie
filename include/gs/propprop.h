@@ -3,6 +3,6 @@
 
 #include "common.h"
 
-void _gspropprop_entrypoint_3(void*, GraphicsBuffers*);
+void _gspropprop_draw(void*, GraphicsBuffers*);
 
 #endif

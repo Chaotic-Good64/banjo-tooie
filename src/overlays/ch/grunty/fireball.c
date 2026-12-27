@@ -11,45 +11,45 @@ extern s32 D_80800524_chgruntyfireball;
 extern s32 D_80800554_chgruntyfireball;
 extern s32 D_80800588_chgruntyfireball;
 
-void func_80800260_chgruntyfireball(Actor*);
-void func_808003D8_chgruntyfireball(Actor*);
+void chgruntyfireball_spawnImpact(Actor*);
+void chgruntyfireball_spawnTrail(Actor*);
 
-ActorData* chgruntyfireball_entrypoint_0()
+ActorData* chgruntyfireball_getActorData()
 {
     return &D_80800480_chgruntyfireball;
 }
 
-void func_8080000C_chgruntyfireball(Actor* actor)
+void chgruntyfireball_init(Actor* actor)
 {
     actor->actorData[3] = 0;
-    func_80109EEC(actor, 0x40);
+    actor_setFlags(actor, 0x40);
 }
 
 void chgruntyfireball_update(Actor* actor)
 {
-    _subaddieaudioloop_entrypoint_4(actor, actor->position, 1U, &D_808004C8_chgruntyfireball);
+    _subaddieaudioloop_update(actor, actor->position, 1U, &D_808004C8_chgruntyfireball);
     switch (actor->unk70_10)
     {
     case 1:
-        func_808003D8_chgruntyfireball(actor);
+        chgruntyfireball_spawnTrail(actor);
         break;
     case 2:
-        if (func_8010B990(actor, 0x400007) & 0x20)
+        if (actor_updateMovement(actor, 0x400007) & 0x20)
         {
-            func_80018820(0, 1.0f, 0.18f);
-            func_800E15CC(0, 22.0f, 0.8f);
-            func_80800260_chgruntyfireball(actor);
+            rumble_playEven(0, 1.0f, 0.18f);
+            camShake_play(0, 22.0f, 0.8f);
+            chgruntyfireball_spawnImpact(actor);
         }
         else
         {
-            func_808003D8_chgruntyfireball(actor);
+            chgruntyfireball_spawnTrail(actor);
         }
         break;
     }
     if (((s32*)actor->actorData)[3] != 0)
     {
         light_setPosition(((s32*)actor->actorData)[3], actor->position);
-        light_setColors(((s32*)actor->actorData)[3], D_808004E0_chgruntyfireball[func_8001210C(1)]);
+        light_setColors(((s32*)actor->actorData)[3], D_808004E0_chgruntyfireball[main_getFrameCountBits(1)]);
     }
 }
 
@@ -64,21 +64,21 @@ s32 chgruntyfireball_eventHandler(Actor* actor, s32 arg1, s32 arg2)
     case 0xA:
         actor_enableCollision(actor);
         func_80101FDC(actor, 2U);
-        func_8010D09C((arg2 >> 0x10) & 0xFFFF, sp34, 0);
+        player_predictPosition((arg2 >> 0x10) & 0xFFFF, sp34, 0);
         temp_a0 = &actor->actorData[4];
         sp34[1] += 50.0f;
         ml_getdiff_vec3f((f32*)temp_a0, sp34, actor->position);
         ml_vec3f_set_length((f32*)temp_a0, (f32)(arg2 & 0xFFFF));
-        _subaddieaudioquick_entrypoint_2(actor, actor->position, &D_808004F8_chgruntyfireball);
+        _subaddieaudioquick_playSound(actor, actor->position, &D_808004F8_chgruntyfireball);
         break;
     case 0x40:
-        func_80800260_chgruntyfireball(actor);
+        chgruntyfireball_spawnImpact(actor);
         break;
     case EVENT_95_ACTOR_SPAWNED:
         temp_v0 = light_createNew();
         actor->actorData[3] = temp_v0;
         light_setPosition(temp_v0, actor->position);
-        func_800C8D4C(actor->actorData[3], &D_8080050C_chgruntyfireball);
+        light_setRange(actor->actorData[3], &D_8080050C_chgruntyfireball);
         break;
     default:
         return 0;
@@ -86,7 +86,7 @@ s32 chgruntyfireball_eventHandler(Actor* actor, s32 arg1, s32 arg2)
     return 1;
 }
 
-void func_80800260_chgruntyfireball(Actor* actor)
+void chgruntyfireball_spawnImpact(Actor* actor)
 {
     f32 sp7C[3];
     f32 sp70[3];
@@ -94,7 +94,7 @@ void func_80800260_chgruntyfireball(Actor* actor)
     s32 var_s1;
 
     actor_disableCollision(actor);
-    _subaddieaudioquick_entrypoint_2(actor, actor->position, &D_80800514_chgruntyfireball);
+    _subaddieaudioquick_playSound(actor, actor->position, &D_80800514_chgruntyfireball);
     ml_vec3f_copy(sp7C, actor->position);
     sp7C[1] += -10.0f;
     temp_s5 = func_800B53A4(0xA);
@@ -106,18 +106,18 @@ void func_80800260_chgruntyfireball(Actor* actor)
     }
     if (((s32*)actor->actorData)[3] != 0)
     {
-        ((s32*)actor->actorData)[3] = _chlightfader_entrypoint_1(((s32*)actor->actorData)[3], 1.5f, 2);
+        ((s32*)actor->actorData)[3] = _chlightfader_updateLight(((s32*)actor->actorData)[3], 1.5f, 2);
     }
     actor_mark_delete(actor);
 }
 
-void func_808003D8_chgruntyfireball(Actor* actor)
+void chgruntyfireball_spawnTrail(Actor* actor)
 {
     f32 sp2C[3];
-    func_800BBCB8(actor->position, actor->position, 1.0f, 1, &D_80800588_chgruntyfireball);
+    particleEmitter_spawnFromCommands(actor->position, actor->position, 1.0f, 1, &D_80800588_chgruntyfireball);
     ml_vec3f_copy(sp2C, &actor->actorData[4]);
     ml_vec3f_set_length(sp2C, 100.0f);
     ml_vec3f_apply_scale(sp2C, -1.0f);
     ml_vec3f_add(sp2C, actor->position);
-    func_800BBCB8(sp2C, actor->position, 0.8f, 1, &D_80800554_chgruntyfireball);
+    particleEmitter_spawnFromCommands(sp2C, actor->position, 0.8f, 1, &D_80800554_chgruntyfireball);
 }

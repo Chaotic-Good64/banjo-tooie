@@ -3,6 +3,6 @@
 
 #include "common.h"
 
-void func_801168F0();
+void inflate_init();
 
 #endif

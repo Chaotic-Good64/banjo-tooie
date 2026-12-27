@@ -19,9 +19,9 @@
 #include "core2/anctrl.h"
 #include "player.h"
 
-void _bsclaw_entrypoint_0(PlayerState* arg0);
-void _bsclaw_entrypoint_1(PlayerState* arg0);
-void _bsclaw_entrypoint_2(PlayerState* arg0);
-BsScript _bsclaw_entrypoint_3(BsScriptType);
+void _bsclaw_resetAttack(PlayerState* arg0);
+void _bsclaw_startAttack(PlayerState* arg0);
+void _bsclaw_updateAttack(PlayerState* arg0);
+BsScript _bsclaw_getScript(BsScriptType);
 
 #endif // __BS_CLAW__

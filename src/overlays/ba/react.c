@@ -2,12 +2,12 @@
 
 extern BaReact_2 D_808000B0_bareact[];
 
-s32 bareact_entrypoint_0() 
+s32 bareact_getStructSize() 
 {
     return sizeof(BaReact);
 }
 
-void bareact_entrypoint_1(PlayerState* self, s32 arg1)
+void bareact_selectReaction(PlayerState* self, s32 arg1)
 {
     s32 var_v0;
 
@@ -23,19 +23,19 @@ void bareact_entrypoint_1(PlayerState* self, s32 arg1)
     }
 }
 
-s32 bareact_entrypoint_2(PlayerState* self) {
+s32 bareact_getBounceReaction(PlayerState* self) {
     return self->react->unk0->unk1;
 }
 
-f32 bareact_entrypoint_3(PlayerState* self) {
+f32 bareact_getVerticalVelocity(PlayerState* self) {
     return self->react->unk0->unk4;
 }
 
-f32 bareact_entrypoint_4(PlayerState* self) {
+f32 bareact_getHorizontalVelocity(PlayerState* self) {
     return self->react->unk0->unkC;
 }
 
-f32 bareact_entrypoint_5(PlayerState* self) {
+f32 bareact_getGravity(PlayerState* self) {
     return self->react->unk0->unk8;
 }
 

@@ -3,16 +3,18 @@
 
 #include "common.h"
 
-s32 _subaddiefade_entrypoint_0(Actor*);
-void _subaddiefade_entrypoint_1(Actor*, s32);
-void _subaddiefade_entrypoint_2(Actor*);
-void _subaddiefade_entrypoint_3(Actor*);
-void _subaddiefade_entrypoint_4(Actor*);
-void _subaddiefade_entrypoint_5(Actor*);
-void _subaddiefade_entrypoint_7(Actor*);
-void _subaddiefade_entrypoint_8(Actor*, s32);
-void _subaddiefade_entrypoint_9(Actor*, s32*);
-void _subaddiefade_entrypoint_11(Actor*, s32*);
-void _subaddiefade_entrypoint_12(Actor*, s32, s32, s32);
-void _subaddiefade_entrypoint_14(Actor*);
+s32 _subaddiefade_getAlpha(Actor*);
+void _subaddiefade_setAlpha(Actor*, s32);
+void _subaddiefade_startFadeIn(Actor*);
+void _subaddiefade_startFadeOut(Actor*);
+void _subaddiefade_setFadeInMode(Actor*);
+#ifndef MERGE_OWN__subaddiefade_entrypoint_5
+void _subaddiefade_startFadeOutAndHold(Actor*);
+#endif
+void _subaddiefade_updateAlpha(Actor*);
+void _subaddiefade_setAlphaClamped(Actor*, s32);
+void _subaddiefade_getColor(Actor*, s32*);
+void _subaddiefade_setColor(Actor*, s32*);
+void _subaddiefade_setGrayscaleColor(Actor*, s32, s32, s32);
+void _subaddiefade_setColorFromIndex(Actor*);
 #endif

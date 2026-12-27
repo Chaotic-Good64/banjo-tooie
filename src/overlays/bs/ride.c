@@ -1,67 +1,122 @@
 #include "bs/ride.h"
 
-typedef struct UNKD_09D0bsride {
-    u16 unk0;
-    u16 unk2;
-    u32 unk4;
+typedef struct {
+    s16 unk0;
+    s16 unk2;
+    f32 unk4;
     u8 unk8;
     u8 unk9;
-    u16 unkA;
-    u32 unkC;
-    u32 unk10;
-}UNKD_09D0bsride;
+    u8 unkA;
+    f32 unkC;
+    f32 unk10;
+} UNKD_09D0bsride;
 
-extern s32 D_808009C0_bsride[];
-extern UNKD_09D0bsride D_808009D0_bsride[];
-extern s32 D_80800A70_bsride[];
-extern s32 D_80800A80_bsride[];
-extern s32 D_80800A90_bsride[];
+void bsride_enter(PlayerState* arg0);
+void bsride_resetPlayerPhysics(PlayerState* arg0);
+void bsride_reset(PlayerState* arg0);
+void bsride_state7C_end(PlayerState* arg0);
+void bsride_stateB7_end(PlayerState* arg0);
+void bsride_setControlMode(PlayerState* arg0, s32 arg1);
+void bsride_state12B_end(PlayerState* arg0);
 
-void func_80800000_bsride(PlayerState* arg0) {
-    arg0->unk15C.word = _subaddiefind_entrypoint_2(func_8009EA64(), 0)->marker;
+void bsride_state7C_init(PlayerState* arg0);
+void bsride_state7C_update(PlayerState* arg0);
+void bsride_handleInterrupt(PlayerState* arg0);
+void bsride_state12A_end(PlayerState* arg0);
+void bsride_state12A_init(PlayerState* arg0);
+void bsride_state12A_update(PlayerState* arg0);
+void bsride_updateInterrupt(PlayerState *arg0);
+void bsride_stateB7_init(PlayerState* arg0);
+void bsride_stateB7_update(PlayerState* arg0);
+void bsride_updateResetInterrupt(PlayerState* arg0);
+void bsride_state12B_init(PlayerState* arg0);
+void bsride_state12B_update(PlayerState* arg0);
+void bsride_updateControlMode(PlayerState* arg0);
+
+void *D_808009C0_bsride[4] = {
+    bsride_state7C_end,
+    bsride_state7C_init,
+    bsride_state7C_update,
+    bsride_handleInterrupt,
+};
+
+UNKD_09D0bsride D_808009D0_bsride[8] = {
+    { 116, 641, 0.7f, 1, 0, 0, 0.0f, 0.0f },
+    { 117, 592, 0.7f, 0, 0, 0, 0.5f, 0.0f },
+    { 118, 593, 0.7f, 0, 0, 0, 0.5f, 0.0f },
+    { 119, 594, 0.7f, 0, 1, 1, 1.0f, 0.75f },
+    { 120, 595, 0.7f, 0, 1, 1, 1.0f, 0.75f },
+    { 121, 596, 0.7f, 0, 1, 1, 1.0f, 0.75f },
+    { 122, 597, 0.7f, 0, 1, 1, 1.0f, 0.75f },
+    { 0, 0, 0.0f, 0, 0, 0, 0.0f, 0.0f },
+};
+
+void *D_80800A70_bsride[4] = {
+    bsride_state12A_end,
+    bsride_state12A_init,
+    bsride_state12A_update,
+    bsride_updateInterrupt,
+};
+
+void *D_80800A80_bsride[4] = {
+    bsride_stateB7_end,
+    bsride_stateB7_init,
+    bsride_stateB7_update,
+    bsride_updateResetInterrupt,
+};
+
+void *D_80800A90_bsride[4] = {
+    bsride_state12B_end,
+    bsride_state12B_init,
+    bsride_state12B_update,
+    bsride_updateControlMode,
+};
+
+void bsride_enter(PlayerState* arg0) {
+    arg0->unk15C.word = _subaddiefind_findActorByPropId(bs_getStoredRidePropId(), 0)->marker;
     baphysics_set_target_horizontal_velocity(arg0, 0.0f);
     func_800A34E4(arg0, 0);
-    func_800961AC(arg0, 8);
-    func_8009FFD8(arg0, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_7_FREEZE);
-    func_800947EC(arg0, 1, 1);
+    player_setCollisionMode(arg0, 8);
+    player_setUpdateTypes(arg0, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_7_FREEZE);
+    player_setFlag(arg0, 1, 1);
 }
 
-void func_8080008C_bsride(PlayerState* arg0) {
+void bsride_resetPlayerPhysics(PlayerState* arg0) {
     arg0->unk15C.word = 0;
-    func_800947EC(arg0, 1, 0);
+    player_setFlag(arg0, 1, 0);
     func_800A34E4(arg0, 1);
-    func_800961AC(arg0, 1);
+    player_setCollisionMode(arg0, 1);
     baroll_setIdeal(arg0, 0.0f);
     bapitch_setIdeal(arg0, 0.0f);
 }
 
-void func_808000F0_bsride(PlayerState* arg0) {
-    func_8009EAE8(0);
-    func_8080008C_bsride(arg0);
+void bsride_reset(PlayerState* arg0) {
+    bs_setStoredRidePropId(0);
+    bsride_resetPlayerPhysics(arg0);
 }
 
-void func_8080011C_bsride(PlayerState* arg0) {
-    if (func_8009E6EC(arg0) == 0x28)
+void bsride_handleInterrupt(PlayerState* arg0) {
+    if (bs_getInterruptType(arg0) == 0x28)
     {
-        func_808000F0_bsride(arg0);
-        func_8009E830(arg0, 2);
+        bsride_reset(arg0);
+        bs_setInterruptResponse(arg0, 2);
         return;
     }
-    func_80099B94(arg0);
+    bainterrupt_applyDefaultReaction(arg0);
 }
 
-void func_8080016C_bsride(PlayerState* arg0)
+void bsride_state7C_end(PlayerState* arg0)
 {
-    func_8080008C_bsride(arg0);
+    bsride_resetPlayerPhysics(arg0);
 }
 
-void func_8080018C_bsride(PlayerState* arg0) {
-    func_80800000_bsride(arg0);
+void bsride_state7C_init(PlayerState* arg0) {
+    bsride_enter(arg0);
     baanim_playForDuration_loopSmooth(arg0, 0x256, 0.9f);
     player_getCoords(arg0, &arg0->unk16C);
 }
 
-void func_808001CC_bsride(PlayerState* arg0)
+void bsride_state7C_update(PlayerState* arg0)
 {
     BanjoStateId nextState;
     f32 sp50;
@@ -82,25 +137,63 @@ void func_808001CC_bsride(PlayerState* arg0)
     bs_setState(arg0, nextState);
 }
 
-s32 bsride_entrypoint_0(s32 arg0) {
+s32 bsride_state7C_getScript(s32 arg0) {
     return D_808009C0_bsride[arg0];
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/overlays/bs/ride/func_808002A0_bsride.s")
+void bsride_updateInterrupt(PlayerState *arg0) {
+    UNKD_09D0bsride *entry;
+    s32 message = bs_getInterruptType(arg0);
+    AnimCtrl *animCtrl = baanim_getAnimCtrlPtr(arg0);
+    s32 sameAnim;
+    s32 starting;
+    s32 repeating;
+    s32 returning;
+    s32 finished;
 
-void func_808004AC_bsride(PlayerState* arg0) {
-    player_setModelScale(arg0, 1.0f);
-    func_8080008C_bsride(arg0);
+    for (entry = D_808009D0_bsride; entry->unk0 != 0; entry++) {
+        if (message == entry->unk0) {
+            sameAnim = anctrl_getIndex(animCtrl) == entry->unk2;
+            starting = entry->unkA == 1 && arg0->unk160.word == 0;
+            repeating = entry->unkA == 1 && arg0->unk160.word == 1;
+            returning = entry->unkA == 0 && arg0->unk160.word == 0;
+            finished = entry->unk9 == 1 && entry->unk10 < anctrl_getAnimTimer(animCtrl);
+            if (starting || (returning && !sameAnim) || (repeating && finished)) {
+                anctrl_reset(animCtrl);
+                anctrl_setIndex(animCtrl, entry->unk2);
+                anctrl_setDuration(animCtrl, entry->unk4);
+                if (entry->unk8 == 1) {
+                    anctrl_setPlaybackType(animCtrl, 2);
+                } else {
+                    anctrl_setPlaybackType(animCtrl, 1);
+                    anctrl_setSubrange(animCtrl, 0.0f, entry->unkC);
+                }
+                anctrl_start(animCtrl);
+                if (entry->unkA == 1) {
+                    basfx_playNextHurtSound(arg0, 1.0f);
+                }
+                arg0->unk160.word = entry->unkA;
+            }
+            bs_setInterruptResponse(arg0, 2);
+            return;
+        }
+    }
+    bsride_handleInterrupt(arg0);
 }
 
-void func_808004D8_bsride(PlayerState* arg0) {
-    func_80800000_bsride(arg0);
+void bsride_state12A_end(PlayerState* arg0) {
+    player_setModelScale(arg0, 1.0f);
+    bsride_resetPlayerPhysics(arg0);
+}
+
+void bsride_state12A_init(PlayerState* arg0) {
+    bsride_enter(arg0);
     baanim_playForDuration_loopSmooth(arg0, 0x281, 0.7f);
     player_setModelScale(arg0, 1.35f);
     arg0->unk160.object = NULL;
 }
 
-void func_80800524_bsride(PlayerState* arg0)
+void bsride_state12A_update(PlayerState* arg0)
 {
     BanjoStateId nextState;
 
@@ -120,21 +213,21 @@ void func_80800524_bsride(PlayerState* arg0)
     bs_setState(arg0, nextState);
 }
 
-s32 bsride_entrypoint_1(s32 arg0) {
+s32 bsride_state12A_getScript(s32 arg0) {
     return D_80800A70_bsride[arg0];
 }
 
-void func_808005B8_bsride(PlayerState* arg0)
+void bsride_stateB7_end(PlayerState* arg0)
 {
-    func_8080008C_bsride(arg0);
+    bsride_resetPlayerPhysics(arg0);
 }
 
-void func_808005D8_bsride(PlayerState* arg0) {
-    func_80800000_bsride(arg0);
+void bsride_stateB7_init(PlayerState* arg0) {
+    bsride_enter(arg0);
     baanim_playForDuration_loopSmooth(arg0, 0x83, 1.8f);
 }
 
-void func_8080060C_bsride(PlayerState* arg0) {
+void bsride_stateB7_update(PlayerState* arg0) {
     AnimCtrl* sp1C;
     BanjoStateId nextState;
 
@@ -143,7 +236,7 @@ void func_8080060C_bsride(PlayerState* arg0) {
 
     if (arg0->unk15C.object != 0)
     {
-        func_8008B10C(sp1C, _chhandcart_entrypoint_1(arg0->unk15C.object));
+        anctrl_setAnimTimer(sp1C, _chhandcart_getAnimTimer(arg0->unk15C.object));
     }
     else
     {
@@ -152,83 +245,83 @@ void func_8080060C_bsride(PlayerState* arg0) {
     bs_setState(arg0, nextState);
 }
 
-void func_8080066C_bsride(PlayerState* arg0) {
-    if (func_8009E6EC(arg0) == 0x28) {
-        func_808000F0_bsride(arg0);
-        func_8009E830(arg0, 2);
+void bsride_updateResetInterrupt(PlayerState* arg0) {
+    if (bs_getInterruptType(arg0) == 0x28) {
+        bsride_reset(arg0);
+        bs_setInterruptResponse(arg0, 2);
         return;
     }
-    func_80099B94(arg0);
+    bainterrupt_applyDefaultReaction(arg0);
 }
 
-s32 bsride_entrypoint_2(s32 arg0) {
+s32 bsride_stateB7_getScript(s32 arg0) {
     return D_80800A80_bsride[arg0];
 }
 
-void func_808006D0_bsride(PlayerState* arg0, s32 arg1)
+void bsride_setControlMode(PlayerState* arg0, s32 arg1)
 {
     arg0->unk160.word = arg1;
     switch (arg1)
     {
     case 1:
-        _bafpctrl_entrypoint_14(arg0, 1);
+        _bafpctrl_setState(arg0, 1);
         func_800F817C(arg0->unk184, 1);
         return;
     case 2:
-        _bafpctrl_entrypoint_9(arg0, 0);
-        _bafpctrl_entrypoint_11(arg0, 0xF, 1);
-        _bafpctrl_entrypoint_14(arg0, 3);
+        _bafpctrl_setFollowPlayerRotation(arg0, 0);
+        _bafpctrl_setFlags(arg0, 0xF, 1);
+        _bafpctrl_setState(arg0, 3);
         baflag_set(arg0, 0x24);
         return;
     case 0:
-        _bafpctrl_entrypoint_14(arg0, 1);
-        _bafpctrl_entrypoint_11(arg0, 0xF, 0);
+        _bafpctrl_setState(arg0, 1);
+        _bafpctrl_setFlags(arg0, 0xF, 0);
         baflag_clear(arg0, 0x2E);
         return;
     }
 }
 
-void func_80800798_bsride(PlayerState* arg0)
+void bsride_updateControlMode(PlayerState* arg0)
 {
-    switch (func_8009E6EC(arg0))
+    switch (bs_getInterruptType(arg0))
     {
     case 0x28:
-        func_808000F0_bsride(arg0);
-        func_8009E830(arg0, 2);
+        bsride_reset(arg0);
+        bs_setInterruptResponse(arg0, 2);
         return;
     case 0x4B:
         if (arg0->unk160.word == 2) {
-            func_808006D0_bsride(arg0, 1);
-            func_8009E830(arg0, 2);
+            bsride_setControlMode(arg0, 1);
+            bs_setInterruptResponse(arg0, 2);
             return;
         }
-        func_808006D0_bsride(arg0, 2);
-        func_8009E830(arg0, 2);
+        bsride_setControlMode(arg0, 2);
+        bs_setInterruptResponse(arg0, 2);
         return;
     default:
-        func_80099B94(arg0);
+        bainterrupt_applyDefaultReaction(arg0);
         return;
     }
 }
 
-void func_8080084C_bsride(PlayerState* arg0)
+void bsride_state12B_end(PlayerState* arg0)
 {
-    func_808006D0_bsride(arg0,0);
-    func_8080008C_bsride(arg0);
+    bsride_setControlMode(arg0,0);
+    bsride_resetPlayerPhysics(arg0);
 }
 
-void func_80800878_bsride(PlayerState* arg0) {
-    func_80800000_bsride(arg0);
+void bsride_state12B_init(PlayerState* arg0) {
+    bsride_enter(arg0);
     baanim_playForDuration_loopSmooth(arg0, 0x481, 0.83f);
-    func_8009FFD8(arg0, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_7_FREEZE);
+    player_setUpdateTypes(arg0, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_7_FREEZE);
     baphysics_set_target_horizontal_velocity(arg0, 0.0f);
     func_800A34E4(arg0, 0);
-    func_800961AC(arg0, 6);
+    player_setCollisionMode(arg0, 6);
     arg0->unk160.object = NULL;
-    func_808006D0_bsride(arg0, 1);
+    bsride_setControlMode(arg0, 1);
 }
 
-void func_80800904_bsride(PlayerState* arg0) {
+void bsride_state12B_update(PlayerState* arg0) {
     AnimCtrl* sp24;
     BanjoStateId nextState;
 
@@ -240,7 +333,7 @@ void func_80800904_bsride(PlayerState* arg0) {
     }
     if (arg0->unk15C.word != 0)
     {
-        _chflysaucer_entrypoint_0(arg0->unk15C.word, anctrl_getAnimTimer(sp24));
+        _chflysaucer_setAnimationTime(arg0->unk15C.word, anctrl_getAnimTimer(sp24));
     }
     else
     {
@@ -249,7 +342,6 @@ void func_80800904_bsride(PlayerState* arg0) {
     bs_setState(arg0, nextState);
 }
 
-s32 bsride_entrypoint_3(s32 arg0) {
+s32 bsride_state12B_getScript(s32 arg0) {
     return D_80800A90_bsride[arg0];
 }
-

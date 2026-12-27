@@ -3,7 +3,7 @@
 
 #include "ba/playerstate.h"
 
-s32 _ncbaspline_entrypoint_8(PlayerState*);
+s32 _ncbaspline_isFinished(PlayerState*);
 
 
 #endif

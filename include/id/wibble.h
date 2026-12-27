@@ -3,6 +3,6 @@
 
 #include "common.h"
 
-void _idwibble_entrypoint_5(s32, s16);
+void _idwibble_setOffset(s32, s16);
 
 #endif

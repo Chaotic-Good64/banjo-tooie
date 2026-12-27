@@ -3,18 +3,18 @@
 
 #include "common.h"
 
-s32 func_800C4C34(s32, s32, s32, s32*);
-void func_800C4E58(s32, f32*, f32*);
-void func_800C5008(s32, f32*, f32*);
-void func_800C5148(s32, f32);
-f32 func_800C517C(s32);
-f32 func_800C5190(s32);
-void func_800C51A4(s32, f32);
-void func_800C52F4(s32, s32);
-void func_800C53EC(s32, s32);
-void func_800C5464();
-void func_800C54CC(s32, f32, f32);
-void func_800C54F0(s32);
-void func_800C5668(s32, GraphicsBuffers*);
+s32 camera_projectPoint(s32, s32, s32, s32*);
+void camera_unprojectPoint(s32, f32*, f32*);
+void camera_scaleViewportPoint(s32, f32*, f32*);
+void camera_setZoom(s32, f32);
+f32 camera_getZoom(s32);
+f32 camera_getZoomScale(s32);
+void camera_setZoomScale(s32, f32);
+void camera_startLetterbox(s32, s32);
+void camera_stopLetterbox(s32, s32);
+void camera_resetZoom();
+void camera_setZoomDefaults(s32, f32, f32);
+void camera_updateViewport(s32);
+void camera_drawLetterbox(s32, GraphicsBuffers*);
 
 #endif

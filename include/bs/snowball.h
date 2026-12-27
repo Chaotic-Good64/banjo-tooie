@@ -35,12 +35,12 @@
 #include "core2/1ECA640.h"
 #include "core2/anctrl.h"
 #include "player.h"
-extern BsScript _bssnowball_entrypoint_3(BsScriptType);
-extern BsScript _bssnowball_entrypoint_4(BsScriptType);
-extern BsScript _bssnowball_entrypoint_5(BsScriptType);
-extern BsScript _bssnowball_entrypoint_6(BsScriptType);
-extern BsScript _bssnowball_entrypoint_8(BsScriptType);
-extern BsScript _bssnowball_entrypoint_9(BsScriptType);
-extern BsScript _bssnowball_entrypoint_10(BsScriptType);
+extern BsScript _bssnowball_state182_getScript(BsScriptType);
+extern BsScript _bssnowball_state183_getScript(BsScriptType);
+extern BsScript _bssnowball_state180_getScript(BsScriptType);
+extern BsScript _bssnowball_state17F_getScript(BsScriptType);
+extern BsScript _bssnowball_state181_getScript(BsScriptType);
+extern BsScript _bssnowball_state184_getScript(BsScriptType);
+extern BsScript _bssnowball_state185_getScript(BsScriptType);
 
 #endif // __BS_SNOWBALL__

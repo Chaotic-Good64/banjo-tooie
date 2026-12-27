@@ -3,9 +3,9 @@
 
 #include "common.h"
 
-void _sueggmove_entrypoint_5(Actor*, s32);
-void _sueggmove_entrypoint_6(Actor*, f32, f32);
-void _sueggmove_entrypoint_7(Actor*, s32);
-void _sueggmove_entrypoint_10(s32);
+void _sueggmove_setBounceEnabled(Actor*, s32);
+void _sueggmove_setGravityLimits(Actor*, f32, f32);
+void _sueggmove_setPosition(Actor*, s32);
+void _sueggmove_findCollision(s32);
 
 #endif

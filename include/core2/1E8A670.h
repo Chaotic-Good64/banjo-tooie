@@ -16,9 +16,9 @@
 #include "core2/1EAF950.h"
 #include "AssetStructs.h"
 
-void func_800B2198(VertexStore*, s32[3], s32[3]);
-s32 func_800B2248(VertexStore*);
-void func_800B237C(VertexStore*, f32[3], f32*);
-void func_800B25D8(s32, VertexStore*, void*);
+void vtxList_getBounds_s32(VertexStore*, s32[3], s32[3]);
+s32 vtxList_getMaxExtent(VertexStore*);
+void vtxList_getBounds(VertexStore*, f32[3], f32*);
+void vtxList_applyPalette(s32, VertexStore*, void*);
 
 #endif

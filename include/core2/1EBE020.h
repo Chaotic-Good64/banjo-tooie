@@ -11,10 +11,10 @@
 #include "memory.h"
 #include "vector.h"
 
-s32 func_800E4730();
-void func_800E4B1C(s32);
-void func_800E4C7C(void);
-void func_800E692C();
+s32 inflate_findState();
+void inflate_freeState(s32);
+void inflate_defrag(void);
+void asset_initInflate();
 
 
 #endif

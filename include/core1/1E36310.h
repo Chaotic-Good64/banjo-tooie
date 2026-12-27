@@ -3,7 +3,7 @@
 
 #include "common.h"
 
-void func_8001E7E8();
-s32 func_8001E830(void);
+void heap_initMemoryBounds();
+s32 heap_getMemorySize(void);
 
 #endif

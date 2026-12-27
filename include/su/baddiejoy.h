@@ -3,7 +3,7 @@
 
 #include "common.h"
 
-s32 _subaddiejoy_entrypoint_6(Actor*, s32);
-f32 _subaddiejoy_entrypoint_9(Actor*, f32*, s32);
+s32 _subaddiejoy_getButtonFrames(Actor*, s32);
+f32 _subaddiejoy_updateStickMovement(Actor*, f32*, s32);
 
 #endif

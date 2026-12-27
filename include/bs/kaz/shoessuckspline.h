@@ -26,14 +26,14 @@
 #include "core2/1E7D460.h"
 #include "bs.h"
 
-extern void _bskazshoessuckspline_entrypoint_0(PlayerState *self);
-extern void _bskazshoessuckspline_entrypoint_1(PlayerState *self);
-extern void _bskazshoessuckspline_entrypoint_2(PlayerState *self);
-extern void _bskazshoessuckspline_entrypoint_3(PlayerState *self);
-BsScript _bskazshoessuckspline_entrypoint_4(BsScriptType);
-extern void _bskazshoessuckspline_entrypoint_5(PlayerState *self);
-extern void _bskazshoessuckspline_entrypoint_6(PlayerState *self);
-extern void _bskazshoessuckspline_entrypoint_7(PlayerState *self);
-BsScript _bskazshoessuckspline_entrypoint_8(BsScriptType);
+extern void _bskazshoessuckspline_handleInterrupt(PlayerState *self);
+extern void _bskazshoessuckspline_endShoeRide(PlayerState *self);
+extern void _bskazshoessuckspline_startShoeRide(PlayerState *self);
+extern void _bskazshoessuckspline_update(PlayerState *self);
+BsScript _bskazshoessuckspline_state188_getScript(BsScriptType);
+extern void _bskazshoessuckspline_startSplineRide(PlayerState *self);
+extern void _bskazshoessuckspline_updateSplineRide(PlayerState *self);
+extern void _bskazshoessuckspline_state187_end(PlayerState *self);
+BsScript _bskazshoessuckspline_state187_getScript(BsScriptType);
 
 #endif // __BS_KAZ_SHOESSUCKSPLINE_H__

@@ -3,9 +3,9 @@
 #include "core1/1E29B60.h"
 #include "core2/1EB3750.h"
 
-void _gldbDll_entrypoint_1(void);
+void _gldbDll_restoreFlags(void);
 void _gldbDll_entrypoint_2(void);
-s32 _glgamedata_entrypoint_3(u8*, s32, s32*, u32*);
+s32 _glgamedata_findSection(u8*, s32, s32*, u32*);
 
 // .data
 u32 D_8011B990 = 0;
@@ -72,11 +72,11 @@ void func_800D9FFC(void) {
     }
 }
 
-void func_800DA048(void) {
+void flag_resetImmediateBits(void) {
     D_8011B990 = 0;
 }
 
-void func_800DA054(s32 arg0, s32 length) {
+void scoreState_initBuffer(s32 arg0, s32 length) {
     if (D_8012C770[arg0] == NULL) {
         D_8012C770[arg0] = heap_alloc_sided(length, 0);
     }
@@ -84,30 +84,30 @@ void func_800DA054(s32 arg0, s32 length) {
 }
 
 void func_800DA0B4(void) {
-    func_800DA054(0, D_8012C770_0_LENGTH);
+    scoreState_initBuffer(0, D_8012C770_0_LENGTH);
 }
 
 void func_800DA0D8(void) {
-    func_800DA054(1, D_8012C770_1_LENGTH);
+    scoreState_initBuffer(1, D_8012C770_1_LENGTH);
     _gldbDll_entrypoint_2();
 }
 
-void func_800DA104(void) {
-    func_800DA054(2, D_8012C770_2_LENGTH);
-    _gldbDll_entrypoint_1();
+void flag_initLevelBuffer(void) {
+    scoreState_initBuffer(2, D_8012C770_2_LENGTH);
+    _gldbDll_restoreFlags();
 }
 
 void func_800DA130(void) {
-    if (func_8001210C(0x3FF) == 0x3FF) {
+    if (main_getFrameCountBits(0x3FF) == 0x3FF) {
         _gldbDll_entrypoint_2();
     }
-    else if (func_8001210C(0x7FF) == 0x7FF) {
+    else if (main_getFrameCountBits(0x7FF) == 0x7FF) {
         // Unreachable? If the 0x3FF check fails, then the 0x7FF check will fail too. 
-        _gldbDll_entrypoint_1();
+        _gldbDll_restoreFlags();
     }
 }
 
-void func_800DA188(void) {
+void scoreState_freeAll(void) {
     s32 i;
     
     for (i = 0; i < ARRLEN(D_8012C770); i++) {
@@ -118,7 +118,7 @@ void func_800DA188(void) {
     }
 }
 
-void func_800DA1E0(void) {
+void scoreState_defrag(void) {
     s32 i;
     
     for (i = 0; i < ARRLEN(D_8012C770); i++) {
@@ -273,13 +273,13 @@ void flag_setMultipleValue(GameFlag startIndex, s32 set, s32 length) {
     }
 }
 
-s32 func_800DA944(GameFlag startIndex, s32 length) {
+s32 flag_incrementMultipleValue(GameFlag startIndex, s32 length) {
     s32 ret = flag_getMultipleValue(startIndex, length) + 1;
     flag_setMultipleValue(startIndex, ret, length);
     return ret;
 }
 
-s32 func_800DA980(GameFlag startIndex, s32 length) {
+s32 flag_countSet(GameFlag startIndex, s32 length) {
     s32 ret = 0;
     s32 i;
 
@@ -297,11 +297,11 @@ s32 flag_getAndSetValue(GameFlag index, s32 set) {
     return ret;
 }
 
-s32 func_800DAA1C(void) {
+s32 flag_getLevelIndex(void) {
     return D_8011B990;
 }
 
-void func_800DAA28(s32 val) {
+void flag_setLevelIndex(s32 val) {
     D_8011B990 = val;
 }
 
@@ -310,16 +310,16 @@ typedef struct {
     u32 unk4[];
 } BitFieldBuffer;
 
-BitFieldBuffer* func_800DAA34(s32 num_bits) {
+BitFieldBuffer* bitfield_new(s32 num_bits) {
     BitFieldBuffer* ret = heap_alloc(((num_bits + 31) >> 5) * sizeof(u32) + sizeof(BitFieldBuffer));
     ret->num_bits = num_bits;
 }
 
-void func_800DAA6C(BitFieldBuffer* bitfield) {
+void bitfield_free(BitFieldBuffer* bitfield) {
     heap_free(bitfield);
 }
 
-void func_800DAA8C(BitFieldBuffer* bitfield, s32 arg1, s32 length) {
+void flag_initBitfieldBuffer(BitFieldBuffer* bitfield, s32 arg1, s32 length) {
     s32 i;
 
     bitfield->num_bits = arg1;
@@ -328,7 +328,7 @@ void func_800DAA8C(BitFieldBuffer* bitfield, s32 arg1, s32 length) {
     }
 }
 
-void func_800DAAF8(BitFieldBuffer* bitfield, s32 index, s32 set) {
+void bitfield_setBit(BitFieldBuffer* bitfield, s32 index, s32 set) {
     if (set) {
         bitfield->unk4[index >> 5] |= 1 << (index & 0x1F);
     }
@@ -337,14 +337,14 @@ void func_800DAAF8(BitFieldBuffer* bitfield, s32 index, s32 set) {
     }
 }
 
-s32 func_800DAB54(BitFieldBuffer* bitfield, s32 index) {
+s32 bitfield_getBit(BitFieldBuffer* bitfield, s32 index) {
     return (bitfield->unk4[index >> 5] & (1 << (index & 0x1F))) ? 1 : 0;
 }
 
-void func_800DAB8C(BitFieldBuffer* bitfield, s32 set) {
+void bitfield_setAll(BitFieldBuffer* bitfield, s32 set) {
     s32 i;
     for (i = 0; i < bitfield->num_bits; i++) {
-        func_800DAAF8(bitfield, i, set);
+        bitfield_setBit(bitfield, i, set);
     }
 }
 
@@ -363,14 +363,14 @@ void func_800DAC10(u8* src, s32 length) {
     rare_memcpy(D_8012C770[0], src, length_clamped);
 }
 
-void func_800DAC50(u8* dst) {
+void scoreState_saveBuffer(u8* dst) {
     rare_memcpy(dst, D_8012C770[0], D_8012C770_0_LENGTH);
 }
 
-s32 func_800DAC78(u8* arg0, s32 arg1) {
+s32 flag_getFromSaveData(u8* arg0, s32 arg1) {
     s32 sp1C;
     u32 sp18;
-    if (_glgamedata_entrypoint_3(arg0, 6, &sp1C, &sp18)) {
+    if (_glgamedata_findSection(arg0, 6, &sp1C, &sp18)) {
         return bitfield_get_bit(arg0 + sp1C, arg1 - 0x28);
     }
     else {

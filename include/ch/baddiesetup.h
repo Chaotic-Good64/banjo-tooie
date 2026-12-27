@@ -6,12 +6,12 @@
 #include "core2/1E7F4D0.h"
 #include "ch/bounce.h"
 
-void _chbaddiesetup_entrypoint_0(u32*);
-void _chbaddiesetup_entrypoint_1(s32*, s32);
-void _chbaddiesetup_entrypoint_2(s32*, ActorMarker*, s32);
-void _chbaddiesetup_entrypoint_4(void*, s32, s32, s32, s32);
-void _chbaddiesetup_entrypoint_5(s32, s32, s32, s32, s32, s32);
-void _chbaddiesetup_entrypoint_6(s32*, s32, s32, s32, s32, u32, ActorMarker*);
-void _chbaddiesetup_entrypoint_9();
-void _chbaddiesetup_entrypoint_10(); //unk ARGS
+void _chbaddiesetup_addCallback(u32*);
+void _chbaddiesetup_addCallbackWithArg(s32*, s32);
+void _chbaddiesetup_addCallbackWithTwoArgs(s32*, ActorMarker*, s32);
+void _chbaddiesetup_addCallbackWithFourArgs(void*, s32, s32, s32, s32);
+void _chbaddiesetup_addCallbackWithFiveArgs(s32, s32, s32, s32, s32, s32);
+void _chbaddiesetup_addCallbackWithSixArgs(s32*, s32, s32, s32, s32, u32, ActorMarker*);
+void _spawnQueue_bundle_f32();
+void _spawnQueue_bundleWithYaw_f32(); //unk ARGS
 #endif

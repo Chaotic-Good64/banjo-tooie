@@ -12,11 +12,11 @@ typedef struct {
     s32 unk18;
 } unkSubGameStruct;
 
-void _susubgame_entrypoint_0(Actor*, void*, s32);
-s32 _susubgame_entrypoint_2(Actor*, void*);
-s32 _susubgame_entrypoint_3(Actor*, s32, s32, u32);
-void _susubgame_entrypoint_4(Actor*, void*);
-void _susubgame_entrypoint_5(Actor*, s32, s32, s32, s32);
-void _susubgame_entrypoint_6(Actor*, void*, s32, s32, s32);
-void _susubgame_entrypoint_12(s32, s32*);
+void _susubgame_init(Actor*, void*, s32);
+s32 _susubgame_getState(Actor*, void*);
+s32 _susubgame_handleDialogCamera(Actor*, s32, s32, u32);
+void _susubgame_stopCameras(Actor*, void*);
+void _susubgame_setPlayerViews(Actor*, s32, s32, s32, s32);
+void _susubgame_switchPlayerToUcam(Actor*, void*, s32, s32, s32);
+void _susubgame_setViewBounds(s32, s32*);
 #endif

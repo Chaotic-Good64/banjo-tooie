@@ -5,10 +5,10 @@
 
 #include "ba/playerstate.h"
 
-s32 func_8009BD44(PlayerState*);
-void func_8009BD50(PlayerState*);
-void func_8009BD88(PlayerState *);
-void func_8009BDAC(PlayerState *, f32);
-void func_8009BDE4(PlayerState*);
+s32 player_getDamageState(PlayerState*);
+void player_resetDamageState(PlayerState*);
+void player_startDamageTimer(PlayerState *);
+void player_setDamageTimer(PlayerState *, f32);
+void player_updateDamageTimer(PlayerState*);
 
 #endif // __CORE2_1E75620_H__

@@ -3,7 +3,7 @@
 extern s32 D_808000F0_chcrackarchwall;
 extern s32 D_80800130_chcrackarchwall;
 
-s32 func_80800000_chcrackarchwall(Actor* arg0, s32 eventType, s32 arg2)
+s32 chcrackarchwall_updateEvent(Actor* arg0, s32 eventType, s32 arg2)
 {
 	switch (eventType)
 	{
@@ -15,7 +15,7 @@ s32 func_80800000_chcrackarchwall(Actor* arg0, s32 eventType, s32 arg2)
 			break;
 		case 0x40:
 			flag_setValueTrue(arg0->unk74_7);
-			_chexploder_entrypoint_3(arg0, arg0->position, 0xCU);
+			_chexploder_queueAtPosition(arg0, arg0->position, 0xCU);
 			break;
 		case 0x90:
 			func_800BABB8(0, arg0->position, arg0->position, arg0->scale, &D_808000F0_chcrackarchwall);
@@ -29,7 +29,7 @@ s32 func_80800000_chcrackarchwall(Actor* arg0, s32 eventType, s32 arg2)
 }
 
 extern ActorData D_80800144_chcrackarchwall;
-ActorData* chcrackarchwall_entrypoint_0()
+ActorData* chcrackarchwall_getActorData()
 {
     return &D_80800144_chcrackarchwall;
 }

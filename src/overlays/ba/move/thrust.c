@@ -1,41 +1,45 @@
 #include "ba/move/thrust.h"
 
-void func_80800000_bamovethrust(PlayerState* self, f32* arg1, f32 arg2) {
+
+f32 bapitch_get();
+
+
+void bamovethrust_rotateVelocity(PlayerState* self, f32* arg1, f32 arg2) {
     f32 sp24;
 
     sp24 = bapitch_get(self);
-    func_800EF4E4(arg1, sp24, yaw_get(self), 0.0f, 0.0f, arg2);
+    ml_rotateOffsetPitchYaw(arg1, sp24, yaw_get(self), 0.0f, 0.0f, arg2);
 }
 
 void bamovethrust_entrypoint_0(PlayerState* self)
 {
 }
-void bamovethrust_entrypoint_1(PlayerState* self) {
+void bamovethrust_initParams(PlayerState* self) {
     self->unkC8->unk8C = 1.0f;
     self->unkC8->unk84 = 1.0f;
     self->unkC8->unk88 = 1.0f;
 }
 
-void bamovethrust_entrypoint_2(PlayerState* self, f32 arg1) {
-    func_80800000_bamovethrust(self, self->unkC8->velocity, arg1);
+void bamovethrust_setVelocity(PlayerState* self, f32 arg1) {
+    bamovethrust_rotateVelocity(self, self->unkC8->velocity, arg1);
 }
 
-void bamovethrust_entrypoint_3(PlayerState* self, f32 arg1) {
+void bamovethrust_setThrustSpeed(PlayerState* self, f32 arg1) {
     self->unkC8->unk8C = arg1;
 }
 
-void bamovethrust_entrypoint_4(PlayerState* self, f32 arg1) {
+void bamovethrust_setVelocityRetention(PlayerState* self, f32 arg1) {
     self->unkC8->unk84 = arg1;
 }
 
-void bamovethrust_entrypoint_5(PlayerState* self)
+void bamovethrust_update(PlayerState* self)
 {
     s32 pad;
     f32 sp38[3];
     f32 sp2C[3];
     f32 temp_f0;
 
-    func_80800000_bamovethrust(self, sp38, self->unkC8->unk8C);
+    bamovethrust_rotateVelocity(self, sp38, self->unkC8->unk8C);
     ml_vec3f_copy(sp2C, self->unkC8->velocity);
     ml_vec3f_apply_scale(sp2C, self->unkC8->unk84);
     ml_vec3f_sum(self->unkC8->velocity, sp2C, sp38);
@@ -48,6 +52,6 @@ void bamovethrust_entrypoint_5(PlayerState* self)
     ml_vec3f_add(self->unkC8->targetPos, self->unkC8->cycleVelocity);
 }
 
-f32 bamovethrust_entrypoint_6(PlayerState* self) {
+f32 bamovethrust_getThrustSpeed(PlayerState* self) {
     return self->unkC8->unk8C;
 }

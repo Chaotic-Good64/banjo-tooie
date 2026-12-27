@@ -20,13 +20,13 @@
 #include "core2/1ED4E30.h"
 #include "player.h"
 
-extern f32 _bakaztorpedo_entrypoint_1(PlayerState *self);
-extern void _bakaztorpedo_entrypoint_2(PlayerState *self);
-void _bakaztorpedo_entrypoint_3(PlayerState*);
-extern void _bakaztorpedo_entrypoint_4(PlayerState *self);
-extern void _bakaztorpedo_entrypoint_5(PlayerState *self, f32, f32);
-extern void _bakaztorpedo_entrypoint_6(PlayerState *self, s32);
-extern void _bakaztorpedo_entrypoint_7(PlayerState *self, f32);
-extern void _bakaztorpedo_entrypoint_8(PlayerState *self);
+extern f32 _bakaztorpedo_getTimer(PlayerState *self);
+extern void _bakaztorpedo_freeTimerAndSound(PlayerState *self);
+void _bakaztorpedo_setTimer(PlayerState*);
+extern void _bakaztorpedo_init(PlayerState *self);
+extern void _bakaztorpedo_setMovement(PlayerState *self, f32, f32);
+extern void _bakaztorpedo_setPhase(PlayerState *self, s32);
+extern void _bakaztorpedo_setSpinSpeed(PlayerState *self, f32);
+extern void _bakaztorpedo_update(PlayerState *self);
 
 #endif // __BA_KAZTORPEDO_H__

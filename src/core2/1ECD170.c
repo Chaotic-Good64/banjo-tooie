@@ -8,25 +8,40 @@ typedef struct {
 extern UNKD_801235D0 D_801235D0[];
 
 
+typedef struct { u8 pad0[0x180]; s32 unk180; } Struct_800F4524;
+/* Warning: struct ba_alarm_s is not defined (only forward-declared) */
+/* Warning: struct ba_boost_s is not defined (only forward-declared) */
+/* Warning: struct ba_buzz_s is not defined (only forward-declared) */
+/* Warning: struct ba_van_s is not defined (only forward-declared) */
+/* Warning: struct ba_wandglow_s is not defined (only forward-declared) */
+/* Warning: struct ba_washer_s is not defined (only forward-declared) */
+/* Warning: struct ba_wobble_s is not defined (only forward-declared) */
+
+int character_isControlsLocked(s32);
+u32 character_getActiveIndex(void);
+s32 character_isUncontrolled(s32);
+
+
+
 void player_destroy(PlayerState* self)
 {
-    func_80098E64(self);
+    player_free(self);
     heap_free(self);
 }
 
-int func_800F38A8(PlayerState* self, s32 arg1)
+int player_isMoveCategoryAllowed(PlayerState* self, s32 arg1)
 {
     return
-        ((arg1 & 4) && func_800F40EC(self) == 2) ||
-        ((arg1 & 2) && func_800F40EC(self) == 1) ||
-        ((arg1 & 1) && func_800F3ED0(self) == 0xA);
+        ((arg1 & 4) && player_getMovementMode(self) == 2) ||
+        ((arg1 & 2) && player_getMovementMode(self) == 1) ||
+        ((arg1 & 1) && player_getMoveCategory(self) == 0xA);
 }
 
-s32 func_800F3930(PlayerState* arg0, s32 arg1, s32 arg2)
+s32 player_canPerformAction(PlayerState* arg0, s32 arg1, s32 arg2)
 {
     s32 sp24;
 
-    sp24 = func_800F38A8(arg0, arg2);
+    sp24 = player_isMoveCategoryAllowed(arg0, arg2);
     if (func_800F9184() != 0)
     {
         return 0;
@@ -35,11 +50,11 @@ s32 func_800F3930(PlayerState* arg0, s32 arg1, s32 arg2)
     {
         return 0;
     }
-    if (func_800F6CC8(arg0->unk184) != 0)
+    if (character_isUninterruptible(arg0->unk184) != 0)
     {
         return 0;
     }
-    if (func_8008EF3C(arg0, 0) == 0x13)
+    if (player_getActionForTarget(arg0, 0) == 0x13)
     {
         return 0;
     }
@@ -58,56 +73,56 @@ s32 func_800F3930(PlayerState* arg0, s32 arg1, s32 arg2)
     if (baflag_isTrue(arg0, 0x3F) != 0) {
         return 0;
     }
-    if (func_8009CA70(arg0, bs_getCurrentState(arg0), 0x20) != 0)
+    if (bs_hasStateFlags(arg0, bs_getCurrentState(arg0), 0x20) != 0)
     {
         return 0;
     }
-    if (func_800A9C98() != 0)
+    if (game_isDemoActive() != 0)
     {
         return 0;
     }
     return 1;
 }
 
-s32 func_800F3A78(PlayerState* self, s32 arg1, s32 arg2)
+s32 player_canStartAction(PlayerState* self, s32 arg1, s32 arg2)
 {
     s32 sp24;
 
-    if (func_800F3930(self, arg1, arg2) == 0)
+    if (player_canPerformAction(self, arg1, arg2) == 0)
     {
         return 0;
     }
-    if (func_8009E674(self, 0x8000) != 0)
+    if (bs_hasCurrentStateFlags(self, 0x8000) != 0)
     {
         return 0;
     }
-    sp24 = func_800F38A8(self, arg2);
+    sp24 = player_isMoveCategoryAllowed(self, arg2);
     if ((bastick_distance(self) != 0.0f) && (sp24 == 0))
     {
         return 0;
     }
-    if (func_800F5FA8(self->unk184) == 0)
+    if (character_pressButtonB(self->unk184) == 0)
     {
         return 0;
     }
-    if (func_800A9C98() != 0)
+    if (game_isDemoActive() != 0)
     {
         return 0;
     }
     return 1;
 }
 
-f32 func_800F3B3C(PlayerState* self, f32* arg1, s32 arg2)
+f32 player_getHitSphere(PlayerState* self, f32* arg1, s32 arg2)
 {
     s32* sp1C;
 
-    func_8009E154(self, arg2, arg1);
-    func_8008E9B8(self, &sp1C);
+    player_getHitSpherePosition(self, arg2, arg1);
+    player_getHitSphereRadiiAndCount(self, &sp1C);
     return sp1C[arg2];
 }
 
-void func_800F3B90(PlayerState* self, f32* arg1) {
-    func_800F3B3C(self, arg1, 0);
+void player_getFirstHitSphere(PlayerState* self, f32* arg1) {
+    player_getHitSphere(self, arg1, 0);
 }
 
 void player_getCoords_Dupe(PlayerState* self, f32* arg1)
@@ -115,14 +130,14 @@ void player_getCoords_Dupe(PlayerState* self, f32* arg1)
     player_getCoords(self,arg1);
 }
 
-void func_800F3BD0(PlayerState* self, s32 arg1, f32* arg2)
+void player_getBodyPointPosition(PlayerState* self, s32 arg1, f32* arg2)
 {
 
     switch (arg1)
     {
 
     case 1:
-        func_80092D44(self, arg2);
+        player_getMidpointBetweenRefPoints(self, arg2);
         return;
     case 2:
         func_80092E5C(self, arg2);
@@ -174,7 +189,7 @@ void func_800F3BD0(PlayerState* self, s32 arg1, f32* arg2)
             arg2[1] += 55.0f;
             return;
         case TRANSFORM_1_BK:
-            if ((func_800F40EC(self) == 2) || (func_800F6720(self->unk184) != 0))
+            if ((player_getMovementMode(self) == 2) || (character_isFlying(self->unk184) != 0))
             {
                 arg2[1] += 70.0f;
                 return;
@@ -209,7 +224,7 @@ void player_getRotation(PlayerState* self, f32 arg1[3])
     arg1[2] = baroll_get(self);
 }
 
-s32 func_800F3ED0(PlayerState* self)
+s32 player_getMoveCategory(PlayerState* self)
 {
     BanjoStateId curState;
 
@@ -246,9 +261,9 @@ s32 func_800F3ED0(PlayerState* self)
     {
         return 1;
     }
-    if (func_8009E674(self, 0x80))
+    if (bs_hasCurrentStateFlags(self, 0x80))
     {
-        switch (_bashoes_entrypoint_1(self))
+        switch (_bashoes_getType(self))
         {
         case SHOETYPE_TURBO_TRAINER:
             return 6;
@@ -289,7 +304,7 @@ s32 func_800F3ED0(PlayerState* self)
     case 0xB:
         return 2;
     default:
-        if (func_8008EF3C(self, 0) != 0)
+        if (player_getActionForTarget(self, 0) != 0)
         {
             return 0xB;
         }
@@ -297,7 +312,7 @@ s32 func_800F3ED0(PlayerState* self)
     }
 }
 
-s32 func_800F40EC(PlayerState* self)
+s32 player_getMovementMode(PlayerState* self)
 {
     BanjoStateId sp24;
     f32 sp20;
@@ -305,7 +320,7 @@ s32 func_800F40EC(PlayerState* self)
     sp24 = bs_getCurrentState(self);
     if (player_getTransformation(self) == TRANSFORM_C_SUB)
     {
-        if (func_80096544(self) == 0)
+        if (player_isOverWater(self) == 0)
         {
             return 0;
         }
@@ -315,7 +330,7 @@ s32 func_800F40EC(PlayerState* self)
             return 0;
         }
     }
-    if ((func_8009CA70(self, sp24, 1) != 0) || (func_8009CA70(self, sp24, 0x40000) != 0))
+    if ((bs_hasStateFlags(self, sp24, 1) != 0) || (bs_hasStateFlags(self, sp24, 0x40000) != 0))
     {
         return 1;
     }
@@ -327,28 +342,28 @@ s32 func_800F40EC(PlayerState* self)
         }
         return 0;
     }
-    if (func_8009CA70(self, sp24, 2) != 0)
+    if (bs_hasStateFlags(self, sp24, 2) != 0)
     {
         return 2;
     }
     return 0;
 }
 
-void func_800F4200(PlayerState* arg0, f32* arg1) {
+void player_getPendingCoords(PlayerState* arg0, f32* arg1) {
     f32 sp24[3];
     f32 sp18[3];
 
     player_getCoords(arg0, &sp24);
-    func_8009C1CC(arg0, &sp18);
+    player_getPendingDisplacement(arg0, &sp18);
     ml_vec3f_sum(arg1, &sp24, &sp18);
 }
 
-s32 func_800F4244(PlayerState* self)
+s32 player_isUpdateEnabled(PlayerState* self)
 {
     return self->unk17C;
 }
 
-s32 func_800F424C(PlayerState* self)
+s32 player_canReadInput(PlayerState* self)
 {
     u32 charIndex;
     u32 pad1;
@@ -360,11 +375,11 @@ s32 func_800F424C(PlayerState* self)
     {
         return 0;
     }
-    if (func_8009E674(self, 4))
+    if (bs_hasCurrentStateFlags(self, 4))
     {
         return 0;
     }
-    if (func_8009E674(self, 0x2000))
+    if (bs_hasCurrentStateFlags(self, 0x2000))
     {
         return 0;
     }
@@ -372,21 +387,21 @@ s32 func_800F424C(PlayerState* self)
     {
         return 0;
     }
-    if (func_8008E974(self) == 0)
+    if (player_isInterruptible(self) == 0)
     {
         return 0;
     }
-    if (func_800F8004(self->unk184))
+    if (character_isControlsLocked(self->unk184))
     {
         return 0;
     }
-    if (func_8008DAA8(self) == 0)
+    if (player_isSelected(self) == 0)
     {
         charIndex = character_getActiveIndex();
         if (charIndex != -1)
         {
             is_clockwork = character_getTransform(charIndex) == TRANSFORM_11_CLOCKWORK;
-            temp3 = func_800F6D24(charIndex);
+            temp3 = character_isUncontrolled(charIndex);
             if (is_clockwork && temp3)
             {
                 return 0;
@@ -396,7 +411,7 @@ s32 func_800F424C(PlayerState* self)
     return 1;
 }
 
-s32 func_800F4354(u32 arg0)
+s32 player_getComponentSize(u32 arg0)
 {
     if (D_801235D0[arg0].unk0 >= 0)
     {
@@ -406,7 +421,7 @@ s32 func_800F4354(u32 arg0)
     return D_801235D0[arg0].unk0;
 }
 
-PlayerState* func_800F43A8(s32 arg0)
+PlayerState* player_new(s32 arg0)
 {
     PlayerState* newPlayerStateMem;
     s32 componentSize;
@@ -420,7 +435,7 @@ PlayerState* func_800F43A8(s32 arg0)
     for (idx = 0; idx < 0x56; idx++)
     {
         //Get Size of each component of PlayerState
-        componentSize = func_800F4354(idx);
+        componentSize = player_getComponentSize(idx);
         //Round up to nearest 4 bytes
         temp_v1 = componentSize % 4;
         if (temp_v1 != 0)
@@ -440,7 +455,7 @@ PlayerState* func_800F43A8(s32 arg0)
     {
         *(s32*)((s32*)newPlayerStateMem + idx) = (u8*)newPlayerStateMem + playerStateSize;
         //Get Size of each component of PlayerState
-        componentSize = func_800F4354(idx);
+        componentSize = player_getComponentSize(idx);
         temp_v1 = componentSize % 4;
         if (temp_v1 != 0)
         {
@@ -454,18 +469,18 @@ PlayerState* func_800F43A8(s32 arg0)
     }
     newPlayerStateMem->unk180 = 0;
     newPlayerStateMem->unk184 = arg0;
-    func_80098C48(newPlayerStateMem);
-    func_800F44DC(newPlayerStateMem, 1);
+    player_init(newPlayerStateMem);
+    player_setUpdateFlag(newPlayerStateMem, 1);
     return newPlayerStateMem;
 }
 
-void func_800F44DC(PlayerState* self, s32 arg1)
+void player_setUpdateFlag(PlayerState* self, s32 arg1)
 {
     s32 temp_a0;
     s32 var_a1;
 
     self->unk17C = arg1;
-    temp_a0 = func_800A4C88(self);
+    temp_a0 = bacamctrl_getBoundCamera(self);
 
     if (arg1 != 0)
     {
@@ -475,37 +490,37 @@ void func_800F44DC(PlayerState* self, s32 arg1)
     {
         var_a1 = 1;
     }
-    func_8010F9C0(temp_a0, var_a1);
+    camera_setMode(temp_a0, var_a1);
 }
 
-void func_800F4524(PlayerState* self, s32 arg1)
+void player_setUpdatesPaused(PlayerState* self, s32 arg1)
 {
     self->unk180 = arg1;
 }
 
-void func_800F452C(PlayerState* self, f32* arg1)
+void player_resetToPosition(PlayerState* self, f32* arg1)
 {
-    func_8009C0BC(self, arg1);
-    func_80095C94(self);
-    func_800A10A0(self);
-    func_800A4030(self);
-    func_800A4B08(self);
-    func_800A380C(self);
+    player_setPositionInfo(self, arg1);
+    player_updateCollision(self);
+    player_updateWaterState(self);
+    bacamctrl_resetAfterWarp(self);
+    bacamctrl_update(self);
+    player_primeSlopeSlide(self);
 }
 
-void func_800F457C(PlayerState* arg0, s32 arg1)
+void player_setControlState(PlayerState* arg0, s32 arg1)
 {
 	if (arg1 == 0) {
-		func_8009CCA4(arg0);
+		bs_popControlState(arg0);
 		return;
 	}
-	func_8009CCFC(arg0,arg1);
+	bs_pushControlState(arg0,arg1);
 }
 
-void func_800F45B0(PlayerState* self, s32 arg1, f32* arg2)
+void player_setControlStateWithPosition(PlayerState* self, s32 arg1, f32* arg2)
 {
-    func_8009CCFC(self, arg1);
-    func_8009CD70(self, arg2);
+    bs_pushControlState(self, arg1);
+    bs_setControlPosition(self, arg2);
 }
 
 void player_setRotation(PlayerState* self, f32 arg1[3])
@@ -518,19 +533,19 @@ void player_setRotation(PlayerState* self, f32 arg1[3])
     baroll_applyIdeal(self);
 }
 
-void func_800F4648(PlayerState* self, f32 arg1[3])
+void player_setPendingCoords(PlayerState* self, f32 arg1[3])
 {
     f32 sp24[3];
     f32 sp18[3];
 
     player_getCoords(self, sp24);
     ml_getdiff_vec3f(sp18, arg1, sp24);
-    func_8009C1F8(self, sp18);
+    player_setPendingDisplacement(self, sp18);
 }
 
 void player_update(PlayerState* self)
 {
-    if ((self->unk17C != 0) && (self->unk180 == 0) && (func_800EA09C() == 2))
+    if ((self->unk17C != 0) && (self->unk180 == 0) && (map_getUpdateState() == 2))
     {
         player_updateComponents(self);
     }
@@ -542,7 +557,7 @@ PlayerState* player_defrag(PlayerState* self)
     s32 temp_t0;
     s32 diff;
     PlayerState* old_self;
-    func_80099544(self);
+    player_defragComponents(self);
     old_self = self;
     self = defrag(self);
     if (old_self == self)

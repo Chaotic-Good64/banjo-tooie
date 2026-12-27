@@ -7,10 +7,10 @@
 
 #include "ba/playerstate.h"
 
-void func_80095068(PlayerState*);
-void func_8009514C(PlayerState *);
-void func_8009518C(PlayerState*, s32, f32);
-void func_800951B4(PlayerState *);
-void func_800951F4(PlayerState*);
+void baeyes_resetLids(PlayerState*);
+void baeyes_close(PlayerState *);
+void baeyes_openLid(PlayerState*, s32, f32);
+void baeyes_open(PlayerState *);
+void baeyes_update(PlayerState*);
 
 #endif // __CORE2_1E6E870_H__

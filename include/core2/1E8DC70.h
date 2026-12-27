@@ -4,6 +4,6 @@
 #include "common.h"
 #include "vector.h"
 
-void func_800B4380(void);
+void vector_defragLightLists(void);
 
 #endif

@@ -7,7 +7,8 @@
 #include "core2/1EC8070.h"
 #include "core2/1EDFED0.h"
 
-s32 func_800CDBA8(void*, s32*, s32*, s32);
-ActorMarker* func_800CDFA8(s32, s32*);
+ActorMarker* actor_findNearestAlongPath(ActorMarker*, f32*, f32*, f32);
+s32 actor_findWithinSpheres(ActorMarker*, f32 (*)[3], f32*, s32);
+ActorMarker* player_getContactActor(s32, s32*);
 
 #endif

@@ -10,21 +10,84 @@ typedef struct {
     s32 unk10;
 } EggSplodeData;
 
-void func_8080000C_cheggsplode(Actor*, s32);
-f32 func_80800548_cheggsplode(s32);
-void func_808006F0_cheggsplode(Actor*);
-void func_80800778_cheggsplode(Actor*, s32);
+void cheggsplode_updateBlast(Actor*, s32);
+f32 cheggsplode_getBlastRadius(s32);
+void cheggsplode_spawnBlastParticles(Actor*);
+void cheggsplode_disableDamageForUninterruptible(Actor*, s32);
 
 extern s32 D_808008B0_cheggsplode;
 extern s32 D_80800980_cheggsplode;
 extern u32 D_808009DC_cheggsplode[3];
 
 extern ActorData D_80800994_cheggsplode;
-ActorData* cheggsplode_entrypoint_0()
+ActorData* cheggsplode_getActorData()
 {
     return &D_80800994_cheggsplode;
 }
-#pragma GLOBAL_ASM("asm/nonmatchings/overlays/ch/egg/splode/func_8080000C_cheggsplode.s")
+s32 func_8010CC10(f32 *, f32);
+void func_8010CCE0(void);
+s32 func_8010CCEC(void);
+s32 character_tryPositionalDamageInterrupt(s32, s32, s32, s32, f32 *);
+void actor_hitActorsInSphereAsMarker(f32 *, f32, s32, void *, s32, ActorMarker *, s32);
+s32 func_800BABB8(s32, f32[3], f32[3], f32, s32[]);
+f32 time_getDelta(void); //time_getDelta()
+s32 game_isMultiplayer();
+void collision_setSource(s32, s32);
+void collision_clearSource();
+void light_setNearFar(s32, f32, f32);
+s32 character_existsAtIndex(s32);
+extern s32 D_80800820_cheggsplode;
+extern s32 D_80800868_cheggsplode;
+extern s32 D_808008E0_cheggsplode;
+s32 cheggsplode_isDamageTargetAvailable(s32 arg0, s32 arg1);
+
+void cheggsplode_updateBlast(Actor *this, s32 arg1) {
+    f32 radius;
+    f32 prevTime;
+    f32 progress;
+    EggSplodeData *mem;
+    s32 i;
+    s32 owner;
+    s32 damage;
+    Actor **unused;
+
+    unused = &this;
+    mem = actor_getAdditionalMem(this, 0);
+    prevTime = mem->unk8;
+    mem->unk8 += time_getDelta();
+    progress = mem->unk8 * 2.2222223f;
+    if (mem->unk8 > 0.12f && prevTime < 0.12f) {
+        func_800BABB8(0, this->position, NULL, 1.0f, &D_80800820_cheggsplode);
+        func_800BABB8(0, this->position, NULL, 1.0f, &D_80800868_cheggsplode);
+        if (!game_isMultiplayer()) {
+            func_800BABB8(0, this->position, NULL, 1.0f, &D_808008E0_cheggsplode);
+        }
+    }
+    if (progress > 1.0f) {
+        progress = 1.0f;
+        this->unk70_10 = 5;
+    }
+    radius = (mem->unkC - 50.0f) * progress + 50.0f;
+    if (mem->unk6 == 0 && character_existsAtIndex(mem->unk0) && func_8010CC10(this->position, radius)) {
+        owner = mem->unk0;
+        damage = _gcegg_getDamage(mem->unk4);
+        func_8010CCE0();
+        for (i = func_8010CCEC(); i != -1; i = func_8010CCEC()) {
+            if (cheggsplode_isDamageTargetAvailable((s32)this, i)) {
+                character_tryPositionalDamageInterrupt(i, owner, damage, 5, this->position);
+                cheggsplode_disableDamageForUninterruptible(this, i);
+            }
+        }
+    }
+    if (mem->unk6 == 0) {
+        collision_setSource(7, this);
+        actor_hitActorsInSphereAsMarker(this->position, radius, 2, 0, 0, this->marker, arg1);
+        collision_clearSource();
+    }
+    if (mem->unk10 != 0) {
+        light_setNearFar(mem->unk10, 1.5f * radius, 3.5f * radius);
+    }
+}
 
 s32 cheggsplode_eventHandler(Actor* arg0, s32 arg1, s32 arg2)
 {
@@ -44,7 +107,7 @@ s32 cheggsplode_eventHandler(Actor* arg0, s32 arg1, s32 arg2)
     }
     case EVENT_95_ACTOR_SPAWNED:
     {
-        if (func_800BF8E4() > 0)
+        if (mapModel_getLightingType() > 0)
         {
             temp_v0 = light_createNew();
             sp1C->unk10 = temp_v0;
@@ -67,21 +130,21 @@ void cheggsplode_update(Actor* arg0)
 	{
 	case 2:
 	case 3:
-		func_8080000C_cheggsplode(arg0, 0x26F);
+		cheggsplode_updateBlast(arg0, 0x26F);
 		return;
 	case 4:
-		func_8080000C_cheggsplode(arg0, 0x270);
+		cheggsplode_updateBlast(arg0, 0x270);
 		return;
 	case 5:
 		if (sp1C->unk10 != 0) {
-			sp1C->unk10 = _chlightfader_entrypoint_1(sp1C->unk10, 1.0f, 2);
+			sp1C->unk10 = _chlightfader_updateLight(sp1C->unk10, 1.0f, 2);
 		}
 		actor_mark_delete(arg0);
 		return;
 	}
 }
 
-void func_8080041C_cheggsplode(Actor* arg0)
+void cheggsplode_init(Actor* arg0)
 {
 	EggSplodeData* sp34;
 	s32 var_s1;
@@ -94,36 +157,36 @@ void func_8080041C_cheggsplode(Actor* arg0)
 	}
 	sp34->unk8 = 0;
 	func_800E1610(0, 20.0f, 0.6f, arg0->position);
-	func_800187B4(character_getControllerIndex(var_s1), 0.85f, 0.45f, 0.6f);
+	rumble_play(character_getControllerIndex(var_s1), 0.85f, 0.45f, 0.6f);
 	arg0->position[1] += 60.0f;
 	func_800BABB8(0, arg0->position, NULL, 1.0f, &D_808008B0_cheggsplode);
 	if (sp34->unk4 != 5)
 	{
-		func_808006F0_cheggsplode(arg0);
+		cheggsplode_spawnBlastParticles(arg0);
 	}
-	func_8010D930(6, -1, arg0->position, &D_80800980_cheggsplode);
+	sfxsource_playPooled(6, -1, arg0->position, &D_80800980_cheggsplode);
 	sp34->unk10 = 0;
 	if (character_existsAtIndex(var_s1) != 0)
 	{
-		func_80800778_cheggsplode(arg0, var_s1);
+		cheggsplode_disableDamageForUninterruptible(arg0, var_s1);
 	}
 }
 
-f32 func_80800548_cheggsplode(s32 arg0)
+f32 cheggsplode_getBlastRadius(s32 arg0)
 {
 	if (character_existsAtIndex(arg0) != 0)
 	{
-		return func_800F693C(arg0) ? 250.0f : 190.0f;
+		return character_isInFirstPersonState(arg0) ? 250.0f : 190.0f;
 	}
 	return 190.0f;
 }
 
-void cheggsplode_entrypoint_1(s32 arg0, s32 arg1, s32 arg2)
+void cheggsplode_spawnBlast(s32 arg0, s32 arg1, s32 arg2)
 {
     Actor* temp_v0;
     EggSplodeData* temp_v0_2;
 
-    temp_v0 = func_801084B0(0x2B2, arg0);
+    temp_v0 = actor_spawnChild(0x2B2, arg0);
     temp_v0_2 = (EggSplodeData*)actor_getAdditionalMem(temp_v0, 0);
     temp_v0_2->unk6 = 0;
     temp_v0_2->unk4 = arg2;
@@ -139,16 +202,16 @@ void cheggsplode_entrypoint_1(s32 arg0, s32 arg1, s32 arg2)
     else
     {
         temp_v0->unk70_10 = 2;
-        temp_v0_2->unkC = func_80800548_cheggsplode(arg1);
+        temp_v0_2->unkC = cheggsplode_getBlastRadius(arg1);
     }
 }
 
-void cheggsplode_entrypoint_2(f32 arg0[3], f32 arg1, s32 arg2, s32 arg3, s32 arg4)
+void cheggsplode_spawnBlastAtPosition(f32 arg0[3], f32 arg1, s32 arg2, s32 arg3, s32 arg4)
 {
     Actor* sp1C;
     EggSplodeData* temp_v0_2;
 
-    sp1C = func_80108474(0x2B2, arg0, arg1);
+    sp1C = actor_spawnWithYaw_f32(0x2B2, arg0, arg1);
     temp_v0_2 = (EggSplodeData*)actor_getAdditionalMem(sp1C, 0);
     temp_v0_2->unk0 = arg2;
     temp_v0_2->unk4 = arg3;
@@ -156,23 +219,37 @@ void cheggsplode_entrypoint_2(f32 arg0[3], f32 arg1, s32 arg2, s32 arg3, s32 arg
     if (arg3 == 5)
     {
         sp1C->unk70_10 = 4;
-        temp_v0_2->unkC = func_80800548_cheggsplode(arg2);
+        temp_v0_2->unkC = cheggsplode_getBlastRadius(arg2);
     }
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/overlays/ch/egg/splode/func_808006F0_cheggsplode.s")
+extern s32 D_808009E8_cheggsplode;
 
-void func_80800778_cheggsplode(Actor* arg0, s32 arg1)
+void cheggsplode_spawnBlastParticles(Actor *actor) {
+    u16 effect;
+    s32 emitter;
+    emitter = func_800B53A4(6);
+    if (actor->unk70_10 == 3) {
+        effect = 0x875;
+    } else {
+        effect = 0x9B1;
+    }
+    func_800BA670((void *)emitter, effect);
+    func_800BABB8(emitter, actor->position, actor->position, 0.25f, &D_808009E8_cheggsplode);
+    particleEmitter_emitN(emitter, 6);
+}
+
+void cheggsplode_disableDamageForUninterruptible(Actor* arg0, s32 arg1)
 {
-	if (!game_isMultiplayer() && character_existsAtIndex(arg1) && func_800F6CC8(arg1))
+	if (!game_isMultiplayer() && character_existsAtIndex(arg1) && character_isUninterruptible(arg1))
 	{
 		((EggSplodeData*)actor_getAdditionalMem(arg0, 0U))->unk6 = 1;
 	}
 }
 
-s32 func_808007D4_cheggsplode(s32 arg0, s32 arg1)
+s32 cheggsplode_isDamageTargetAvailable(s32 arg0, s32 arg1)
 {
-    if (func_800F6478(arg1) == 0)
+    if (character_canReadInput(arg1) == 0)
     {
         return 0;
     }

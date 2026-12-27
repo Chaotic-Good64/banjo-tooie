@@ -10,34 +10,46 @@ typedef struct UNKD_80127F28 {
 extern UNKD_80127F28 D_80127F28[];
 extern u8 D_80127F20;
 
-s32 func_800B56D0(u8 arg0)
+s32 pem_getEmitterByIndex(u8 arg0)
 {
     if (D_80127F28[arg0].unk4 == 0)
     {
         D_80127F20 = arg0;
         D_80127F28[arg0].unk4 = func_800B53A4(D_80127F28[arg0].unk8_21);
-        func_800B5534(D_80127F28[arg0].unk4);
+        particleEmitter_disableAutoFree(D_80127F28[arg0].unk4);
         D_80127F20 = 0;
     }
     D_80127F28[arg0].unk0 = 1.0f;
     return D_80127F28[arg0].unk4;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1E8EFC0/func_800B5758.s")
+s32 pem_allocEmitterSlot(s32 arg0) {
+    s32 i;
 
-void func_800B5824(void)
+    for (i = 1; i < 0x2D; i++) {
+        if (!D_80127F28[i].unk8_31) {
+            D_80127F28[i].unk8_31++;
+            D_80127F28[i].unk4 = NULL;
+            D_80127F28[i].unk8_21 = arg0;
+            return (u8)i;
+        }
+    }
+    return 0;
+}
+
+void pem_freeAll(void)
 {
     int index;
     for (index = 1; index < 0x2D; index++)
     {
         if (D_80127F28[index].unk8_31 != 0)
         {
-            func_800B58D4(index);
+            pem_free(index);
         }
     }
 }
 
-void func_800B5884(void)
+void pem_resetEmitterSlots(void)
 {
     int index;
     for (index = 1; index < 0x2D; index++)
@@ -46,16 +58,16 @@ void func_800B5884(void)
     }
 }
 
-void func_800B58D4(u8 arg0)
+void pem_free(u8 arg0)
 {
     if (D_80127F28[arg0].unk4 != 0)
     {
-        func_800B5450(D_80127F28[arg0].unk4);
+        partEmitMgr_freeEmitter(D_80127F28[arg0].unk4);
     }
     D_80127F28[arg0].unk8_31 = 0;
 }
 
-void func_800B592C(void)
+void pem_updateEmitterSlots(void)
 {
     int index;
     f32 temp_f20;
@@ -66,11 +78,11 @@ void func_800B592C(void)
         if (D_80127F28[index].unk8_31 != 0)
         {
             temp_a0 = D_80127F28[index].unk4;
-            if ((temp_a0 != 0) && (func_800BA28C(temp_a0) != 0))
+            if ((temp_a0 != 0) && (particleEmitter_isFinished(temp_a0) != 0))
             {
                 D_80127F28[index].unk0 = (f32)(D_80127F28[index].unk0 - temp_f20);
                 if (D_80127F28[index].unk0 <= 0.0f) {
-                    func_800B5450(D_80127F28[index].unk4);
+                    partEmitMgr_freeEmitter(D_80127F28[index].unk4);
                     D_80127F28[index].unk4 = 0U;
                 }
             }
@@ -78,7 +90,7 @@ void func_800B592C(void)
     }
 }
 
-void func_800B59E0(void)
+void pem_freeEmitters(void)
 {
     int index;
     for (index = 1; index < 0x2D; index++)
@@ -87,14 +99,14 @@ void func_800B59E0(void)
         {
             if ((D_80127F28[index].unk4 != 0) && (index != D_80127F20))
             {
-                func_800B5450(D_80127F28[index].unk4);
+                partEmitMgr_freeEmitter(D_80127F28[index].unk4);
                 D_80127F28[index].unk4 = 0U;
             }
         }
     }
 }
 
-void func_800B5A6C(void)
+void pem_defragAll(void)
 {
     s32 temp_a0;
     int index;
@@ -105,22 +117,22 @@ void func_800B5A6C(void)
             temp_a0 = D_80127F28[index].unk4;
             if (temp_a0 != 0)
             {
-                D_80127F28[index].unk4 = func_800B5548(temp_a0);
+                D_80127F28[index].unk4 = partEmitMgr_defragEmitter(temp_a0);
             }
         }
     }
 }
 
-void func_800B5AD4(void)
+void pem_freeWorldEmitters(void)
 {
-    _fxsparkle_entrypoint_2();
-    func_800B4428();
-    func_800B5B40();
+    _fxsparkle_freeEmitter();
+    dustEmitter_freeAll();
+    graphics_freeWeatherEmitters();
 }
 
-void func_800B5B04(void)
+void pem_initAll(void)
 {
-    func_800B5B88();
-    _fxsparkle_entrypoint_3();
-    func_800B43E0();
+    graphics_initWeatherEmitters();
+    _fxsparkle_createEmitter();
+    dustEmitter_init();
 }

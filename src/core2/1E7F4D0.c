@@ -2,31 +2,68 @@
 
 extern D_80127110_Data D_80127110;
 
-void func_800A5BE0()
+void actor_initManager()
 {
-    _chbaddieDll_entrypoint_0(&D_80127110);
+    _chbaddieDll_resetQueue(&D_80127110);
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1E7F4D0/func_800A5C04.s")
+void actor_initWorld(void) {
+    D_80127110.unk0 = heap_alloc(0x2C0);
+}
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1E7F4D0/func_800A5C28.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1E7F4D0/func_800A5C94.s")
+void actor_cleanupWorld(void) {
+    _gccollectDll_initLevelJiggies();
+    _chbaddieDll_init(&D_80127110);
+    _subaddietaxi_updateSavedLocations();
+    _cosectionstor_load(map_getCurrent());
+    actor_removeByGameFlags();
+    actor_freeDeleted();
+    if (func_8001E204() == 0) {
+        cube_updateCollectables();
+    }
+}
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1E7F4D0/func_800A5CC4.s")
+extern u8 D_80127115;
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1E7F4D0/func_800A5CF0.s")
+void actor_updateManager(void) {
+    if (D_80127115 != 0) {
+        actor_initAndUnloadDistantOverlays();
+    }
+}
+
+
+void actor_freeWorld(void) {
+    _subaddietaxi_entrypoint_3();
+    _chbaddieDll_free(&D_80127110);
+}
+
+void actor_setManagerActive(s32 arg0) {
+    D_80127115 = arg0;
+}
 
 void func_800A5CFC()
 {
-    func_800FF62C();
+    actor_updateAll();
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1E7F4D0/func_800A5D1C.s")
+extern u8 D_80127114;
 
-D_80127110_Data* func_800A5D60(void)
+void actor_updateWorld(void) {
+    if (D_80127114 != 0) {
+        player_cacheActiveState();
+        _chbaddieDll_runQueue(&D_80127110);
+    }
+    actor_freeDeleted();
+}
+
+D_80127110_Data* actor_getManager(void)
 {
     return &D_80127110;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1E7F4D0/func_800A5D6C.s")
+void actor_defragManager(void) {
+    if (D_80127110.unk0 != NULL) {
+        D_80127110.unk0 = defrag(D_80127110.unk0);
+    }
+}

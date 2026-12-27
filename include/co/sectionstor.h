@@ -6,9 +6,9 @@
 #include "core2/1EB3750.h"
 
 
-void _cosectionstor_entrypoint_0();
-void _cosectionstor_entrypoint_1();
-void _cosectionstor_entrypoint_2();
-void _cosectionstor_entrypoint_3(s32);
+void _cosectionstor_clear();
+void _cosectionstor_free();
+void _cosectionstor_defragment();
+void _cosectionstor_save(s32);
 
 #endif

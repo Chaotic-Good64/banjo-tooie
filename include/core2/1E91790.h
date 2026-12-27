@@ -20,27 +20,27 @@
 #include "core2/1EC8070.h"
 #include "memory.h"
 
-void func_800B7F14(GraphicsBuffers*);
-void func_800B811C(GraphicsBuffers*);
-s32 func_800B81CC(GraphicsBuffers*, s32, s32, char);
+void graphics_startTextDraw(GraphicsBuffers*);
+void graphics_stopTextDraw(GraphicsBuffers*);
+s32 graphics_drawGlyph(GraphicsBuffers*, s32, s32, char);
 void graphics_resetTextParams(void);
 void graphics_setTextAlpha(s32 Transparency);
 void graphics_setTextFont(s32 Font);
 void graphics_setTextShaky(s32 shakiness);
-void func_800B8CB0(s32);
+void graphics_setProportionalText(s32);
 void graphics_setTextColors(s8, s8, s8);
 void graphics_setTextPattern(s32 pattern);
 void graphics_setTextScale(f32 size);
-s32 func_800B8CFC(char*);
+s32 graphics_getStringWidth(char*);
 void graphics_drawChar(GraphicsBuffers*, s32, s32, char);
 void graphics_drawString(GraphicsBuffers*, s32, s32, char*);
 void graphics_drawStringHorizCentered(GraphicsBuffers*, s32, char*);
-void func_800B8FE0();
-void func_800B8FEC();
-void func_800B90C8();
-void func_800B90E8();
-void func_800B9170();
-void func_800B956C();
+void graphics_clearWeatherParticles();
+void weather_free();
+void weather_startSpawning();
+void weather_stopSpawning();
+void graphics_updateWeatherParticles();
+void graphics_drawWeatherParticles();
 
 extern struct {
 	u8 red;
@@ -59,10 +59,7 @@ extern struct {
 	u8 unkD;
 	u8 unkE;
 	u8 unkF;
-	u8 unk10;
-	u8 unk11;
-	u8 unk12;
-	u8 unk13;
+	s32 unk10; // texture format
 	f32 size; //Size
 } D_801282C0;
 

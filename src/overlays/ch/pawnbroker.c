@@ -28,32 +28,32 @@ extern u32 D_80801144_chpawnbroker;
 extern u32 D_8080114C_chpawnbroker;
 extern u32 D_80801154_chpawnbroker;
 
-void func_80800664_chpawnbroker(Actor*);
-void func_80800694_chpawnbroker(Actor*);
-void func_808006FC_chpawnbroker(Actor*, s32);
-s32 func_808007BC_chpawnbroker(Actor*, s16*, s32, s32, s32);
-void func_8080083C_chpawnbroker(Actor*, s32, s32);
-s32 func_80800A50_chpawnbroker(Actor*, s32, s32);
-void func_80800AA8_chpawnbroker(Actor*);
-void func_80800AE4_chpawnbroker(Actor*, s32, s32);
-void func_80800B88_chpawnbroker(Actor*, s32, s32);
-s32 func_80800C00_chpawnbroker(s32, s32);
+void chpawnbroker_playSaleSound(Actor*);
+void chpawnbroker_playRegisterSounds(Actor*);
+void chpawnbroker_spawnSaleItem(Actor*, s32);
+s32 chpawnbroker_showSaleDialog(Actor*, s16*, s32, s32, s32);
+void chpawnbroker_handleSaleResult(Actor*, s32, s32);
+s32 chpawnbroker_handleCameraResult(Actor*, s32, s32);
+void chpawnbroker_stopDialogCamera(Actor*);
+void chpawnbroker_startDialogCamera(Actor*, s32, s32);
+void chpawnbroker_switchToCamera(Actor*, s32, s32);
+s32 chpawnbroker_getSaleResponse(s32, s32);
 void chpawnbroker_glass_init(Actor*);
-void func_80800E3C_chpawnbroker(Actor*);
+void chpawnbroker_playRegisterSound(Actor*);
 
 //Pawno
-ActorData* chpawnbroker_entrypoint_0(void)
+ActorData* chpawnbroker_getActorData(void)
 {
     return &D_80800FD0_chpawnbroker;
 }
 
 //Glass Cabinet
-ActorData* chpawnbroker_entrypoint_1(void) {
+ActorData* chpawnbroker_actor353_getActorData(void) {
     return &D_80801018_chpawnbroker;
 }
 
 //Cash Register
-ActorData* chpawnbroker_entrypoint_2(void) {
+ActorData* chpawnbroker_actor354_getActorData(void) {
     return &D_80801060_chpawnbroker;
 }
 
@@ -64,55 +64,55 @@ void chpawnbroker_pawno_update(Actor* arg0)
     f32 temp[3];
     sp3C = actor_getAdditionalMem(arg0, 1U);
     inventory_showValue(0x4E);
-    _sudeflect_entrypoint_1(&D_808010B8_chpawnbroker, 60.0f, 0.0f, 60.0f, 2);
-    _sudeflect_entrypoint_1(arg0->position, 250.0f, 0.0f, 100.0f, 0xA);
-    _suexpression_entrypoint_10(sp3C, arg0->marker, 0U);
-    if ((func_801022E4(arg0) != 0x115) || (func_80102320(arg0, 0.55f, 0.99f) == 0))
+    _sudeflect_updateCylinderCollisions(&D_808010B8_chpawnbroker, 60.0f, 0.0f, 60.0f, 2);
+    _sudeflect_updateCylinderCollisions(arg0->position, 250.0f, 0.0f, 100.0f, 0xA);
+    _suexpression_update(sp3C, arg0->marker, 0U);
+    if ((actor_getAnimIndex(arg0) != 0x115) || (actor_isAnimTimerInRange(arg0, 0.55f, 0.99f) == 0))
     {
-        _suexpression_entrypoint_18((s32)sp3C, 1);
+        _suexpression_setPlayerGazeSuppression((s32)sp3C, 1);
     }
     switch (arg0->unk70_10)
     {
         //Exit Dialog
         case 2:
-            func_80800694_chpawnbroker(arg0);
-            if (func_808007BC_chpawnbroker(arg0, &D_808010A8_chpawnbroker, &D_80800ED0_chpawnbroker, 7, 0x6A5) != 0)
+            chpawnbroker_playRegisterSounds(arg0);
+            if (chpawnbroker_showSaleDialog(arg0, &D_808010A8_chpawnbroker, &D_80800ED0_chpawnbroker, 7, 0x6A5) != 0)
             {
-                func_80800AE4_chpawnbroker(arg0, 3, 0);
+                chpawnbroker_startDialogCamera(arg0, 3, 0);
                 return;
             }
             return;
         //Second Item Available Idle
         case 6:
-            func_80800694_chpawnbroker(arg0);
-            if (func_808007BC_chpawnbroker(arg0, &D_808010A8_chpawnbroker, &D_80800F08_chpawnbroker, 7, 0x6A6) != 0)
+            chpawnbroker_playRegisterSounds(arg0);
+            if (chpawnbroker_showSaleDialog(arg0, &D_808010A8_chpawnbroker, &D_80800F08_chpawnbroker, 7, 0x6A6) != 0)
             {
-                func_80800AE4_chpawnbroker(arg0, 3, 0);
+                chpawnbroker_startDialogCamera(arg0, 3, 0);
                 return;
             }
             break;
         //Just Sold First Item
         case 5:
-            func_80800694_chpawnbroker(arg0);
-            if (func_808007BC_chpawnbroker(arg0, &D_808010A8_chpawnbroker, &D_80800F40_chpawnbroker, 4, 0) != 0)
+            chpawnbroker_playRegisterSounds(arg0);
+            if (chpawnbroker_showSaleDialog(arg0, &D_808010A8_chpawnbroker, &D_80800F40_chpawnbroker, 4, 0) != 0)
             {
-                func_80800AE4_chpawnbroker(arg0, 5, 1);
+                chpawnbroker_startDialogCamera(arg0, 5, 1);
                 return;
             }
             break;
         //Everything has been sold
         case 8:
-            func_80800694_chpawnbroker(arg0);
-            if (func_808007BC_chpawnbroker(arg0, &D_808010A8_chpawnbroker, &D_80800F40_chpawnbroker, 4, 0) != 0)
+            chpawnbroker_playRegisterSounds(arg0);
+            if (chpawnbroker_showSaleDialog(arg0, &D_808010A8_chpawnbroker, &D_80800F40_chpawnbroker, 4, 0) != 0)
             {
-                func_80800AE4_chpawnbroker(arg0, 5, 1);
+                chpawnbroker_startDialogCamera(arg0, 5, 1);
                 return;
             }
             break;
         //Purchasing First Item
         case 4:
-            func_80800664_chpawnbroker(arg0);
-            if (func_80101DDC(arg0) != 0)
+            chpawnbroker_playSaleSound(arg0);
+            if (actor_isAnimStopped(arg0) != 0)
             {
                 func_80102424(arg0, 5);
                 //Explode the glass cage
@@ -123,20 +123,20 @@ void chpawnbroker_pawno_update(Actor* arg0)
             break;
         //Throwing the gold to Pawno
         case 3:
-            func_80800694_chpawnbroker(arg0);
-            func_80103DFC(arg0, &temp);
-            if (_subaddieitem_entrypoint_3(arg0, &temp, actor_getAdditionalMem(arg0, 0U)) != 0)
+            chpawnbroker_playRegisterSounds(arg0);
+            actor_getCenterPosition(arg0, &temp);
+            if (_subaddieitem_updateInteraction(arg0, &temp, actor_getAdditionalMem(arg0, 0U)) != 0)
             {
                 //Start Sale Complete Dialog
-                _subaddiedialog_entrypoint_11(arg0->marker, 0xFE8U, 0xEU, arg0->position, 0x53U);
+                _subaddiedialog_show(arg0->marker, 0xFE8U, 0xEU, arg0->position, 0x53U);
                 func_80102424(arg0, 1);
                 return;
             }
             break;
         //Purchasing Second Item
         case 7:
-            func_80800664_chpawnbroker(arg0);
-            if (func_80101DDC(arg0) != 0)
+            chpawnbroker_playSaleSound(arg0);
+            if (actor_isAnimStopped(arg0) != 0)
             {
                 func_80102424(arg0, 8);
                 //Explode the glass cage
@@ -146,7 +146,7 @@ void chpawnbroker_pawno_update(Actor* arg0)
             }
             break;
         default:
-            func_80800694_chpawnbroker(arg0);
+            chpawnbroker_playRegisterSounds(arg0);
             break;
     }
 }
@@ -161,7 +161,7 @@ void chpawnbroker_pawno_init(Actor* arg0)
     f32 sp34;
     s32 sp30;
 
-    temp_a1 = _gccubesearch_entrypoint_0(0x154U, arg0);
+    temp_a1 = _nodeprop_findByActorIdAndActorPosition(0x154U, arg0);
     ml_vec3s_to_vec3f(arg0->actorDataf, temp_a1->position);
     if ((collectable_isCollected(0x27U, 1U) != 0) && (collectable_isCollected(0xAU, 4U) != 0))
     {
@@ -170,7 +170,7 @@ void chpawnbroker_pawno_init(Actor* arg0)
     else if (collectable_isCollected(0x27U, 1U) != 0)
     {
         sp30 = 1;
-        if ((_plsu_entrypoint_0(&sp34, arg0->actorData) != -1) && (ml_vec3f_distance(&sp34, arg0->actorDataf) < 250.0f))
+        if ((_plsu_findNearestCharacter(&sp34, arg0->actorData) != -1) && (ml_vec3f_distance(&sp34, arg0->actorDataf) < 250.0f))
         {
             sp30 = 0;
         }
@@ -207,16 +207,16 @@ void chpawnbroker_pawno_init(Actor* arg0)
     {
         func_80108B04(arg0, 0x353U);
     }
-    _subaddieitem_entrypoint_0(actor_getAdditionalMem(arg0, 0U), 0x4E4U, -1, 3);
-    _subaddieitem_entrypoint_1(actor_getAdditionalMem(arg0, 0U), flag_getValue(FLAG_0B4_PROGRESS_JRL_PAWNOS_JIGGY_PURCHASED) != 0 ? 5 : 0x14);
+    _subaddieitem_init(actor_getAdditionalMem(arg0, 0U), 0x4E4U, -1, 3);
+    _subaddieitem_setType(actor_getAdditionalMem(arg0, 0U), flag_getValue(FLAG_0B4_PROGRESS_JRL_PAWNOS_JIGGY_PURCHASED) != 0 ? 5 : 0x14);
     func_80101FDC(arg0, sp44);
-    func_8010A3E8(arg0, 0.8f);
+    actor_setCollisionScale(arg0, 0.8f);
 }
 
 //Pawno
 void chpawnbroker_pawno_destroy(Actor* arg0) 
 {
-    _suexpression_entrypoint_8(arg0, 1);
+    _suexpression_free(arg0, 1);
 }
 
 //Pawno Event Handler
@@ -229,23 +229,23 @@ s32 chpawnbroker_pawno_eventHandler(Actor* actor, s32 eventType, s32 arg2)
     {
         //Just Finished a dialog
         case EVENT_2E_ACTOR_DIALOG_ENDED:
-            func_8080083C_chpawnbroker(actor, temp[0], temp[1]);
+            chpawnbroker_handleSaleResult(actor, temp[0], temp[1]);
             break;
         case 0x3D:
-            func_808006FC_chpawnbroker(actor, arg2);
+            chpawnbroker_spawnSaleItem(actor, arg2);
             break;
         case 0x52:
-            _gcdialogcamera_entrypoint_3(D_80800F60_chpawnbroker, actor->scale);
+            _gcdialogcamera_setScaledView(D_80800F60_chpawnbroker, actor->scale);
             break;
         case 0x57:
-            return func_80800A50_chpawnbroker(actor, arg2 & 0xFFFF, (arg2 & 0xFFFF0000) >> 0x10);
+            return chpawnbroker_handleCameraResult(actor, arg2 & 0xFFFF, (arg2 & 0xFFFF0000) >> 0x10);
         case 0xB:
-            func_80800AA8_chpawnbroker(actor);
+            chpawnbroker_stopDialogCamera(actor);
             return 4;
         case EVENT_95_ACTOR_SPAWNED:
-            sp1C = _suexpression_entrypoint_7(actor, 1U, 0x53U);
-            _suexpression_entrypoint_12(sp1C, 70.0f, 30.0f);
-			_suexpression_entrypoint_17(sp1C, 0x3E8);
+            sp1C = _suexpression_initActorData(actor, 1U, 0x53U);
+            _suexpression_setGazeAngleLimits(sp1C, 70.0f, 30.0f);
+			_suexpression_setGazeRange(sp1C, 0x3E8);
             func_80108B04(actor, 0x354U);
             break;
         default:
@@ -255,19 +255,19 @@ s32 chpawnbroker_pawno_eventHandler(Actor* actor, s32 eventType, s32 arg2)
     return 1;
 }
 
-void func_80800664_chpawnbroker(Actor* arg0) 
+void chpawnbroker_playSaleSound(Actor* arg0) 
 {
-    _subaddieaudioquick_entrypoint_3(arg0, arg0->position, &D_808010C4_chpawnbroker, 0.52f);
+    _subaddieaudioquick_playAtAnimTime(arg0, arg0->position, &D_808010C4_chpawnbroker, 0.52f);
 }
 
-void func_80800694_chpawnbroker(Actor* arg0)
+void chpawnbroker_playRegisterSounds(Actor* arg0)
 {
-    _subaddieaudioquick_entrypoint_4(arg0, arg0->position, &D_808010D8_chpawnbroker, &D_808010F0_chpawnbroker);
-    _subaddieaudioquick_entrypoint_3(arg0, arg0->position, &D_808010CC_chpawnbroker, 0.0f);
-    _subaddieaudioquick_entrypoint_3(arg0, arg0->position, &D_808010E4_chpawnbroker, 0.0f);
+    _subaddieaudioquick_playAtAnimTimes(arg0, arg0->position, &D_808010D8_chpawnbroker, &D_808010F0_chpawnbroker);
+    _subaddieaudioquick_playAtAnimTime(arg0, arg0->position, &D_808010CC_chpawnbroker, 0.0f);
+    _subaddieaudioquick_playAtAnimTime(arg0, arg0->position, &D_808010E4_chpawnbroker, 0.0f);
 }
 
-void func_808006FC_chpawnbroker(Actor* arg0, s32 arg1)
+void chpawnbroker_spawnSaleItem(Actor* arg0, s32 arg1)
 {
     Actor* temp_v0;
 
@@ -280,25 +280,25 @@ void func_808006FC_chpawnbroker(Actor* arg0, s32 arg1)
             func_80108528(arg1, arg0->actorDataf, 0, &arg0);
             return;
         case 0x354:
-            temp_v0 = func_801084B0(arg1, &arg0);
-            func_80102FDC(temp_v0, arg0->scale);
-            func_80108944(temp_v0, arg0);
+            temp_v0 = actor_spawnChild(arg1, &arg0);
+            actor_setScale(temp_v0, arg0->scale);
+            actor_copySpawnSettings(temp_v0, arg0);
             arg0->unk3C = temp_v0->marker;
             return;
     }
 }
 
-s32 func_808007BC_chpawnbroker(Actor* arg0, s16* arg1, s32 arg2, s32 arg3, s32 arg4)
+s32 chpawnbroker_showSaleDialog(Actor* arg0, s16* arg1, s32 arg2, s32 arg3, s32 arg4)
 {
     s32 temp_v0;
 
     arg1[0] = arg4;
-    temp_v0 = _subaddiedialog_entrypoint_8(arg0, arg0->position, arg1, arg2, arg3);
+    temp_v0 = _subaddiedialog_tryStartDialogSet(arg0, arg0->position, arg1, arg2, arg3);
     if (temp_v0 == 0)
     {
         return 0;
     }
-    if (_subaddiedialog_entrypoint_9(arg0, temp_v0, arg2, arg3) != 3)
+    if (_subaddiedialog_findDialogOption(arg0, temp_v0, arg2, arg3) != 3)
     {
         return 1;
     }
@@ -306,7 +306,7 @@ s32 func_808007BC_chpawnbroker(Actor* arg0, s16* arg1, s32 arg2, s32 arg3, s32 a
 }
 
 //Returned from a dialog
-void func_8080083C_chpawnbroker(Actor* arg0, s32 dialogEnded, s32 choiceResult)
+void chpawnbroker_handleSaleResult(Actor* arg0, s32 dialogEnded, s32 choiceResult)
 {
     s32 SecondSaleResponse;
     s32 FirstSaleResponse;
@@ -317,13 +317,13 @@ void func_8080083C_chpawnbroker(Actor* arg0, s32 dialogEnded, s32 choiceResult)
         case 0xFE4:
         case 0xFE6:
         case 0x105B:
-            _subaddiedialog_entrypoint_11(arg0->marker, 0xFEAU, 0x4EU, arg0->position, 0x53U);
+            _subaddiedialog_show(arg0->marker, 0xFEAU, 0x4EU, arg0->position, 0x53U);
             return;
         case 0xFEA:
             if (flag_getValue(FLAG_0B4_PROGRESS_JRL_PAWNOS_JIGGY_PURCHASED) != 0)
             {
-                SecondSaleResponse = func_80800C00_chpawnbroker(5, choiceResult);
-                _subaddiedialog_entrypoint_11(arg0->marker, (u32)SecondSaleResponse, 0xEU, arg0->position, 0x53U);
+                SecondSaleResponse = chpawnbroker_getSaleResponse(5, choiceResult);
+                _subaddiedialog_show(arg0->marker, (u32)SecondSaleResponse, 0xEU, arg0->position, 0x53U);
                 //If we are going through with the sale
                 if (SecondSaleResponse == 0x1040)
                 {
@@ -332,8 +332,8 @@ void func_8080083C_chpawnbroker(Actor* arg0, s32 dialogEnded, s32 choiceResult)
             }
             else
             {
-                FirstSaleResponse = func_80800C00_chpawnbroker(20, choiceResult);
-                _subaddiedialog_entrypoint_11(arg0->marker, FirstSaleResponse, 0xEU, arg0->position, 0x53U);
+                FirstSaleResponse = chpawnbroker_getSaleResponse(20, choiceResult);
+                _subaddiedialog_show(arg0->marker, FirstSaleResponse, 0xEU, arg0->position, 0x53U);
                 //If we are going through with the sale
                 if (FirstSaleResponse == 0x1040)
                 {
@@ -343,7 +343,7 @@ void func_8080083C_chpawnbroker(Actor* arg0, s32 dialogEnded, s32 choiceResult)
             return;
         //Let's see some gold
         case 0x1040:
-            _subaddieitem_entrypoint_2(actor_getAdditionalMem(arg0, 0U));
+            _subaddieitem_lockControls(actor_getAdditionalMem(arg0, 0U));
             func_80102424(arg0, 3);
             return;
         //Pleasure doing business
@@ -360,7 +360,7 @@ void func_8080083C_chpawnbroker(Actor* arg0, s32 dialogEnded, s32 choiceResult)
             }
             func_80102424(arg0, NextState);
             func_80102424(actorList_getFromMarker(arg0->unk3C), 2);
-            func_80800B88_chpawnbroker(arg0, 3, 0x30);
+            chpawnbroker_switchToCamera(arg0, 3, 0x30);
             return;
     }
     if (flag_getValue(FLAG_0B5_PROGRESS_JRL_PAWNOS_CHEATO_PAGE_PURCHASED) != 0)
@@ -390,24 +390,24 @@ void func_8080083C_chpawnbroker(Actor* arg0, s32 dialogEnded, s32 choiceResult)
             NextState = 2;
         }
     }
-    func_80800AA8_chpawnbroker(arg0);
+    chpawnbroker_stopDialogCamera(arg0);
     func_80102424(arg0, NextState);
 }
 
-s32 func_80800A50_chpawnbroker(Actor* arg0, s32 arg1, s32 arg2)
+s32 chpawnbroker_handleCameraResult(Actor* arg0, s32 arg1, s32 arg2)
 {
-    if (_gcdialogcamera_entrypoint_0(arg1, arg2) != 0)
+    if (_gcdialogcamera_isDialogStateDifferent(arg1, arg2) != 0)
     {
         if (arg0->actorData[4] != 2)
         {
-            func_80800AE4_chpawnbroker(arg0, 2, 1);
+            chpawnbroker_startDialogCamera(arg0, 2, 1);
         }
         return 2;
     }
     return 1;
 }
 
-void func_80800AA8_chpawnbroker(Actor* arg0)
+void chpawnbroker_stopDialogCamera(Actor* arg0)
 {
     if (arg0->actorData[4] != 0)
     {
@@ -416,7 +416,7 @@ void func_80800AA8_chpawnbroker(Actor* arg0)
     }
 }
 
-void func_80800AE4_chpawnbroker(Actor* arg0, s32 arg1, s32 arg2)
+void chpawnbroker_startDialogCamera(Actor* arg0, s32 arg1, s32 arg2)
 {
     switch (arg0->actorData[4])
     {
@@ -425,17 +425,17 @@ void func_80800AE4_chpawnbroker(Actor* arg0, s32 arg1, s32 arg2)
     case 1:
         _capod_entrypoint_8(1);
         arg0->actorData[4] = 2;
-        _gcdialogcamera_entrypoint_3(D_80800F60_chpawnbroker, arg0->scale);
-        _gcdialogcamera_entrypoint_4(arg0->position);
-        _gcdialogcamera_entrypoint_5(arg0->rotation);
-        _gcdialogcamera_entrypoint_8();
+        _gcdialogcamera_setScaledView(D_80800F60_chpawnbroker, arg0->scale);
+        _gcdialogcamera_setFocusPosition(arg0->position);
+        _gcdialogcamera_setFocusRotation(arg0->rotation);
+        _gcdialogcamera_updatePlayerCamera();
     case 2:
         _capod_entrypoint_7(arg1, arg2);
         return;
     }
 }
 
-void func_80800B88_chpawnbroker(Actor* arg0, s32 arg1, s32 arg2)
+void chpawnbroker_switchToCamera(Actor* arg0, s32 arg1, s32 arg2)
 {
     switch (arg0->actorData[4])
     {
@@ -450,7 +450,7 @@ void func_80800B88_chpawnbroker(Actor* arg0, s32 arg1, s32 arg2)
 }
 
 //Get the Dialog Response for trying to pay for an item
-s32 func_80800C00_chpawnbroker(s32 NumDoubloons, s32 SaleConfirmation)
+s32 chpawnbroker_getSaleResponse(s32 NumDoubloons, s32 SaleConfirmation)
 {
     if (SaleConfirmation > 0)
     {
@@ -499,7 +499,7 @@ void chpawnbroker_glass_init(Actor* arg0)
     //Have we collected the Cheato page
     else if (collectable_isCollected(0xAU, 4U) == 0)
     {
-        ItemForSale = _subaddiefind_entrypoint_0(arg0->position, 0x136, -1, 0);
+        ItemForSale = _subaddiefind_findNearestActor(arg0->position, 0x136, -1, 0);
     }
 
     arg0->unk3C = ItemForSale->marker;
@@ -513,8 +513,8 @@ s32 chpawnbroker_glass_eventHandler(Actor* arg0, s32 arg1, s32 arg2)
 {
     if (arg1 == 5)
     {
-        func_800BBCB8(arg0->position, arg0->position, arg0->scale, 0x28, &D_80801100_chpawnbroker);
-        _subaddieaudioquick_entrypoint_2(arg0, arg0->position, &D_80801134_chpawnbroker);
+        particleEmitter_spawnFromCommands(arg0->position, arg0->position, arg0->scale, 0x28, &D_80801100_chpawnbroker);
+        _subaddieaudioquick_playSound(arg0, arg0->position, &D_80801134_chpawnbroker);
         actor_enableCollision(actorList_getFromMarker(arg0->unk3C));
         actor_mark_delete(arg0);
         return 1;
@@ -527,8 +527,8 @@ void chpawnbroker_register_update(Actor* arg0)
 {
     if (arg0->unk70_10 == 2)
     {
-        func_80800E3C_chpawnbroker(arg0);
-        if (func_80101DDC(arg0) != 0)
+        chpawnbroker_playRegisterSound(arg0);
+        if (actor_isAnimStopped(arg0) != 0)
         {
             func_80102424(arg0, 1);
         }
@@ -541,9 +541,9 @@ void chpawnbroker_register_init(s32 arg0)
 }
 
 //Cash Register
-void func_80800E3C_chpawnbroker(Actor* arg0)
+void chpawnbroker_playRegisterSound(Actor* arg0)
 {
-    _subaddieaudioquick_entrypoint_4(arg0, arg0->position, &D_80801144_chpawnbroker, &D_80801154_chpawnbroker);
-    _subaddieaudioquick_entrypoint_3(arg0, arg0->position, &D_8080114C_chpawnbroker, 0.5f);
-    _subaddieaudioquick_entrypoint_3(arg0, arg0->position, &D_8080114C_chpawnbroker, 0.87f);
+    _subaddieaudioquick_playAtAnimTimes(arg0, arg0->position, &D_80801144_chpawnbroker, &D_80801154_chpawnbroker);
+    _subaddieaudioquick_playAtAnimTime(arg0, arg0->position, &D_8080114C_chpawnbroker, 0.5f);
+    _subaddieaudioquick_playAtAnimTime(arg0, arg0->position, &D_8080114C_chpawnbroker, 0.87f);
 }

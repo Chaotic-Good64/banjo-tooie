@@ -5,31 +5,50 @@
 #include "freelist.h"
 
 typedef struct {
-    u8 pad[0x24];
+    union {
+        u8 pad[0x24];
+        struct {
+            u32 pad0 : 21;
+            s32 track : 10;
+            u32 active : 1;
+            u8 pad4[8];
+            f32 unkC;
+            f32 unk10;
+            f32 unk14;
+            u32 unk18_31 : 1;
+            u32 unk18_30 : 1;
+            u32 pad18 : 30;
+            u8 pad1C[8];
+        };
+    };
     u32 unk24_22 : 10;
     u32 unk24_16 : 6;
     u32 pad24_9 : 7;
     u32 unk24_6 : 3;
-    u32 unk24_0 : 6;
+    u32 unk24_5 : 1;
+    u32 unk24_0 : 5;
+    u8 unk28_5 : 3;
+    u8 pad28 : 5;
+    u8 pad29[0x1F];
 } UNK80105494;
 
-void func_80105410();
+void actor_initPathList();
 
 
-UNK80105494* func_80105494(Actor*);
-void func_801054D4(Actor*);
-void func_80105634(Actor*);
-void func_801056EC(Actor*, f32);
-void func_8010573C(Actor*, f32);
+UNK80105494* actor_getPathState(Actor*);
+s32 actor_advanceAlongPath(Actor*);
+void actor_removePathState(Actor*);
+void actor_setPathProgressPosition(Actor*, f32);
+void actor_setPathProgressAndFacing(Actor*, f32);
 void func_80105834(Actor*);
-void func_801058C4(Actor*, s32, f32, u32);
-s32 func_80105998(Actor*, f32); 
-s32 func_80105A5C(Actor*);
-void func_80105A9C(Actor*, f32);
-f32 func_80105AC4(Actor*);
-void func_80105C20();
-f32 func_80105AE8(Actor*);
-void func_801061D8(Actor*);
-s32 func_801065A4();
+void actor_startPath(Actor*, s32, f32, u32);
+s32 actor_hasPassedPathProgress(Actor*, f32); 
+s32 actor_isAtPathEnd(Actor*);
+void actor_setPathSpeed(Actor*, f32);
+f32 actor_getPathSpeed(Actor*);
+void actor_initGlidList();
+f32 actor_getPathProgress(Actor*);
+void actor_updateGlid(Actor*);
+s32 actor_getGlidOwner();
 
 #endif

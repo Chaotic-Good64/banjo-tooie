@@ -8,7 +8,7 @@ void bamovehover_entrypoint_1(PlayerState* self) {
     ml_vec3f_assign_value(self->unkC8->velocity, 16.666668f, 33.333336f, 50.0f);
 }
 
-void bamovehover_entrypoint_2(PlayerState* self)
+void bamovehover_updatePosition(PlayerState* self)
 {
     f32 gameSpeed;
     f32 sp80[3];
@@ -35,18 +35,18 @@ void bamovehover_entrypoint_2(PlayerState* self)
             {
                 sp80[var_s1] = -temp_f0_2;
             }
-            self->unkC8->velocity[var_s1] = func_800F15F8(self->unkC8->velocity[var_s1], sp80[var_s1], 220.0f * gameSpeed);
+            self->unkC8->velocity[var_s1] = ml_moveTowards_f(self->unkC8->velocity[var_s1], sp80[var_s1], 220.0f * gameSpeed);
         }
     }
     ml_vec3f_translate_scale(self->unkC8->targetPos, self->unkC8->velocity, gameSpeed);
 }
 
-void bamovehover_entrypoint_3(PlayerState* self, f32* arg1)
+void bamovehover_setPosition(PlayerState* self, f32* arg1)
 {
     ml_vec3f_copy(self->unkC8->unkAC, arg1);
 }
 
-void bamovehover_entrypoint_4(PlayerState* self, f32* arg1)
+void bamovehover_setOffset(PlayerState* self, f32* arg1)
 {
     if (arg1 == NULL)
     {

@@ -1,17 +1,57 @@
 #include "common.h"
 
-#pragma GLOBAL_ASM("asm/nonmatchings/overlays/gl/zone/glzone_entrypoint_0.s")
+void glzone_clearFlags(u8 *);
 
-void glzone_entrypoint_1(void* arg0) 
+u8 *glzone_copyLayerFlags(u8 *arg0) {
+    u8 *temp_v0;
+
+    temp_v0 = heap_alloc(*arg0 + 1);
+    *temp_v0 = *arg0;
+    glzone_clearFlags(temp_v0);
+    return temp_v0;
+}
+
+void glzone_freeLayerFlags(void* arg0) 
 {
     heap_free(arg0);
 }
-#pragma GLOBAL_ASM("asm/nonmatchings/overlays/gl/zone/glzone_entrypoint_2.s")
+void glzone_clearFlags(u8 *bytes) {
+    u8 *end = bytes + bytes[0] + 1;
+    bytes++;
+    if (bytes >= end) {
+        return;
+    }
+loop:
+    bytes++;
+    bytes[-1] = 0;
+    if (bytes < end) {
+        goto loop;
+    }
+}
 
-#pragma GLOBAL_ASM("asm/nonmatchings/overlays/gl/zone/glzone_entrypoint_3.s")
+void glzone_setFlag(u8 *arg0, s32 arg1) {
+    arg0[arg1] = 1;
+}
 
-#pragma GLOBAL_ASM("asm/nonmatchings/overlays/gl/zone/glzone_entrypoint_4.s")
+u8 glzone_getFlag(u8 *arg0, s32 arg1) {
+    return arg0[arg1];
+}
 
-#pragma GLOBAL_ASM("asm/nonmatchings/overlays/gl/zone/glzone_entrypoint_5.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/overlays/gl/zone/glzone_entrypoint_6.s")
+s32 glzone_updateContainingIndex(s32 arg0, s32 arg1, s32 arg2) {
+    if ((arg2 != 0) && (_dbzone_isFloatPointInsideEntry(arg0, arg1, arg2 - 1, arg2) != 0)) {
+        return arg2;
+    }
+    return _dbzone_findContaining(arg0, arg1) + 1;
+}
+
+s32 glzone_hasActiveFlag(u8 *table, u8 *bytes, s32 count)
+{
+    s32 i;
+    for (i = 0; i < count; i++) {
+        if (table[bytes[i] + 1] != 0) {
+            return 1;
+        }
+    }
+    return 0;
+}

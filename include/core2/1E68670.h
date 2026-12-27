@@ -28,14 +28,14 @@
 #include "gs/propctrl.h"
 #include "player.h"
 
-void func_8008EE88(PlayerState *, f32);
-void func_8008EEC4(PlayerState*, f32*, f32, s32);
-s32 func_8008EF3C(PlayerState*, ActorMarker*);
-s32 func_8008F568(PlayerState*, s32, s32);
-void func_8008F6B8(PlayerState*, s32);
+void player_hitActorsInSphere(PlayerState *, f32);
+void player_hitActorsWithSphere(PlayerState*, f32*, f32, s32);
+s32 player_getActionForTarget(PlayerState*, ActorMarker*);
+s32 player_tryPickupProp(PlayerState*, s32, s32);
+void player_throwHeldActor(PlayerState*, s32);
 void inventory_incrementByProp(s32, PropId);
 s32 inventory_getValueByProp(s32, PropId);
 void inventory_showValueByProp(s32, PropId);
-void func_8008F880(ActorMarker*, f32*);
+void player_getActorPosition(ActorMarker*, f32*);
 
 #endif // __CORE2_1E68670_H__

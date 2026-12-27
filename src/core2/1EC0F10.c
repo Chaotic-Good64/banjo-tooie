@@ -15,7 +15,7 @@ typedef struct {
 extern RenderState D_8012D580;
 
 // reset_render_state
-void func_800E7620(void) {
+void gfx_resetState(void) {
     RenderState* state = &D_8012D580;
     
     D_8012D580.prim_color[0] =
@@ -32,7 +32,7 @@ void func_800E7620(void) {
 }
 
 // do_pipesync
-void func_800E765C(Gfx** gfx) {
+void gfx_syncPipes(Gfx** gfx) {
     if (D_8012D580.needs_pipesync) {
         gDPPipeSync((*gfx)++);
         D_8012D580.needs_pipesync = FALSE;
@@ -40,15 +40,15 @@ void func_800E765C(Gfx** gfx) {
 }
 
 // set_needs_pipesync
-void func_800E7694() {
+void gfx_requirePipeSync() {
     D_8012D580.needs_pipesync = TRUE;
 }
 
 // set_combiner
-void func_800E76A4(Gfx** gfx, s32 arg1) {
+void gfx_setCombiner(Gfx** gfx, s32 arg1) {
     if (D_8012D580.combiner != arg1) {
         D_8012D580.combiner = arg1;
-        func_800E765C(gfx);
+        gfx_syncPipes(gfx);
         switch (arg1) {
             case 0:
                 gDPSetCombineLERP((*gfx)++,
@@ -76,10 +76,10 @@ void func_800E76A4(Gfx** gfx, s32 arg1) {
 }
 
 // set_cycle_type
-void func_800E7778(Gfx** gfx, u32 cycle_type) {
+void gfx_setCycleType(Gfx** gfx, u32 cycle_type) {
     if (D_8012D580.cycle_type != cycle_type) {
         D_8012D580.cycle_type = cycle_type;
-        func_800E765C(gfx);
+        gfx_syncPipes(gfx);
         gDPSetCycleType((*gfx)++, cycle_type);
 
         // Pick a render mode suitable for the cycle type.
@@ -93,59 +93,59 @@ void func_800E7778(Gfx** gfx, u32 cycle_type) {
 }
 
 // set_primitive_color
-void func_800E7828(Gfx** gfx, u8 color[4]) {
+void gfx_setPrimitiveColor(Gfx** gfx, u8 color[4]) {
     u32 color_u32[4];
-    func_800F2EFC(color_u32, color);
+    ml_vec4u8_toVec4i(color_u32, color);
     if (!ml_vec4i_isEqual(D_8012D580.prim_color, color_u32)) {
         ml_vec4i_copy(D_8012D580.prim_color, color_u32);
-        func_800E765C(gfx);
+        gfx_syncPipes(gfx);
 
         gDPSetPrimColor((*gfx)++, 0, 0, color_u32[0], color_u32[1], color_u32[2], color_u32[3]);
     }
 }
 
 // set_texture_filtering_mode
-void func_800E78C8(Gfx** gfx, u32 mode) {
+void gfx_setTextureFilter(Gfx** gfx, u32 mode) {
     if (D_8012D580.filtering_mode != mode) {
         D_8012D580.filtering_mode = mode;
-        func_800E765C(gfx);
+        gfx_syncPipes(gfx);
         gDPSetTextureFilter((*gfx)++, mode);
     }
 }
 
 // set_texture_lut
-void func_800E7928(Gfx** gfx, u32 texture_lut) {
+void gfx_setTextureLut(Gfx** gfx, u32 texture_lut) {
     if (D_8012D580.texture_lut != texture_lut) {
         D_8012D580.texture_lut = texture_lut;
-        func_800E765C(gfx);
+        gfx_syncPipes(gfx);
         gDPSetTextureLUT((*gfx)++, texture_lut);
     }
 }
 
 // set_texture_persp
-void func_800E7988(Gfx** gfx, u32 texture_persp) {
+void gfx_setTexturePerspective(Gfx** gfx, u32 texture_persp) {
     if (D_8012D580.texture_persp != texture_persp) {
         D_8012D580.texture_persp = texture_persp;
-        func_800E765C(gfx);
+        gfx_syncPipes(gfx);
         gDPSetTexturePersp((*gfx)++, texture_persp);
     }
 }
 
 extern Gfx D_80123310[];
 
-void func_800E79E8(Gfx** gfx) {
+void gfx_initState(Gfx** gfx) {
     gSPDisplayList((*gfx)++, OS_K0_TO_PHYSICAL(D_80123310));
-    func_800E7620();
+    gfx_resetState();
     D_8012D580.unk25 = 1;
 }
 
-void func_800E7A2C(Gfx** gfx) {
-    func_800E7620();
+void gfx_resetInlineImageState(Gfx** gfx) {
+    gfx_resetState();
 }
 
-void func_800E7A4C(Gfx** gfx) {
-    func_800E7928(gfx, G_TT_NONE);
-    func_800E7988(gfx, G_TP_PERSP);
-    func_800E78C8(gfx, G_TF_BILERP);
+void gfx_setDefaultTextureState(Gfx** gfx) {
+    gfx_setTextureLut(gfx, G_TT_NONE);
+    gfx_setTexturePerspective(gfx, G_TP_PERSP);
+    gfx_setTextureFilter(gfx, G_TF_BILERP);
     D_8012D580.unk25 = 0;
 }

@@ -19,20 +19,20 @@
 #include "core2/1EC8070.h"
 #include "core2/1ECA640.h"
 
-s32 baswim_entrypoint_0();
-s32 _baswim_entrypoint_1(PlayerState*);
-s32 _baswim_entrypoint_2(PlayerState*);
-s32 _baswim_entrypoint_3(PlayerState*);
-void _baswim_entrypoint_4(PlayerState*);
-void _baswim_entrypoint_5(PlayerState*);
-void _baswim_entrypoint_6(PlayerState*, s32);
-void _baswim_entrypoint_7(PlayerState*, s32, s32);
-void _baswim_entrypoint_8(PlayerState*, f32);
-void _baswim_entrypoint_9(PlayerState*, f32);
-void _baswim_entrypoint_10(PlayerState*, f32);
-void _baswim_entrypoint_11(PlayerState*);
-void _baswim_entrypoint_12(PlayerState*);
-void _baswim_entrypoint_13(PlayerState*);
-// baswim_entrypoint_14
+s32 baswim_getStructSize();
+s32 _baswim_isNearWaterSurface(PlayerState*);
+s32 _baswim_isAboveWater(PlayerState*);
+s32 _baswim_getInput(PlayerState*);
+void _baswim_resetStickZones(PlayerState*);
+void _baswim_initControls(PlayerState*);
+void _baswim_setAimEnabled(PlayerState*, s32);
+void _baswim_setFollowRotation(PlayerState*, s32, s32);
+void _baswim_setDeceleration(PlayerState*, f32);
+void _baswim_setSpeed(PlayerState*, f32);
+void _baswim_raiseMinimumSpeed(PlayerState*, f32);
+void _baswim_updateYaw(PlayerState*);
+void _baswim_updatePitch(PlayerState*);
+void _baswim_updateVelocity(PlayerState*);
+// baswim_getSpeed
 
 #endif // __BA_SWIM__

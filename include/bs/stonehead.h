@@ -38,6 +38,6 @@
 #include "core2/1ECA640.h"
 #include "core2/anctrl.h"
 #include "player.h"
-BsScript _bsstonehead_entrypoint_27(BsScriptType);
+BsScript _bsstonehead_stateAF_getScript(BsScriptType);
 
 #endif // __BS_STONEHEAD__

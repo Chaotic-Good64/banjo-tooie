@@ -3,6 +3,6 @@
 
 #include "common.h"
 
-void  _fxsplash25d_entrypoint_0(f32*);
+void  _fxsplash25d_spawn(f32*);
 
 #endif

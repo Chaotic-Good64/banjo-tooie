@@ -3,6 +3,6 @@
 
 #include "common.h"
 
-void func_8080080C_chnicecavemenguard(Actor* arg0);
+void chnicecavemenguard_freeExpression(Actor* arg0);
 
 #endif

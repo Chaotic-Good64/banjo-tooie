@@ -4,15 +4,15 @@
 #include "common.h"
 #include "gfx.h"
 
-void func_8001A080();
+void zbuffer_alloc();
 void func_8001A270(Gfx*, Gfx*);
-void func_8001A2B0(void);
-void func_8001A2D0();
-void func_8001A3A0();
-void func_8001A4B8(GraphicsBuffers*);
+void gfxBuffers_sync(void);
+void gfxTask_init();
+void gfxBuffers_alloc();
+void gfxBuffers_flip(GraphicsBuffers*);
 void func_8001A570();
-void func_8001A578(s32);
-void func_8001A63C();
+void gfxBuffers_allocLarge(s32);
+void gfxBuffers_freeLarge();
 
 
 

@@ -12,7 +12,7 @@ extern UNKD_808002F0_bapreload D_80800300_bapreload[];
 extern UNKD_808002F0_bapreload D_80800310_bapreload[];
 extern UNKD_808002F0_bapreload D_80800320_bapreload[];
 
-void func_80800000_bapreload(PlayerState* arg0, TransformationId arg1, s16* arg2, s16* arg3)
+void bapreload_getModel(PlayerState* arg0, TransformationId arg1, s16* arg2, s16* arg3)
 {
 	UNKD_808002F0_bapreload* sp1C;
 	s32 var_a0;
@@ -40,9 +40,9 @@ void func_80800000_bapreload(PlayerState* arg0, TransformationId arg1, s16* arg2
 		*arg3 = 0;
 		return;
 	}
-	if (func_800EA068(0x20))
+	if (map_hasSectionFlag(0x20))
 	{
-		var_a0 = func_800A940C(arg0->unk184);
+		var_a0 = gcbound_getViewport(arg0->unk184);
 	}
 	else
 	{
@@ -54,10 +54,10 @@ void func_80800000_bapreload(PlayerState* arg0, TransformationId arg1, s16* arg2
 	*arg3 = sp1C->unk2;
 }
 
-void bapreload_entrypoint_0(PlayerState* arg0, TransformationId transform, s16* arg2, s16* arg3)
+void bapreload_getTransformationModel(PlayerState* arg0, TransformationId transform, s16* arg2, s16* arg3)
 {
 	if (game_isMultiplayer() != 0) {
-		func_80800000_bapreload(arg0, transform, arg2, arg3);
+		bapreload_getModel(arg0, transform, arg2, arg3);
 		return;
 	}
 	if (transform == TRANSFORM_B_KAZOOIE)
@@ -86,7 +86,7 @@ void bapreload_entrypoint_0(PlayerState* arg0, TransformationId transform, s16* 
 	}
 }
 
-s32 bapreload_entrypoint_1(TransformationId arg0, s32* arg1)
+s32 bapreload_getShadowModel(TransformationId arg0, s32* arg1)
 {
 	s32 sp1C;
 

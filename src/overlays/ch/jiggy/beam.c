@@ -2,16 +2,23 @@
 
 
 extern ActorData D_80800070_chjiggybeam;
-ActorData* chjiggybeam_entrypoint_0()
+ActorData* chjiggybeam_getActorData()
 {
     return &D_80800070_chjiggybeam;
 }
-#pragma GLOBAL_ASM("asm/nonmatchings/overlays/ch/jiggy/beam/func_8080000C_chjiggybeam.s")
+void chjiggybeam_init(u8 *arg0) {
+    *(f32 *)(arg0 + 0x18) = 1.0f;
+}
 
 void chjiggybeam_update(void) {
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/overlays/ch/jiggy/beam/func_80800024_chjiggybeam.s")
+void chjiggybeam_draw(s32 arg0, s32 arg1) {
+    f32 sp1C[3];
+
+    coords_setTargetRotation(sp1C);
+    func_80101870(arg0, arg1);
+}
 
 s32 chjiggybeam_eventHandler(s32 arg0, u32 arg1, u32 arg2) {
     return 0;

@@ -3,7 +3,7 @@
 
 #include "common.h"
 
-s32* _fxgenlist_entrypoint_0();
-s32* _fxgenlist_entrypoint_1();
+s32* _fxgenlist_getPillarCommands();
+s32* _fxgenlist_getJigsawCommands();
 
 #endif

@@ -1,15 +1,21 @@
 #include "core2/1EDDA60.h"
 
+void *actor_getAnimCtrlByIndex(s16);
+void actor_freeAnimCtrlByIndex(s16 *);
+
 extern FreeList* D_80136E70;
 
-void func_80104170(void)
+void actor_initAnimCtrlList(void)
 {
-	D_80136E70 = freelist_new(func_8008B4F4(), 0x20);
+	D_80136E70 = freelist_new(anctrl_getStructSize(), 0x20);
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EDDA60/func_801041A0.s")
+void actor_freeAnimCtrlList(void) {
+    freelist_free(D_80136E70);
+    D_80136E70 = NULL;
+}
 
-void func_801041C8()
+void actor_defragAnimCtrlList()
 {
     if(D_80136E70)
     {
@@ -18,14 +24,51 @@ void func_801041C8()
 }
 
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EDDA60/func_80104200.s")
+void *actor_getAnimCtrlByIndex(s16 arg0) {
+    void *var_v1;
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EDDA60/func_80104248.s")
+    if (arg0 != 0) {
+        var_v1 = freelist_at(D_80136E70, (s32) arg0);
+    } else {
+        var_v1 = NULL;
+    }
+    return var_v1;
+}
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EDDA60/func_80104268.s")
+// The actor's animation controller (from its anim slot at unk8C).
+void *actor_getAnimCtrl(Actor *actor) {
+    return actor_getAnimCtrlByIndex(actor->unk8C);
+}
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EDDA60/func_801042B8.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EDDA60/func_801042D8.s")
+void *actor_newAnimCtrl(s16 *arg0) {
+    s32 sp1C;
+    void *temp_v0;
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EDDA60/func_80104328.s")
+    sp1C = 0;
+    temp_v0 = freelist_next(&D_80136E70, &sp1C);
+    anctrl_init(temp_v0, 0);
+    *arg0 = (s16) sp1C;
+    return temp_v0;
+}
+
+
+void actor_newOwnAnimCtrl(s32 arg0) {
+    actor_newAnimCtrl(arg0 + 0x8C);
+}
+
+
+void actor_freeAnimCtrlByIndex(s16 *arg0) {
+    void *temp_v0;
+
+    temp_v0 = actor_getAnimCtrlByIndex(*arg0);
+    if (temp_v0 != NULL) {
+        anctrl_releaseAnimation(temp_v0);
+        freelist_erase(D_80136E70, (s32) *arg0);
+        *arg0 = 0;
+    }
+}
+
+void actor_freeAnimCtrl(Actor *actor) {
+    actor_freeAnimCtrlByIndex(&actor->unk8C);
+}

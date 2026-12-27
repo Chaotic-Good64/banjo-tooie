@@ -76,9 +76,9 @@ s32 fxkern_populateTextPosBuffer(char* textToShow)
         //Set the current character to the X of the previous character
         B_textPosBuffer[index][0] = B_textPosBuffer[index - 1][0];
         //Shift the character over by half the width of the previous character
-        B_textPosBuffer[index][0] += B_textScale * (f32)(func_800D36C4(1, textToShow[index - 1]) / 2);
+        B_textPosBuffer[index][0] += B_textScale * (f32)(graphics_getGlyphWidth(1, textToShow[index - 1]) / 2);
         //Shift the character over by half the width of the current character
-        B_textPosBuffer[index][0] += B_textScale * (f32)(func_800D36C4(1, textToShow[index]) / 2);
+        B_textPosBuffer[index][0] += B_textScale * (f32)(graphics_getGlyphWidth(1, textToShow[index]) / 2);
         //Remove some position from text
         B_textPosBuffer[index][0] += B_textScale * -4.0f;
         fxkern_GetManualKernAdjustments(textToShow[index], textToShow[index - 1], &kernAdjustX, &kernAdjustY);
@@ -93,33 +93,33 @@ s32 fxkern_populateTextPosBuffer(char* textToShow)
 void fxkern_drawChars(GraphicsBuffers* arg0, s32 leftOffset, s32 verticalOffset, char* TextToShow, s32 arg4)
 {
     graphics_setTextFont(1);
-    func_800B7F14(arg0);
+    graphics_startTextDraw(arg0);
     for (; 0 <= arg4; arg4--)
     {
         graphics_drawChar(arg0, (B_textPosBuffer[arg4][0] + leftOffset), B_textPosBuffer[arg4][1] + verticalOffset, TextToShow[arg4]);
     }
-    func_800B811C(arg0);
+    graphics_stopTextDraw(arg0);
 }
 
-void fxkern_entrypoint_0(GraphicsBuffers* arg0, u32 leftOffset, u32 offsetFromBottom, char* textToShow)
+void fxkern_drawTextLeft(GraphicsBuffers* arg0, u32 leftOffset, u32 offsetFromBottom, char* textToShow)
 {
     fxkern_drawChars(arg0, leftOffset, offsetFromBottom, textToShow, fxkern_populateTextPosBuffer(textToShow));
 }
 
-void fxkern_entrypoint_1(GraphicsBuffers* arg0, u32 offsetFromTop, char* TextToShow) {
+void fxkern_drawTextCentered(GraphicsBuffers* arg0, u32 offsetFromTop, char* TextToShow) {
     s32 temp_v0;
 
     temp_v0 = fxkern_populateTextPosBuffer(TextToShow);
     fxkern_drawChars(arg0, ((304.0f - B_textPosBuffer[temp_v0][0]) / 2), offsetFromTop, TextToShow, temp_v0);
 }
 
-void fxkern_entrypoint_2(void)
+void fxkern_resetTextScale(void)
 {
     graphics_resetTextParams();
     B_textScale = 1.0f;
 }
 
-void fxkern_entrypoint_3(f32 arg0) 
+void fxkern_setTextScale(f32 arg0) 
 {
     graphics_setTextScale(arg0);
     B_textScale = arg0;

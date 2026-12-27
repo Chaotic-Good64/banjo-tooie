@@ -3,6 +3,6 @@
 
 #include "common.h"
 
-void func_800ABA20(void);
+void collision_defragActiveTriangles(void);
 
 #endif

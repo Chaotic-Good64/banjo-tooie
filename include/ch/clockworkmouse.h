@@ -139,7 +139,7 @@ typedef struct Unk80100094 {
     f32 unk114;
 } Unk80100094;
 
-void func_808022E4_chclockworkmouse(Actor *, s32);
-void func_808026E0_chclockworkmouse(Actor*, s32);
+void chclockworkmouse_updatePartnerState(Actor *, s32);
+void chclockworkmouse_updatePairedState(Actor*, s32);
 
 #endif

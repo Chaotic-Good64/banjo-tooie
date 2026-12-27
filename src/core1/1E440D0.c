@@ -1,6 +1,6 @@
-#include "common.h"
+#include "core1/n_synth.h"
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core1/1E440D0/func_8002C5A0.s")
-
-void func_8002C5B4(void) {
+// n_alSynSetPriority
+void midiVoice_setPriority(ALVoice *voice, s16 priority) {
+    voice->priority = priority;
 }

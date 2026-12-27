@@ -65,7 +65,7 @@ typedef struct {
     f32 unk14;
 } BubbleWarpData;
 
-void func_808004DC_chbubbleelevator(Actor*, s32);
-void func_808008A8_chbubbleelevator(Actor* arg0);
+void chbubbleelevator_setState(Actor*, s32);
+void chbubbleelevator_updateHeight(Actor* arg0);
 
 #endif

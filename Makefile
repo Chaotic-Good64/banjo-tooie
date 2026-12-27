@@ -90,8 +90,29 @@ $(ASM_PROC_C_OBJS): $(BUILD_ROOT)/%.c.o: %.c | $(C_BUILD_DIRS)
 	$(CC) $(CFLAGS) $(CPPFLAGS) -c $(BUILD_ROOT)/$< -o $@
 	$(ASM_PROC) $(OPT_LEVEL) $< --post-process $@ --assembler "$(AS) $(ASFLAGS) $(CPPFLAGS)" --asm-prelude include/prelude.inc
 
+# The audio library was built with IDO 7.1 and without optimisation, the game itself with IDO 5.3 and -O2
+IDO71      ?= tools/ido7.1
+AUDIO_OBJS := $(addprefix $(BUILD_ROOT)/$(SRC_ROOT)/core1/, \
+    1E36640.c.o 1E38970.c.o 1E389F0.c.o 1E38AA0.c.o 1E39740.c.o 1E39CE0.c.o \
+    1E3C9C0.c.o 1E3CA10.c.o 1E3D9B0.c.o 1E3DAA0.c.o 1E3DBE0.c.o 1E3DC30.c.o \
+    1E3DE60.c.o 1E3DEF0.c.o 1E3E710.c.o 1E3E7E0.c.o 1E3E910.c.o 1E3ECA0.c.o \
+    1E3ED50.c.o 1E3EDE0.c.o 1E403F0.c.o 1E41100.c.o 1E411A0.c.o 1E42660.c.o \
+    1E42810.c.o 1E43870.c.o 1E43D60.c.o 1E440D0.c.o 1E440F0.c.o 1E44B60.c.o \
+    1E44F80.c.o)
+$(AUDIO_OBJS): CC := $(IDO71)/cc
+$(AUDIO_OBJS): OPT_LEVEL := -g
+$(AUDIO_OBJS): CFLAGS := $(subst -O2,-g,$(CFLAGS))
+
+# inantab_addCommonSteps (the intro cutscene) has more basic blocks than uopt's default limit of 1000
+$(BUILD_ROOT)/$(SRC_ROOT)/overlays/in/antab.c.o: CFLAGS += -Olimit 2000
+
+# Functions whose own syscall stub sits in a data table of their file, see tools/stub_relocs.py
+$(BUILD_ROOT)/$(SRC_ROOT)/overlays/bs/babykaz.c.o: STUB_FUNCS := bsbabykaz_handleInterrupt
+$(BUILD_ROOT)/$(SRC_ROOT)/overlays/bs/btrot.c.o: STUB_FUNCS := bsbtrot_ttrotJump_update
+
 $(PURE_C_OBJS): $(BUILD_ROOT)/%.c.o: %.c | $(C_BUILD_DIRS)
 	$(CC) $(CFLAGS) $(CPPFLAGS) -c $< -o $@
+	$(if $(STUB_FUNCS),python3 tools/stub_relocs.py $@ $(STUB_FUNCS))
 
 $(S_OBJS): $(BUILD_ROOT)/%.s.o: %.s | $(S_BUILD_DIRS)
 	$(AS) $(ASFLAGS) $(CPPFLAGS) -c $< -o $@

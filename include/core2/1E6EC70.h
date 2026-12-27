@@ -8,15 +8,15 @@
 
 // Code
 s32 func_80095380(void);
-// func_80095388
-// func_800953E0
-// func_80095490
-s32 func_800954E8(PlayerState*, s32*);
-// func_80095534
-s32 func_8009557C(PlayerState *);
-void func_80095588(PlayerState*, s32);
-void func_800955CC(PlayerState*);
-void func_8009561C(PlayerState*);
-void func_800956B8(PlayerState *);
+// player_getFallResponse
+// player_getFallResponseForHeight
+// player_updateFallResponse
+s32 player_getCurrentFallResponse(PlayerState*, s32*);
+// player_getFallDistance
+s32 player_getFallState(PlayerState *);
+void player_setFallState(PlayerState*, s32);
+void player_resetFallState(PlayerState*);
+void player_updateFallState(PlayerState*);
+void player_setFallPosition(PlayerState *);
 
 #endif // __CORE2_1E6EC70_H__

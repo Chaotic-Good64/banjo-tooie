@@ -1,10 +1,10 @@
 #include "ba/boost.h"
 
-s32 baboost_entrypoint_0(void) {
+s32 baboost_getStructSize(void) {
     return sizeof(BaBoost);
 }
 
-s32 baboost_entrypoint_1(PlayerState* self)
+s32 baboost_countActiveBoosts(PlayerState* self)
 {
     s32 index;
     s32 count;
@@ -20,7 +20,7 @@ s32 baboost_entrypoint_1(PlayerState* self)
     return count;
 }
 
-s32 baboost_entrypoint_2(PlayerState* self, f32 arg1)
+s32 baboost_addBoost(PlayerState* self, f32 arg1)
 {
     s32 index;
 
@@ -42,7 +42,7 @@ s32 baboost_entrypoint_2(PlayerState* self, f32 arg1)
     return 0;
 }
 
-void baboost_entrypoint_3(PlayerState *self)
+void baboost_reset(PlayerState *self)
 {
     s32 index;
 
@@ -56,14 +56,14 @@ void baboost_entrypoint_3(PlayerState *self)
     self->boost->unk0 = self->boost->unk4;
 }
 
-void baboost_entrypoint_4(PlayerState *self, s32 arg1) {
+void baboost_setEnabled(PlayerState *self, s32 arg1) {
     self->boost->unk0 = arg1;
     if(self->boost->unk0 == 0) {
-        _baboost_entrypoint_3(self);
+        _baboost_reset(self);
     }
 } 
 
-void baboost_entrypoint_5(PlayerState *self) {
+void baboost_updateTimers(PlayerState *self) {
     s32 index;
     f32 prev_unk4;
 
@@ -74,7 +74,7 @@ void baboost_entrypoint_5(PlayerState *self) {
         if (self->boost->unk4 != 0.0f) {
             prev_unk4 = self->boost->unk4;
             self->boost->unk4 = 0.0f;
-            baboost_entrypoint_2(self, prev_unk4);
+            baboost_addBoost(self, prev_unk4);
         }
     }
 }

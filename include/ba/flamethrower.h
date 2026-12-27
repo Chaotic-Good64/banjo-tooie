@@ -7,13 +7,13 @@
 #include "core2/1ECA640.h"
 #include "ba/flameline.h"
 
-s32 baflamethrower_entrypoint_0(void);
-// func_80800008_baflamethrower
-// func_80800088_baflamethrower
-void _baflamethrower_entrypoint_1(PlayerState*);
-void _baflamethrower_entrypoint_2(PlayerState*, s32*);
-void _baflamethrower_entrypoint_3(PlayerState*);
-void _baflamethrower_entrypoint_4(PlayerState*);
-void _baflamethrower_entrypoint_5(PlayerState*);
+s32 baflamethrower_getStructSize(void);
+// baflamethrower_update
+// baflamethrower_setMode
+void _baflamethrower_stop(PlayerState*);
+void _baflamethrower_start(PlayerState*, s32*);
+void _baflamethrower_increase(PlayerState*);
+void _baflamethrower_decrease(PlayerState*);
+void _baflamethrower_updateState(PlayerState*);
 
 #endif // __BA_BKFLAMETHROWER_H__

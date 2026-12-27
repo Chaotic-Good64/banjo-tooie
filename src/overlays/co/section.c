@@ -1,11 +1,11 @@
 #include "common.h"
 
-s32 cosection_entrypoint_0() 
+s32 cosection_getGameStartArg() 
 {
     return 0xAF;
 }
 
-s32 cosection_entrypoint_1() 
+s32 cosection_getInitialGameSection() 
 {
     return 0x18B;
 }

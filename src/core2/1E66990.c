@@ -1,8 +1,5 @@
 #include "core2/1E66990.h"
 
-extern f32 D_80124AD0;
-extern f32 D_80124AD4;
-extern f32 D_80124AE4;
 
 //Can Beak Barge
 int player_canBeakBarge(PlayerState* arg0)
@@ -90,11 +87,11 @@ int player_shouldRejoin(PlayerState* self)
     s32 pad;
     if ((bs_getSplitStatus() == SPLIT_STATE_SPLIT) && (_character_soloCharactersExist()))
     {
-        if (func_8008E0C8(self))
+        if (player_getPackMode(self))
         {
             return 0;
         }
-        if (func_800F99E8())
+        if (character_isSwapInProgress())
         {
             return 0;
         }
@@ -115,7 +112,7 @@ int player_shouldRejoin(PlayerState* self)
         }
         player_getCoords(self, sp24);
         character_getCoords(_duo_getOtherCharacter(self), sp34);
-        return ml_vec3f_distance_sq(sp24, sp34) < D_80124AD0;
+        return ml_vec3f_distance_sq(sp24, sp34) < 8100.0f;
     }
     return 0;
 }
@@ -165,7 +162,7 @@ int player_canShockSpring(PlayerState* arg0) {
 
 int player_canSplitUp(PlayerState* arg0)
 {
-    return _baduo_entrypoint_3(arg0) && bs_isBKTogether(arg0);
+    return _baduo_isSplitAllowed(arg0) && bs_isBKTogether(arg0);
 }
 
 //Can Wading Boots
@@ -174,13 +171,13 @@ int player_canWadingBoots(PlayerState* arg0) {
 }
 
 int player_canSwap(PlayerState* arg0) {
-    return _baduo_entrypoint_4(arg0)
-        && func_8008E39C(arg0) == 0
+    return _baduo_isSwapAllowed(arg0)
+        && player_isWearingSpecialShoes(arg0) == 0
         && player_isStable(arg0) != 0
-        && func_800C954C() == 0
+        && gctransitionDll_isMapTransitionActive() == 0
         && func_800DB9B0() == 0
-        && func_800F8004(arg0->unk184) == 0
-        && func_800F6D24(arg0->unk184) == 0
+        && character_isControlsLocked(arg0->unk184) == 0
+        && character_isUncontrolled(arg0->unk184) == 0
         && baflag_isFalse(arg0, 0x34) != 0;
 }
 
@@ -189,11 +186,11 @@ s32 player_canTalonTorpedo(PlayerState* arg0)
 {
     f32 sp1C[3];
 
-	if ((ability_getValue(ABILITY_1E_TALON_TORPEDO) != 0) && (bs_isBKTogether(arg0) != 0) && (_bafpctrl_entrypoint_5(arg0) == 0))
+	if ((ability_getValue(ABILITY_1E_TALON_TORPEDO) != 0) && (bs_isBKTogether(arg0) != 0) && (_bafpctrl_isEggAiming(arg0) == 0))
 	{
         player_getCoords(arg0, sp1C);
         //Restrict Talon Torpedo when in the waterfall
-        if ((map_getCurrent() == MAP_117_TDL_RIVER_PASSAGE) && (sp1C[2] < D_80124AD4))
+        if ((map_getCurrent() == MAP_117_TDL_RIVER_PASSAGE) && (sp1C[2] < -6130.0f))
         {
             return 0;
         }
@@ -217,11 +214,11 @@ int player_canWonderwing(PlayerState* arg0) {
 	return ability_getValue(ABILITY_12_BK_WONDERWING) && bs_isBKTogether(arg0);
 }
 
-s32 func_8008D9A4(PlayerState* arg0) {
-    if (_ncba1p_entrypoint_10(func_800A4CA8(arg0)) == 3) {
+s32 player_canEnterFirstPerson(PlayerState* arg0) {
+    if (_ncba1p_getState(bacamctrl_getPlayerCamera(arg0)) == 3) {
         return 0;
     }
-    if (func_800A4D40(arg0) == 0) {
+    if (bacamctrl_isFirstPerson(arg0) == 0) {
         return 0;
     }
     if ((player_isStable(arg0) == 0) && (player_inWater(arg0) == 0)) {
@@ -235,20 +232,32 @@ int player_canGripGrab(PlayerState* arg0) {
 	return ability_getValue(ABILITY_14_GRIP_GRAB)
 		&& baphysics_get_vertical_velocity(arg0) < 100.0f
         && player_isGrounded(arg0) == 0
-        && func_800976DC(arg0) != 0;
+        && player_checkGripGrabCollision(arg0) != 0;
 }
 
-s32 func_8008DAA8(PlayerState* arg0) {
-    return func_800F65D0(arg0->unk184);
+s32 player_isSelected(PlayerState* arg0) {
+    return character_isSelected(arg0->unk184);
 }
 
 s32 func_8008DAC8(s32 arg0) {
     return func_800DB9B0();
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1E66990/func_8008DAE8.s")
+s32 player_isFacingPosition(PlayerState *arg0, f32 *arg1, f32 arg2) {
+    f32 position[3];
+    f32 yaw;
+    u16 angle;
+    f32 facing;
 
-int func_8008DC90(PlayerState* self, f32* arg1, f32 arg2)
+    player_getCoords(arg0, position);
+    ml_getYawBetweenIfDistinct(arg1, position, &yaw);
+    angle = yaw * 182.04445f;
+    facing = activePlayer_getYaw();
+    angle -= (u16)(facing * 182.04445f);
+    return mlAbsF(0x8000 - angle) < arg2 * 182.04445f;
+}
+
+int player_isTargetWithinViewAngles(PlayerState* self, f32* arg1, f32 arg2)
 {
     f32 sp2C[3];
     f32 sp20[3];
@@ -256,11 +265,11 @@ int func_8008DC90(PlayerState* self, f32* arg1, f32 arg2)
 
     player_getCoords(self, sp20);
     activePlayer_getRotation(sp2C);
-    func_800F18FC(sp20, arg1, sp18);
-    return func_800F20BC(sp2C[0], sp18[0], arg2) && func_800F20BC(sp2C[1], sp18[1], arg2);
+    ml_getAnglesBetween(sp20, arg1, sp18);
+    return ml_isAngleWithin(sp2C[0], sp18[0], arg2) && ml_isAngleWithin(sp2C[1], sp18[1], arg2);
 }
 
-int func_8008DD04(PlayerState* self)
+int player_shouldFall(PlayerState* self)
 {
     return (player_getCoordVertical(self) - player_getGroundHeight(self)) > 60.0f
         && player_isStable(self) == 0;
@@ -272,11 +281,11 @@ s32 player_inFirstPState(PlayerState* self)
 }
 
 s32 func_8008DD90(PlayerState* self) {
-    if (func_8009E674(self, 0x10) != 0)
+    if (bs_hasCurrentStateFlags(self, 0x10) != 0)
     {
         return 1;
     }
-    if (func_8009E674(self, 8) != 0) {
+    if (bs_hasCurrentStateFlags(self, 8) != 0) {
         return _badrone_entrypoint_1(self) == 0;
     }
     return 0;
@@ -292,7 +301,7 @@ s32 player_within_horiz_dist(PlayerState* self, f32* point, f32 dist)
 
 s32 player_should_wade(PlayerState* arg0)
 {
-    return func_80096568(arg0,property_wading);
+    return player_isOnSurfaceType(arg0,property_wading);
 }
 
 s32 func_8008DE44(s32 arg0) {
@@ -300,14 +309,14 @@ s32 func_8008DE44(s32 arg0) {
 }
 
 s32 func_8008DE50(PlayerState* arg0) {
-    return func_80096694(arg0) == 3;
+    return player_getFloorSurfaceType(arg0) == 3;
 }
 
-s32 func_8008DE74(PlayerState* arg0) {
-    return func_8009CA70(arg0, bs_getCurrentState(arg0), 0x4000);
+s32 player_hasFlightFlag(PlayerState* arg0) {
+    return bs_hasStateFlags(arg0, bs_getCurrentState(arg0), 0x4000);
 }
 
-int func_8008DEA4(PlayerState* arg0, f32* arg1, f32 arg2)
+int player_isInVerticalRange(PlayerState* arg0, f32* arg1, f32 arg2)
 {
     f32 sp1C[3];
 
@@ -321,7 +330,7 @@ int bs_trotSlideTimerActive(PlayerState* self)
 	return bastatetimer_isActive(self, BA_STATE_TIMER_ID_6_TROT_SLIDE_TIMER) || bs_get_slope_tolerance(self) == 1.0f && player_floorHasGivenProperty(self, property_slope);
 }
 
-int func_8008DF8C(PlayerState* arg0, s32 arg1)
+int player_isAboutToLand(PlayerState* arg0, s32 arg1)
 {
 	f32 sp24[3];
 
@@ -330,7 +339,7 @@ int func_8008DF8C(PlayerState* arg0, s32 arg1)
 		return 1;
 	}
 	player_getFloorNormal(arg0, sp24);
-	if ((sp24[1] < D_80124AE4) && (sp24[1] >= 0.0f))
+	if ((sp24[1] < 0.35f) && (sp24[1] >= 0.0f))
 	{
 		return 0;
 	}
@@ -342,14 +351,14 @@ int player_isStable(PlayerState* self)
 	return player_isGrounded(self) && (baphysics_get_vertical_velocity(self) < 0.0f);
 }
 
-s32 func_8008E0C8(PlayerState* self)
+s32 player_getPackMode(PlayerState* self)
 {
-    return _bapackctrl_entrypoint_1(self);
+    return _bapackctrl_getMode(self);
 }
 
-int func_8008E0E8(PlayerState* self)
+int player_isSplitWithoutPack(PlayerState* self)
 {
-	return (player_isSplitUp(self) && !func_8008E0C8(self));
+	return (player_isSplitUp(self) && !player_getPackMode(self));
 }
 
 s32 bs_isUncontrolled(PlayerState* self) {
@@ -362,10 +371,10 @@ int bs_slideTimerActive(PlayerState* self)
 }
 
 s32 func_8008E1A0(PlayerState* self) {
-	return func_80096694(self) == 0x18;
+	return player_getFloorSurfaceType(self) == 0x18;
 }
 
-int func_8008E1C4(PlayerState* self)
+int player_isOnSlope(PlayerState* self)
 {
 	s32 var_a2;
 	s32 var_v0;
@@ -396,22 +405,40 @@ s32 func_8008E260(PlayerState* self)
 	{
 		return 0;
 	}
-	if (func_800954E8(self, &sp1C) == 0)
+	if (player_getCurrentFallResponse(self, &sp1C) == 0)
 	{
 		return 0;
 	}
 	return 1;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1E66990/func_8008E2AC.s")
+s32 player_isSwimming(PlayerState *self) {
+    s32 result;
 
-int func_8008E300(PlayerState* self) {
+    switch (bs_getCurrentState(self)) {
+        case BS_STATE_2B_SWIM_UNDERWATER_KICK:
+        case BS_STATE_2C_SWIM_UNDERWATER_KAZ_PUSH:
+        case BS_STATE_2D_SWIM_IDLE:
+        case BS_STATE_2E_SWIM_PADDLE:
+        case BS_STATE_30_DIVE:
+        case 0x39:
+        case BS_STATE_4C_LANDING_IN_WATER:
+            result = TRUE;
+            break;
+        default:
+            result = FALSE;
+            break;
+    }
+    return result;
+}
+
+int player_isTurningAround(PlayerState* self) {
 	return (mlAbsF(ml_balancedNormalizeAngle_diff_f(yaw_getIdeal(self), yaw_get(self))) > 135.0f);
 }
 
 int player_inWater(PlayerState* self)
 {
-    return func_800A0FD8(self);
+    return player_isSwimDeep(self);
 }
 
 s32 func_8008E37C(PlayerState* self)
@@ -419,33 +446,33 @@ s32 func_8008E37C(PlayerState* self)
     return func_800A0FE4(self);
 }
 
-int func_8008E39C(PlayerState* self)
+int player_isWearingSpecialShoes(PlayerState* self)
 {
 	s32 temp_v0;
-	temp_v0 = _bashoes_entrypoint_1(self);
+	temp_v0 = _bashoes_getType(self);
 	return !(temp_v0 == 1) && !(temp_v0 == 0) && !(temp_v0 == SHOETYPE_NO_SHOES);
 }
 
 s32 player_wearingTurboTrainers(PlayerState* self) {
-	return _bashoes_entrypoint_1(self) == SHOETYPE_TURBO_TRAINER;
+	return _bashoes_getType(self) == SHOETYPE_TURBO_TRAINER;
 }
 
 s32 player_wearingClawClambers(PlayerState* self) {
-	return _bashoes_entrypoint_1(self) == SHOETYPE_CLAW_CLAMBER;
+	return _bashoes_getType(self) == SHOETYPE_CLAW_CLAMBER;
 }
 
 s32 player_wearingSpringyStep(PlayerState* self) {
-	return _bashoes_entrypoint_1(self) == SHOETYPE_SPRINGY_STEP;
+	return _bashoes_getType(self) == SHOETYPE_SPRINGY_STEP;
 }
 
 s32 func_8008E454(PlayerState* self)
 {
 	f32 sp1C[3];
 
-	if ((func_800DB9B0() != 0) && (func_800BFAA4() != 0))
+	if ((func_800DB9B0() != 0) && (mapModel_hasSections() != 0))
 	{
 		player_getCoords(self, sp1C);
-		return (_gcmapsects_entrypoint_4(sp1C) + 1) != 0;
+		return (_gcmapsects_findByBounds(sp1C) + 1) != 0;
 	}
 	return 1;
 }

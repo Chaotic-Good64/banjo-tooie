@@ -5,6 +5,6 @@
 #include "core2/1EAF950.h"
 
 void func_80106A20();
-void func_80106A98(Actor*, void*);
+void actor_drawLighting(Actor*, void*);
 
 #endif

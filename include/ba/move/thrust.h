@@ -10,9 +10,9 @@
 #include "core2/1EC8070.h"
 
 extern void _bamovethrust_entrypoint_0(PlayerState*);
-extern void _bamovethrust_entrypoint_1(PlayerState*);
-extern void _bamovethrust_entrypoint_2(PlayerState *self, f32);
-extern void _bamovethrust_entrypoint_3(PlayerState *self, f32);
-extern void _bamovethrust_entrypoint_4(PlayerState *self, f32);
-extern void _bamovethrust_entrypoint_5(PlayerState*);
+extern void _bamovethrust_initParams(PlayerState*);
+extern void _bamovethrust_setVelocity(PlayerState *self, f32);
+extern void _bamovethrust_setThrustSpeed(PlayerState *self, f32);
+extern void _bamovethrust_setVelocityRetention(PlayerState *self, f32);
+extern void _bamovethrust_update(PlayerState*);
 #endif // __BA_MOVE_THRUST_H__

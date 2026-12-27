@@ -1,6 +1,6 @@
 #include "pl/su.h"
 
-s32 plsu_entrypoint_0(f32* arg0, f32* arg1)
+s32 plsu_findNearestCharacter(f32* arg0, f32* arg1)
 {
     f32 sp44[3];
     f32 temp_f0;

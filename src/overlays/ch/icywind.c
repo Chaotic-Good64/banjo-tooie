@@ -1,18 +1,18 @@
 #include "ch/icywind.h"
 
-void func_808001AC_chicywind(Actor*);
+void chicywind_pushPlayer(Actor*);
 
 
 extern ActorData D_80800300_chicywind;
 extern u32 D_80800348_chicywind;
 extern s32 D_80800358_chicywind;
 
-ActorData* chicywind_entrypoint_0()
+ActorData* chicywind_getActorData()
 {
     return &D_80800300_chicywind;
 }
 
-void func_8080000C_chicywind(Actor* arg0)
+void chicywind_init(Actor* arg0)
 {
     if (collectable_isCollected(0x21U, 0U) != 0)
     {
@@ -20,13 +20,13 @@ void func_8080000C_chicywind(Actor* arg0)
     }
 }
 
-void func_80800044_chicywind(Actor* arg0)
+void chicywind_update(Actor* arg0)
 {
     int temp = arg0->unk70_10 == 2;
     f32 sp30[3];
     if ((temp != 0) || ((temp == 0) && (arg0->unk5F != 0)))
     {
-        _subaddieaudioloop_entrypoint_4(arg0, arg0->position, temp, &D_80800348_chicywind);
+        _subaddieaudioloop_update(arg0, arg0->position, temp, &D_80800348_chicywind);
     }
     if (collectable_isCollected(0x21U, 0U) != 0)
     {
@@ -48,10 +48,10 @@ void func_80800044_chicywind(Actor* arg0)
         {
             ml_vec3f_copy(sp30, arg0->position);
             ml_translateAngleDist(sp30, arg0->rotation[1], -200.0f);
-            func_800BBCB8(arg0->position, sp30, 1.0f, 1, &D_80800358_chicywind);
+            particleEmitter_spawnFromCommands(arg0->position, sp30, 1.0f, 1, &D_80800358_chicywind);
             arg0->unk58 = rand_fBounded(0.15f, 0.2f);
         }
-        func_808001AC_chicywind(arg0);
+        chicywind_pushPlayer(arg0);
         if (func_8010C9B0(arg0->position, 0x708U) == 0)
         {
             func_80101FDC(arg0, 1U);
@@ -60,7 +60,7 @@ void func_80800044_chicywind(Actor* arg0)
     }
 }
 
-void func_808001AC_chicywind(Actor* arg0)
+void chicywind_pushPlayer(Actor* arg0)
 {
     f32 sp4C[3];
     f32 sp40[3];
@@ -85,6 +85,6 @@ void func_808001AC_chicywind(Actor* arg0)
     }
     character_getCoords(characterIndex, sp40);
     sp38 = ml_map_f(ml_vec3f_distance(sp40, arg0->position), 1000.0f, 1800.0f, 1200.0f, 300.0f) * (1.0f / sp34);
-    ml_vec3f_getVecFromYaw(sp4C, func_800F1DF4(arg0->position, sp40), sp38);
-    func_800F48BC(characterIndex, &sp4C);
+    ml_vec3f_getVecFromYaw(sp4C, ml_getYawBetween(arg0->position, sp40), sp38);
+    character_addVelocityToPosition(characterIndex, &sp4C);
 }

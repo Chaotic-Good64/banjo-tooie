@@ -22,13 +22,13 @@ void bsbbuster_setSubstate(PlayerState *self, int substate) {
 
         case 4:
             baflag_set(self, BA_FLAG_27);
-            _bashake_entrypoint_1(self, 0x3, 0x2);
-            func_800A2EEC(self, 0);
-            _badust_entrypoint_10(self, 0.0f);
-            func_8009BA9C(self, 0);
+            _bashake_playCameraAtPlayer(self, 0x3, 0x2);
+            player_playFootstep(self, 0);
+            _badust_emitBurstDust(self, 0.0f);
+            baphysics_set_velocity(self, 0);
             baphysics_set_gravity(self, 0.0f);
             baphysics_set_target_horizontal_velocity(self, 0.0f);
-            func_8008EE88(self, 150.0f);
+            player_hitActorsInSphere(self, 150.0f);
             self->unk15C.bytes[2] = 2;
             self->unk16C = 0.09f;
             break;
@@ -63,10 +63,10 @@ void bsbbuster_init(PlayerState *self) {
     anctrl_setSubrange(anctrl, 0.0f, 0.455f);
     anctrl_setPlaybackType(anctrl, 1);
     anctrl_start(anctrl);
-    func_8009FFD8(self, 1, 1, 3, 6);
+    player_setUpdateTypes(self, 1, 1, 3, 6);
     baphysics_set_gravity(self, 0.0f);
     baphysics_set_target_horizontal_velocity(self, 0.0f);
-    func_8009BA9C(self, 0);
+    baphysics_set_velocity(self, 0);
     func_800A0CF4(self, 1);
     baflag_clear(self, BA_FLAG_23);
     baflag_clear(self, BA_FLAG_21);
@@ -115,17 +115,17 @@ void bsbbuster_update(PlayerState *self) {
 
         case 3:
             if ((self->unk15C.bytes[0] == 0) && (baphysics_get_vertical_velocity(self) < 0.0f)) {
-                    func_8009DF94(self, 0x442F, 1.2f, 0x7530);
+                    basfx_playSecondWithVolume(self, 0x442F, 1.2f, 0x7530);
                     self->unk15C.bytes[0]++;
             }
 
-            if ((self->unk160.bytes[2] == 0 ) && func_8008DF8C(self, 0x8C)) {
-                func_8009DE38(self, 0x40D, 1.0f);
+            if ((self->unk160.bytes[2] == 0 ) && player_isAboutToLand(self, 0x8C)) {
+                basfx_play(self, 0x40D, 1.0f);
                 self->unk160.bytes[2]++;
             }
 
-            if ((self->unk15C.bytes[3] == 0 ) && func_8008DF8C(self, 0x4B)) {
-                _bamotor_entrypoint_1(self, 1.0f, 0.7f, 0.2f);
+            if ((self->unk15C.bytes[3] == 0 ) && player_isAboutToLand(self, 0x4B)) {
+                _bamotor_play(self, 1.0f, 0.7f, 0.2f);
                 self->unk15C.bytes[3]++;
             }
             self->unk15C.bytes[1] = baflag_isTrue(self, BA_FLAG_8);
@@ -142,7 +142,7 @@ void bsbbuster_update(PlayerState *self) {
 
             if (player_isStable(self) || self->unk15C.bytes[1] || !(self->unk160.bytes[0] < 4)){
                 bsbbuster_setSubstate(self, 4);
-                if (func_800954E8(self, &sp34)) {
+                if (player_getCurrentFallResponse(self, &sp34)) {
                     next_state = BS_STATE_72_HARD_LANDING;
                 }
             }
@@ -151,8 +151,8 @@ void bsbbuster_update(PlayerState *self) {
         case 4:
             baflag_clear(self, BA_FLAG_27);
             self->unk15C.bytes[2] = 0;
-            if (func_8009BD44(self) == 1) {
-                func_8009BDAC(self, 0.9f);
+            if (player_getDamageState(self) == 1) {
+                player_setDamageTimer(self, 0.9f);
             }
             self->unk16C -= time_getDelta();
             if (self->unk16C <= 0.0f) {
@@ -188,9 +188,9 @@ void bsbbuster_update(PlayerState *self) {
 
 }
 
-BsScript D_80800730_bsbbuster[4] = {bsbbuster_end, bsbbuster_init, bsbbuster_update, func_80099B94};
+BsScript D_80800730_bsbbuster[4] = {bsbbuster_end, bsbbuster_init, bsbbuster_update, bainterrupt_applyDefaultReaction};
 
-BsScript bsbbuster_entrypoint_0(BsScriptType type) {
+BsScript bsbbuster_getScript(BsScriptType type) {
     return D_80800730_bsbbuster[type];
 }
 

@@ -5,27 +5,27 @@
 #include <ultra64.h>
 #include "common.h"
 
-void _gcstatusDll_entrypoint_0();
-// gcstatusDll_entrypoint_1
-void _gcstatusDll_entrypoint_2(s32);
-s32 _gcstatusDll_entrypoint_3(s32, s32);
+void _gcstatusDll_init();
+// gcstatusDll_setPlayerCount
+void _gcstatusDll_setConfiguredPlayerCount(s32);
+s32 _gcstatusDll_setPlayerStatus(s32, s32);
 // gcstatusDll_entrypoint_4
-// gcstatusDll_entrypoint_5
-// gcstatusDll_entrypoint_6
-// gcstatusDll_entrypoint_7
-// gcstatusDll_entrypoint_8
+// gcstatusDll_setWinner
+// gcstatusDll_setPlayerTeam
+// gcstatusDll_setTimeLimitMinutes
+// gcstatusDll_setTargetScore
 // gcstatusDll_entrypoint_9
-s32 _gcstatusDll_entrypoint_10();
-s32 _gcstatusDll_entrypoint_11(void);
+s32 _gcstatusDll_getConfiguredPlayerCount();
+s32 _gcstatusDll_getPlayerCount(void);
 // gcstatusDll_entrypoint_12
-s32 _gcstatusDll_entrypoint_13();
-// gcstatusDll_entrypoint_13
-// gcstatusDll_entrypoint_14
-// gcstatusDll_entrypoint_15
-// gcstatusDll_entrypoint_16
-// gcstatusDll_entrypoint_17
-// gcstatusDll_entrypoint_18
+s32 _gcstatusDll_getPlayerCharacter();
+// gcstatusDll_getPlayerCharacter
+// gcstatusDll_getGameStatus
+// gcstatusDll_getWinner
+// gcstatusDll_getPlayerTeam
+// gcstatusDll_getTimeLimitMinutes
+// gcstatusDll_getTargetScore
 // gcstatusDll_entrypoint_19
-// gcstatusDll_entrypoint_20
+// gcstatusDll_isPlayerInDamageMatch
 
 #endif // __GC_STATUS_DLL__

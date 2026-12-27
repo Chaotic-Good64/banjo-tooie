@@ -17,13 +17,13 @@ typedef struct ba_wobble_s {
     u8 unk1D;
 } BaWobble;
 
-void _bawobble_entrypoint_1(PlayerState*);
+void _bawobble_reset(PlayerState*);
 void _bawobble_entrypoint_2(PlayerState*);
-void _bawobble_entrypoint_3(PlayerState*);
-void _bawobble_entrypoint_4(PlayerState*, f32, f32);
-void bawobble_entrypoint_4(PlayerState* self, f32 arg1, f32 arg2);
-void _bawobble_entrypoint_5(PlayerState*, f32, f32);
+void _bawobble_init(PlayerState*);
+void _bawobble_setFadeDurations(PlayerState*, f32, f32);
+void bawobble_setFadeDurations(PlayerState* self, f32 arg1, f32 arg2);
+void _bawobble_setScaleRange(PlayerState*, f32, f32);
 void _bawobble_entrypoint_6(PlayerState*);
-void _bawobble_entrypoint_7(PlayerState*);
-void _bawobble_entrypoint_8(PlayerState*);
+void _bawobble_requestFadeOut(PlayerState*);
+void _bawobble_update(PlayerState*);
 #endif 

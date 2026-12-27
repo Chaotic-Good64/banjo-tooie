@@ -25,10 +25,10 @@
 #include "core2/1E7BFA0.h"
 #include "core2/1ECA640.h"
 #include "bs.h"
-BsScript _bscarry_entrypoint_0(BsScriptType);
-BsScript _bscarry_entrypoint_1(BsScriptType);
-BsScript _bscarry_entrypoint_2(BsScriptType);
-BsScript _bscarry_entrypoint_3(BsScriptType);
-BsScript _bscarry_entrypoint_4(BsScriptType);
+BsScript _bscarry_state9F_getScript(BsScriptType);
+BsScript _bscarry_state3A_getScript(BsScriptType);
+BsScript _bscarry_state3B_getScript(BsScriptType);
+BsScript _bscarry_state40_getScript(BsScriptType);
+BsScript _bscarry_stateA0_getScript(BsScriptType);
 
 #endif // __BS_CARRY__

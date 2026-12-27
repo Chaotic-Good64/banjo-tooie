@@ -5,10 +5,10 @@
 #include <ultra64.h>
 #include "common.h"
 
-// bsdronelook_entrypoint_0
-// bsdronelook_entrypoint_1
-f32 _bsdronelook_entrypoint_2(f32);
-// bsdronelook_entrypoint_3
-// bsdronelook_entrypoint_4
+// bsdronelook_exit
+// bsdronelook_enter
+f32 _bsdronelook_clampPitch(f32);
+// bsdronelook_update
+// bsdronelook_updateInterruptResponse
 
 #endif // __BS_DRONE_LOOK__

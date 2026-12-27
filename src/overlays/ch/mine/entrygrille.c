@@ -63,14 +63,14 @@ s32 chmineentrygrille_eventHandler(Actor* actor, s32 eventType, u32 arg2)
     switch (eventType)
     {
     case 0x7:
-        _chexploder_entrypoint_3(actor, actor->position, 8);
+        _chexploder_queueAtPosition(actor, actor->position, 8);
         //Set Flag True
         flag_setValueTrue(FLAG_393_PROGRESS_OPENED_WORLD_GGM);
         return 1;
     case 0x90:
-        temp_v0 = actorList_getFromMarker(func_80101080());
-        _chexploder_entrypoint_13(temp_v0, 6);
-        _chexploder_entrypoint_15(temp_v0, 2, 1.0f);
+        temp_v0 = actorList_getFromMarker(event_getPointerArg());
+        _chexploder_setImpactSoundPreset(temp_v0, 6);
+        _chexploder_setParticleEffect(temp_v0, 2, 1.0f);
 
         func_800BABB8(0, actor->position, actor->position, actor->scale, D_80800140_chmineentrygrille);
         func_800C4AF0(actor->position, &D_80800180_chmineentrygrille); 
@@ -82,19 +82,19 @@ s32 chmineentrygrille_eventHandler(Actor* actor, s32 eventType, u32 arg2)
 
 void chmineentrygrille_init(Actor* actor) 
 {
-    if (_sujiggy_entrypoint_20(1))
+    if (_sujiggy_isWorldDoorAvailable(1))
     {
         flag_setValueTrue(FLAG_393_PROGRESS_OPENED_WORLD_GGM);
         actor_mark_delete(actor);
         return;
     }
     //Check if the cheat is active and something about cutscenes
-    if (cheat_isActive(0xB) && _glcutDll_entrypoint_19(0x7B) == 0)
+    if (cheat_isActive(0xB) && _glcutDll_isCutsceneActive(0x7B) == 0)
     {
         actor_mark_delete(actor);
     }
 }
 
-ActorData* chmineentrygrille_entrypoint_0(void) {
+ActorData* chmineentrygrille_getActorData(void) {
     return &D_80800194_chmineentrygrille;
 }

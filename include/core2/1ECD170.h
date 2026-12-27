@@ -39,29 +39,29 @@
 #include "freelist.h"
 
 void player_destroy(PlayerState*);
-int func_800F38A8(PlayerState*, s32);
-s32 func_800F3930(PlayerState* , s32, s32);
-s32 func_800F3A78(PlayerState*, s32, s32);
-f32 func_800F3B3C(PlayerState*, f32*, s32);
-void func_800F3B90(PlayerState*, f32*);
+int player_isMoveCategoryAllowed(PlayerState*, s32);
+s32 player_canPerformAction(PlayerState* , s32, s32);
+s32 player_canStartAction(PlayerState*, s32, s32);
+f32 player_getHitSphere(PlayerState*, f32*, s32);
+void player_getFirstHitSphere(PlayerState*, f32*);
 void player_getCoords_Dupe(PlayerState*, f32*);
-void func_800F3BD0(PlayerState*, s32, f32*);
+void player_getBodyPointPosition(PlayerState*, s32, f32*);
 //player_getRotation
 void player_getRotation(PlayerState*, f32 [3]);
-s32 func_800F3ED0(PlayerState*);
-s32 func_800F40EC(PlayerState*);
-void func_800F4200(PlayerState* , f32*);
-s32 func_800F4244(PlayerState*);
-s32 func_800F424C(PlayerState*);
-s32 func_800F4354(u32);
-PlayerState* func_800F43A8(s32);
-void func_800F44DC(PlayerState*, s32);
-void func_800F4524(PlayerState*, s32);
-void func_800F452C(PlayerState*, f32*);
-void func_800F457C(PlayerState* , s32);
-void func_800F45B0(PlayerState*, s32, f32*);
+s32 player_getMoveCategory(PlayerState*);
+s32 player_getMovementMode(PlayerState*);
+void player_getPendingCoords(PlayerState* , f32*);
+s32 player_isUpdateEnabled(PlayerState*);
+s32 player_canReadInput(PlayerState*);
+s32 player_getComponentSize(u32);
+PlayerState* player_new(s32);
+void player_setUpdateFlag(PlayerState*, s32);
+void player_setUpdatesPaused(PlayerState*, s32);
+void player_resetToPosition(PlayerState*, f32*);
+void player_setControlState(PlayerState* , s32);
+void player_setControlStateWithPosition(PlayerState*, s32, f32*);
 void player_setRotation(PlayerState*, f32 [3]);
-void func_800F4648(PlayerState*, f32 [3]);
+void player_setPendingCoords(PlayerState*, f32 [3]);
 void player_update(PlayerState*);
 //PlayerState defrag
 PlayerState* player_defrag(PlayerState*);

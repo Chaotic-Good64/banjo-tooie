@@ -42,10 +42,10 @@ extern s32 D_80800AC0_bskazglide[];
 extern s32 D_80800AD0_bskazglide[];
 extern s32 D_80800AE0_bskazglide[];
 extern s32 D_80800AF0_bskazglide[];
-extern BsScript _bskazglide_entrypoint_0(BsScriptType);
-extern BsScript _bskazglide_entrypoint_1(BsScriptType);
-extern BsScript _bskazglide_entrypoint_2(BsScriptType);
-extern BsScript _bskazglide_entrypoint_3(BsScriptType);
-extern BsScript _bskazglide_entrypoint_4(BsScriptType);
+extern BsScript _bskazglide_stateBE_getScript(BsScriptType);
+extern BsScript _bskazglide_state15B_getScript(BsScriptType);
+extern BsScript _bskazglide_state15C_getScript(BsScriptType);
+extern BsScript _bskazglide_state18D_getScript(BsScriptType);
+extern BsScript _bskazglide_state18E_getScript(BsScriptType);
 
 #endif // __BS_KAZ_GLIDE_H__

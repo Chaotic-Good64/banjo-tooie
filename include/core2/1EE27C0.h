@@ -14,19 +14,19 @@
 void* func_80108ED0(void);
 void* func_80108EDC(void);
 void* func_80108EE8(void);
-void func_801094E0(f32*, f32);
-s32 func_80109EE0(Actor*, s32);
-void func_80109EEC(Actor*, s32);
-void func_80109EF4(Actor*, s32);
-void func_80109F08(Actor*, s32);
-void func_80109F18(ActorMarker*, s32);
+void actor_spawnHitParticles(f32*, f32);
+s32 actor_hasFlags(Actor*, s32);
+void actor_setFlags(Actor*, s32);
+void actor_clearFlags(Actor*, s32);
+void actor_addFlags(Actor*, s32);
+void actor_sendTouchedEvent(ActorMarker*, s32);
 void func_80109F40(ActorMarker*, s32);
 void func_80109F68(ActorMarker*, s32);
 void func_80109F90(ActorMarker*, s32);
 void func_80109FB8(ActorMarker*, ActorMarker*);
-void func_80109FE8(Actor*, s32);
-void func_8010A3E8(Actor*, f32);
-f32 func_8010A40C(Actor*);
+void actor_setMarkerCollisionFlag(Actor*, s32);
+void actor_setCollisionScale(Actor*, f32);
+f32 actor_getCollisionScale(Actor*);
 //Disable Actor Collision
 s32 actor_disableCollision(Actor*);
 //Enable Actor Collision
@@ -35,9 +35,9 @@ s32 actor_enableCollision(Actor*);
 s32 actor_setCollision(Actor*, s32);
 //Get Actor Collision State
 u32 actor_getCollision(Actor*);
-void func_8010A624(Actor*);
-void func_8010A63C(Actor*);
-u32 func_8010A654(Actor*, s32);
-u32 func_8010A698(Actor*);
-s32 func_8010A6B0(Actor*, s32);
+void actor_disableMarkerCollision(Actor*);
+void actor_enableMarkerCollision(Actor*);
+u32 actor_setMarkerCollision(Actor*, s32);
+u32 actor_hasMarkerCollision(Actor*);
+s32 actor_hasLineOfSightToPlayer(Actor*, s32);
 #endif

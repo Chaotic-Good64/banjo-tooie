@@ -3,6 +3,6 @@
 
 #include "common.h"
 
-void func_800D52B0();
+void ncbaspline_resetTextSoundState();
 
 #endif // __CORE2_1EAEB40_H__

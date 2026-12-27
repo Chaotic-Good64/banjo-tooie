@@ -31,11 +31,11 @@
 #include "core2/1ECB9F0.h"
 #include "player.h"
 #include "bs.h"
-BsScript _bskazpaddle_entrypoint_0(BsScriptType);
-BsScript _bskazpaddle_entrypoint_1(BsScriptType);
-BsScript _bskazpaddle_entrypoint_2(BsScriptType);
-BsScript _bskazpaddle_entrypoint_3(BsScriptType);
-BsScript _bskazpaddle_entrypoint_4(BsScriptType);
-BsScript _bskazpaddle_entrypoint_5(BsScriptType);
+BsScript _bskazpaddle_state160_getScript(BsScriptType);
+BsScript _bskazpaddle_state15E_getScript(BsScriptType);
+BsScript _bskazpaddle_state15D_getScript(BsScriptType);
+BsScript _bskazpaddle_state15F_getScript(BsScriptType);
+BsScript _bskazpaddle_state65_getScript(BsScriptType);
+BsScript _bskazpaddle_state66_getScript(BsScriptType);
 
 #endif // __BS_KAZ_PADDLE_H__

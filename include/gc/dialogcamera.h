@@ -3,12 +3,12 @@
 
 #include "common.h"
 
-s32 _gcdialogcamera_entrypoint_0(s32, s32);
-s32 _gcdialogcamera_entrypoint_1(s32, s32, s32);
-void _gcdialogcamera_entrypoint_3(f32*, f32);
-void _gcdialogcamera_entrypoint_4(f32*);
-void _gcdialogcamera_entrypoint_5(f32*);
-void _gcdialogcamera_entrypoint_6(ActorMarker*);
-void _gcdialogcamera_entrypoint_8(void);
+s32 _gcdialogcamera_isDialogStateDifferent(s32, s32);
+s32 _gcdialogcamera_updateEndEvent(s32, s32, s32);
+void _gcdialogcamera_setScaledView(f32*, f32);
+void _gcdialogcamera_setFocusPosition(f32*);
+void _gcdialogcamera_setFocusRotation(f32*);
+void _gcdialogcamera_updateActorFocus(ActorMarker*);
+void _gcdialogcamera_updatePlayerCamera(void);
 
 #endif

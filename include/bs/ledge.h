@@ -37,45 +37,45 @@
 #include "core2/1ECB0F0.h"
 #include "core2/1EEBA50.h"
 
-// func_80800000_bsledge
-void func_80800040_bsledge(PlayerState*, f32[3]);
-void func_808001A8_bsledge(PlayerState*);
-void func_80800238_bsledge(PlayerState*);
-void func_80800324_bsledge(PlayerState*);
-void func_80800334_bsledge(PlayerState*);
-// func_808003D0_bsledge
-// func_80800410_bsledge
-s32 func_80800450_bsledge(PlayerState*);
-void func_80800488_bsledge(PlayerState*, f32[3]);
-void func_808004A8_bsledge(PlayerState*);
-void func_808004D8_bsledge(PlayerState*);
-void func_80800504_bsledge(PlayerState*);
-void func_80800540_bsledge(PlayerState*);
-void func_808005E0_bsledge(PlayerState*);
-extern BsScript _bsledge_entrypoint_0(BsScriptType);
-void func_8080072C_bsledge(PlayerState*);
-void func_80800764_bsledge(PlayerState*);
-void func_808007F4_bsledge(PlayerState*);
-extern BsScript _bsledge_entrypoint_1(BsScriptType);
-void func_808008D4_bsledge(PlayerState*);
-void func_808008F4_bsledge(PlayerState*);
-void func_808009C8_bsledge(PlayerState*);
-extern BsScript _bsledge_entrypoint_2(BsScriptType);
-AssetId func_80800AA0_bsledge(PlayerState*);
-void func_80800AC0_bsledge(PlayerState*);
-void func_80800AE0_bsledge(PlayerState*);
-void func_80800B70_bsledge(PlayerState*);
-extern BsScript _bsledge_entrypoint_3(BsScriptType);
-s32 func_80800CF4_bsledge(PlayerState*, u8*, u32);
-s32 func_80800D24_bsledge(PlayerState*);
-// func_80800D78_bsledge
-void func_80800EE0_bsledge(PlayerState*);
-void func_80800F0C_bsledge(PlayerState*);
-void func_80800F70_bsledge(PlayerState*);
-extern BsScript _bsledge_entrypoint_4(BsScriptType);
-void _bsledge_entrypoint_5(PlayerState*);
-void _bsledge_entrypoint_6(PlayerState*);
-void _bsledge_entrypoint_7(PlayerState*);
+// bsledge_isDropPressed
+void bsledge_getClimbVelocity(PlayerState*, f32[3]);
+void bsledge_exit(PlayerState*);
+void bsledge_enter(PlayerState*);
+void bsledge_initFootstepSequence(PlayerState*);
+void bsledge_playFootstep(PlayerState*);
+// bsledge_isClimbPressed
+// bsledge_isGripping
+s32 bsledge_hasForwardSpeed(PlayerState*);
+void bsledge_setVelocity(PlayerState*, f32[3]);
+void bsledge_updateVelocity(PlayerState*);
+void bsledge_updateYaw(PlayerState*);
+void bsledge_gripGrabAttack_end(PlayerState*);
+void bsledge_startGrab(PlayerState*);
+void bsledge_updateGrab(PlayerState*);
+extern BsScript _bsledge_gripGrabAttack_getScript(BsScriptType);
+void bsledge_exitHang(PlayerState*);
+void bsledge_startHang(PlayerState*);
+void bsledge_updateHang(PlayerState*);
+extern BsScript _bsledge_gripGrabClimb_getScript(BsScriptType);
+void bsledge_endMove(PlayerState*);
+void bsledge_startMove(PlayerState*);
+void bsledge_updateMove(PlayerState*);
+extern BsScript _bsledge_gripGrabStart_getScript(BsScriptType);
+AssetId bsledge_getAnimation(PlayerState*);
+void bsledge_exitIdle(PlayerState*);
+void bsledge_startIdle(PlayerState*);
+void bsledge_updateIdle(PlayerState*);
+extern BsScript _bsledge_gripGrabMove_getScript(BsScriptType);
+s32 bsledge_getSubstateSequenceValue(PlayerState*, u8*, u32);
+s32 bsledge_getNextSubstate(PlayerState*);
+// bsledge_setSubstate
+void bsledge_endSubstate(PlayerState*);
+void bsledge_initState(PlayerState*);
+void bsledge_updateSubstate(PlayerState*);
+extern BsScript _bsledge_gripGrabIdle_getScript(BsScriptType);
+void _bsledge_endRest(PlayerState*);
+void _bsledge_startRest(PlayerState*);
+void _bsledge_updateRest(PlayerState*);
 extern BsScript _bsledge_entrypoint_8(BsScriptType);
 
 #endif // __BS_LEDGE__

@@ -67,7 +67,8 @@ typedef struct {
     /* 0x28 */ u32 unk28_11 : 1;
     /* 0x28 */ u32 unk28_10 : 1;
     /* 0x28 */ u32 unk28_9 : 1; //0x80000002
-    /* 0x28 */ u32 unk28_0 : 9;
+    /* 0x28 */ u32 unk28_1 : 8;
+    /* 0x28 */ u32 unk28_0 : 1;
     /* 0x2C */ u32 unk2C;
 } ActorMarker;
 
@@ -165,8 +166,7 @@ typedef struct Actor {
     /* 0x7A */ u16 unk7A_12 : 2;
 	/* 0x7A */ u16 unk7A_9 : 3; // arg0->unk7A & 0xFF3F
     /* 0x7A */ u16 unk7A_8 : 1;
-    /* 0x7A */ u16 unk7A_7 : 1;
-	/* 0x7A */ u16 unk7A_6 : 1;
+    /* 0x7A */ u16 unk7A_6 : 2; // unk7B >> 6
     /* 0x7A */ u16 unk7A_5 : 1; //unk78 & 0x20
     /* 0x7A */ u16 unk7A_4 : 1; 
     /* 0x7A */ u16 unk7A_3 : 1;
@@ -204,7 +204,7 @@ typedef struct Actor {
     /* 0x94 */ u32 unk94_18 : 2;
     /* 0x94 */ u32 unk94_17 : 1; //0x80200000
     /* 0x94 */ u32 unk94_16 : 1; //0x82000000
-    /* 0x94 */ u32 pad94_15 : 1;
+    /* 0x94 */ u32 unk94_15 : 1;
     /* 0x94 */ u32 unk94_14 : 1; //0x84000000
     /* 0x94 */ u32 pad94_0 : 14;
     /* 0x98 */ u8 unk98; //r

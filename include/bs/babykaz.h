@@ -48,14 +48,14 @@
 #include "core2/anctrl.h"
 #include "player.h"
 #include "ch/egg/clockwork.h"
-BsScript _bsbabykaz_entrypoint_2(BsScriptType);
-BsScript _bsbabykaz_entrypoint_6(BsScriptType);
-BsScript _bsbabykaz_entrypoint_7(BsScriptType);
-BsScript _bsbabykaz_entrypoint_8(BsScriptType);
-BsScript _bsbabykaz_entrypoint_9(BsScriptType);
-BsScript _bsbabykaz_entrypoint_10(BsScriptType);
-BsScript _bsbabykaz_entrypoint_11(BsScriptType);
-BsScript _bsbabykaz_entrypoint_12(BsScriptType);
-s32 _bsbabykaz_entrypoint_14(f32*);
+BsScript _bsbabykaz_state132_getScript(BsScriptType);
+BsScript _bsbabykaz_state138_getScript(BsScriptType);
+BsScript _bsbabykaz_state133_getScript(BsScriptType);
+BsScript _bsbabykaz_state134_getScript(BsScriptType);
+BsScript _bsbabykaz_state137_getScript(BsScriptType);
+BsScript _bsbabykaz_state135_getScript(BsScriptType);
+BsScript _bsbabykaz_state136_getScript(BsScriptType);
+BsScript _bsbabykaz_state94_getScript(BsScriptType);
+s32 _bsbabykaz_isSpaceClear(f32*);
 
 #endif

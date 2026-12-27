@@ -3,8 +3,8 @@
 
 void init_crc_check();
 void ovl_entrypoint();
-void func_800A1364();
-void func_8001C1C0();
+void player_resetHealthState();
+void overlay_initTables();
 void inventory_setup();
 void set_crc_entry(s32);
 
@@ -28,10 +28,10 @@ typedef struct {
 CrcEntry crc_entries[] = {
     {init_crc_check, 9, FALSE},
     {ovl_entrypoint, 12, FALSE},
-    {func_800A1364, 15, FALSE},
+    {player_resetHealthState, 15, FALSE},
     {player_getFloorMarker, 18, FALSE},
-    {func_8009B7C0, 21, FALSE},
-    {func_8001C1C0, 24, FALSE},
+    {baphysics_reset_horizontal_velocity, 21, FALSE},
+    {overlay_initTables, 24, FALSE},
     {collectable_setJinjoPattern, 27, FALSE},
     {inventory_setup, 30, FALSE},
 };

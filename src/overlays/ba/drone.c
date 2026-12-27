@@ -2,7 +2,7 @@
 
 extern u8 D_80800630_badrone[];
 
-s32 badrone_entrypoint_0() 
+s32 badrone_getStructSize() 
 {
     return sizeof(BaUnknown54);
 }
@@ -16,16 +16,16 @@ void badrone_entrypoint_2(PlayerState* self, f32* arg1) {
 	ml_vec3f_copy(arg1, self->unk54->unk24);
 }
 
-s32 badrone_entrypoint_3(PlayerState* self) {
+s32 badrone_getState(PlayerState* self) {
 	return self->unk54->unk0;
 }
 
-void badrone_entrypoint_4(PlayerState* self)
+void badrone_applyPendingState(PlayerState* self)
 {
 	self->unk54->unk0 = self->unk54->unk1;
 }
 
-void badrone_entrypoint_5(PlayerState* self) {
+void badrone_reset(PlayerState* self) {
 	self->unk54->unk4 = 0;
 	self->unk54->unk5 = 1;
 	self->unk54->unk8 = 1.0f;
@@ -34,7 +34,7 @@ void badrone_entrypoint_5(PlayerState* self) {
 	self->unk54->unk1C = 0;
 }
 
-s32 badrone_entrypoint_6(PlayerState* self)
+s32 badrone_runCallback(PlayerState* self)
 {
 	if (self->unk54->unk1C != NULL)
 	{
@@ -42,68 +42,68 @@ s32 badrone_entrypoint_6(PlayerState* self)
 	}
 }
 
-s32 badrone_entrypoint_7(PlayerState* self) {
+s32 badrone_isGravityEnabled(PlayerState* self) {
 	return self->unk54->unk4;
 }
 
-void badrone_entrypoint_8(PlayerState* self, f32* arg1, f32* arg2, f32* arg3) {
+void badrone_getGotoTarget(PlayerState* self, f32* arg1, f32* arg2, f32* arg3) {
 	ml_vec3f_copy(arg1, self->unk54->unk10);
 	*arg2 = self->unk54->unk8;
 	*arg3 = self->unk54->unkC;
 }
 
-s32 badrone_entrypoint_9(PlayerState* self) {
+s32 badrone_isReturnToControlEnabled(PlayerState* self) {
 	return self->unk54->unk5;
 }
 
-void badrone_entrypoint_10(PlayerState* self, s32 arg1) {
+void badrone_setGravityEnabled(PlayerState* self, s32 arg1) {
 	self->unk54->unk4 = arg1;
 }
 
-void badrone_entrypoint_11(PlayerState* self, s32 arg1, s32 arg2) {
+void badrone_setCallback(PlayerState* self, s32 arg1, s32 arg2) {
 	self->unk54->unk1C = arg1;
 	self->unk54->unk20 = arg2;
 }
 
-void badrone_entrypoint_12(PlayerState* self, s32 arg1) {
+void badrone_setReturnToControlEnabled(PlayerState* self, s32 arg1) {
 	self->unk54->unk5 = arg1;
 }
 
-void badrone_entrypoint_13(PlayerState* self, f32* arg1) {
+void badrone_setTargetPosition(PlayerState* self, f32* arg1) {
 	ml_vec3f_copy(self->unk54->unk10, arg1);
 	if ((self->unk54->unk0 == 1) && (baphysics_get_physics_type(self) == 0xC)) {
-		_bamovegoto_entrypoint_12(self, arg1);
+		_bamovegoto_setTargetPosition(self, arg1);
 	}
 }
 
-void badrone_entrypoint_14(PlayerState* self, f32* arg1, f32 arg2) {
+void badrone_gotoPositionAtSpeed(PlayerState* self, f32* arg1, f32 arg2) {
 	ml_vec3f_copy(self->unk54->unk10, arg1);
 	self->unk54->unkC = arg2;
 	self->unk54->unk8 = 0.0f;
 	self->unk54->unk1 = 1;
-	bs_setState(self, _badata_entrypoint_21(self));
+	bs_setState(self, _badata_getGotoState(self));
 }
 
-void badrone_entrypoint_15(PlayerState* self, f32* arg1, f32 arg2) {
+void badrone_gotoPositionInTime(PlayerState* self, f32* arg1, f32 arg2) {
 	ml_vec3f_copy(self->unk54->unk10, arg1);
 	self->unk54->unk8 = arg2;
 	self->unk54->unkC = 0.0f;
 	self->unk54->unk1 = 1;
-	bs_setState(self, _badata_entrypoint_21(self));
+	bs_setState(self, _badata_getGotoState(self));
 }
 
-void badrone_entrypoint_16(PlayerState* self, f32* arg1, f32 arg2) {
+void badrone_gotoPositionAtAverageSpeed(PlayerState* self, f32* arg1, f32 arg2) {
 	f32 sp2C[3];
 	f32 sp20[3];
 
 	player_getCoords(self, sp2C);
 	ml_getdiff_vec3f(sp20, arg1, sp2C);
-	badrone_entrypoint_15(self, arg1, ml_vec2f_magnitude(sp20) / arg2);
+	badrone_gotoPositionInTime(self, arg1, ml_vec2f_magnitude(sp20) / arg2);
 }
 
 BanjoStateId func_80800348_badrone(PlayerState* self, s32 arg1) {
 	self->unk54->unk1 = arg1;
-	return _badata_entrypoint_21(self);
+	return _badata_getGotoState(self);
 }
 
 void badrone_entrypoint_17(PlayerState* self) {
@@ -172,19 +172,19 @@ BanjoStateId badrone_entrypoint_29(PlayerState* self)
     return func_80800348_badrone(self,0xE);
 }
 
-int badrone_entrypoint_30(PlayerState* self)
+int badrone_isDryMode(PlayerState* self)
 {
-	return badrone_entrypoint_3(self) == 2 && !player_inWater(self);
+	return badrone_getState(self) == 2 && !player_inWater(self);
 }
 
-s32 badrone_entrypoint_31(PlayerState* self) {
+s32 badrone_isGoingToPosition(PlayerState* self) {
 	if (self->unk54->unk0 == 1) {
 		return 1;
 	}
 	return 0;
 }
 
-void badrone_entrypoint_32(PlayerState* self)
+void badrone_initCurrentAndPendingState(PlayerState* self)
 {
 	self->unk54->unk1 = 0U;
 	self->unk54->unk0 = self->unk54->unk1;

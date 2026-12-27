@@ -6,9 +6,9 @@
 #include "core2/1EC3810.h"
 #include "core2/1ECE0B0.h"
 
-s32 _glhittableDll_entrypoint_2(s32);
-s32 _glhittableDll_entrypoint_3(ActorMarker*, ActorMarker*, s32);
-s32 _glhittableDll_entrypoint_4(ActorMarker*, ActorMarker*);
-s32 _glhittableDll_entrypoint_8(s32);
+s32 _glhittableDll_isHitTypeValid(s32);
+s32 _glhittableDll_dispatchHitType(ActorMarker*, ActorMarker*, s32);
+s32 _glhittableDll_findHitRule(ActorMarker*, ActorMarker*);
+s32 _glhittableDll_isSpecialHit(s32);
 
 #endif

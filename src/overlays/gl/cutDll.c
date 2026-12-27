@@ -21,30 +21,30 @@ typedef struct
 
 extern CutsceneInformation D_801275E8;
 extern u8 D_8012762C;
-void glcutDll_entrypoint_16(void);
+void glcutDll_startUpdate(void);
 void glcutDll_entrypoint_11(u32 arg0);
-void glcutDll_entrypoint_10(u32 arg0);
-void glcutDll_entrypoint_7(MapId);
+void glcutDll_setReturnMap(u32 arg0);
+void glcutDll_setTargetMap(MapId);
 
-void func_80800000_glcutDll(u32 arg0)
+void glcutDll_setCutsceneState(u32 arg0)
 {
     D_801275E8.unk6 = arg0;
 }
 
-void func_8080000C_glcutDll(u32 arg0)
+void glcutDll_setTransitionFlag(u32 arg0)
 {
     D_801275E8.unk9 = arg0;
 }
 
-void func_80800018_glcutDll(u32 arg0)
+void glcutDll_update(u32 arg0)
 {
     switch (arg0)
     {
     case 1:
-        func_8080000C_glcutDll(0U);
-        func_80800000_glcutDll(0U);
+        glcutDll_setTransitionFlag(0U);
+        glcutDll_setCutsceneState(0U);
         D_801275E8.unkC = 0;
-        func_800FE734(0);
+        comusic_setUpdateMode(0);
         break;
     case 2:
         if ((D_801275E8.unk0 != D_801275E8.unk2) || (flag_getValue(FLAG3_A52_UNK) != 0))
@@ -52,18 +52,18 @@ void func_80800018_glcutDll(u32 arg0)
             if (D_801275E8.unkA != 0)
             {
                 func_800FE844(2);
-                func_800FE734(1);
+                comusic_setUpdateMode(1);
             }
-            if (_gcsectionDll_entrypoint_4(D_801275E8.unk0) != D_8012762C)
+            if (_gcsectionDll_getMapLevel(D_801275E8.unk0) != D_8012762C)
             {
-                func_800A8230();
+                map_setTransitionLock();
             }
-            func_800A7990(D_801275E8.unk0, 0, D_801275E8.unk10);
+            map_startTransitionToMap(D_801275E8.unk0, 0, D_801275E8.unk10);
         }
         flag_setValueTrue(FLAG2_641_CUTSCENE_STORAGE_ACTIVE);
         if ((D_801275E8.unkB == 0) && (D_801275E8.unkF == 0))
         {
-            func_800C78CC(1);
+            comusic_updateModeFade(1);
             D_801275E8.unkF = 1U;
         }
         D_801275E8.unkC = 1;
@@ -71,28 +71,28 @@ void func_80800018_glcutDll(u32 arg0)
     case 3:
         if ((D_801275E8.unk8 == 2) && ((D_801275E8.unk0 != D_801275E8.unk2) || (flag_getValue(FLAG3_A52_UNK) != 0)) && (D_801275E8.unk7 != 0))
         {
-            func_80800000_glcutDll(1U);
-            func_8080000C_glcutDll(0U);
-            func_800D9290();
-            func_800D9330(1);
+            glcutDll_setCutsceneState(1U);
+            glcutDll_setTransitionFlag(0U);
+            multiChar_createExisting();
+            multiChar_updateCharacters(1);
         }
         break;
     case 4:
         if (D_801275E8.unk6 != 0)
         {
-            func_800D92F4();
+            multiChar_removeStored();
         }
         flag_setValueFalse(FLAG2_641_CUTSCENE_STORAGE_ACTIVE);
         if ((D_801275E8.unkB == 0) && (D_801275E8.unkF != 0))
         {
-            func_800C78CC(0);
+            comusic_updateModeFade(0);
             D_801275E8.unkF = 0U;
         }
         if (D_801275E8.unkE != 0)
         {
             func_80090708(0);
         }
-        func_8080000C_glcutDll(0U);
+        glcutDll_setTransitionFlag(0U);
         D_801275E8.unk4 = 0;
         flag_setValueFalse(FLAG3_A52_UNK);
         break;
@@ -100,22 +100,22 @@ void func_80800018_glcutDll(u32 arg0)
         if (D_801275E8.unkA != 0)
         {
             func_800FE844(2);
-            func_800FE734(1);
+            comusic_setUpdateMode(1);
         }
-        if (_gcsectionDll_entrypoint_4(D_801275E8.unk2) != D_8012762C)
+        if (_gcsectionDll_getMapLevel(D_801275E8.unk2) != D_8012762C)
         {
-            func_800A8230();
+            map_setTransitionLock();
         }
-        func_800A7990(D_801275E8.unk2, 0, D_801275E8.unk10);
+        map_startTransitionToMap(D_801275E8.unk2, 0, D_801275E8.unk10);
         flag_setValueFalse(FLAG2_641_CUTSCENE_STORAGE_ACTIVE);
         if ((D_801275E8.unkB == 0) && (D_801275E8.unkF != 0))
         {
-            func_800C78CC(0);
+            comusic_updateModeFade(0);
             D_801275E8.unkF = 0U;
         }
         if (D_801275E8.unk6 != 0)
         {
-            func_8080000C_glcutDll(1U);
+            glcutDll_setTransitionFlag(1U);
         }
         D_801275E8.unk4 = 0;
         D_801275E8.unkD = 1;
@@ -124,10 +124,10 @@ void func_80800018_glcutDll(u32 arg0)
     case 6:
         if (D_801275E8.unk9 != 0)
         {
-            func_800D92F4();
-            func_80800000_glcutDll(0U);
-            func_8080000C_glcutDll(0U);
-            func_800FE734(0);
+            multiChar_removeStored();
+            glcutDll_setCutsceneState(0U);
+            glcutDll_setTransitionFlag(0U);
+            comusic_setUpdateMode(0);
         }
         if (D_801275E8.unkC != 0)
         {
@@ -142,12 +142,12 @@ void func_80800018_glcutDll(u32 arg0)
     D_801275E8.unk8 = (s8)arg0;
 }
 
-void glcutDll_entrypoint_0(void)
+void glcutDll_init(void)
 {
-    func_80800018_glcutDll(1U);
-    glcutDll_entrypoint_10(map_getCurrent());
+    glcutDll_update(1U);
+    glcutDll_setReturnMap(map_getCurrent());
     glcutDll_entrypoint_11(1U);
-    func_80800000_glcutDll(0U);
+    glcutDll_setCutsceneState(0U);
     D_801275E8.unkA = 1;
     D_801275E8.unkB = 0;
     D_801275E8.unkF = 0;
@@ -156,7 +156,7 @@ void glcutDll_entrypoint_0(void)
     D_801275E8.unkE = 0;
 }
 
-u8 glcutDll_entrypoint_1(void) 
+u8 glcutDll_isTransitionActive(void) 
 {
     return D_801275E8.unk9;
 }
@@ -164,11 +164,11 @@ u8 glcutDll_entrypoint_1(void)
 void glcutDll_entrypoint_2(void) {
 }
 
-void glcutDll_entrypoint_3(void)
+void glcutDll_reset(void)
 {
     func_800D92EC();
-    func_8080000C_glcutDll(0U);
-    func_80800000_glcutDll(0U);
+    glcutDll_setTransitionFlag(0U);
+    glcutDll_setCutsceneState(0U);
     D_801275E8.unkA = 1;
     D_801275E8.unkB = 0;
     D_801275E8.unkF = 0;
@@ -178,51 +178,51 @@ void glcutDll_entrypoint_3(void)
     D_801275E8.unk4 = 0;
     D_801275E8.unkE = 0;
     D_801275E8.unk8 = 0;
-    func_80800018_glcutDll(1U);
+    glcutDll_update(1U);
 }
 
-void glcutDll_entrypoint_4(void)
+void glcutDll_stop(void)
 {
     if (D_801275E8.unk8 != 1)
     {
-        func_80800018_glcutDll(6);
+        glcutDll_update(6);
     }
 }
 
-void glcutDll_entrypoint_5(void)
+void glcutDll_stopIfActive(void)
 {
     if (D_801275E8.unk8 != 1)
     {
-        func_80800018_glcutDll(3);
+        glcutDll_update(3);
     }
 }
 
-void glcutDll_entrypoint_6(MapId arg0, u32 arg1)
+void glcutDll_startCutscene(MapId arg0, u32 arg1)
 {
-    glcutDll_entrypoint_0();
-    glcutDll_entrypoint_7(arg0);
-    glcutDll_entrypoint_22(arg1);
-    glcutDll_entrypoint_16();
+    glcutDll_init();
+    glcutDll_setTargetMap(arg0);
+    glcutDll_setCutsceneId(arg1);
+    glcutDll_startUpdate();
 }
 
 //Set the Cutscene Map
-void glcutDll_entrypoint_7(MapId arg0)
+void glcutDll_setTargetMap(MapId arg0)
 {
     D_801275E8.unk0 = arg0;
 }
 
 //Return the cutscene map
-s16 glcutDll_entrypoint_8(void) {
+s16 glcutDll_getTargetMap(void) {
     return D_801275E8.unk0;
 }
 
 //Get the map to return to after the cutscene ends
-s16 glcutDll_entrypoint_9(void) {
+s16 glcutDll_getReturnMap(void) {
     return  D_801275E8.unk2;
 }
 
 //Set the cutscene return map
-void glcutDll_entrypoint_10(u32 arg0)
+void glcutDll_setReturnMap(u32 arg0)
 {
     D_801275E8.unk2 = arg0;
 }
@@ -262,28 +262,28 @@ void glcutDll_entrypoint_15(u32 arg0)
     D_801275E8.unkE = arg0;
 }
 
-void glcutDll_entrypoint_16(void)
+void glcutDll_startUpdate(void)
 {
-    func_80800018_glcutDll(2);
+    glcutDll_update(2);
 }
 
-void glcutDll_entrypoint_17(void)
+void glcutDll_finishMapTransition(void)
 {
     if (map_getCurrent() == D_801275E8.unk2)
     {
-        func_80800018_glcutDll(4U);
-        func_80800018_glcutDll(1U);
+        glcutDll_update(4U);
+        glcutDll_update(1U);
         return;
     }
-    func_80800018_glcutDll(5U);
+    glcutDll_update(5U);
 }
 
-s16 glcutDll_entrypoint_18(void) 
+s16 glcutDll_getCutsceneId(void) 
 {
     return D_801275E8.unk4;
 }
 
-u32 glcutDll_entrypoint_19(s32 arg0)
+u32 glcutDll_isCutsceneActive(s32 arg0)
 {
     u32 var_v0;
 
@@ -294,7 +294,7 @@ u32 glcutDll_entrypoint_19(s32 arg0)
     }
 }
 
-s32 glcutDll_entrypoint_20(void)
+s32 glcutDll_isSpecialCutsceneActive(void)
 {
     s16 temp_v0;
 
@@ -312,17 +312,17 @@ s32 glcutDll_entrypoint_20(void)
     return 0;
 }
 
-void glcutDll_entrypoint_21(void)
+void glcutDll_markCutsceneComplete(void)
 {
     flag_setValueTrue(FLAG3_A52_UNK);
 }
 
-void glcutDll_entrypoint_22(u32 arg0)
+void glcutDll_setCutsceneId(u32 arg0)
 {
     D_801275E8.unk4 = arg0;
 }
 
-s32 glcutDll_entrypoint_23(void)
+s32 glcutDll_isMapTransitioning(void)
 {
     if ((D_801275E8.unk0 != D_801275E8.unk2) && (map_getCurrent() == D_801275E8.unk0))
     {
@@ -331,7 +331,7 @@ s32 glcutDll_entrypoint_23(void)
     return 0;
 }
 
-void glcutDll_entrypoint_24(u32 arg0, u32 arg1, u32 arg2)
+void glcutDll_setCutscene(u32 arg0, u32 arg1, u32 arg2)
 {
     u32 sp2C;
     u32 sp28;
@@ -346,25 +346,25 @@ void glcutDll_entrypoint_24(u32 arg0, u32 arg1, u32 arg2)
     sp20 = (s32)D_801275E8.unkB;
     sp1C = (s32)D_801275E8.unk10;
     sp18 = (s32)D_801275E8.unkF;
-    glcutDll_entrypoint_0();
+    glcutDll_init();
     glcutDll_entrypoint_11(0U);
     D_801275E8.unkA = (u8)sp24;
     D_801275E8.unkB = (u8)sp20;
     D_801275E8.unk10 = (u8)sp1C;
     D_801275E8.unkF = (u8)sp18;
     if (arg2 == -1U) {
-        glcutDll_entrypoint_22(sp28);
+        glcutDll_setCutsceneId(sp28);
     }
     else {
-        glcutDll_entrypoint_22(arg2);
+        glcutDll_setCutsceneId(arg2);
     }
-    glcutDll_entrypoint_7(arg0);
+    glcutDll_setTargetMap(arg0);
     if (arg1 == -1U) {
-        glcutDll_entrypoint_10(sp2C);
+        glcutDll_setReturnMap(sp2C);
     }
     else {
-        glcutDll_entrypoint_10(arg1);
+        glcutDll_setReturnMap(arg1);
     }
-    glcutDll_entrypoint_16();
-    func_80800000_glcutDll(1U);
+    glcutDll_startUpdate();
+    glcutDll_setCutsceneState(1U);
 }

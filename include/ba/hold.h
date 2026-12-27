@@ -10,15 +10,15 @@
 
 #include "ba/hold.h"
 
-s32 _bahold_entrypoint_0();
-void _bahold_entrypoint_1(PlayerState*);
+s32 _bahold_getStructSize();
+void _bahold_init(PlayerState*);
 void _bahold_entrypoint_2(PlayerState*);
-void _bahold_entrypoint_3(PlayerState*);
-void _bahold_entrypoint_4(PlayerState*);
+void _bahold_update(PlayerState*);
+void _bahold_release(PlayerState*);
 //Get Held
-ActorMarker* _bahold_entrypoint_5(PlayerState*);
+ActorMarker* _bahold_getMarker(PlayerState*);
 //Set Held
-void _bahold_entrypoint_6(PlayerState*, ActorMarker*);
-void _bahold_entrypoint_7(PlayerState*, f32, f32);
+void _bahold_attach(PlayerState*, ActorMarker*);
+void _bahold_setOffsets(PlayerState*, f32, f32);
 
 #endif

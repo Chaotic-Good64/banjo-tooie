@@ -9,31 +9,34 @@ extern u8 D_80124400;
 extern u8 D_80136BF8;
 extern unkStructD_80136D88 D_80136D88[];
 
-unkStruct800DFAD0* func_801040D0(void) {
+typedef struct { u8 pad0[0x14]; } Struct_80136D88;
+
+
+unkStruct800DFAD0* subaddietaxi_newBoneTransform(void) {
     D_80135AB0.unk0 = &D_80135AB8;
     D_80135AB0.unk4 = 0x6D;
-    func_800DFAD0(&D_80135AB0);
+    boneTransformList_reset(&D_80135AB0);
     return &D_80135AB0;
 }
 
-void* func_8010410C(void) {
+void* subaddietaxi_getData(void) {
     return D_80136BC0;
 }
 
-void* func_80104118(void) {
+void* subaddiefx_getData(void) {
     return &D_80136BE8;
 }
 
-void* func_80104124(void) {
+void* subaddiecustomhits_getData(void) {
     return &D_80124400;
 }
 
 
-void* func_80104130(void) {
+void* refPoints_getBuffer(void) {
     return &D_80136BF8;
 }
 
-void* func_8010413C(void) {
+void* subaddietaxi_getActorList(void) {
     return D_80136D10;
 }
 

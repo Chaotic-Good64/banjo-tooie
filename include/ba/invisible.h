@@ -13,10 +13,10 @@
 #include "core2/1EC8070.h"
 #include "core2/1ECB9F0.h"
 
-f32 _bainvisible_entrypoint_2(PlayerState*, u8);
-void _bainvisible_entrypoint_3(PlayerState*);
-void _bainvisible_entrypoint_4(PlayerState*);
-void _bainvisible_entrypoint_6(PlayerState*);
-void _bainvisible_entrypoint_9(void*, u8, f32*);
+f32 _bainvisible_getAlpha(PlayerState*, u8);
+void _bainvisible_reset(PlayerState*);
+void _bainvisible_free(PlayerState*);
+void _bainvisible_update(PlayerState*);
+void _bainvisible_sortByDistance(void*, u8, f32*);
 
 #endif

@@ -145,31 +145,31 @@ typedef struct {
     s16 unk12;
 }unk80804B84;
 
-f32 _chhandcart_entrypoint_1(ActorMarker*);
+f32 _chhandcart_getAnimTimer(ActorMarker*);
 
-s32 func_80800000_chhandcart(void);
-s32 func_80800090_chhandcart(void);
-void func_808000B4_chhandcart(Actor* arg0);
-s32 func_80800194_chhandcart(Actor* arg0);
-void func_808002B8_chhandcart(Actor*, s32);
-void func_80800528_chhandcart(Actor*);
-void func_808007F0_chhandcart(Actor* arg0);
-void func_80800998_chhandcart(Actor*, u32, u32, ActorMarker*);
-void func_80800B00_chhandcart(Actor*);
-void func_80800CD0_chhandcart(Actor*);
-void func_80800FA0_chhandcart(Actor*, s32);
-void func_80801290_chhandcart(Actor*);
-void func_808014D8_chhandcart(Actor*, u32);
-f32 func_8080115C_chhandcart(f32* arg0, f32 arg1);
-void func_80801638_chhandcart(Actor*, s32);
-f32 func_8080169C_chhandcart(Actor*, u32, f32*);
-void func_80801850_chhandcart(Actor*);
-void func_80801CBC_chhandcart(Actor*);
-void func_80801FFC_chhandcart(Actor*);
-void func_80802394_chhandcart(Actor*);
-void func_808023B4_chhandcart(Actor* arg0, u32 arg1, u32 arg2);
-void func_80802400_chhandcart(Actor*, s32);
-void func_80802CE8_chhandcart(Actor*, s32);
-void func_808031D0_chhandcart(Actor* arg0, s32 arg1);
+s32 chhandcart_getRaceMode(void);
+s32 chhandcart_getGameMode(void);
+void chhandcart_setExitMap(Actor* arg0);
+s32 chhandcart_getRaceState(Actor* arg0);
+void chhandcart_initSpline(Actor*, s32);
+void chhandcart_updateSplineRide(Actor*);
+void chhandcart_freeSpline(Actor* arg0);
+void chhandcart_startFixedCamera(Actor*, u32, u32, ActorMarker*);
+void chhandcart_updatePathCameras(Actor*);
+void chhandcart_updateWheelRotation(Actor*);
+void chhandcart_setState(Actor*, s32);
+void chhandcart_updateDebris(Actor*);
+void chhandcart_spawnDebris(Actor*, u32);
+f32 chhandcart_updateSpeed(f32* arg0, f32 arg1);
+void chhandcart_updateWheelEffects(Actor*, s32);
+f32 chhandcart_getWheelPosition(Actor*, u32, f32*);
+void chhandcart_updateSway(Actor*);
+void chhandcart_slowCart(Actor*);
+void chhandcart_spawnRailActor(Actor*);
+void chhandcart_prepareDraw(Actor*);
+void chhandcart_showDialog(Actor* arg0, u32 arg1, u32 arg2);
+void chhandcart_setCameraTarget(Actor*, s32);
+void chhandcart_updateMaryState(Actor*, s32);
+void chhandcart_setMaryState(Actor* arg0, s32 arg1);
 
 #endif

@@ -32,19 +32,19 @@ typedef struct
 
 }JiggyData;
 
-s32 _sujiggy_entrypoint_0();
+s32 _sujiggy_getChallengeCount();
 
 //Get the required amount of jiggies for the given world
 s32 _world_getJiggyRequirement(s32);
-s32 sujiggy_entrypoint_4(s32);
-s32 sujiggy_entrypoint_5(s32);
-void _sujiggy_entrypoint_8();
-s32 sujiggy_entrypoint_19(void);
+s32 sujiggy_getDemoStart(s32);
+s32 sujiggy_getDemoDuration(s32);
+void _sujiggy_startChallengeDemo();
+s32 sujiggy_getChallengeProgress(void);
 
 //Check if world is unlocked
-s32 _sujiggy_entrypoint_20(u32);
-s32 sujiggy_entrypoint_21(void);
-s32 _sujiggy_entrypoint_21();
-s32 sujiggy_entrypoint_24(void);
+s32 _sujiggy_isWorldDoorAvailable(u32);
+s32 sujiggy_isMasterChallengeReady(void);
+s32 _sujiggy_isMasterChallengeReady();
+s32 sujiggy_getBestTime(void);
 
 #endif

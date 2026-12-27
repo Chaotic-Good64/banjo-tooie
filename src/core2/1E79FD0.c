@@ -9,76 +9,76 @@ s32 func_800A06E0()
     return sizeof(BaUnknown138);
 }
 
-void func_800A06E8(PlayerState* self) {
-	func_800A0714(self, player_getCurrentModel(self));
+void player_applyPartVisibility(PlayerState* self) {
+	player_applyModelPartVisibility(self, player_getCurrentModel(self));
 }
-void func_800A0714(PlayerState* self, s32 arg1) {
+void player_applyModelPartVisibility(PlayerState* self, s32 arg1) {
     s32 temp_a1;
 
-    func_800DF3E0();
+    modelRender_clearAppendageVisibility();
     switch (arg1) {
     case 0x607:
     case 0x608:
     case 0x61F:
     case 0x992:
         if (self->unk138->unk17 == 0) {
-            func_800DF744(9, self->unk138->unk10);
-            func_800DF744(0xF, self->unk138->unk10);
-            func_800DF744(0xA, self->unk138->unkE);
-            func_800DF744(0x10, self->unk138->unkE);
-            func_800DF744(0xB, self->unk138->unkD);
-            func_800DF744(0x11, self->unk138->unkD);
+            modelRender_setAppendageVisibility(9, self->unk138->unk10);
+            modelRender_setAppendageVisibility(0xF, self->unk138->unk10);
+            modelRender_setAppendageVisibility(0xA, self->unk138->unkE);
+            modelRender_setAppendageVisibility(0x10, self->unk138->unkE);
+            modelRender_setAppendageVisibility(0xB, self->unk138->unkD);
+            modelRender_setAppendageVisibility(0x11, self->unk138->unkD);
             temp_a1 = self->unk138->unkF;
-            func_800DF744(0x22, temp_a1);
-            func_800DF744(0x26, temp_a1);
-            func_800DF744(0x23, temp_a1);
-            func_800DF744(0x27, temp_a1);
+            modelRender_setAppendageVisibility(0x22, temp_a1);
+            modelRender_setAppendageVisibility(0x26, temp_a1);
+            modelRender_setAppendageVisibility(0x23, temp_a1);
+            modelRender_setAppendageVisibility(0x27, temp_a1);
             temp_a1 = self->unk138->unk11 + 1;
-            func_800DF744(0x2A, temp_a1);
-            func_800DF744(0x2E, temp_a1);
-            func_800DF744(0x2B, temp_a1);
-            func_800DF744(0x2F, temp_a1);
+            modelRender_setAppendageVisibility(0x2A, temp_a1);
+            modelRender_setAppendageVisibility(0x2E, temp_a1);
+            modelRender_setAppendageVisibility(0x2B, temp_a1);
+            modelRender_setAppendageVisibility(0x2F, temp_a1);
         }
-        func_800DF744(3, self->unk138->unk12);
-        func_800DF744(4, self->unk138->unk12);
-        func_800DF744(7, self->unk138->unk12);
-        func_800DF744(0x12, self->unk138->unk12);
+        modelRender_setAppendageVisibility(3, self->unk138->unk12);
+        modelRender_setAppendageVisibility(4, self->unk138->unk12);
+        modelRender_setAppendageVisibility(7, self->unk138->unk12);
+        modelRender_setAppendageVisibility(0x12, self->unk138->unk12);
         temp_a1 = ml_mapNormal_f(self->unk138->unk0, 1.0f, 8.0f);
-        func_800DF744(0x35, temp_a1);
-        func_800DF744(0x39, temp_a1);
+        modelRender_setAppendageVisibility(0x35, temp_a1);
+        modelRender_setAppendageVisibility(0x39, temp_a1);
         temp_a1 = ml_mapNormal_f(self->unk138->unk4, 1.0f, 8.0f);
-        func_800DF744(0x34, temp_a1);
-        func_800DF744(0x38, temp_a1);
+        modelRender_setAppendageVisibility(0x34, temp_a1);
+        modelRender_setAppendageVisibility(0x38, temp_a1);
         break;
     case 0x61C:
     case 0x83A:
     case 0x993:
         if (self->unk138->unk15 != 0) {
-            func_800DF744(3, 2);
+            modelRender_setAppendageVisibility(3, 2);
         } else {
-            func_800DF744(3, 1);
+            modelRender_setAppendageVisibility(3, 1);
         }
         temp_a1 = self->unk138->unkF;
-        func_800DF744(6, temp_a1);
-        func_800DF744(7, temp_a1);
+        modelRender_setAppendageVisibility(6, temp_a1);
+        modelRender_setAppendageVisibility(7, temp_a1);
         temp_a1 = self->unk138->unk11 + 1;
-        func_800DF744(4, temp_a1);
-        func_800DF744(5, temp_a1);
-        func_800DF744(0x33, ml_mapNormal_f(self->unk138->unk0, 1.0f, 5.0f));
-        func_800DF744(0x32, ml_mapNormal_f(self->unk138->unk4, 1.0f, 5.0f));
+        modelRender_setAppendageVisibility(4, temp_a1);
+        modelRender_setAppendageVisibility(5, temp_a1);
+        modelRender_setAppendageVisibility(0x33, ml_mapNormal_f(self->unk138->unk0, 1.0f, 5.0f));
+        modelRender_setAppendageVisibility(0x32, ml_mapNormal_f(self->unk138->unk4, 1.0f, 5.0f));
         break;
     case 0x665:
-        func_800DF744(4, self->unk138->unk13);
-        func_800DF744(5, self->unk138->unk14);
-        func_800DF744(1, ml_mapNormal_f(self->unk138->unk4, 1.0f, 4.0f));
+        modelRender_setAppendageVisibility(4, self->unk138->unk13);
+        modelRender_setAppendageVisibility(5, self->unk138->unk14);
+        modelRender_setAppendageVisibility(1, ml_mapNormal_f(self->unk138->unk4, 1.0f, 4.0f));
         break;
     case 0x60D:
-        func_800DF744(1, ml_mapNormal_f(self->unk138->unk0, 1.0f, 4.0f));
-        func_800DF744(2, ml_mapNormal_f(self->unk138->unk4, 1.0f, 4.0f));
+        modelRender_setAppendageVisibility(1, ml_mapNormal_f(self->unk138->unk0, 1.0f, 4.0f));
+        modelRender_setAppendageVisibility(2, ml_mapNormal_f(self->unk138->unk4, 1.0f, 4.0f));
         break;
     case 0x609:
-        func_800DF744(0x33, ml_mapNormal_f(self->unk138->unk0, 1.0f, 4.0f));
-        func_800DF744(0x32, ml_mapNormal_f(self->unk138->unk4, 1.0f, 4.0f));
+        modelRender_setAppendageVisibility(0x33, ml_mapNormal_f(self->unk138->unk0, 1.0f, 4.0f));
+        modelRender_setAppendageVisibility(0x32, ml_mapNormal_f(self->unk138->unk4, 1.0f, 4.0f));
         break;
     case 0x60B:
     case 0x60C:
@@ -86,21 +86,21 @@ void func_800A0714(PlayerState* self, s32 arg1) {
     case 0x624:
     case 0x626:
     case 0x998:
-        func_800DF744(0x33, ml_mapNormal_f(self->unk138->unk0, 1.0f, 5.0f));
-        func_800DF744(0x32, ml_mapNormal_f(self->unk138->unk4, 1.0f, 5.0f));
+        modelRender_setAppendageVisibility(0x33, ml_mapNormal_f(self->unk138->unk0, 1.0f, 5.0f));
+        modelRender_setAppendageVisibility(0x32, ml_mapNormal_f(self->unk138->unk4, 1.0f, 5.0f));
         break;
     case 0x988:
-        temp_a1 = D_80119250[func_800A940C(self->unk184)];
-        func_800DF744(5, temp_a1);
-        func_800DF744(4, temp_a1);
-        func_800DF744(3, self->unk138->unk16);
+        temp_a1 = D_80119250[gcbound_getViewport(self->unk184)];
+        modelRender_setAppendageVisibility(5, temp_a1);
+        modelRender_setAppendageVisibility(4, temp_a1);
+        modelRender_setAppendageVisibility(3, self->unk138->unk16);
         break;
     case 0x98D:
-        func_800DF744(4, D_80119254[func_800A940C(self->unk184)]);
+        modelRender_setAppendageVisibility(4, D_80119254[gcbound_getViewport(self->unk184)]);
         break;
     case 0x984:
     case 0x986:
-        func_800DF744(1, self->unk138->unk16);
+        modelRender_setAppendageVisibility(1, self->unk138->unk16);
         break;
     }
 }
@@ -118,7 +118,7 @@ f32 player_getRightEyelidHeight(PlayerState* self) {
     return self->unk138->unk4;
 }
 
-void func_800A0C44(PlayerState* self) {
+void player_resetPartState(PlayerState* self) {
     func_800A0CF4(self, 0);
     func_800A0CE8(self, 0);
     func_800A0CDC(self, 0);
@@ -158,7 +158,7 @@ void func_800A0D44(PlayerState* self, s32 arg1) {
     func_800A0D14(self, arg1, 0.2f);
 }
 
-void func_800A0D68(PlayerState* self, s32 arg1) {
+void player_setPartVisibilityOverride(PlayerState* self, s32 arg1) {
     self->unk138->unk17 = arg1;
 }
 
@@ -194,7 +194,7 @@ void func_800A0DD0(PlayerState* self, s32 arg1) {
     self->unk138->unk11 = arg1;
 }
 
-void func_800A0DDC(PlayerState* self)
+void player_updatePartVisibilityTimer(PlayerState* self)
 {
 	if (self->unk138->unk8 != 0.0f)
 	{
@@ -211,35 +211,35 @@ s32 func_800A0E50(void)
     return sizeof(BaUnknown150);
 }
 
-f32 func_800A0E58(PlayerState* self)
+f32 player_getSwimCollisionDepth(PlayerState* self)
 {
     return self->unk150->unk8;
 }
 
-void func_800A0E64(PlayerState* self)
+void player_spawnWaterEntrySplash(PlayerState* self)
 {
 	unkStruct800BA198* temp_v0;
 	f32 sp3C[2]; //Should be f32[3] but I guess temp_v0 is just going to use the memory afterwards
 	s32 temp_s0;
 	f32 sp34;
 
-	if (func_80096544(self) != 0)
+	if (player_isOverWater(self) != 0)
 	{
-		func_8009DBF0(self, 0x409, rand_fBounded(D_80125490, 0.75f));
+		basfx_playWorldSoundDefaultVolume(self, 0x409, rand_fBounded(D_80125490, 0.75f));
 		player_getCoords(self, sp3C);
 		sp34 = player_getWaterHeight(self);
 		sp3C[1] = sp34;
-		temp_s0 = _fxsplash_entrypoint_2(sp3C, 35.0f);
-		_fxripple_entrypoint_0(3, sp3C);
-		func_800BA930((unkStruct800BA198*)temp_s0, -0x15E, 0x12C, -0x15E, 0x15E, 0x1F4, 0x15E);
-		func_800BA22C(temp_s0, 0xA);
-		func_800BA930((unkStruct800BA198*)temp_s0, -0x96, 0x1F4, -0x96, 0x96, 0x320, 0x96);
-		func_800BA22C(temp_s0, 0xA);
-		_fxsplash25d_entrypoint_0(sp3C);
+		temp_s0 = _fxsplash_spawn(sp3C, 35.0f);
+		_fxripple_spawnAndEmit(3, sp3C);
+		particleEmitter_setVelocityRange((unkStruct800BA198*)temp_s0, -0x15E, 0x12C, -0x15E, 0x15E, 0x1F4, 0x15E);
+		particleEmitter_emitN(temp_s0, 0xA);
+		particleEmitter_setVelocityRange((unkStruct800BA198*)temp_s0, -0x96, 0x1F4, -0x96, 0x96, 0x320, 0x96);
+		particleEmitter_emitN(temp_s0, 0xA);
+		_fxsplash25d_spawn(sp3C);
 		sp3C[1] -= 30.0f;
-		temp_v0 = _fxairbub_entrypoint_1(sp3C, 20.0f, sp34, 1.0f);
-		func_800BA930(temp_v0, -0x3C, -0xFA, -0x3C, 0x3C, -0x96, 0x3C);
-		func_800BA22C(temp_v0, 8);
+		temp_v0 = _fxairbub_spawnBubbles(sp3C, 20.0f, sp34, 1.0f);
+		particleEmitter_setVelocityRange(temp_v0, -0x3C, -0xFA, -0x3C, 0x3C, -0x96, 0x3C);
+		particleEmitter_emitN(temp_v0, 8);
 	}
 }
 
@@ -249,7 +249,7 @@ s32 player_isGrounded(PlayerState* self)
     return self->unk150->grounded;
 }
 
-s32 func_800A0FD8(PlayerState* self)
+s32 player_isSwimDeep(PlayerState* self)
 {
     return self->unk150->unk0;
 }
@@ -259,7 +259,7 @@ s32 func_800A0FE4(PlayerState* self)
     return self->unk150->unk1;
 }
 
-void func_800A0FF0(PlayerState* self)
+void player_initWaterState(PlayerState* self)
 {
 	self->unk150->grounded = 1;
 	self->unk150->unk0 = 0;
@@ -269,14 +269,14 @@ void func_800A0FF0(PlayerState* self)
 	self->unk150->unkC = -1.0f;
 }
 
-void func_800A1040(PlayerState* self)
+void player_restoreSwimDepth(PlayerState* self)
 {
     self->unk150->unk4 = self->unk150->unkC;
     self->unk150->unk8 = self->unk150->unk10;
     self->unk150->unkC = -1.0f;
 }
 
-void func_800A106C(PlayerState* self, f32 arg1, f32 arg2)
+void player_overrideSwimDepth(PlayerState* self, f32 arg1, f32 arg2)
 {
     self->unk150->unkC = self->unk150->unk4;
     self->unk150->unk10 = self->unk150->unk8;
@@ -284,7 +284,7 @@ void func_800A106C(PlayerState* self, f32 arg1, f32 arg2)
     self->unk150->unk8 = arg2;
 }
 
-void func_800A10A0(PlayerState* self)
+void player_updateWaterState(PlayerState* self)
 {
 	f32 sp2C;
 	s32 sp28;
@@ -302,10 +302,10 @@ void func_800A10A0(PlayerState* self)
 	}
 	if ((sp28 == 0) && (self->unk150->unk0 != 0) && (baphysics_get_vertical_velocity(self) < -40.0f))
 	{
-		func_800A0E64(self);
+		player_spawnWaterEntrySplash(self);
 	}
-	sp24 = func_800F3ED0(self);
-	if (func_800A0FD8(self) != 0)
+	sp24 = player_getMoveCategory(self);
+	if (player_isSwimDeep(self) != 0)
 	{
 		self->unk150->unk1 = 1;
 	}
@@ -313,5 +313,5 @@ void func_800A10A0(PlayerState* self)
 	{
 		self->unk150->unk1 = 0;
 	}
-	self->unk150->grounded = func_80096518(self);
+	self->unk150->grounded = player_isTouchingFloor(self);
 }

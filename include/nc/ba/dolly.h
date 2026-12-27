@@ -3,6 +3,6 @@
 
 #include "ba/playerstate.h"
 
-void _ncbadolly_entrypoint_4(PlayerState*, s32);
+void _ncbadolly_loadSettings(PlayerState*, s32);
 
 #endif

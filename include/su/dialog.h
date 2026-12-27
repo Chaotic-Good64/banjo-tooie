@@ -5,6 +5,6 @@
 #include "core2/1E99980.h"
 #include "core2/1EB3750.h"
 
-void _sudialog_entrypoint_0(s32, s32);
+void _sudialog_showProgressDialog(s32, s32);
 
 #endif

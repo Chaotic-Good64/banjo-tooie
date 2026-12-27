@@ -6,6 +6,6 @@
 #include "core2/1EDB4D0.h"
 #include "su/baddieaudioquick.h"
 
-void _chgobicommon_entrypoint_0();
+void _chgobicommon_playAnimationSounds();
 
 #endif

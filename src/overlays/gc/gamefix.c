@@ -1,15 +1,15 @@
 #include "gc/gamefix.h"
 
-void gcgamefix_entrypoint_0(void)
+void gcgamefix_apply(void)
 {
-    func_808000D0_gcgamefix();
+    gcgamefix_syncProgressFlags();
     func_8080011C_gcgamefix();
-    func_80800164_gcgamefix();
-    func_800D1864(0x4B, 0, 0);
-    func_800D1864(0x4C, 0, 0);
+    gcgamefix_restoreDippyJiggy();
+    inventory_setValueById(0x4B, 0, 0);
+    inventory_setValueById(0x4C, 0, 0);
 }
 
-void gcgamefix_entrypoint_1(s32 arg0)
+void gcgamefix_awardJinjoFamilies(s32 arg0)
 {
     u32 i;
 
@@ -28,7 +28,7 @@ void gcgamefix_entrypoint_1(s32 arg0)
     }
 }
 
-void func_808000D0_gcgamefix(void)
+void gcgamefix_syncProgressFlags(void)
 {
     //If canary Mary has been freed
     if (flag_getValue(FLAG_066_PROGRESS_GGM_CANARY_MARY_FREED_1) != 0)
@@ -56,7 +56,7 @@ void func_8080011C_gcgamefix(void)
     }
 }
 
-void func_80800164_gcgamefix(void)
+void gcgamefix_restoreDippyJiggy(void)
 {
     //Check if we've given dippy water but didnt get the reward
     if ((flag_getValue(FLAG_327_UNK) != 0) && (collectable_isCollected(TDL_DIPPY, 1) == 0))

@@ -13,15 +13,20 @@ typedef struct {
     u8 text[];
 } DialogLine;
 
-char* gldbstring_entrypoint_0(char* arg0, s32 asset_id) {
+
+                                  /* extern */
+                                 /* extern */
+
+
+char* gldbstring_load(char* arg0, s32 asset_id) {
     arg0 = asset_load(asset_id);
-    func_800D70D0(1);
-    func_800D71F4(1);
+    asset_setLastLoadedLocked(1);
+    asset_setLastLoadedPinned(1);
     return arg0 + 1;
 }
 
 //We return the pointer to the text in the given dialog file at the given line
-char* gldbstring_entrypoint_1(u8* arg0, s16 desiredLine)
+char* gldbstring_getLine(u8* arg0, s16 desiredLine)
 {
     s32 lineIndex;
     s32 numLines;
@@ -29,7 +34,7 @@ char* gldbstring_entrypoint_1(u8* arg0, s16 desiredLine)
     s32 distanceToNextDialog;
     s32 v0;
     //GLDialog always returns 0
-    v0 = _gldialog_entrypoint_0();
+    v0 = _gldialog_getLanguageIndex();
     distanceToNextDialog = ((TextHeader*)arg0 + v0)->headerSize;
     distanceToNextDialog += ((TextHeader*)arg0 + v0)->unk1 << 8;
     dialogLine = (u8*)arg0 + distanceToNextDialog;
@@ -56,7 +61,7 @@ char* gldbstring_entrypoint_1(u8* arg0, s16 desiredLine)
 
 void gldbstring_free(s32 asset_id)
 {
-    func_800D721C(asset_id, 0);
-    func_800D70F8(asset_id, 0);
-    func_800D6CEC(asset_id);
+    asset_setPinned(asset_id, 0);
+    asset_setLocked(asset_id, 0);
+    asset_free(asset_id);
 }

@@ -3,6 +3,6 @@
 
 #include "common.h"
 
-void func_80801994_chalienkids(Actor* arg0);
+void chalienkids_resetExpression(Actor* arg0);
 
 #endif

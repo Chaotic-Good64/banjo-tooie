@@ -21,10 +21,10 @@
 #include "gl/splinefind.h"
 #include "gs/propctrl.h"
 
-extern void _bashoessuck_entrypoint_1(PlayerState*, f32[3]);
-extern void _bashoessuck_entrypoint_2(PlayerState*);
-extern void _bashoessuck_entrypoint_3(PlayerState*);
-extern void _bashoessuck_entrypoint_4(PlayerState*);
-extern s32 _bashoessuck_entrypoint_5(PlayerState*, f32[3]);
+extern void _bashoessuck_getSplinePosition(PlayerState*, f32[3]);
+extern void _bashoessuck_resetMovement(PlayerState*);
+extern void _bashoessuck_setCollisionMode(PlayerState*);
+extern void _bashoessuck_updateSplineAlignment(PlayerState*);
+extern s32 _bashoessuck_enterSpline(PlayerState*, f32[3]);
 
 #endif // __BA_SHOWSSUCK_H__

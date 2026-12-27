@@ -9,7 +9,7 @@ typedef struct {
 
 extern HealthInfo D_8011B640[];
 
-s32 func_800D4DD0(TransformationId arg0)
+s32 transformation_getHealthSlot(TransformationId arg0)
 {
     if (D_8012B420 != 0)
     {
@@ -43,13 +43,13 @@ void transformation_affectCurrentHealth(TransformationId arg0, s32 arg1)
     transformation_setCurrentHealth(arg0, transformation_getCurrentHealth(arg0) + arg1);
 }
 
-u8 transformation_getCurrentHealth(TransformationId arg0)
+s32 transformation_getCurrentHealth(TransformationId arg0)
 {
     if (arg0 == TRANSFORM_9_FIRSTPERSON)
     {
         arg0 = TRANSFORM_1_BK;
     }
-    return D_8011B640[func_800D4DD0(arg0)].currentHealth;
+    return D_8011B640[transformation_getHealthSlot(arg0)].currentHealth;
 }
 
 
@@ -59,10 +59,45 @@ u8 transformation_getMaxHealth(TransformationId arg0)
     {
         arg0 = TRANSFORM_1_BK;
     }
-    return D_8011B640[func_800D4DD0(arg0)].maxHealth;
+    return D_8011B640[transformation_getHealthSlot(arg0)].maxHealth;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EAE6C0/transformation_getStartMaxHealth.s")
+s32 transformation_getStartMaxHealth(s32 arg0) {
+    switch (arg0) {
+    case 1:
+        return 5;
+    case 2:
+        return 5;
+    case 6:
+        return 3;
+    case 7:
+        return 6;
+    case 8:
+        return 5;
+    case 10:
+        return 3;
+    case 11:
+        return 2;
+    case 12:
+        return 5;
+    case 13:
+        return 4;
+    case 14:
+        return 0;
+    case 15:
+        return 4;
+    case 16:
+        return 0;
+    case 17:
+        return 0;
+    case 18:
+        return 4;
+    case 19:
+        return 0;
+    default:
+        return 0;
+    }
+}
 
 s32 transformation_isNotSnowball(s32 arg0)
 {
@@ -81,7 +116,7 @@ void transformation_setCurrentHealth(TransformationId arg0, s32 arg1)
     {
         arg0 = TRANSFORM_1_BK;
     }
-    temp_v0 = func_800D4DD0(arg0);
+    temp_v0 = transformation_getHealthSlot(arg0);
     if (arg1 < 0)
     {
         arg1 = 0;
@@ -96,7 +131,79 @@ void transformation_setCurrentHealth(TransformationId arg0, s32 arg1)
     D_8011B640[temp_v0].currentHealth = arg1;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EAE6C0/func_800D5034.s")
+void transformation_transferHealth(TransformationId from, TransformationId to)
+{
+    s32 health;
+    s32 maxHealth;
+
+    if (to == TRANSFORM_9_FIRSTPERSON)
+    {
+        to = TRANSFORM_1_BK;
+    }
+    health = D_8011B640[to].currentHealth;
+    maxHealth = D_8011B640[to].maxHealth;
+    switch (to)
+    {
+        case TRANSFORM_1_BK:
+            switch (from)
+            {
+                case 0:
+                case TRANSFORM_2_SNOWBALL:
+                case TRANSFORM_6_BEE:
+                case TRANSFORM_7_WASHINGMACHINE:
+                case TRANSFORM_8_STONY:
+                case TRANSFORM_C_SUB:
+                case TRANSFORM_F_DETONATOR:
+                case TRANSFORM_10_VAN:
+                case TRANSFORM_12_TREXSMALL:
+                case TRANSFORM_13_TREXLARGE:
+                    health = maxHealth;
+                    break;
+                case TRANSFORM_A_BANJO:
+                case TRANSFORM_B_KAZOOIE:
+                    health = D_8011B640[TRANSFORM_A_BANJO].currentHealth + D_8011B640[TRANSFORM_B_KAZOOIE].currentHealth;
+                    break;
+            }
+            break;
+        case TRANSFORM_2_SNOWBALL:
+            health = 1;
+            break;
+        case TRANSFORM_6_BEE:
+        case TRANSFORM_7_WASHINGMACHINE:
+        case TRANSFORM_8_STONY:
+        case TRANSFORM_C_SUB:
+        case TRANSFORM_D_MUMBO:
+        case TRANSFORM_E_GOLDENGOLIATH:
+        case TRANSFORM_F_DETONATOR:
+        case TRANSFORM_10_VAN:
+        case TRANSFORM_11_CLOCKWORK:
+        case TRANSFORM_12_TREXSMALL:
+        case TRANSFORM_13_TREXLARGE:
+            health = maxHealth;
+            break;
+        case TRANSFORM_A_BANJO:
+        case TRANSFORM_B_KAZOOIE:
+            if ((from == 0) != FALSE)
+            {
+                health = maxHealth;
+                transformation_setCurrentHealth((to == TRANSFORM_A_BANJO) ? TRANSFORM_B_KAZOOIE : TRANSFORM_A_BANJO, maxHealth);
+            }
+            else
+            {
+                health = D_8011B640[from].currentHealth / 2;
+                if (to == TRANSFORM_A_BANJO)
+                {
+                    health += D_8011B640[from].currentHealth % 2;
+                }
+                if (health == 0)
+                {
+                    health = 1;
+                }
+            }
+            break;
+    }
+    transformation_setCurrentHealth(to, health);
+}
 
 void transformation_setAllMaxHealth(void)
 {
@@ -104,7 +211,7 @@ void transformation_setAllMaxHealth(void)
 	s32 transformIdx;
 	s32 maxHealth;
 
-	numUpgrades = _gcextra_entrypoint_0();
+	numUpgrades = _gcextra_getHoneyUpgrades();
 	D_8012B420 = 0;
 	for (transformIdx = 0; transformIdx < 0x14; transformIdx++)
 	{
@@ -130,10 +237,10 @@ u8 transformation_getIcon(TransformationId arg0)
     return D_8011B640[arg0].uiIcon;
 }
 
-void func_800D5234(s32 arg0) {
+void transformation_setTransitionActive(s32 arg0) {
     D_8012B420 = arg0;
 }
 
-s32 func_800D5240(void) {
+s32 transformation_isTransitionActive(void) {
     return D_8012B420;
 }

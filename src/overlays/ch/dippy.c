@@ -37,39 +37,39 @@ extern s32 D_808016F0_chdippy;
 extern s32 D_80801734_chdippy;
 extern s32 D_8080174C_chdippy;
 
-void func_8080047C_chdippy(Actor*, s32, s32);
-void func_80800530_chdippy(Actor*);
-void func_80800654_chdippy(Actor*, s32);
-void func_80800800_chdippy(Actor*);
-void func_80800948_chdippy(Actor*);
-void func_80800990_chdippy(Actor*);
-void func_808009D8_chdippy(Actor*);
-void func_80800CBC_chdippy(Actor*, u32, u32);
-void func_80800D44_chdippy(Actor*);
-void func_80801200_chdippy();
+void chdippy_handleDialogueEnded(Actor*, s32, s32);
+void chdippy_updateInteraction(Actor*);
+void chdippy_setState(Actor*, s32);
+void chdippy_updateWalkingSounds(Actor*);
+void chdippy_updateSound(Actor*);
+void chdippy_playFootstepSound(Actor*);
+void chdippy_updateSplashEffects(Actor*);
+void chdippy_startCutscene(Actor*, u32, u32);
+void chdippy_stopCutscene(Actor*);
+void chdippy_initState();
 
 
-ActorData* chdippy_entrypoint_0()
+ActorData* chdippy_actor42D_getActorData()
 {
     return &D_80801580_chdippy;
 }
-ActorData* chdippy_entrypoint_1()
+ActorData* chdippy_actor441_getActorData()
 {
     return &D_808015C8_chdippy;
 }
 
-void func_80800018_chdippy(Actor* arg0)
+void chdippy_actor42D_init(Actor* arg0)
 {
     f32 sp2C[3];
     s32 pad;
     s32 var_a2;
 
-    var_a2 = _glcutDll_entrypoint_20() != 0;
+    var_a2 = _glcutDll_isSpecialCutsceneActive() != 0;
     if (var_a2 != 0)
     {
-        var_a2 = _chcredits_entrypoint_1() == 0x61;
+        var_a2 = _chcredits_getCurrentTextId() == 0x61;
     }
-    _gccubesearch_entrypoint_3(0x3AD, sp2C);
+    _gccubesearch_getPositionFromActorId(0x3AD, sp2C);
     arg0->unk70_25 = func_800CBC3C(sp2C) + 1;
     arg0->unk70_4 = 1;
     if (flag_getValue(FLAG_327_UNK) != 0)
@@ -84,133 +84,133 @@ void func_80800018_chdippy(Actor* arg0)
     {
         var_a2 = 1;
     }
-    func_80800654_chdippy(arg0, var_a2);
+    chdippy_setState(arg0, var_a2);
 }
 
-void func_808000D8_chdippy(Actor* arg0)
+void chdippy_updateState(Actor* arg0)
 {
     switch (arg0->unk70_10)
     {
     case 1:
-        func_80800530_chdippy(arg0);
+        chdippy_updateInteraction(arg0);
         return;
     case 3:
-        if (func_80101E14(arg0, 0.6f) != 0)
+        if (actor_isAnimAt(arg0, 0.6f) != 0)
         {
-            _chintrotext_entrypoint_1(0x18B9, 0xE, 1, 0);
+            _chintrotext_queueText(0x18B9, 0xE, 1, 0);
         }
-        func_80800800_chdippy(arg0);
-        if (func_80101DDC(arg0) != 0)
+        chdippy_updateWalkingSounds(arg0);
+        if (actor_isAnimStopped(arg0) != 0)
         {
-            _subaddiedialog_entrypoint_11(arg0->marker, 0x17E9, 6, arg0->position, 0xAC);
-            func_80800654_chdippy(arg0, 5);
+            _subaddiedialog_show(arg0->marker, 0x17E9, 6, arg0->position, 0xAC);
+            chdippy_setState(arg0, 5);
             return;
         }
     default:
         return;
     case 4:
-        func_80800948_chdippy(arg0);
-        if (func_80101DDC(arg0) != 0) 
+        chdippy_updateSound(arg0);
+        if (actor_isAnimStopped(arg0) != 0) 
         {
             if (flag_getValue(FLAG_327_UNK) != 0) 
             {
-                func_80800654_chdippy(arg0, 0xA);
+                chdippy_setState(arg0, 0xA);
                 return;
             }
-            _subaddiedialog_entrypoint_11(arg0->marker, 0x17EA, 7, arg0->position, 0xAC);
-            func_80800654_chdippy(arg0, 5);
+            _subaddiedialog_show(arg0->marker, 0x17EA, 7, arg0->position, 0xAC);
+            chdippy_setState(arg0, 5);
             return;
         }
         break;
     case 6:
-        if (func_80101DDC(arg0) != 0) 
+        if (actor_isAnimStopped(arg0) != 0) 
         {
-            func_80800D44_chdippy(arg0);
-            func_80800654_chdippy(arg0, 1);
+            chdippy_stopCutscene(arg0);
+            chdippy_setState(arg0, 1);
             return;
         }
         break;
     case 7:
-        func_80800990_chdippy(arg0);
-        if (func_80101DDC(arg0) != 0) 
+        chdippy_playFootstepSound(arg0);
+        if (actor_isAnimStopped(arg0) != 0) 
         {
-            _subaddiedialog_entrypoint_11(arg0->marker, 0x17EB, 6, arg0->position, 0xAC);
-            func_80800654_chdippy(arg0, 8);
+            _subaddiedialog_show(arg0->marker, 0x17EB, 6, arg0->position, 0xAC);
+            chdippy_setState(arg0, 8);
             return;
         }
         break;
     case 9:
-        if (func_80101DDC(arg0) != 0) 
+        if (actor_isAnimStopped(arg0) != 0) 
         {
-            func_80800D44_chdippy(arg0);
-            func_80800654_chdippy(arg0, 1);
+            chdippy_stopCutscene(arg0);
+            chdippy_setState(arg0, 1);
             return;
         }
         break;
     case 10:
-        func_808009D8_chdippy(arg0);
-        if (func_80101DDC(arg0) != 0) 
+        chdippy_updateSplashEffects(arg0);
+        if (actor_isAnimStopped(arg0) != 0) 
         {
-            _subaddiedialog_entrypoint_11(arg0->marker, 0x17EC, 6, arg0->position, 0xAC);
-            func_80800654_chdippy(arg0, 8);
+            _subaddiedialog_show(arg0->marker, 0x17EC, 6, arg0->position, 0xAC);
+            chdippy_setState(arg0, 8);
             return;
         }
         break;
     case 11:
-        if (func_80101DDC(arg0) != 0) 
+        if (actor_isAnimStopped(arg0) != 0) 
         {
-            _subaddiedialog_entrypoint_11(arg0->marker, 0x17ED, 7, arg0->position, 0xAC);
-            func_80800654_chdippy(arg0, 0xC);
+            _subaddiedialog_show(arg0->marker, 0x17ED, 7, arg0->position, 0xAC);
+            chdippy_setState(arg0, 0xC);
             return;
         }
         break;
     case 13:
-        if (func_80101DDC(arg0) != 0) 
+        if (actor_isAnimStopped(arg0) != 0) 
         {
-            func_80800D44_chdippy(arg0);
-            func_80800654_chdippy(arg0, 1);
+            chdippy_stopCutscene(arg0);
+            chdippy_setState(arg0, 1);
             return;
         }
         break;
     case 14:
-        func_80800990_chdippy(arg0);
-        if (func_80101DDC(arg0) != 0) 
+        chdippy_playFootstepSound(arg0);
+        if (actor_isAnimStopped(arg0) != 0) 
         {
-            func_80800654_chdippy(arg0, 0xF);
+            chdippy_setState(arg0, 0xF);
         }
         break;
     }
 }
 
-s32 func_80800374_chdippy(Actor* arg0, s32 arg1, s32 arg2)
+s32 chdippy_handleEvent(Actor* arg0, s32 arg1, s32 arg2)
 {
     switch (arg1)
     {
     case EVENT_2E_ACTOR_DIALOG_ENDED:
-        func_8080047C_chdippy(arg0, ((s16*)&arg2)[0], ((s16*)&arg2)[1]);
+        chdippy_handleDialogueEnded(arg0, ((s16*)&arg2)[0], ((s16*)&arg2)[1]);
         break;
     case 0xB:
         switch (arg2)
         {
         case 0x47:
-            func_80800654_chdippy(arg0, 7);
+            chdippy_setState(arg0, 7);
             return 4;
         case 0x37:
-            func_80800D44_chdippy(arg0);
-            if (_glcutDll_entrypoint_19(0x36U) != 0)
+            chdippy_stopCutscene(arg0);
+            if (_glcutDll_isCutsceneActive(0x36U) != 0)
             {
-                _glcutDll_entrypoint_17();
+                _glcutDll_finishMapTransition();
             }
             return 4;
         default:
             return 3;
         }
     case EVENT_95_ACTOR_SPAWNED:
-        if (_glcutDll_entrypoint_19(0x36U) != 0)
+        if (_glcutDll_isCutsceneActive(0x36U) != 0)
         {
             _subaddieDll_entrypoint_4(arg0, 1U);
-            func_80800654_chdippy(arg0, 2);
-            func_80800CBC_chdippy(arg0, 0x47U, 0x2030U);
+            chdippy_setState(arg0, 2);
+            chdippy_startCutscene(arg0, 0x47U, 0x2030U);
         }
         break;
     default:
@@ -219,65 +219,65 @@ s32 func_80800374_chdippy(Actor* arg0, s32 arg1, s32 arg2)
     return 1;
 }
 
-void func_8080047C_chdippy(Actor* arg0, s32 arg1, s32 arg2)
+void chdippy_handleDialogueEnded(Actor* arg0, s32 arg1, s32 arg2)
 {
     switch (arg1)
     {
     case 0x17E9:
-        func_80800654_chdippy(arg0, 6);
+        chdippy_setState(arg0, 6);
         return;
     case 0x17EA:
-        func_80800654_chdippy(arg0, 6);
+        chdippy_setState(arg0, 6);
         return;
     case 0x17EB:
-        func_80800654_chdippy(arg0, 0xA);
+        chdippy_setState(arg0, 0xA);
         return;
     case 0x17EC:
         collectable_setJiggySpawnedAndCollected(0x2AU, TYPE_1_JIGGY, 0U);
-        func_80800654_chdippy(arg0, 9);
+        chdippy_setState(arg0, 9);
         return;
     case 0x17ED:
-        func_80800654_chdippy(arg0, 0xD);
+        chdippy_setState(arg0, 0xD);
     default:
         return;
     }
 }
 
-void func_80800530_chdippy(Actor* arg0)
+void chdippy_updateInteraction(Actor* arg0)
 {
     u32 sp2C;
     f32 sp20[3];
 
     sp2C = character_getActiveIndex();
-    if ((func_8010D23C() != 0) && (character_isStable((s32)sp2C) != 0) && (character_includedInTransformMask((s32)sp2C, ALLOW_BK | ALLOW_BANJO | ALLOW_KAZOOIE) != 0) && (func_8010C500(arg0) != 0))
+    if ((player_hasTarget() != 0) && (character_isStable((s32)sp2C) != 0) && (character_includedInTransformMask((s32)sp2C, ALLOW_BK | ALLOW_BANJO | ALLOW_KAZOOIE) != 0) && (actor_isWithinActiveRegion(arg0) != 0))
     {
         if (flag_getValue(FLAG_328_UNK) == 0)
         {
-            func_80800654_chdippy((s32)arg0, 3);
+            chdippy_setState((s32)arg0, 3);
             return;
         }
-        if ((func_80016B30(0U, 1U) == 1) && (func_800F4BB8(sp2C, -1U, 0) != 0))
+        if ((controller_getButtonFrames(0U, 1U) == 1) && (character_canStartAction(sp2C, -1U, 0) != 0))
         {
-            func_8010D254(sp20);
-            if (func_800F20BC(character_getYaw(sp2C), func_800F1DF4(sp20, arg0->position), 60.0f) == 0)
+            player_getCachedCoords(sp20);
+            if (ml_isAngleWithin(character_getYaw(sp2C), ml_getYawBetween(sp20, arg0->position), 60.0f) == 0)
             {
-                func_800F5FE0((s32)sp2C);
+                character_clearButtonB((s32)sp2C);
                 return;
             }
             if (flag_getValue(FLAG_327_UNK) != 0) {
-                func_80800654_chdippy((s32)arg0, 0xB);
+                chdippy_setState((s32)arg0, 0xB);
                 return;
             }
-            func_80800654_chdippy((s32)arg0, 4);
+            chdippy_setState((s32)arg0, 4);
         }
     }
 }
 
-void func_80800654_chdippy(Actor* arg0, s32 arg1)
+void chdippy_setState(Actor* arg0, s32 arg1)
 {
     f32 sp1C[3];
 
-    _subaddieskeleton_entrypoint_3(arg0->marker, 5, &sp1C);
+    _subaddieskeleton_getReferenceOrActorPosition(arg0->marker, 5, &sp1C);
     func_80102424(arg0, arg1);
     arg0->unk64_16 = 1;
     switch (arg1)
@@ -288,79 +288,79 @@ void func_80800654_chdippy(Actor* arg0, s32 arg1)
         return;
     case 3:
         flag_setValueTrue(FLAG_328_UNK);
-        func_80800CBC_chdippy(arg0, 0x29U, 0x30U);
+        chdippy_startCutscene(arg0, 0x29U, 0x30U);
         return;
     case 4:
-        func_80800CBC_chdippy(arg0, 0x2EU, 0x30U);
+        chdippy_startCutscene(arg0, 0x2EU, 0x30U);
         return;
     case 5:
-        func_80800CBC_chdippy(arg0, 0x31U, 0x30U);
+        chdippy_startCutscene(arg0, 0x31U, 0x30U);
         return;
     case 6:
-        func_80800CBC_chdippy(arg0, 0x37U, 0x30U);
-        _subaddieaudioquick_entrypoint_2(arg0, sp1C, &D_80801610_chdippy);
+        chdippy_startCutscene(arg0, 0x37U, 0x30U);
+        _subaddieaudioquick_playSound(arg0, sp1C, &D_80801610_chdippy);
         return;
     case 7:
-        func_80800CBC_chdippy(arg0, 0x2EU, 0x30U);
+        chdippy_startCutscene(arg0, 0x2EU, 0x30U);
         return;
     case 8:
-        func_80800CBC_chdippy(arg0, 0x31U, 0x30U);
+        chdippy_startCutscene(arg0, 0x31U, 0x30U);
         return;
     case 9:
-        func_80800CBC_chdippy(arg0, 0x37U, 0x30U);
+        chdippy_startCutscene(arg0, 0x37U, 0x30U);
         return;
     case 10:
-        func_80800CBC_chdippy(arg0, 0x34U, 0x30U);
+        chdippy_startCutscene(arg0, 0x34U, 0x30U);
         return;
     case 11:
-        func_80800CBC_chdippy(arg0, 0x2EU, 0x30U);
+        chdippy_startCutscene(arg0, 0x2EU, 0x30U);
         return;
     case 12:
-        func_80800CBC_chdippy(arg0, 0x31U, 0x30U);
+        chdippy_startCutscene(arg0, 0x31U, 0x30U);
         return;
     case 13:
-        func_80800CBC_chdippy(arg0, 0x37U, 0x30U);
+        chdippy_startCutscene(arg0, 0x37U, 0x30U);
     default:
         return;
     }
 }
 
-void func_80800800_chdippy(Actor* arg0)
+void chdippy_updateWalkingSounds(Actor* arg0)
 {
     f32 sp34[3];
     f32 sp30;
     s32 sp2C;
 
-    sp30 = func_80101F24(arg0);
+    sp30 = actor_getAnimTimer(arg0);
     sp2C = func_8001211C();
-    _subaddieskeleton_entrypoint_3(arg0->marker, 5, sp34);
-    _subaddieaudioquick_entrypoint_4(arg0, sp34, &D_808014A0_chdippy, &D_80801688_chdippy);
-    _subaddieaudioquick_entrypoint_3(arg0, sp34, &D_80801480_chdippy, 0.43f);
-    _subaddieaudioquick_entrypoint_4(arg0, sp34, &D_8080164C_chdippy, &D_80801698_chdippy);
-    _subaddieaudioquick_entrypoint_3(arg0, sp34, &D_8080165C_chdippy, 0.9f);
-    _subaddieaudioquick_entrypoint_3(arg0, sp34, &D_8080166C_chdippy, 0.61f);
-    if ((sp30 > 0.61f) && (sp30 < 0.66f) && !(sp2C & 1) && (_subaddieskeleton_entrypoint_2(arg0->marker, 4, sp34) != 0)) {
-        func_800BBCB8(sp34, NULL, 1.0f, 1, &D_80801620_chdippy);
+    _subaddieskeleton_getReferenceOrActorPosition(arg0->marker, 5, sp34);
+    _subaddieaudioquick_playAtAnimTimes(arg0, sp34, &D_808014A0_chdippy, &D_80801688_chdippy);
+    _subaddieaudioquick_playAtAnimTime(arg0, sp34, &D_80801480_chdippy, 0.43f);
+    _subaddieaudioquick_playAtAnimTimes(arg0, sp34, &D_8080164C_chdippy, &D_80801698_chdippy);
+    _subaddieaudioquick_playAtAnimTime(arg0, sp34, &D_8080165C_chdippy, 0.9f);
+    _subaddieaudioquick_playAtAnimTime(arg0, sp34, &D_8080166C_chdippy, 0.61f);
+    if ((sp30 > 0.61f) && (sp30 < 0.66f) && !(sp2C & 1) && (_subaddieskeleton_tryGetReferencePosition(arg0->marker, 4, sp34) != 0)) {
+        particleEmitter_spawnFromCommands(sp34, NULL, 1.0f, 1, &D_80801620_chdippy);
     }
 }
 
-void func_80800948_chdippy(Actor* arg0)
+void chdippy_updateSound(Actor* arg0)
 {
     f32 sp1C[3];
 
-    _subaddieskeleton_entrypoint_3(arg0->marker, 5, sp1C);
-    _subaddieaudioquick_entrypoint_3(arg0, &sp1C, &D_80801480_chdippy, 0.4f);
+    _subaddieskeleton_getReferenceOrActorPosition(arg0->marker, 5, sp1C);
+    _subaddieaudioquick_playAtAnimTime(arg0, &sp1C, &D_80801480_chdippy, 0.4f);
 }
 
-void func_80800990_chdippy(Actor* arg0)
+void chdippy_playFootstepSound(Actor* arg0)
 {
     f32 sp1C[3];
 
-    _subaddieskeleton_entrypoint_3(arg0->marker, 5, sp1C);
-    _subaddieaudioquick_entrypoint_3(arg0, sp1C, &D_80801490_chdippy, 0.15f);
+    _subaddieskeleton_getReferenceOrActorPosition(arg0->marker, 5, sp1C);
+    _subaddieaudioquick_playAtAnimTime(arg0, sp1C, &D_80801490_chdippy, 0.15f);
 }
 
-void func_808009D8_chdippy(Actor* arg0)
+void chdippy_updateSplashEffects(Actor* arg0)
 {
     f32 sp8C[3];
     f32 sp88;
@@ -371,48 +371,48 @@ void func_808009D8_chdippy(Actor* arg0)
     s32 temp_v0;
     s32 i;
 
-    sp88 = func_80101F24(arg0);
-    _subaddieskeleton_entrypoint_3((s32)arg0->marker, 5, sp8C);
-    _subaddieaudioquick_entrypoint_4(arg0, sp8C, &D_808016A4_chdippy, &D_808016C4_chdippy);
-    _subaddieaudioquick_entrypoint_4(arg0, sp8C, &D_808016B4_chdippy, &D_808016DC_chdippy);
-    if (_subaddieskeleton_entrypoint_2(arg0->marker, 4, sp7C) && sp7C[1] < 1500.0f)
+    sp88 = actor_getAnimTimer(arg0);
+    _subaddieskeleton_getReferenceOrActorPosition((s32)arg0->marker, 5, sp8C);
+    _subaddieaudioquick_playAtAnimTimes(arg0, sp8C, &D_808016A4_chdippy, &D_808016C4_chdippy);
+    _subaddieaudioquick_playAtAnimTimes(arg0, sp8C, &D_808016B4_chdippy, &D_808016DC_chdippy);
+    if (_subaddieskeleton_tryGetReferencePosition(arg0->marker, 4, sp7C) && sp7C[1] < 1500.0f)
     {
-        _subaddieskeleton_entrypoint_2(arg0->marker, 5, sp8C);
+        _subaddieskeleton_tryGetReferencePosition(arg0->marker, 5, sp8C);
         sp8C[1] = 1500.0f;
-        func_800BBCB8(sp8C, NULL, 1.5f, 1, &D_808014B0_chdippy);
-        _subaddieskeleton_entrypoint_2(arg0->marker, 7, sp8C);
+        particleEmitter_spawnFromCommands(sp8C, NULL, 1.5f, 1, &D_808014B0_chdippy);
+        _subaddieskeleton_tryGetReferencePosition(arg0->marker, 7, sp8C);
         sp8C[1] = 1500.0f;
-        func_800BBCB8(sp8C, NULL, 1.5f, 1, &D_808014B0_chdippy);
+        particleEmitter_spawnFromCommands(sp8C, NULL, 1.5f, 1, &D_808014B0_chdippy);
     }
     if (sp88 > 0.3f && arg0->unk7C_12 && sp7C[1] > 1500.0f)
     {
         sp78 = rand_iBounded(0, 3);
         for (i = 0; i < 4; i++) {
-            _subaddieskeleton_entrypoint_2(arg0->marker, i + 5, sp48[i].f);
+            _subaddieskeleton_tryGetReferencePosition(arg0->marker, i + 5, sp48[i].f);
         }
         temp_v0 = func_800B53A4(1);
-        func_800BA994(temp_v0, -0x2D, arg0->rotation[1] - 25.0f, 0x19, -0x19, arg0->rotation[1] + 25.0f, 0x4B);
-        func_800BA5A8(temp_v0, 0x1200);
+        particleEmitter_setSphericalVelocityRange(temp_v0, -0x2D, arg0->rotation[1] - 25.0f, 0x19, -0x19, arg0->rotation[1] + 25.0f, 0x4B);
+        particleEmitter_setFlags(temp_v0, 0x1200);
         func_800BABB8(temp_v0, sp7C, NULL, 1.0f, &D_808014D8_chdippy);
-        func_800BA4D0(temp_v0, 0x5DC);
-        func_800BA544(temp_v0, &_chdippy_entrypoint_2);
-        func_800BA1D0(temp_v0, &sp48[D_808016E8_chdippy[sp78][0]], &sp48[D_808016E8_chdippy[sp78][1]], 1);
+        particleEmitter_setMinHeight(temp_v0, 0x5DC);
+        particleEmitter_setPositionCallback(temp_v0, &_chdippy_spawnSplash);
+        particleEmitter_emitAlongLine(temp_v0, &sp48[D_808016E8_chdippy[sp78][0]], &sp48[D_808016E8_chdippy[sp78][1]], 1);
     }
 }
 
-void chdippy_entrypoint_2(s32 arg0, f32* arg1)
+void chdippy_spawnSplash(s32 arg0, f32* arg1)
 {
-    func_800BBCB8(arg1, NULL, 1.2f, 1, &D_808014B0_chdippy);
+    particleEmitter_spawnFromCommands(arg1, NULL, 1.2f, 1, &D_808014B0_chdippy);
 }
 
-void func_80800CBC_chdippy(Actor* arg0, u32 arg1, u32 arg2)
+void chdippy_startCutscene(Actor* arg0, u32 arg1, u32 arg2)
 {
     if (arg0->unk64_20)
     {
         _capod_entrypoint_14();
         arg2 = arg2 | 0x2000;
     }
-    if (_glcutDll_entrypoint_19(0x36U) != 0)
+    if (_glcutDll_isCutsceneActive(0x36U) != 0)
     {
         arg2 |= 0x800;
     }
@@ -420,7 +420,7 @@ void func_80800CBC_chdippy(Actor* arg0, u32 arg1, u32 arg2)
     arg0->unk64_20 = 1;
 }
 
-void func_80800D44_chdippy(Actor* arg0)
+void chdippy_stopCutscene(Actor* arg0)
 {
     if (arg0->unk64_20)
     {
@@ -429,13 +429,13 @@ void func_80800D44_chdippy(Actor* arg0)
     }
 }
 
-void func_80800D84_chdippy(Actor* arg0)
+void chdippy_actor441_init(Actor* arg0)
 {
     arg0->unk64_16 = 0;
     (f32)arg0->actorData[1] = arg0->position[1];
 }
 
-void func_80800D9C_chdippy(Actor* arg0)
+void chdippy_updateStateEffects(Actor* arg0)
 {
     s32 sp54;
     f32 sp48[3];
@@ -450,11 +450,11 @@ void func_80800D9C_chdippy(Actor* arg0)
             break;
         case 2:
             timer_reachedZero(&arg0->unk58);
-            DIPPY_DATA(arg0)->unk0 = func_800F12D4(arg0->unk58, 0.0f, 6.0f, 0.0f, -2000.0f);
+            DIPPY_DATA(arg0)->unk0 = ml_mapEaseInOut_f(arg0->unk58, 0.0f, 6.0f, 0.0f, -2000.0f);
             arg0->position[1] = DIPPY_DATA(arg0)->unk0 + DIPPY_DATA(arg0)->unk4;
             if (arg0->unk58 > 1.0f)
             {
-                func_800BBCB8(arg0->position, arg0->position, 1.0f, 2, &D_808016F0_chdippy);
+                particleEmitter_spawnFromCommands(arg0->position, arg0->position, 1.0f, 2, &D_808016F0_chdippy);
             }
             else
             {
@@ -471,7 +471,7 @@ void func_80800D9C_chdippy(Actor* arg0)
                 if (timer_reachedZero_dupe(&DIPPY_DATA(arg0)->unkC) != 0)
                 {
                     DIPPY_DATA(arg0)->unkC = rand_fBounded(0.2f, 0.5f);
-                    func_8010D930(9, -1, arg0->position, &D_80801734_chdippy);
+                    sfxsource_playPooled(9, -1, arg0->position, &D_80801734_chdippy);
                 }
                 if (DIPPY_DATA(arg0)->unk8 < 15.0f)
                 {
@@ -493,59 +493,59 @@ void func_80800D9C_chdippy(Actor* arg0)
                     sp44 = func_800B53A4(sp54);
                     ml_vec3f_copy(sp48, arg0->position);
                     sp48[1] += 6000.0f;
-                    func_800BA5A8(sp44, 0x200);
-                    func_800BA714(sp44, 0x1F4, 0x1F4);
+                    particleEmitter_setFlags(sp44, 0x200);
+                    particleEmitter_setSpawnSphere(sp44, 0x1F4, 0x1F4);
                     func_800BABB8(sp44, sp48, NULL, 1.0f, &D_808014D8_chdippy);
-                    func_800BA4D0(sp44, 0x5DC);
-                    func_800BA544(sp44, &_chdippy_entrypoint_2);
-                    func_800BA22C(sp44, sp54);
+                    particleEmitter_setMinHeight(sp44, 0x5DC);
+                    particleEmitter_setPositionCallback(sp44, &_chdippy_spawnSplash);
+                    particleEmitter_emitN(sp44, sp54);
                 }
             }
             break;
         case 1:
         case 3:
-            sp40 = func_800BEA88(1);
-            _glid_entrypoint_0(sp40, 1, _chdippy_entrypoint_3, arg0->marker);
-            _glid_entrypoint_0(sp40, 2, _chdippy_entrypoint_3, arg0->marker);
+            sp40 = mapModel_getSectionId(1);
+            _glid_applyRangeCallbacks(sp40, 1, _chdippy_entrypoint_3, arg0->marker);
+            _glid_applyRangeCallbacks(sp40, 2, _chdippy_entrypoint_3, arg0->marker);
             if (arg0->unk79_4-- == 0)
             {
                 actor_mark_delete(arg0);
             }
             break;
     }
-    sp3C = func_800BEA88(1);
-    sp40 = _idworld_entrypoint_4(sp3C, 1);
+    sp3C = mapModel_getSectionId(1);
+    sp40 = _idworld_getSectionWobbleData(sp3C, 1);
     if (sp40 != 0)
     {
-        _idwibble_entrypoint_5(sp40, DIPPY_DATA(arg0)->unk0);
+        _idwibble_setOffset(sp40, DIPPY_DATA(arg0)->unk0);
     }
-    _glid_entrypoint_0(sp3C, 2, _chdippy_entrypoint_3, arg0->marker);
+    _glid_applyRangeCallbacks(sp3C, 2, _chdippy_entrypoint_3, arg0->marker);
 }
 
-s32 func_80801110_chdippy(Actor* arg0, s32 arg1, s32 arg2)
+s32 chdippy_updateEvent(Actor* arg0, s32 arg1, s32 arg2)
 {
     f32 sp34[3];
     switch (arg1)
     {
         case EVENT_95_ACTOR_SPAWNED:
         {
-            func_80801200_chdippy();
+            chdippy_initState();
             return 1;
         }
         case EVENT_1F_ACTOR_ONSCREEN:
         {
             if (arg0->unk64_16)
             {
-                func_801015D0(arg0);
+                actor_preDraw(arg0);
                 camera_getCoords(&sp34);
-                arg0->rotation[1] = func_800F1DF4(arg0->position, sp34);
+                arg0->rotation[1] = ml_getYawBetween(arg0->position, sp34);
                 if (arg0->unk58 < 3.0f)
                 {
-                    func_800DF500(1.0f, ml_map_f(arg0->unk58, 3.0f, 0.0f, 5.0f, 0.001f), 1.0f);
+                    modelRender_setAxisScale(1.0f, ml_map_f(arg0->unk58, 3.0f, 0.0f, 5.0f, 0.001f), 1.0f);
                 }
                 else
                 {
-                    func_800DF500(1.0f, 5.0f, 1.0f);
+                    modelRender_setAxisScale(1.0f, 5.0f, 1.0f);
                 }
             }
             return 1;
@@ -554,18 +554,18 @@ s32 func_80801110_chdippy(Actor* arg0, s32 arg1, s32 arg2)
     return 0;
 }
 
-void func_80801200_chdippy(Actor* arg0)
+void chdippy_initState(Actor* arg0)
 {
     s32 sp24;
 
-    sp24 = func_800BEA88(1);
-    if (_glcutDll_entrypoint_20() != 0)
+    sp24 = mapModel_getSectionId(1);
+    if (_glcutDll_isSpecialCutsceneActive() != 0)
     {
         arg0->unk79_4 = 2;
         (f32)arg0->actorData[0] = 0;
         func_80101FDC(arg0, 3U);
     }
-    else if (_glcutDll_entrypoint_19(0x36U) != 0)
+    else if (_glcutDll_isCutsceneActive(0x36U) != 0)
     {
         arg0->unk58 = 6.0f;
         func_80101FDC(arg0, 2U);
@@ -586,7 +586,7 @@ void func_80801200_chdippy(Actor* arg0)
         (f32)arg0->actorData[0] = 0;
         func_80101FDC(arg0, 3U);
     }
-    _idworldmake_entrypoint_1(sp24, 0x659, 1, 1);
+    _idworldmake_replaceId(sp24, 0x659, 1, 1);
     if (arg0->unk70_10 == 2)
     {
         func_800C4AF0(arg0->actorDataf, &D_8080174C_chdippy);

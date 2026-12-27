@@ -8,10 +8,10 @@
 #include "core2/1E78170.h"
 #include "core2/1EC8070.h"
 
-s32 _bapackctrl_entrypoint_1(PlayerState* self);
-void _bapackctrl_entrypoint_2(PlayerState*);
-void _bapackctrl_entrypoint_3(PlayerState*);
-void _bapackctrl_entrypoint_4(PlayerState*, s32);
-void _bapackctrl_entrypoint_5(PlayerState *self, s32);
+s32 _bapackctrl_getMode(PlayerState* self);
+void _bapackctrl_reset(PlayerState*);
+void _bapackctrl_init(PlayerState*);
+void _bapackctrl_setModeAndUpdatePose(PlayerState*, s32);
+void _bapackctrl_setMode(PlayerState *self, s32);
 
 #endif 

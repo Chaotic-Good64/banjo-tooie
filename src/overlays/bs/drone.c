@@ -11,12 +11,12 @@ typedef struct unkbsdrone {
 } UNKBSDRONE;
 extern UNKBSDRONE D_80800180_bsdrone[];
 
-s32 func_80800000_bsdrone(PlayerState* self)
+s32 bsdrone_findModeIndex(PlayerState* self)
 {
     s32 temp_v0;
     s32 var_a1;
 
-    temp_v0 = _badrone_entrypoint_3(self);
+    temp_v0 = _badrone_getState(self);
     var_a1 = 0;
     while (D_80800180_bsdrone[var_a1].unk0 != 0)
     {
@@ -27,27 +27,27 @@ s32 func_80800000_bsdrone(PlayerState* self)
     return 0;
 }
 
-void bsdrone_entrypoint_0(PlayerState* self)
+void bsdrone_initMode(PlayerState* self)
 {
-    _badrone_entrypoint_4(self);
-    D_80800180_bsdrone[func_80800000_bsdrone(self)].unk4(self);
+    _badrone_applyPendingState(self);
+    D_80800180_bsdrone[bsdrone_findModeIndex(self)].unk4(self);
 }
 
-void bsdrone_entrypoint_1(PlayerState* self)
+void bsdrone_updateMode(PlayerState* self)
 {
-    D_80800180_bsdrone[func_80800000_bsdrone(self)].unk8(self);
+    D_80800180_bsdrone[bsdrone_findModeIndex(self)].unk8(self);
 }
 
-void bsdrone_entrypoint_2(PlayerState* self)
+void bsdrone_endMode(PlayerState* self)
 {
-    D_80800180_bsdrone[func_80800000_bsdrone(self)].unkC(self);
+    D_80800180_bsdrone[bsdrone_findModeIndex(self)].unkC(self);
 }
 
-void bsdrone_entrypoint_3(PlayerState* self)
+void bsdrone_updateOptional(PlayerState* self)
 {
     void* (*temp_v1)(PlayerState*);
 
-    temp_v1 = D_80800180_bsdrone[func_80800000_bsdrone(self)].unk10;
+    temp_v1 = D_80800180_bsdrone[bsdrone_findModeIndex(self)].unk10;
     if (temp_v1 != NULL) {
         temp_v1(self);
     }

@@ -3,28 +3,28 @@
 extern s32 D_808004D0_bsbanpackwhack;
 extern BsScript D_8080050C_bsbanpackwhack[4];
 
-s32 func_80800000_bsbanpackwhack(f32* arg0, f32 arg1) {
-    s32 sp24 = func_800B5BE4(0xA);
-    func_800BA77C(sp24, 0, (s16)arg1, 0);
+s32 bsbanpackwhack_spawnImpact(f32* arg0, f32 arg1) {
+    s32 sp24 = graphics_getWeatherEmitter(0xA);
+    particleEmitter_setRotation(sp24, 0, (s16)arg1, 0);
     return func_800BABB8(sp24, arg0, 0, 1.0f, &D_808004D0_bsbanpackwhack);
 }
 
-void func_80800074_bsbanpackwhack(PlayerState * self, f32* arg1) {
-    s32 tmp_v0 = func_80800000_bsbanpackwhack(arg1, yaw_get(self));
-    func_800BA22C(tmp_v0, 1);
+void bsbanpackwhack_emitImpact(PlayerState * self, f32* arg1) {
+    s32 tmp_v0 = bsbanpackwhack_spawnImpact(arg1, yaw_get(self));
+    particleEmitter_emitN(tmp_v0, 1);
 }
 
-void bsbanpackwhack_entrypoint_0(PlayerState *self) {
+void bsbanpackwhack_exit(PlayerState *self) {
     baflag_clear(self, BA_FLAG_28);
     _babackpack_set_state(self, 1);
     func_800A0CD0(self, 1);
     baphysics_reset_terminal_velocity(self);
-    func_8009E474(self);
+    player_restoreHitSpheres(self);
 }
 
-void bsbanpackwhack_entrypoint_1(PlayerState *self) {
+void bsbanpackwhack_enter(PlayerState *self) {
     baanim_playForDuration_onceSmooth(self, 0xAF, 1.7f);
-    func_8009FFD8(self, 1, 1, 3, 6);
+    player_setUpdateTypes(self, 1, 1, 3, 6);
     self->unk16C = baphysics_get_target_horizontal_velocity(self);
     if (player_isStable(self)) {
         self->unk16C = self->unk16C * 0.7f;
@@ -33,11 +33,11 @@ void bsbanpackwhack_entrypoint_1(PlayerState *self) {
     baphysics_set_target_yaw(self, yaw_getIdeal(self));
     baphysics_set_terminal_velocity(self, -100.0f);
     baflag_set(self, BA_FLAG_5_HAS_PECKED);
-    func_8009E4AC(self);
+    player_saveHitSpheres(self);
     self->unk170 = 0.0f;
 }
 
-void bsbanpackwhack_entrypoint_2(PlayerState *self) 
+void bsbanpackwhack_update(PlayerState *self) 
 {
     BanjoStateId next_state = BS_STATE_0_INVALID;
     AnimCtrl* anctrl = baanim_getAnimCtrlPtr(self);
@@ -53,15 +53,15 @@ void bsbanpackwhack_entrypoint_2(PlayerState *self)
     baphysics_set_target_horizontal_velocity(self, self->unk16C);
 
     if (anctrl_isAt(anctrl, 0.23f)) {
-        func_8009DE38(self, 0x587, 1.0f);
+        basfx_play(self, 0x587, 1.0f);
     }
 
     if (anctrl_isAt(anctrl, 0.25f)) {
-        func_8009DF94(self, 0x3FF, 1.0f, 22000);
+        basfx_playSecondWithVolume(self, 0x3FF, 1.0f, 22000);
     }
 
     if (anctrl_isAt(anctrl, 0.5f)) {
-        func_8009DF94(self, 0x3FF, 0.8f, 22000);
+        basfx_playSecondWithVolume(self, 0x3FF, 0.8f, 22000);
     }
 
     if (_babackpack_get_state(self) == 2) 
@@ -69,17 +69,17 @@ void bsbanpackwhack_entrypoint_2(PlayerState *self)
         tmp_f0 = anctrl_getAnimTimer(anctrl);
         if ((0.23f < tmp_f0) && (tmp_f0 < 0.695f))
         {
-            _babackpack_entrypoint_6(self, sp28, 0);
-            func_80800074_bsbanpackwhack(self, sp28);
+            _babackpack_getCarryPoint(self, sp28, 0);
+            bsbanpackwhack_emitImpact(self, sp28);
         }
     }
 
     if (self->unk170 != 0.0f) 
     {
         self->unk170 = 0.0f;
-        func_8009E55C(self, 2, 50.0f);
-        func_8009E4E0(self, 2, _babackpack_entrypoint_5);
-        func_8009E5A4(self, 2, 4);
+        player_setHitSphereRadius(self, 2, 50.0f);
+        player_setHitSpherePositionCallback(self, 2, _babackpack_getRefPoint);
+        player_setHitSphereModelPoint(self, 2, 4);
     }
 
     if (anctrl_isAt(anctrl, 0.1649f)) {
@@ -91,7 +91,7 @@ void bsbanpackwhack_entrypoint_2(PlayerState *self)
 
     if (anctrl_isAt(anctrl, 0.8247f)) {
         baflag_clear(self, BA_FLAG_28);
-        func_8009E4E0(self, 2, NULL);
+        player_setHitSpherePositionCallback(self, 2, NULL);
         _babackpack_set_state(self, 1);
         func_800A0CD0(self, 1);
     }
@@ -114,6 +114,6 @@ void bsbanpackwhack_entrypoint_2(PlayerState *self)
     bs_setState(self, next_state);
 }
 
-BsScript bsbanpackwhack_entrypoint_3(BsScriptType type) {
+BsScript bsbanpackwhack_getScript(BsScriptType type) {
     return D_8080050C_bsbanpackwhack[type];
 }

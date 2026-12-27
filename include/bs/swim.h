@@ -36,9 +36,9 @@
 #include "core2/anctrl.h"
 #include "player.h"
 #include "bs.h"
-extern BsScript _bsswim_entrypoint_0(BsScriptType);
-extern BsScript _bsswim_entrypoint_1(BsScriptType);
-BsScript _bsswim_entrypoint_2(BsScriptType);
+extern BsScript _bsswim_swimIdle_getScript(BsScriptType);
+extern BsScript _bsswim_swimPaddle_getScript(BsScriptType);
+BsScript _bsswim_state77_getScript(BsScriptType);
 BsScript _bsswim_entrypoint_3(BsScriptType);
 
 #endif // __BS_SWIM__

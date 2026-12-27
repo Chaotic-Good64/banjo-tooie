@@ -29,26 +29,26 @@
 #include "core2/1ECE0B0.h"
 #include "su/dialog.h"
 #include "su/baddiefind.h"
-// bssplitup_entrypoint_0
-// bssplitup_entrypoint_1
-// bssplitup_entrypoint_2
-// bssplitup_entrypoint_3
-// func_8080012C_bssplitup
-// bssplitup_entrypoint_4
-// bssplitup_entrypoint_5
-// bssplitup_entrypoint_6
-// bssplitup_entrypoint_7
-// bssplitup_entrypoint_8
-// bssplitup_entrypoint_9
+// bssplitup_startBanjoTransform
+// bssplitup_updateBanjoTransform
+// bssplitup_startSplitTransform
+// bssplitup_stateB9_getScript
+// bssplitup_setSplitPhase
+// bssplitup_startKazooieTransform
+// bssplitup_updateKazooieTransform
+// bssplitup_spawnSplitCharacter
+// bssplitup_stateBA_getScript
+// bssplitup_startIdle
+// bssplitup_updateIdle
 void bssplitup_entrypoint_10(PlayerState* arg0);
 // bssplitup_entrypoint_11
-// bssplitup_entrypoint_12
-// bssplitup_entrypoint_13
-void bssplitup_entrypoint_14(PlayerState* arg0);
-BsScript _bssplitup_entrypoint_15(BsScriptType);
-// bssplitup_entrypoint_16
-// bssplitup_entrypoint_17
-void bssplitup_entrypoint_18(PlayerState* arg0);
-BsScript _bssplitup_entrypoint_19(BsScriptType);
+// bssplitup_startBackwardDash
+// bssplitup_updateBackwardDash
+void bssplitup_state6A_end(PlayerState* arg0);
+BsScript _bssplitup_state6A_getScript(BsScriptType);
+// bssplitup_startForwardDash
+// bssplitup_updateForwardDash
+void bssplitup_state69_end(PlayerState* arg0);
+BsScript _bssplitup_state69_getScript(BsScriptType);
 
 #endif // __BS_SPLITUP__

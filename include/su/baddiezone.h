@@ -3,6 +3,6 @@
 
 #include "common.h"
 
-void _subaddiezone_entrypoint_0(Actor*);
+void _subaddiezone_update(Actor*);
 
 #endif

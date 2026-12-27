@@ -3,6 +3,6 @@
 
 #include "common.h"
 
-void func_800A51C0();
+void playerCamera_start();
 
 #endif // __CORE2_1E7EAB0_H__

@@ -36,24 +36,24 @@ typedef enum ShoeTypes {
 } ShoeType;
 
 //Get Type of shoe being worn
-ShoeType _bashoes_entrypoint_1(PlayerState *self);
+ShoeType _bashoes_getType(PlayerState *self);
 s32 _bashoes_entrypoint_2(PlayerState *self);
-void _bashoes_entrypoint_3(PlayerState*);
-void _bashoes_entrypoint_4(PlayerState*);
-void _bashoes_entrypoint_5(PlayerState *self, s32);
-void _bashoes_entrypoint_6(PlayerState *self, s32);
-void _bashoes_entrypoint_7(s32, s32 *);
-void _bashoes_entrypoint_8(s32, s32 *);
-s32 _bashoes_entrypoint_9(PlayerState*);
-void _bashoes_entrypoint_10(PlayerState*, f32);
+void _bashoes_reset(PlayerState*);
+void _bashoes_init(PlayerState*);
+void _bashoes_setExpirySuppressed(PlayerState *self, s32);
+void _bashoes_setState(PlayerState *self, s32);
+void _bashoes_setEffectCallback(s32, s32 *);
+void _bashoes_setEffectUpdater(s32, s32 *);
+s32 _bashoes_isSplineTimerActive(PlayerState*);
+void _bashoes_setSplineTimer(PlayerState*, f32);
 void _bashoes_entrypoint_11(PlayerState*, f32*);
-void _bashoes_entrypoint_13(PlayerState*);
-void _bashoes_entrypoint_14(PlayerState *self);
-void _bashoes_entrypoint_15();
-void _bashoes_entrypoint_16(PlayerState *self);
-void _bashoes_entrypoint_17(PlayerState *self);
+void _bashoes_updateState(PlayerState*);
+void _bashoes_resetOutsideShoeState(PlayerState *self);
+void _bashoes_initActiveState();
+void _bashoes_spawnShoeEffect(PlayerState *self);
+void _bashoes_spawnJumpEffect(PlayerState *self);
 void _bashoes_entrypoint_18(PlayerState *self);
 void _bashoes_entrypoint_19(PlayerState *self);
-void _bashoes_entrypoint_20(PlayerState *self);
+void _bashoes_spawnShoeDust(PlayerState *self);
 
 #endif // __BA_SHOES_H__

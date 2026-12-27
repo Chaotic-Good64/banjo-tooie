@@ -4,11 +4,11 @@ s32 chlavaarchgrillswitch_eventHandler(s32 arg0, s32 arg1, s32 arg2)
 {
     return 0;
 }
-void func_80800014_chlavaarchgrillswitch(s32 arg0) 
+void chlavaarchgrillswitch_init(s32 arg0) 
 {
 }
 extern ActorData D_80800030_chlavaarchgrillswitch;
-ActorData* chlavaarchgrillswitch_entrypoint_0()
+ActorData* chlavaarchgrillswitch_getActorData()
 {
     return &D_80800030_chlavaarchgrillswitch;
 }

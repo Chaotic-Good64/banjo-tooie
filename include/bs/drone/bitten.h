@@ -28,15 +28,15 @@
 #include "core2/anctrl.h"
 #include "player.h"
 
-void _bsdronebitten_entrypoint_0(PlayerState*);
-void _bsdronebitten_entrypoint_1(PlayerState*);
+void _bsdronebitten_exit(PlayerState*);
+void _bsdronebitten_enterFall(PlayerState*);
 void _bsdronebitten_entrypoint_2(PlayerState*);
-void _bsdronebitten_entrypoint_3(PlayerState*);
-f32 _bsdronebitten_entrypoint_4(PlayerState*, f32);
-void _bsdronebitten_entrypoint_5(PlayerState*, f32*, f32);
-void _bsdronebitten_entrypoint_6(PlayerState*);
-void _bsdronebitten_entrypoint_7(PlayerState*);
+void _bsdronebitten_updateFall(PlayerState*);
+f32 _bsdronebitten_easeProgress(PlayerState*, f32);
+void _bsdronebitten_offsetTarget(PlayerState*, f32*, f32);
+void _bsdronebitten_exitFirstPerson(PlayerState*);
+void _bsdronebitten_enterGoto(PlayerState*);
 void _bsdronebitten_entrypoint_8(PlayerState*);
-void _bsdronebitten_entrypoint_9(PlayerState*);
+void _bsdronebitten_updateGoto(PlayerState*);
 
 #endif // __BS_DRONE_BITTEN__

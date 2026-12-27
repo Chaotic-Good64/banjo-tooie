@@ -3,7 +3,7 @@
 
 #include "common.h"
 
-void func_800AA00C();
-s32 func_800AA0B8();
+void jiggyscore_resetSelection();
+s32 jiggyscore_isSelectionFinished();
 
 #endif

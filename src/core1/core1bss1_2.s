@@ -25,10 +25,10 @@ dlabel D_8007D160
 dlabel D_8007D170
 /* 1E94CA0 8007D170 */ .space 0x690
 
-dlabel D_8007D800
+dlabel crash_cursorX
 /* 1E95330 8007D800 */ .space 0x04
 
-dlabel D_8007D804
+dlabel crash_cursorY
 /* 1E95334 8007D804 */ .space 0x08
 
 dlabel D_8007D80C
@@ -85,16 +85,16 @@ dlabel D_8007DB78
 dlabel D_8007DB79
 /* 1E956A9 8007DB79 */ .space 0x07
 
-dlabel D_8007DB80
+dlabel crash_active
 /* 1E956B0 8007DB80 */ .space 0xC08
 
-dlabel D_8007E788
+dlabel crash_thread
 /* 1E962B8 8007E788 */ .space 0x1B0
 
 dlabel D_8007E938
 /* 1E96468 8007E938 */ .space 0x10
 
-dlabel D_8007E948
+dlabel crash_info
 /* 1E96478 8007E948 */ .space 0x04
 
 dlabel D_8007E94C

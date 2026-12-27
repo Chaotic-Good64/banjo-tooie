@@ -33,21 +33,21 @@
 #include "su/fade.h"
 
 MapId map_getCurrent(void);
-void func_800E9F20(s32, s32);
-s32 func_800EA068(s32);
-s32 func_800EA090(void);
-s32 func_800EA09C();
-void func_800EA0A8();
-s32 func_800EA0CC(s32, s32, s32);
-void func_800EA148(s32);
-s32 func_800EA170();
-void func_800EA334(s32);
+void map_drawWorld(s32, s32);
+s32 map_hasSectionFlag(s32);
+s32 map_getReturnMap(void);
+s32 map_getUpdateState();
+void map_freeWorld();
+void map_loadWorld(s32 arg0, s32 arg1, s32 arg2);
+void map_setUpdateState(s32);
+s32 map_update();
+void map_setUpdateEnabled(s32);
 void func_800EA34C(s32);
-s32 func_800EA358(void);
-void func_800EA45C();
-void func_800EA51C();
-int func_800EB15C(ActorMarker* arg0);
-void func_800EB210(ActorMarker*, ActorMarker*, s32);
-void func_800EB2DC(ActorMarker*, ActorMarker*, s32);
+s16 map_isDrawEnabled(void);
+void map_savePlatformRiderOffsets();
+void map_moveRidersWithPlatforms();
+int actorMarker_canCollide(ActorMarker* arg0);
+void marker_callCollisionCallback(ActorMarker*, ActorMarker*, s32);
+void actorMarker_dispatchCollision(ActorMarker *arg0, s32 arg1, s32 arg2);
 
 #endif

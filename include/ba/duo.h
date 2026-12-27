@@ -37,15 +37,15 @@
 #include "su/restart.h"
 
 s32 _duo_getOtherCharacter(PlayerState*);
-s32 _baduo_entrypoint_3(PlayerState*);
-s32 _baduo_entrypoint_4(PlayerState*);
+s32 _baduo_isSplitAllowed(PlayerState*);
+s32 _baduo_isSwapAllowed(PlayerState*);
 void _baduo_entrypoint_5(PlayerState*);
-void _baduo_entrypoint_6(PlayerState*);
-extern void _baduo_entrypoint_7(PlayerState *self, s32);
-void _baduo_entrypoint_8(PlayerState* self, f32* arg1);
-extern void _baduo_entrypoint_12(PlayerState *self);
-void _baduo_entrypoint_13(PlayerState*);
-void _baduo_entrypoint_16(PlayerState*);
-void _baduo_entrypoint_21(PlayerState*);
+void _baduo_init(PlayerState*);
+extern void _baduo_setState(PlayerState *self, s32);
+void _baduo_setSoloSpawnPosition(PlayerState* self, f32* arg1);
+extern void _baduo_swapCharacters(PlayerState *self);
+void _baduo_updateRejoin(PlayerState*);
+void _baduo_splitCharacters(PlayerState*);
+void _baduo_startTalonTorpedo(PlayerState*);
 
 #endif // __BA_DUO_H__

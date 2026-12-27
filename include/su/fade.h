@@ -3,6 +3,6 @@
 
 #include "common.h"
 
-void _sufade_entrypoint_1(GraphicsBuffers*);
+void _sufade_drawColors(GraphicsBuffers*);
 
 #endif

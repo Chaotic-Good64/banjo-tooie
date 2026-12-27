@@ -56,9 +56,9 @@
 #include "core2/anctrl.h"
 #include "player.h"
 
-void _bstnt_entrypoint_2(PlayerState*);
-void _bstnt_entrypoint_3(PlayerState*);
-void _bstnt_entrypoint_4(PlayerState*);
-s32 _bstnt_entrypoint_8(PlayerState*);
+void _bstnt_exit(PlayerState*);
+void _bstnt_enter(PlayerState*);
+void _bstnt_updateFlash(PlayerState*);
+s32 _bstnt_canExplode(PlayerState*);
 
 #endif // __BS_TNT__

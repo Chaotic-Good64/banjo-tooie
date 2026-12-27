@@ -3,6 +3,6 @@
 
 #include "common.h"
 
-void func_800D2A44(GraphicsBuffers*);
+void mapFog_update(GraphicsBuffers*);
 
 #endif

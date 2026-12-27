@@ -29,18 +29,18 @@ typedef struct {
     f32 unk1C;
 }PickupsData;
 
-s32* _chpickups_entrypoint_0(void);
-s32* _chpickups_entrypoint_1(void);
-s32* _chpickups_entrypoint_2(void);
-s32* _chpickups_entrypoint_3(void);
-s32* _chpickups_entrypoint_4(void);
-s32* _chpickups_entrypoint_5(void);
-s32* _chpickups_entrypoint_6(void);
-s32* _chpickups_entrypoint_7(void);
-s32* _chpickups_entrypoint_8(void);
-s32* _chpickups_entrypoint_9(void);
-s32* _chpickups_entrypoint_10(void);
+s32* _chpickups_actor1D9_getActorData(void);
+s32* _chpickups_actor3CA_getActorData(void);
+s32* _chpickups_actor3CB_getActorData(void);
+s32* _chpickups_actor481_getActorData(void);
+s32* _chpickups_actor4E2_getActorData(void);
+s32* _chpickups_actor4E3_getActorData(void);
+s32* _chpickups_actor4E4_getActorData(void);
+s32* _chpickups_actor4D7_getActorData(void);
+s32* _chpickups_actor515_getActorData(void);
+s32* _chpickups_actor516_getActorData(void);
+s32* _chpickups_actor4B7_getActorData(void);
 
-void func_80800110_chpickups(Actor* arg0);
+void chpickups_collect(Actor* arg0);
 
 #endif

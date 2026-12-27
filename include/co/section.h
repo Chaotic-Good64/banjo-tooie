@@ -3,6 +3,6 @@
 
 #include "common.h"
 
-s32 _cosection_entrypoint_1();
+s32 _cosection_getInitialGameSection();
 
 #endif

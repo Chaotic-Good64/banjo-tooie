@@ -22,24 +22,24 @@
 #include "core2/1EDFED0.h"
 #include "core2/1EE1510.h"
 
-void func_800CF870(s32);
-s32 func_800CF87C();
-void func_800CF9E4(s32, s32, s32);
+void collectable_setLevelIndexStart(s32);
+s32 collectable_getLevelIndexStart();
+void collectable_setLightParams(s32, s32, s32);
 s32 collectable_setJinjoPattern();
-void func_800CFBC8(Actor*, s32, CollectableId, s32);
+void collectable_sendSpawnEvents(Actor*, s32, CollectableId, s32);
 s32 collectable_getTotalInLevel(CollectableId, s32);
-s32 func_800CFFBC(s32, CollectableId);
+s32 collectable_isValidIdx(s32, CollectableId);
 //Get Total Number of Given Object
 s32 collectable_getCollectedInLevel(CollectableId, s32);
-s32 collectable_getCollected(s16 a0);
-void func_800D053C(u32, u32);
+s32 collectable_getCollected(CollectableId);
+void collectable_setSpawnMapForJiggy(u32, u32);
 void collectable_setMapForJiggy(s32, CollectableId, s16);
 void collectable_setMarkerForJiggy(s32, CollectableId, ActorMarker*);
 ActorMarker* collectable_getMarkerForJiggy(s32, CollectableId);
-s16 func_800D0684(s32, CollectableId);
+s16 collectable_getSpawnMapForJiggy(s32, CollectableId);
 //Get Associated Level Id of given item
-s32 func_800D06D4(s32 itemIndex, CollectableId itemType);
-void func_800D0778(s32, s32, f32*);
+s32 collectable_getItemFlag(s32 itemIndex, CollectableId itemType);
+void collectable_setCoordsForJiggy(s32, s32, f32*);
 void collectable_getJiggyCoords(s32, CollectableId, f32*);
 //Check if collectable is valid type
 s32 collectable_getStartIdx(CollectableId itemType);
@@ -58,15 +58,15 @@ s32 collectable_getJinjoColor(s32);
 ActorMarker* collectable_itemSetup(s32, f32*, s32, ActorMarker*);
 //Spawn Collectable
 void collectable_spawnItem(u32, CollectableId, f32*, u32, ActorMarker*);
-void func_800D10D4(s32, CollectableId, f32[3], s32, s32);
+ActorMarker *collectable_spawnUncollectedItem(s32, CollectableId, f32[3], s32, s32);
 //Despawn Collectable
-void func_800D119C(s32, CollectableId);
+void collectable_despawn(s32, CollectableId);
 void collectable_getJiggyActorPosition(s32, CollectableId, f32*);
-void func_800D1254(s32, CollectableId, f32*);
+void collectable_setJiggyActorPosition(s32, CollectableId, f32*);
 //Get Total Number of Jinjos of Type
 s32 collectable_getNumJinjoOfColor(u32);
 //Get Total Number of Jinjos Collected of Type
 s32 collectable_getNumJinjoCollectedColor(s32 JinjoColor);
-s32 func_800D13E8(s32, s32);
+s32 collectable_findNoteIndexByColor(s32, s32);
 
 #endif

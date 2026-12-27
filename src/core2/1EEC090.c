@@ -7,12 +7,32 @@ s32 func_801127A0()
 
 void func_801127A8(PlayerState* arg0, f32* arg1)
 {
-    func_80112550(arg0, arg1);
+    bacamera_getCharacterFocus(arg0, arg1);
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EEC090/func_801127C8.s")
+f32 comusic_stepTowardsDistance(f32, f32 *, f32, f32, f32, f32);
 
-void func_801128D4(f32 arg0, f32* arg1, f32* arg2, f32 arg3, f32 arg4, f32 arg5) {
+void bacamera_updateYaw(f32 arg0, f32 *arg1, f32 *arg2, f32 arg3, f32 arg4) {
+    f32 sp2C;
+    f32 sp28;
+    f32 sp24;
+
+    sp2C = ml_balancedNormalizeAngle_diff_f(arg0, *arg1);
+    sp28 = mlAbsF(sp2C);
+    if (sp28 > 0.1f) {
+        sp24 = comusic_stepTowardsDistance(sp2C, arg2, 1000.0f, -560.0f, 75.0f, time_getDelta());
+        if (sp28 < mlAbsF(sp24) && *arg2 * sp2C > 0.0f) {
+            sp24 = sp2C;
+            *arg2 = 0.0f;
+        }
+        *arg1 = ml_normalizeAngle_f(*arg1 + sp24);
+    } else {
+        *arg2 = 0.0f;
+        *arg1 = arg0;
+    }
+}
+
+void bacamera_updateYawSpeed(f32 arg0, f32* arg1, f32* arg2, f32 arg3, f32 arg4, f32 arg5) {
     f32 phi_f0;
     f32 sp38;
     s32 pad34;
@@ -26,7 +46,7 @@ void func_801128D4(f32 arg0, f32* arg1, f32* arg2, f32 arg3, f32 arg4, f32 arg5)
     sp30 = time_getDelta();
     sp38 = ml_balancedNormalizeAngle_diff_f(arg0, *arg1);
     if (mlAbsF(sp38) < arg5) {
-        *arg2 = func_800F1344(sp38, 0.0f, arg5, 10.0f, arg4);
+        *arg2 = ml_mapRangeAbs_f(sp38, 0.0f, arg5, 10.0f, arg4);
     }
     else {
         phi_f0 = arg3 * sp30;
@@ -52,93 +72,130 @@ void func_801128D4(f32 arg0, f32* arg1, f32* arg2, f32 arg3, f32 arg4, f32 arg5)
     *arg1 = ml_normalizeAngle_f(*arg1 + sp2C);
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EEC090/func_80112A84.s")
+void camera_setYawSpeed(PlayerState *self, f32);
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EEC090/func_80112C3C.s")
+typedef struct {
+    u8 pad0[0xC];
+    s16 unkC;
+    s16 unkE;
+    f32 unk10;
+    f32 unk14;
+    f32 unk18;
+    f32 unk1C;
+    f32 unk20;
+} Struct_1EEC090_2A84;
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EEC090/func_80112D08.s")
+void bacamera_setRotationLimits(Struct_1EEC090 *, s32, f32, f32);
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EEC090/func_80112D2C.s")
+void bacamera_updateTargetRotation(Struct_1EEC090 *arg0) {
+    s32 sp6C;
+    f32 sp68;
+    f32 sp64;
+    f32 sp58[3];
+    f32 sp4C[3];
+    f32 sp40[3];
+    f32 sp38[2];
+    s32 sp34;
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EEC090/func_80112D90.s")
-
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EEC090/func_80112E50.s")
-
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EEC090/func_80112E84.s")
-
-s32 func_80112E90() 
-{
-    return 0x80;
+    if (arg0->unk60->unkC != 0) {
+        sp6C = 5;
+        ((Struct_1EEC090_2A84 *) arg0->unk60)->unk1C += time_getDelta();
+        func_801127A8(arg0, sp58);
+        bacamera_getPosition(arg0, sp40);
+        ml_getdiff_vec3f(sp4C, sp40, sp58);
+        ml_getPitchYawFromVector(sp4C, sp38);
+        if (((Struct_1EEC090_2A84 *) arg0->unk60)->unk20 < ((Struct_1EEC090_2A84 *) arg0->unk60)->unk1C) {
+            sp38[1] = arg0->unk60->unk10;
+        }
+        sp34 = mlAbsF(arg0->unk60->unk10 - sp38[1]) < 1.0f;
+        sp68 = arg0->unk60->unk14;
+        sp64 = arg0->unk60->unk10;
+        if (arg0->unk60->unkC == 1) {
+            bacamera_updateYaw(arg0->unk60->unk10, &arg0->unk60->unk14, &((Struct_1EEC090_2A84 *) arg0->unk60)->unk18, 50.0f, 3.0f);
+            camera_setYawSpeed(arg0, 0.0f);
+        } else {
+            bacamera_updateYawSpeed(arg0->unk60->unk10, &arg0->unk60->unk14, &((Struct_1EEC090_2A84 *) arg0->unk60)->unk18, 800.0f, 160.0f, 100.0f);
+            camera_setYawSpeed(arg0, 0.0f);
+        }
+        if (sp34) {
+            arg0->unk60->unkC = 0;
+            arg0->unk60->unkE = 0;
+        }
+    } else {
+        sp6C = 0;
+        sp64 = 0.0f;
+        sp68 = 0.0f;
+    }
+    bacamera_setRotationLimits(arg0, sp6C, sp68, sp64);
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EEC090/func_80112E98.s")
+f32 ml_clampAngle_f(f32, f32, f32);
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EEC090/func_8011309C.s")
+f32 bacamera_clampRotation(Struct_1EEC090 *obj, f32 arg1) {
+    Struct_1EEC090_60 *p = obj->unk60;
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EEC090/func_8011329C.s")
-
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EEC090/func_80113320.s")
-
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EEC090/func_8011337C.s")
-
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EEC090/func_80113410.s")
-
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EEC090/func_8011347C.s")
-
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EEC090/func_8011349C.s")
-
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EEC090/func_801134F0.s")
-
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EEC090/func_801135D0.s")
-
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EEC090/func_80113640.s")
-
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EEC090/func_80113688.s")
-
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EEC090/func_801137E4.s")
-
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EEC090/func_801138A0.s")
-
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EEC090/func_801138F4.s")
-
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EEC090/func_8011396C.s")
-
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EEC090/func_80113978.s")
-
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EEC090/func_80113D30.s")
-
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EEC090/func_80113FF0.s")
-
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EEC090/func_8011413C.s")
-
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EEC090/func_80114184.s")
-
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EEC090/func_801143A4.s")
-
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EEC090/func_80114444.s")
-
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EEC090/func_8011447C.s")
-
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EEC090/func_8011458C.s")
-
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EEC090/func_80114774.s")
-
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EEC090/func_8011490C.s")
-
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EEC090/func_80114BD4.s")
-
-void func_80114C7C(void* arg0) 
-{
-    heap_free(arg0);
+    switch (p->unk8) {
+        case 1:
+        case 2:
+        case 5:
+            arg1 = ml_clampAngle_f(arg1, p->unk0, p->unk4);
+            break;
+        case 3:
+            if (ml_balancedNormalizeAngle_diff_f(arg1, p->unk0) < 0.0f) {
+                arg1 = obj->unk60->unk0;
+            }
+            break;
+        case 4:
+            if (ml_balancedNormalizeAngle_diff_f(arg1, p->unk0) > 0.0f) {
+                arg1 = obj->unk60->unk0;
+            }
+            break;
+    }
+    return arg1;
 }
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EEC090/func_80114C9C.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EEC090/func_80114CB0.s")
-
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EEC090/func_80114CC0.s")
-
-void* func_80114CD4(void* arg0) 
-{
-    return defrag(arg0);
+void bacamera_setRotationLimits(Struct_1EEC090 *obj, s32 arg1, f32 arg2, f32 arg3) {
+    obj->unk60->unk8 = arg1;
+    obj->unk60->unk0 = arg2;
+    obj->unk60->unk4 = arg3;
 }
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EEC090/func_80114CF4.s")
+
+void bacamera_updateYawToFocus(Struct_1EEC090 *arg0) {
+    f32 sp34[3];
+    f32 sp28[3];
+    f32 sp1C[3];
+    bacamera_getPosition((s32)arg0, sp34);
+    func_801127A8((PlayerState *)arg0, sp1C);
+    ml_getdiff_vec3f(sp28, sp34, sp1C);
+    ml_getYawFromVector(sp28, &arg0->unk60->unk14);
+    arg0->unk60->unk18 = 0.0f;
+}
+
+void bacamera_startTurn(Struct_1EEC090 *obj, f32 arg1, f32 arg2, s32 arg3, s32 arg4) {
+    Struct_1EEC090_60 *p = obj->unk60;
+
+    if (arg4 >= p->unkE) {
+        if (arg3 != p->unkC) {
+            bacamera_updateYawToFocus(obj);
+            p = obj->unk60;
+        }
+        p->unk10 = arg1;
+        obj->unk60->unk1C = 0.0f;
+        p = obj->unk60;
+        obj->unk60->unk20 = (mlAbsF(ml_balancedNormalizeAngle_diff_f(p->unk10, p->unk14)) * 1.2f) / arg2;
+        obj->unk60->unkC = arg3;
+        obj->unk60->unkE = arg4;
+    }
+}
+
+void bacamera_offsetYaw(Struct_1EEC090 *obj, f32 arg1, s32 arg2) {
+    Struct_1EEC090_60 *p = obj->unk60;
+
+    if (p->unkC != 0 && arg2 == p->unkE) {
+        p->unk10 = p->unk14 + arg1;
+    }
+}
+
+s16 bacamera_getTurnMode(Struct_1EEC090 *obj) {
+    return obj->unk60->unkC;
+}

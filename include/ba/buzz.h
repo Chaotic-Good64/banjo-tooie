@@ -12,13 +12,13 @@ typedef struct ba_buzz_s {
     f32 unk14;
 } BaBuzz;
 
-s32 babuzz_entrypoint_0(void);
-f32 func_80800008_babuzz(f32);
-f32 func_80800074_babuzz(f32, f32, f32);
-void _babuzz_entrypoint_1(PlayerState*);
-void _babuzz_entrypoint_2(PlayerState*);
-void _babuzz_entrypoint_3(PlayerState*);
-void _babuzz_entrypoint_4(PlayerState*, f32);
+s32 babuzz_getStructSize(void);
+f32 babuzz_getPitchWobble(f32);
+f32 babuzz_approachValue(f32, f32, f32);
+void _babuzz_freeSound(PlayerState*);
+void _babuzz_initSound(PlayerState*);
+void _babuzz_updateSound(PlayerState*);
+void _babuzz_setTargetVolume(PlayerState*, f32);
 void babuzz_entrypoint_5(PlayerState*, s32);
 
 #endif // __BA_BUZZ_H__

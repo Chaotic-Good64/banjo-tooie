@@ -16,16 +16,16 @@
 #include "core2/1EC8070.h"
 #include "fx/dlsmoke.h"
 
-void _badust_entrypoint_1(PlayerState *self);
-void _badust_entrypoint_2(PlayerState*, s32*, f32*, f32, f32, f32);
-void _badust_entrypoint_3(PlayerState *self, f32, f32);
-void _badust_entrypoint_5(PlayerState *self, f32, f32);
+void _badust_updateRunningDust(PlayerState *self);
+void _badust_emitParticle(PlayerState*, s32*, f32*, f32, f32, f32);
+void _badust_emitForwardDust(PlayerState *self, f32, f32);
+void _badust_emitDeathDust(PlayerState *self, f32, f32);
 
-void _badust_entrypoint_8(PlayerState*);
-void _badust_entrypoint_9(PlayerState *self);
-void _badust_entrypoint_10(PlayerState *, f32);
-void _badust_entrypoint_11(PlayerState*);
-void _badust_entrypoint_12(PlayerState*, s32);
-void _badust_entrypoint_13(PlayerState*);
+void _badust_emitDustRing(PlayerState*);
+void _badust_emitDirectionalDust(PlayerState *self);
+void _badust_emitBurstDust(PlayerState *, f32);
+void _badust_init(PlayerState*);
+void _badust_setMode(PlayerState*, s32);
+void _badust_update(PlayerState*);
 
 #endif

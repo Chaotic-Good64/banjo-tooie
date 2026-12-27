@@ -1,9 +1,9 @@
 #include "gc/sectionskip.h"
 
-s32 func_80800000_gcsectionskip(Vec3f*, Vec3f*, f32, s32);
-void func_808002A0_gcsectionskip(s32, Prop*);
-s32 func_80800D3C_gcsectionskip(MapId*, s32*);
-void func_80800EF8_gcsectionskip(s32, s32);
+s32 gcsectionskip_pushOutsideProp(Vec3f*, Vec3f*, f32, s32);
+void gcsectionskip_limitMovement(s32, Prop*);
+s32 gcsectionskip_getKlungoRoute(MapId*, s32*);
+void gcsectionskip_showTransitionDialog(s32, s32);
 extern u8 D_8012762C;
 extern u8 D_80801040_gcsectionskip[];
 
@@ -19,7 +19,7 @@ typedef struct {
     u16 unk1A_0 : 5;
 } UNKgcsectionskip_entrypoint_1arg4;
 
-s32 func_80800000_gcsectionskip(Vec3f* arg0, Vec3f* arg1, f32 arg2, s32 arg3)
+s32 gcsectionskip_pushOutsideProp(Vec3f* arg0, Vec3f* arg1, f32 arg2, s32 arg3)
 {
     f32 sp54[3];
     f32 temp_f2;
@@ -70,7 +70,7 @@ s32 func_80800000_gcsectionskip(Vec3f* arg0, Vec3f* arg1, f32 arg2, s32 arg3)
     return 1;
 }
 
-void func_8080019C_gcsectionskip(Vec3f* arg0, Vec3f* arg1, Vec3f* arg2, f32 arg3, f32 arg4) {
+void gcsectionskip_adjustPath(Vec3f* arg0, Vec3f* arg1, Vec3f* arg2, f32 arg3, f32 arg4) {
     Vec3f sp64;
     Vec3f sp58;
     f32 temp;
@@ -80,8 +80,8 @@ void func_8080019C_gcsectionskip(Vec3f* arg0, Vec3f* arg1, Vec3f* arg2, f32 arg3
         temp = (f32)i / 4;
         // @fake
         if (i) {}
-        func_800EFE50(&sp58, arg1, arg0, temp);
-        if (func_80800000_gcsectionskip(&sp58, arg2, arg3, arg4) == 0) {
+        ml_vec3f_interpolate(&sp58, arg1, arg0, temp);
+        if (gcsectionskip_pushOutsideProp(&sp58, arg2, arg3, arg4) == 0) {
             break;
         }
         ml_vec3f_copy(&sp64, &sp58);
@@ -89,7 +89,7 @@ void func_8080019C_gcsectionskip(Vec3f* arg0, Vec3f* arg1, Vec3f* arg2, f32 arg3
     ml_vec3f_copy(arg1, &sp64);
 }
 
-void func_808002A0_gcsectionskip(s32 arg0, Prop* arg1)
+void gcsectionskip_limitMovement(s32 arg0, Prop* arg1)
 {
     Vec3f sp54;
     Vec3f sp48;
@@ -104,22 +104,22 @@ void func_808002A0_gcsectionskip(s32 arg0, Prop* arg1)
     {
         sp2C = arg1->unk12_7;
         temp_t9 = arg1->unk6_7;
-        func_800F5D9C(arg0, &sp30);
+        character_getPendingCoords(arg0, &sp30);
         character_get_velocity_vec3f(arg0, &sp3C);
         ml_vec3f_apply_scale(&sp3C, time_getDelta());
         ml_getdiff_vec3f(&sp48, &sp30, &sp3C);
         ml_vec3s_to_vec3f(&sp54, arg1);
-        func_8080019C_gcsectionskip(&sp48, &sp30, &sp54, temp_t9, sp2C);
-        func_800F8418(arg0, &sp30);
+        gcsectionskip_adjustPath(&sp48, &sp30, &sp54, temp_t9, sp2C);
+        character_setPendingCoords(arg0, &sp30);
     }
 }
 
-void func_80800374_gcsectionskip(s32 arg0, Prop* arg1) {
+void gcsectionskip_resetAndLimitMovement(s32 arg0, Prop* arg1) {
     func_800F7E3C(arg0, 0);
-    func_808002A0_gcsectionskip(arg0, arg1);
+    gcsectionskip_limitMovement(arg0, arg1);
 }
 
-void gcsectionskip_entrypoint_0(s32 arg0, s32 arg1, s32 arg2)
+void gcsectionskip_clearTransitionFlag(s32 arg0, s32 arg1, s32 arg2)
 {
     if (arg1 == 0xDAA)
     {
@@ -128,7 +128,7 @@ void gcsectionskip_entrypoint_0(s32 arg0, s32 arg1, s32 arg2)
 }
 
 
-s32 gcsectionskip_entrypoint_1(Prop* arg0, MapId mapToEnter, s32 mapEntranceToUse, u32 arg3, UNKgcsectionskip_entrypoint_1arg4* arg4)
+s32 gcsectionskip_trySectionTransition(Prop* arg0, MapId mapToEnter, s32 mapEntranceToUse, u32 arg3, UNKgcsectionskip_entrypoint_1arg4* arg4)
 {
     s32 sp2C;
     s32 temp_v0;
@@ -139,7 +139,7 @@ s32 gcsectionskip_entrypoint_1(Prop* arg0, MapId mapToEnter, s32 mapEntranceToUs
     s32 nextSection;
     s32 Same;
     sp2C = 1;
-    if (_gcgoto_entrypoint_15() != 0) {
+    if (_gcgoto_isTransitionActive() != 0) {
         return 0;
     }
     temp_v0 = character_getActiveIndex();
@@ -148,16 +148,16 @@ s32 gcsectionskip_entrypoint_1(Prop* arg0, MapId mapToEnter, s32 mapEntranceToUs
         return 0;
     }
     sp24 = character_getTransform(temp_v0);
-    _gcgoto_entrypoint_0(&mapToEnter, &mapEntranceToUse);
-    if ((func_800F6D24(temp_v0) != 0) || (func_800F8004((s32)temp_v0) != 0) || (func_800F6CC8(temp_v0) != 0) || (func_800F66F0(temp_v0) != 0) || (character_inTaxiState(character_getActiveIndex()) != 0))
+    _gcgoto_resolveSpecialMap(&mapToEnter, &mapEntranceToUse);
+    if ((character_isUncontrolled(temp_v0) != 0) || (character_isControlsLocked((s32)temp_v0) != 0) || (character_isUninterruptible(temp_v0) != 0) || (character_isInState(temp_v0) != 0) || (character_inTaxiState(character_getActiveIndex()) != 0))
     {
-        func_808002A0_gcsectionskip(temp_v0, arg0);
+        gcsectionskip_limitMovement(temp_v0, arg0);
         return 0;
     }
     if (bs_getSplitStatus() == SPLIT_STATE_TALON_TORPEDO && sp24 == TRANSFORM_B_KAZOOIE)
     {
 
-        func_800F7B9C(temp_v0, 0x88U);
+        character_checkInterrupt(temp_v0, 0x88U);
         return 0;
 
     }
@@ -168,18 +168,18 @@ s32 gcsectionskip_entrypoint_1(Prop* arg0, MapId mapToEnter, s32 mapEntranceToUs
         case 0:
             if (func_800F4BE4(temp_v0) == 0)
             {
-                func_80800374_gcsectionskip(temp_v0, arg0);
+                gcsectionskip_resetAndLimitMovement(temp_v0, arg0);
                 return 0;
             }
             break;
         case 1:
-            if (_chchuffycont_entrypoint_0(&mapToEnter, &mapEntranceToUse) == 0)
+            if (_chchuffycont_getNextMap(&mapToEnter, &mapEntranceToUse) == 0)
             {
                 return 0;
             }
             break;
         case 2:
-            if (_chchuffycont_entrypoint_1(&mapToEnter, &mapEntranceToUse) == 0)
+            if (_chchuffycont_getPreviousMap(&mapToEnter, &mapEntranceToUse) == 0)
             {
                 return 0;
             }
@@ -194,14 +194,14 @@ s32 gcsectionskip_entrypoint_1(Prop* arg0, MapId mapToEnter, s32 mapEntranceToUs
         case 4:
             if (sp24 != TRANSFORM_1_BK)
             {
-                func_80800374_gcsectionskip(temp_v0, arg0);
+                gcsectionskip_resetAndLimitMovement(temp_v0, arg0);
                 return 0;
             }
             break;
         case 29:
             if (sp24 != TRANSFORM_1_BK)
             {
-                func_808002A0_gcsectionskip(temp_v0, arg0);
+                gcsectionskip_limitMovement(temp_v0, arg0);
                 func_800F7E3C(temp_v0, 0x1228);
                 return 0;
             }
@@ -209,14 +209,14 @@ s32 gcsectionskip_entrypoint_1(Prop* arg0, MapId mapToEnter, s32 mapEntranceToUs
         case 5:
             if (sp24 != TRANSFORM_B_KAZOOIE)
             {
-                func_80800374_gcsectionskip(temp_v0, arg0);
+                gcsectionskip_resetAndLimitMovement(temp_v0, arg0);
                 return 0;
             }
             break;
         case 6:
             if (sp24 != TRANSFORM_A_BANJO)
             {
-                func_80800374_gcsectionskip(temp_v0, arg0);
+                gcsectionskip_resetAndLimitMovement(temp_v0, arg0);
                 return 0;
             }
             sp2C = 0;
@@ -283,29 +283,29 @@ s32 gcsectionskip_entrypoint_1(Prop* arg0, MapId mapToEnter, s32 mapEntranceToUs
             }
             break;
         case 13:
-            if (func_80800D3C_gcsectionskip(&mapToEnter, &mapEntranceToUse) == 0)
+            if (gcsectionskip_getKlungoRoute(&mapToEnter, &mapEntranceToUse) == 0)
             {
-                func_80800374_gcsectionskip(temp_v0, arg0);
+                gcsectionskip_resetAndLimitMovement(temp_v0, arg0);
                 return 0;
             }
             break;
         case 9:
             if (sp24 != TRANSFORM_1_BK)
             {
-                func_808002A0_gcsectionskip(temp_v0, arg0);
+                gcsectionskip_limitMovement(temp_v0, arg0);
                 return 0;
             }
             if (ability_getValue(ABILITY_1B_AIRBORNE_EGG_AIM) == 0)
             {
-                func_808002A0_gcsectionskip(temp_v0, arg0);
-                func_80800EF8_gcsectionskip(0x10FB, 0x22);
+                gcsectionskip_limitMovement(temp_v0, arg0);
+                gcsectionskip_showTransitionDialog(0x10FB, 0x22);
                 return 0;
             }
             break;
         case 16:
             if ((sp24 != TRANSFORM_1_BK) && (sp24 != TRANSFORM_8_STONY))
             {
-                func_80800374_gcsectionskip(temp_v0, arg0);
+                gcsectionskip_resetAndLimitMovement(temp_v0, arg0);
                 return 0;
             }
             sp2C = 0;
@@ -313,46 +313,46 @@ s32 gcsectionskip_entrypoint_1(Prop* arg0, MapId mapToEnter, s32 mapEntranceToUs
         case 17:
             if (sp24 != TRANSFORM_C_SUB)
             {
-                func_80800EF8_gcsectionskip(0x1219, 0x22);
+                gcsectionskip_showTransitionDialog(0x1219, 0x22);
                 return 0;
             }
             break;
         case 18:
             if (sp24 == TRANSFORM_A_BANJO)
             {
-                func_80800EF8_gcsectionskip(0x1545, 0xCB);
+                gcsectionskip_showTransitionDialog(0x1545, 0xCB);
                 return 0;
             }
             if (sp24 == TRANSFORM_B_KAZOOIE)
             {
-                func_80800EF8_gcsectionskip(0x1544, 0xCB);
+                gcsectionskip_showTransitionDialog(0x1544, 0xCB);
                 return 0;
             }
             break;
         case 19:
             if (sp24 != TRANSFORM_8_STONY)
             {
-                func_80800EF8_gcsectionskip(0xF56, 0xCB);
-                func_808002A0_gcsectionskip(temp_v0, arg0);
+                gcsectionskip_showTransitionDialog(0xF56, 0xCB);
+                gcsectionskip_limitMovement(temp_v0, arg0);
                 return 0;
             }
             break;
         case 20:
             if (sp24 != TRANSFORM_1_BK)
             {
-                func_808002A0_gcsectionskip(temp_v0, arg0);
-                func_80800EF8_gcsectionskip(0x1221, 0x22);
+                gcsectionskip_limitMovement(temp_v0, arg0);
+                gcsectionskip_showTransitionDialog(0x1221, 0x22);
                 return 0;
             }
             if (ability_getValue(ABILITY_15_BREEGULL_BLASTER) == 0) {
-                func_808002A0_gcsectionskip(temp_v0, arg0);
-                func_80800EF8_gcsectionskip(0x1227, 0x22);
+                gcsectionskip_limitMovement(temp_v0, arg0);
+                gcsectionskip_showTransitionDialog(0x1227, 0x22);
                 return 0;
             }
             if (ability_getValue(ABILITY_2E_EGGS_CLOCKWORK) == 0)
             {
-                func_808002A0_gcsectionskip(temp_v0, arg0);
-                func_80800EF8_gcsectionskip(0x122A, 0x22);
+                gcsectionskip_limitMovement(temp_v0, arg0);
+                gcsectionskip_showTransitionDialog(0x122A, 0x22);
                 return 0;
             }
             if ((flag_getValue(FLAG_044_RETRY_BOSS_HAG_1) != 0) && (flag_getValue(FLAG_043_PROGRESS_DEFEATED_HAG_1) == 0))
@@ -369,29 +369,29 @@ s32 gcsectionskip_entrypoint_1(Prop* arg0, MapId mapToEnter, s32 mapEntranceToUs
         case 22:
             if (character_includedInTransformMask((s32)temp_v0, ALLOW_BANJO | ALLOW_KAZOOIE | ALLOW_BK) == 0)
             {
-                func_80800EF8_gcsectionskip(0x1211, 0x6F);
-                func_808002A0_gcsectionskip(temp_v0, arg0);
+                gcsectionskip_showTransitionDialog(0x1211, 0x6F);
+                gcsectionskip_limitMovement(temp_v0, arg0);
                 return 0;
             }
             break;
         case 23:
             if (character_includedInTransformMask((s32)temp_v0, ALLOW_SUB | ALLOW_BK) == 0)
             {
-                func_80800EF8_gcsectionskip(0x1223, 0x6F);
-                func_808002A0_gcsectionskip(temp_v0, arg0);
+                gcsectionskip_showTransitionDialog(0x1223, 0x6F);
+                gcsectionskip_limitMovement(temp_v0, arg0);
                 return 0;
             }
             if (((ability_getValue(ABILITY_1F_SUB_AQUA_EGG_AIM) == 0) || (ability_getValue(ABILITY_2D_EGGS_GRENADE) == 0)))
             {
-                func_80800EF8_gcsectionskip(0x1226, 0x6F);
-                func_808002A0_gcsectionskip(temp_v0, arg0);
+                gcsectionskip_showTransitionDialog(0x1226, 0x6F);
+                gcsectionskip_limitMovement(temp_v0, arg0);
                 return 0;
             }
             break;
         case 24:
             if (sp24 == TRANSFORM_11_CLOCKWORK)
             {
-                func_80800374_gcsectionskip(temp_v0, arg0);
+                gcsectionskip_resetAndLimitMovement(temp_v0, arg0);
                 return 0;
             }
             break;
@@ -399,51 +399,51 @@ s32 gcsectionskip_entrypoint_1(Prop* arg0, MapId mapToEnter, s32 mapEntranceToUs
             temp_a0 = character_getActiveIndex();
             if (sp24 == TRANSFORM_11_CLOCKWORK)
             {
-                func_80800374_gcsectionskip(temp_v0, arg0);
+                gcsectionskip_resetAndLimitMovement(temp_v0, arg0);
                 return 0;
             }
-            func_800F7C9C(temp_a0, 0x95, map_getCurrent(), 2);
+            character_checkInterruptWithTwoValues(temp_a0, 0x95, map_getCurrent(), 2);
             break;
         case 26:
             sp1C = character_getActiveIndex();
             if (sp24 == TRANSFORM_11_CLOCKWORK)
             {
-                func_80800374_gcsectionskip(temp_v0, arg0);
+                gcsectionskip_resetAndLimitMovement(temp_v0, arg0);
                 return 0;
             }
-            func_800F7C9C(sp1C, 0x95, map_getCurrent(), 2);
-            func_800F7B9C(sp1C, 0x96U);
+            character_checkInterruptWithTwoValues(sp1C, 0x95, map_getCurrent(), 2);
+            character_checkInterrupt(sp1C, 0x96U);
             break;
         case 27:
             if (sp24 == TRANSFORM_11_CLOCKWORK)
             {
-                func_80800374_gcsectionskip(temp_v0, arg0);
+                gcsectionskip_resetAndLimitMovement(temp_v0, arg0);
                 return 0;
             }
             if (sp24 != TRANSFORM_1_BK)
             {
                 if (func_800F7E3C(temp_v0, 0x1224) != 0)
                 {
-                    _chmrtannoy_entrypoint_0();
+                    _chmrtannoy_playAlarmSound();
                 }
-                func_808002A0_gcsectionskip(temp_v0, arg0);
+                gcsectionskip_limitMovement(temp_v0, arg0);
                 return 0;
             }
             if (ability_getValue(ABILITY_2D_EGGS_GRENADE) == 0)
             {
                 if (func_800F7E3C(temp_v0, 0x122B) != 0)
                 {
-                    _chmrtannoy_entrypoint_0();
+                    _chmrtannoy_playAlarmSound();
                 }
-                func_808002A0_gcsectionskip(temp_v0, arg0);
+                gcsectionskip_limitMovement(temp_v0, arg0);
                 return 0;
             }
             break;
         case 28:
             if (sp24 == TRANSFORM_8_STONY)
             {
-                func_80800374_gcsectionskip(temp_v0, arg0);
-                func_808002A0_gcsectionskip(temp_v0, arg0);
+                gcsectionskip_resetAndLimitMovement(temp_v0, arg0);
+                gcsectionskip_limitMovement(temp_v0, arg0);
                 return 0;
             }
             break;
@@ -451,14 +451,14 @@ s32 gcsectionskip_entrypoint_1(Prop* arg0, MapId mapToEnter, s32 mapEntranceToUs
             if (sp24 == TRANSFORM_D_MUMBO)
             {
                 func_800F7E3C(temp_v0, 0x1215);
-                func_808002A0_gcsectionskip(temp_v0, arg0);
+                gcsectionskip_limitMovement(temp_v0, arg0);
                 return 0;
             }
             break;
         case 31:
             if ((flag_getValue(FLAG_360_PROGRESS_JINGALING_LIFE_SAPPED) == 0) && (flag_getValue(FLAG_03B_PROGRESS_FINISHED_TOWER_OF_TRAGEDY) == 0)) {
                 func_800F7E3C(temp_v0, 0x1566);
-                func_808002A0_gcsectionskip(temp_v0, arg0);
+                gcsectionskip_limitMovement(temp_v0, arg0);
                 return 0;
             }
             break;
@@ -466,7 +466,7 @@ s32 gcsectionskip_entrypoint_1(Prop* arg0, MapId mapToEnter, s32 mapEntranceToUs
             if (ability_getValue(ABILITY_2F_EGGS_ICE) == 0)
             {
                 func_800F7E3C(temp_v0, 0x122C);
-                func_808002A0_gcsectionskip(temp_v0, arg0);
+                gcsectionskip_limitMovement(temp_v0, arg0);
                 return 0;
             }
             break;
@@ -476,32 +476,32 @@ s32 gcsectionskip_entrypoint_1(Prop* arg0, MapId mapToEnter, s32 mapEntranceToUs
     }
     if ((game_isReplayMinigame() != 0) || (game_isMultiplayer() != 0))
     {
-        func_808002A0_gcsectionskip(temp_v0, arg0);
+        gcsectionskip_limitMovement(temp_v0, arg0);
         return 0;
     }
     if ((sp2C != 0) && (sp24 != TRANSFORM_1_BK))
     {
         currentSection = D_8012762C;
-        nextSection = _gcsectionDll_entrypoint_4(mapToEnter);
+        nextSection = _gcsectionDll_getMapLevel(mapToEnter);
 
         Same = (nextSection == currentSection) && (sp24 == TRANSFORM_D_MUMBO);
 
         if ((currentSection != nextSection) || ((currentSection == 0x1A) && (Same == 0)))
         {
-            func_80800374_gcsectionskip(temp_v0, arg0);
+            gcsectionskip_resetAndLimitMovement(temp_v0, arg0);
             return 0;
         }
 
     }
-    if (func_800A8264() != 0)
+    if (map_isInputLocked() != 0)
     {
         return 0;
     }
-    _gcgoto_entrypoint_3(arg0, mapToEnter, mapEntranceToUse);
+    _gcgoto_warpToExit(arg0, mapToEnter, mapEntranceToUse);
     return 1;
 }
 
-s32 func_80800D3C_gcsectionskip(MapId* arg0, s32* arg1)
+s32 gcsectionskip_getKlungoRoute(MapId* arg0, s32* arg1)
 {
 
     if (character_getTransform(character_getActiveIndex()) != 1)
@@ -566,7 +566,7 @@ s32 func_80800D3C_gcsectionskip(MapId* arg0, s32* arg1)
     return 1;
 }
 
-void func_80800EF8_gcsectionskip(s32 arg0, s32 arg1)
+void gcsectionskip_showTransitionDialog(s32 arg0, s32 arg1)
 {
     func_800C05B8(arg0, 0, NULL, NULL, 0, 0, arg1);
 }

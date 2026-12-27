@@ -20,8 +20,8 @@
 #include "fx/kern.h"
 #include "su/baddiefade.h"
 
-void _chintrotext_entrypoint_1(s32, s32, s32, s32);
-void _chintrotext_entrypoint_3(s32, s32, s32, s32);
+void _chintrotext_queueText(s32, s32, s32, s32);
+void _chintrotext_spawnText(s32, s32, s32, s32);
 
 #endif
 

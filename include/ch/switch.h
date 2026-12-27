@@ -17,20 +17,20 @@
 
 
 
-s32* _chswitch_entrypoint_0(void);
-s32* _chswitch_entrypoint_1(void);
-s32* _chswitch_entrypoint_2(void);
-s32 _chswitch_entrypoint_3(Actor*, enum flag_e);
-void _chswitch_entrypoint_4(Actor*);
-s32 _chswitch_entrypoint_5(Actor*, s32, u32);
+s32* _chswitch_getContactCallbacks(void);
+s32* _chswitch_getPlayerActivationCallbacks(void);
+s32* _chswitch_getInitCallbacks(void);
+s32 _chswitch_initFromFlag(Actor*, enum flag_e);
+void _chswitch_actor4DA_update(Actor*);
+s32 _chswitch_handleEvent(Actor*, s32, u32);
 void _chswitch_update(Actor*);
-s32 _chswitch_entrypoint_7(Actor*, enum flag_e);
-void _chswitch_entrypoint_8(Actor*, s32);
+s32 _chswitch_initWithAnimation(Actor*, enum flag_e);
+void _chswitch_setFlags(Actor*, s32);
 void _chswitch_entrypoint_9(Actor*);
-s32 _chswitch_entrypoint_10(Actor*, s32, s32);
-void _chswitch_entrypoint_11(Actor*);
-void _chswitch_entrypoint_12(Actor*, enum flag_e, enum flag_e);
-void _chswitch_entrypoint_13(Actor*);
-s32 _chswitch_entrypoint_14(Actor*, enum flag_e);
+s32 _chswitch_actor33F_eventHandler(Actor*, s32, s32);
+void _chswitch_updateAnimationState(Actor*);
+void _chswitch_initWithFlags(Actor*, enum flag_e, enum flag_e);
+void _chswitch_updateTimedState(Actor*);
+s32 _chswitch_initStateFromFlag(Actor*, enum flag_e);
 
 #endif

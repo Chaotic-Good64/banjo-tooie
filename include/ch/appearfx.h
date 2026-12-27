@@ -3,7 +3,7 @@
 
 #include "common.h"
 
-void _chappearfx_entrypoint_1(Actor*, u32, u32, f32);
-void _chappearfx_entrypoint_2(Actor*, s32, s32, f32);
+void _chappearfx_queueSpawn(Actor*, u32, u32, f32);
+void _chappearfx_spawnForActor(Actor*, s32, s32, f32);
 
 #endif

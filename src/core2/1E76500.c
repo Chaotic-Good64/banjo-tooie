@@ -5,7 +5,7 @@ s32 func_8009CC10()
     return sizeof(ba_unknown_F0_s);
 }
 
-s32 func_8009CC18(PlayerState* self, f32* arg1)
+s32 bs_getControlPosition(PlayerState* self, f32* arg1)
 {
 
 	if (self->unkF0->unk0[self->unkF0->unk80 - 1].unk1 == 0)
@@ -25,25 +25,25 @@ s32 bs_getControlState(PlayerState* self)
 	return self->unkF0->unk0[self->unkF0->unk80 - 1].unk0;
 }
 
-void func_8009CC90(PlayerState* arg0) {
+void bs_resetControlPosition(PlayerState* arg0) {
 	arg0->unkF0->unk81 = 0;
 	arg0->unkF0->unk80 = 0;
 }
 
-void func_8009CCA4(PlayerState* arg0)
+void bs_popControlState(PlayerState* arg0)
 {
 	if (arg0->unkF0->unk80 != 0)
 	{
 		arg0->unkF0->unk80--;
 		if (arg0->unkF0->unk80 == 0)
 		{
-			func_8009BDAC(arg0, 1.2f);
+			player_setDamageTimer(arg0, 1.2f);
 			arg0->unkF0->unk81 = 0;
 		}
 	}
 }
 
-void func_8009CCFC(PlayerState* self, s32 arg1) {
+void bs_pushControlState(PlayerState* self, s32 arg1) {
 
 	self->unkF0->unk0[self->unkF0->unk80].unk0 = arg1;
 	self->unkF0->unk0[self->unkF0->unk80].unk1 = 0;
@@ -51,7 +51,7 @@ void func_8009CCFC(PlayerState* self, s32 arg1) {
 	self->unkF0->unk80++;
 }
 
-void func_8009CD70(PlayerState* self, f32* arg1)
+void bs_setControlPosition(PlayerState* self, f32* arg1)
 {
 	self->unkF0->unk0[self->unkF0->unk80 - 1].unk1 = 1;
 	if (arg1 != NULL)
@@ -62,7 +62,7 @@ void func_8009CD70(PlayerState* self, f32* arg1)
 	ml_vec3f_clear(self->unkF0->unk0[self->unkF0->unk80 - 1].unk4);
 }
 
-void func_8009CDE0(PlayerState* arg0, s32 arg1)
+void bs_setControlInterrupt(PlayerState* arg0, s32 arg1)
 {
 	s32 var_v1;
 	var_v1 = 0;
@@ -73,25 +73,25 @@ void func_8009CDE0(PlayerState* arg0, s32 arg1)
 		break;
 	case 1:
 
-		if (func_8009E7C8(arg0, 0x1E) == 2)
+		if (bs_checkInterrupt(arg0, 0x1E) == 2)
 		{
 			var_v1 = 1;
 		}
 		break;
 	case 2:
-		if (func_8009E7C8(arg0, 0x1C) == 2)
+		if (bs_checkInterrupt(arg0, 0x1C) == 2)
 		{
 			var_v1 = 1;
 		}
 		break;
 	case 3:
-		if (func_8009E7C8(arg0, 0x1D) == 2)
+		if (bs_checkInterrupt(arg0, 0x1D) == 2)
 		{
 			var_v1 = 1;
 		}
 		break;
 	case 4:
-		if (func_8009E7C8(arg0, 0x25) == 2)
+		if (bs_checkInterrupt(arg0, 0x25) == 2)
 		{
 			var_v1 = 1;
 		}
@@ -104,13 +104,13 @@ void func_8009CDE0(PlayerState* arg0, s32 arg1)
 	}
 }
 
-void func_8009CEE8(PlayerState* arg0) {
+void bs_clearControlInterrupt(PlayerState* arg0) {
 	if (arg0->unkF0->unk80 != 0) {
 		arg0->unkF0->unk81 = 0;
 	}
 }
 
-void func_8009CF04(PlayerState* arg0)
+void bs_updateControlInterrupt(PlayerState* arg0)
 {
 	s32 index;
 	s32 var_a2;
@@ -129,7 +129,7 @@ void func_8009CF04(PlayerState* arg0)
 
 		if (var_a2 != arg0->unkF0->unk81)
 		{
-			func_8009CDE0(arg0, var_a2);
+			bs_setControlInterrupt(arg0, var_a2);
 		}
 	}
 }

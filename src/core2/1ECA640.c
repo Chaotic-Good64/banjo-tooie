@@ -1,6 +1,7 @@
 #include "core2/1ECA640.h"
 
 extern f32 func_80013970(f32);
+extern f32 func_800F2108(f32);
 
 //ml_clamp_f
 f32 ml_clamp_f(f32 val, f32 min, f32 max)
@@ -26,7 +27,7 @@ s32 ml_clamp_i(s32 val, s32 min, s32 max)
     return val;
 }
 
-f32 func_800F0DC0(f32 arg0, f32 arg1)
+f32 ml_clamp_abs_f(f32 arg0, f32 arg1)
 {
     if (arg0 > arg1)
         return arg1;
@@ -62,7 +63,7 @@ s32 ml_normalizeAngle_i(s32 arg0)
     return arg0;
 }
 
-f32 func_800F0E7C(f32 arg0, f32 arg1)
+f32 ml_wrapAngleNear_f(f32 arg0, f32 arg1)
 {
     while (arg1 + 180.0f < arg0)
     {
@@ -75,7 +76,7 @@ f32 func_800F0E7C(f32 arg0, f32 arg1)
     return arg0;
 }
 
-void func_800F0EF0(s32 arg0, f32* arg1)
+void ml_unwrapAngleSequence_vec3f(s32 arg0, f32* arg1)
 {
     s32 var_v0;
     for (var_v0 = 0; var_v0 < (arg0 * 3) - 3; var_v0++)
@@ -97,15 +98,15 @@ f32 ml_quotient_fractional_f(f32 val1, f32 val2)
     return ml_remainder_f(val1, val2) / val2;
 }
 
-f32 func_800F0FC4(f32 arg0, f32 arg1) {
+f32 ml_sinWaveNormalized_f(f32 arg0, f32 arg1) {
     return (func_80013970((ml_remainder_f(arg0, arg1) / arg1) * 360.0f) + 1.0f) * 0.5f;
 }
 
-f32 func_800F101C(f32 arg0, f32 arg1) {
+f32 ml_cosWaveNormalized_f(f32 arg0, f32 arg1) {
     return (func_800138D0((ml_remainder_f(arg0, arg1) / arg1) * 360.0f) + 1.0f) * 0.5f;
 }
 
-f32 func_800F1074(f32 arg0, f32 arg1)
+f32 ml_sinWave_f(f32 arg0, f32 arg1)
 {
     return func_80013970((ml_remainder_f(arg0, arg1) / arg1) * 360.0f);
 }
@@ -163,27 +164,32 @@ f32 ml_mapNormal_f(f32 value, f32 min, f32 max) {
     return ((max - min) * value) + min;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1ECA640/func_800F122C.s")
+f32 func_800F122C(f32 value, f32 min, f32 max) {
+    f32 factor = func_800F2108(value);
+    value *= factor;
+    factor *= ((max - min) * value + min);
+    return factor;
+}
 
 //ml_mapFunction_f
-f32 func_800F1274(f32 a, f32 b, f32 c, f32 d, f32 e, f32(*func)(f32))
+f32 ml_mapCurve_f(f32 a, f32 b, f32 c, f32 d, f32 e, f32(*func)(f32))
 {
     f32 val = func(ml_map_f(a, b, c, 0.f, 1.f));
 
     return ml_map_f(val, 0, 1, d, e);
 }
 
-f32 func_800F12D4(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4) {
-    return func_800F1274(arg0, arg1, arg2, arg3, arg4, func_800F1434);
+f32 ml_mapEaseInOut_f(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4) {
+    return ml_mapCurve_f(arg0, arg1, arg2, arg3, arg4, ml_easeInOut_f);
 }
 
-void func_800F130C(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4) 
+void ml_mapEaseInOut(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4) 
 {
-    func_800F1274(arg0, arg1, arg2, arg3, arg4, func_800F14AC);
+    ml_mapCurve_f(arg0, arg1, arg2, arg3, arg4, ml_easeInOutTwice);
 }
 
 //ml_mapAbsRange_f
-f32 func_800F1344(f32 val, f32 in_min, f32 in_max, f32 out_min, f32 out_max)
+f32 ml_mapRangeAbs_f(f32 val, f32 in_min, f32 in_max, f32 out_min, f32 out_max)
 {
     if (val < 0)
         return ml_map_f(val, -in_min, -in_max, -out_min, -out_max);
@@ -211,7 +217,7 @@ s32 ml_min_i(s32 arg0, s32 arg1)
     return arg1 > arg0 ? arg0 : arg1;
 }
 
-f32 func_800F1434(f32 arg0) {
+f32 ml_easeInOut_f(f32 arg0) {
     return (func_8001395C((arg0 * 3.141592741f) + -1.570796371f) + 1.0f) * 0.5f;
 }
 
@@ -219,9 +225,9 @@ void func_800F1480(f32 arg0) {
     func_80013970(arg0 * 90.0f);
 }
 
-f32 func_800F14AC(f32 val)
+f32 ml_easeInOutTwice(f32 val)
 {
-    return func_800F1434(func_800F1434(val));
+    return ml_easeInOut_f(ml_easeInOut_f(val));
 }
 
 f32 func_800F14D4(f32 arg0, f32 arg1)
@@ -229,7 +235,7 @@ f32 func_800F14D4(f32 arg0, f32 arg1)
     return arg0 <= arg1 ? arg0 : arg1;
 }
 
-f32 func_800F14FC(f32 arg0, f32 arg1, f32 arg2)
+f32 ml_smoothstep_f(f32 arg0, f32 arg1, f32 arg2)
 {
     f32 temp_f2;
 
@@ -259,7 +265,7 @@ int ml_timer_update(f32* timer, f32 delta) {
     return FALSE;
 }
 
-f32 func_800F15C4(f32 arg0, s32 arg1)
+f32 ml_powInt_f(f32 arg0, s32 arg1)
 {
     f32 var_f2;
 
@@ -279,7 +285,7 @@ f32 func_800F15C4(f32 arg0, s32 arg1)
     return var_f2;
 }
 
-f32 func_800F15F8(f32 arg0, f32 arg1, f32 arg2) {
+f32 ml_moveTowards_f(f32 arg0, f32 arg1, f32 arg2) {
     if (arg0 < arg1) {
         return ml_min_f(arg0 + arg2, arg1);
     }
@@ -289,7 +295,7 @@ f32 func_800F15F8(f32 arg0, f32 arg1, f32 arg2) {
     return arg0;
 }
 
-s32 func_800F1660(f32 arg0, f32 arg1)
+s32 ml_isAbsGreater_f(f32 arg0, f32 arg1)
 {
     if (arg0 < 0.0f)
     {
@@ -302,7 +308,7 @@ s32 func_800F1660(f32 arg0, f32 arg1)
     return arg1 < arg0;
 }
 
-void func_800F16AC(f32* arg0, f32* arg1, f32* arg2, f32 arg3)
+void ml_vec3f_lerpAngles(f32* arg0, f32* arg1, f32* arg2, f32 arg3)
 {
     s32 var_s1;
     for (var_s1 = 0; var_s1 < 3; var_s1++)
@@ -311,4 +317,15 @@ void func_800F16AC(f32* arg0, f32* arg1, f32* arg2, f32 arg3)
     }
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1ECA640/func_800F1738.s")
+f32 ml_clampAngle_f(f32 angle, f32 min, f32 max) {
+    f32 fromMin = ml_balancedNormalizeAngle_diff_f(angle, min);
+    f32 toMax = ml_balancedNormalizeAngle_diff_f(max, min);
+    if (toMax > 0.0f) {
+        if (fromMin < 0.0f) angle = min;
+        else if (toMax < fromMin) angle = max;
+    } else {
+        if (fromMin > 0.0f) angle = min;
+        else if (fromMin < toMax) angle = max;
+    }
+    return angle;
+}

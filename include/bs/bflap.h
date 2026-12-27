@@ -28,15 +28,15 @@
 #include "core2/1EB5980.h"
 
 void bsbflap_init(PlayerState *self);
-void func_80800120_bsbflap(PlayerState *self);
-f32 func_80800168_bsbflap(PlayerState *self);
-void func_808001D8_bsbflap(PlayerState *self);
-void func_80800210_bsbflap(PlayerState *self);
-int func_80800248_bsbflap(PlayerState *self, f32 value);
-void func_80800294_bsbflap(PlayerState *self);
+void bsbflap_updateCount(PlayerState *self);
+f32 bsbflap_getDuration(PlayerState *self);
+void bsbflap_setAnimDuration(PlayerState *self);
+void bsbflap_updateTimer(PlayerState *self);
+int bsbflap_isAnimTimeInRange(PlayerState *self, f32 value);
+void bsbflap_playAnimSounds(PlayerState *self);
 void bsbflap_update(PlayerState *self);
 void bsbflap_end(PlayerState *self);
-BsScript bsbflap_entrypoint_3(BsScriptType type);
-BsScript _bsbflap_entrypoint_3(BsScriptType);
+BsScript bsbflap_getScript(BsScriptType type);
+BsScript _bsbflap_getScript(BsScriptType);
 
 #endif // __BS_BFLAP__

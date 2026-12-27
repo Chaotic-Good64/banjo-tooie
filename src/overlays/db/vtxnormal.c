@@ -1,9 +1,18 @@
 #include "common.h"
 
-#pragma GLOBAL_ASM("asm/nonmatchings/overlays/db/vtxnormal/dbvtxnormal_entrypoint_0.s")
+s32 dbvtxnormal_get(s32 arg0, s32 arg1) {
+    return (arg1 * 4) + arg0;
+}
 
-void dbvtxnormal_entrypoint_1(void* arg0) 
+void dbvtxnormal_free(void* arg0) 
 {
     heap_free(arg0);
 }
-#pragma GLOBAL_ASM("asm/nonmatchings/overlays/db/vtxnormal/dbvtxnormal_entrypoint_2.s")
+void *dbvtxnormal_copyNormals(s32 model) {
+    void *data;
+    s32 size = vtxList_getVertexCount(modelbin_getVtxList(model)) * 4;
+    data = heap_alloc(size);
+
+    aligned4_memcpy(data, modelbin_getVtxNormalList(model), size);
+    return data;
+}

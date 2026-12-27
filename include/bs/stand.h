@@ -28,22 +28,22 @@
 
 #include "ba/playerstate.h"
 
-// func_80800000_bsstand
-// func_80800018_bsstand
-// func_80800038_bsstand
-// bsstand_entrypoint_0
-// func_80800274_bsstand
-// bsstand_entrypoint_1
-// bsstand_entrypoint_2
-BsScript _bsstand_entrypoint_3(BsScriptType);
-// bsstand_entrypoint_4
-// bsstand_entrypoint_5
-void bsstand_entrypoint_6(s32);
-BsScript _bsstand_entrypoint_7(BsScriptType);
+// bsstand_getIdleSequence
+// bsstand_advanceSequence
+// bsstand_getNextState
+// bsstand_enterIdle
+// bsstand_updateIdleEffects
+// bsstand_updateIdle
+// bsstand_exitIdle
+BsScript _bsstand_state1_getScript(BsScriptType);
+// bsstand_enterIdleMove
+// bsstand_updateStandUp
+void bsstand_landing_end(s32);
+BsScript _bsstand_landing_getScript(BsScriptType);
 BanjoStateId _bsstand_entrypoint_8(PlayerState*, BanjoStateId); 
-void bsstand_entrypoint_9(PlayerState*);
-void bsstand_entrypoint_10(PlayerState*);
-void bsstand_entrypoint_11(PlayerState*);
+void bsstand_startDroneMode(PlayerState*);
+void bsstand_updateDroneMode(PlayerState*);
+void bsstand_exitDrone(PlayerState*);
 BsScript _bsstand_entrypoint_12(BsScriptType);
 
 #endif // __BS_STAND_H__

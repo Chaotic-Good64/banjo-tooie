@@ -3,6 +3,6 @@
 
 #include "common.h"
 
-void func_80800548_chmrsboggy(Actor* arg0);
+void chmrsboggy_freeExpression(Actor* arg0);
 
 #endif

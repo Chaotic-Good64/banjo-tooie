@@ -24,7 +24,7 @@
 #include "core2/anctrl.h"
 #include "player.h"
 #include "bs.h"
-BsScript _bsbshock_entrypoint_3(BsScriptType);
-BsScript _bsbshock_entrypoint_7(BsScriptType);
+BsScript _bsbshock_shockSpringReady_getScript(BsScriptType);
+BsScript _bsbshock_shockSpringJump_getScript(BsScriptType);
 
 #endif // __BS_HOCK__

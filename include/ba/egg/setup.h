@@ -26,17 +26,17 @@
 #include "ch/egg/normal.h"
 #include "ch/egg/proximity.h"
 
-s32 baeggsetup_entrypoint_0();
-// func_80800008_baeggsetup
-void _baeggsetup_entrypoint_1(s32);
-// baeggsetup_entrypoint_2
-// baeggsetup_entrypoint_3
-void _baeggsetup_entrypoint_4(s32);
-// baeggsetup_entrypoint_5
-void _baeggsetup_entrypoint_6(PlayerState*, s32, f32*, f32*, f32*);
-// baeggsetup_entrypoint_7
-void _baeggsetup_entrypoint_8(PlayerState*, s32);
-// baeggsetup_entrypoint_9
-void _baeggsetup_entrypoint_10(PlayerState*);
+s32 baeggsetup_getStructSize();
+// baeggsetup_isMoveAllowed
+void _baeggsetup_spawnRearEgg(s32);
+// baeggsetup_fireRearEgg
+// baeggsetup_spawnEggOfType
+void _baeggsetup_spawnStoredEgg(s32);
+// baeggsetup_fireForwardEgg
+void _baeggsetup_fireEggWithVectors(PlayerState*, s32, f32*, f32*, f32*);
+// baeggsetup_queueCharacterCallback
+void _baeggsetup_playEggTypeSound(PlayerState*, s32);
+// baeggsetup_playRearEggSound
+void _baeggsetup_playSelectionSound(PlayerState*);
 
 #endif // __BA_EGG_SETUP__

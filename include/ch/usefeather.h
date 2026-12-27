@@ -4,6 +4,6 @@
 #include <ultra64.h>
 #include "common.h"
 
-void _chusefeather_entrypoint_1(s32, s32);
+void _chusefeather_queueSpawn(s32, s32);
 
 #endif // __Ch_USEFEATHER_H__

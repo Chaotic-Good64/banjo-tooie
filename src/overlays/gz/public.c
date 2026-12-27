@@ -3,19 +3,19 @@
 #include "memory.h"
 
 s32 func_80014F00();
-void func_8001D96C();
-void func_8001D3D8(s32, s32, const char*, ...);
-void _gzthread_entrypoint_0(s32, char*);
-void func_8001D9CC(s32, s32);
-void _gzreg_entrypoint_0(void*);
-void _gzthread_entrypoint_1(s32);
-void _gztrace_entrypoint_1(void*, s32, s32, s32);
+void crash_clearScreen();
+void crash_printfAt(s32, s32, const char*, ...);
+void _gzthread_copyName(s32, char*);
+void crash_setCursor(s32, s32);
+void _gzreg_printThreadRegisters(void*);
+void _gzthread_printList(s32);
+void _gztrace_printStack(void*, s32, s32, s32);
 s32 func_80014F00();
-s32 func_80014F38();
-void func_80015430(s32);
-void func_8001DA60(s32);
+s32 framebuffer_getDrawIndex();
+void framebuffer_show(s32);
+void crash_drawScreen(s32);
 void wait_five_seconds_gzpublic();
-void func_80800040_gzpublic(s32);
+void gzpublic_drawCrashInfo(s32);
 
 struct unkD_8007E94C {
     s32 unk0;
@@ -48,7 +48,7 @@ void wait_five_seconds_gzpublic(void) {
     }
 }
 
-void func_80800040_gzpublic(s32 thread_id) {
+void gzpublic_drawCrashInfo(s32 thread_id) {
     uintptr_t rom_address;
     char thread_name[12];
     u32 day;
@@ -57,43 +57,43 @@ void func_80800040_gzpublic(s32 thread_id) {
     u16 hour;
     u16 minute;
 
-    aligned8_memset(func_80014F00(), 0x12211221, func_80014EC8());
-    func_8001D96C();
+    aligned8_memset(func_80014F00(), 0x12211221, framebuffer_getSizeBytes());
+    crash_clearScreen();
     rom_address = (uintptr_t)build_data_ROM_START;
     rom_read_word(rom_address + offsetof(struct BuildData, day), &day);
     rom_read_word(rom_address + offsetof(struct BuildData, month), &month);
     rom_read_word(rom_address + offsetof(struct BuildData, time), &time);
     hour = (time / 100);
     minute = time - hour * 100;
-    func_8001D3D8(0x22, 0, "Build: %02d:%02d %02d/%02d/00", hour, minute, month, day);
-    _gzthread_entrypoint_0(thread_id, thread_name);
-    func_8001D3D8(0, 0, "Thread: %s", thread_name);
-    func_8001D9CC(0, 3);
+    crash_printfAt(0x22, 0, "Build: %02d:%02d %02d/%02d/00", hour, minute, month, day);
+    _gzthread_copyName(thread_id, thread_name);
+    crash_printfAt(0, 0, "Thread: %s", thread_name);
+    crash_setCursor(0, 3);
 }
 
-void gzpublic_entrypoint_0(struct unkD_8007E94C* arg0) {
+void gzpublic_runCrashScreens(struct unkD_8007E94C* arg0) {
     wait_five_seconds_gzpublic();
-    func_80015430(func_80014F38());
+    framebuffer_show(framebuffer_getDrawIndex());
     wait_five_seconds_gzpublic();
     while (TRUE) {
-        func_80800040_gzpublic(arg0->unk14);
-        _gztrace_entrypoint_1(arg0, 0, 0, 0);
-        func_8001DA60(func_80014F00());
+        gzpublic_drawCrashInfo(arg0->unk14);
+        _gztrace_printStack(arg0, 0, 0, 0);
+        crash_drawScreen(func_80014F00());
         wait_five_seconds_gzpublic();
 
-        func_80800040_gzpublic(arg0->unk14);
-        _gzreg_entrypoint_0(arg0);
-        func_8001DA60(func_80014F00());
+        gzpublic_drawCrashInfo(arg0->unk14);
+        _gzreg_printThreadRegisters(arg0);
+        crash_drawScreen(func_80014F00());
         wait_five_seconds_gzpublic();
 
-        func_80800040_gzpublic(arg0->unk14);
-        _gzthread_entrypoint_1(-1);
-        func_8001DA60(func_80014F00());
+        gzpublic_drawCrashInfo(arg0->unk14);
+        _gzthread_printList(-1);
+        crash_drawScreen(func_80014F00());
         wait_five_seconds_gzpublic();
 
-        func_80015430(func_80014F38());
+        framebuffer_show(framebuffer_getDrawIndex());
         wait_five_seconds_gzpublic();
 
-        func_80015430(func_80014F38());
+        framebuffer_show(framebuffer_getDrawIndex());
     }
 }

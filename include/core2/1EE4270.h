@@ -19,9 +19,9 @@
 #include "core2/1EE27C0.h"
 #include "core2/1EE4270.h"
 
-void func_8010AA54(f32[3]);
-void func_8010AA78(f32[3]);
+void actor_getVectorA(f32[3]);
+void actor_getVectorB(f32[3]);
 void func_8010AA9C(f32[3]);
-s32 func_8010B990(Actor*, s32);
-void func_8010C3A8(Actor*, u32, f32);
+s32 actor_updateMovement(Actor*, s32);
+void actor_moveWithScale(Actor*, u32, f32);
 #endif

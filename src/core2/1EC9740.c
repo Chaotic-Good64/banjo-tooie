@@ -2,7 +2,7 @@
 
 extern f32 D_80125EB4;
 
-void func_800EFE50(f32* arg0, f32* arg1, f32* arg2, f32 arg3)
+void ml_vec3f_interpolate(f32* arg0, f32* arg1, f32* arg2, f32 arg3)
 {
     s32 i;
 
@@ -32,7 +32,7 @@ int position_isWithinRangeOf(f32* arg0, f32 arg1, f32* arg2)
     return ml_vec3f_magnitude_sq(diff) <= SQ(arg1);
 }
 
-int func_800F0008(f32* arg0, f32 arg1, f32* arg2, f32 arg3)
+int ml_isSphereTouchingSphere(f32* arg0, f32 arg1, f32* arg2, f32 arg3)
 {
     f32 diff[3];
     f32 temp_f2;
@@ -50,7 +50,7 @@ int ml_vec3f_within_horizontal_distance(f32* point0, f32 dist, f32* point1)
     return ml_get_dist_sq_horiz_vec3f(point0, point1) < SQ(dist);
 }
 
-int func_800F00A4(f32* arg0, f32 arg1, f32 arg2, f32 arg3, f32* arg4)
+int ml_isPointInCylinder(f32* arg0, f32 arg1, f32 arg2, f32 arg3, f32* arg4)
 {
     if ((arg4[1] < (arg0[1] + arg3)) || ((arg0[1] + arg2) < arg4[1]))
     {
@@ -69,7 +69,7 @@ int ml_vec3i_within_horizontal_distance(s32* point0, s32 dist, s32* point1)
     return (SQ(diff[0]) + SQ(diff[2])) < SQ(dist);
 }
 
-void func_800F018C(f32* arg0, f32* arg1, f32* arg2, f32* arg3)
+void ml_getClosestPointOnLine(f32* arg0, f32* arg1, f32* arg2, f32* arg3)
 {
     f32 sp34[3];
     f32 sp28[3];
@@ -92,7 +92,7 @@ void func_800F018C(f32* arg0, f32* arg1, f32* arg2, f32* arg3)
     ml_vec3f_add(arg0, arg1);
 }
 
-void func_800F0274(f32* dst, f32* arg1, f32* arg2, f32* arg3)
+void ml_getClosestPointOnSegment(f32* dst, f32* arg1, f32* arg2, f32* arg3)
 {
     f32 diff[3];
     f32 diff2[3];
@@ -133,7 +133,7 @@ void func_800F0274(f32* dst, f32* arg1, f32* arg2, f32* arg3)
     }
 }
 
-void func_800F03AC(f32* arg0, f32* arg1, f32* arg2, f32* arg3)
+void ml_projectPointOntoPlane(f32* arg0, f32* arg1, f32* arg2, f32* arg3)
 {
     f32 sp1C[3];
 
@@ -142,7 +142,7 @@ void func_800F03AC(f32* arg0, f32* arg1, f32* arg2, f32* arg3)
     ml_getdiff_vec3f(arg0, arg3, sp1C);
 }
 
-void func_800F0410(f32* arg0, f32 tri[3][3], f32* arg2)
+void ml_getClosestPointOnTriangleEdges(f32* arg0, f32 tri[3][3], f32* arg2)
 {
     f32 sp54;
     f32 sp50;
@@ -151,9 +151,9 @@ void func_800F0410(f32* arg0, f32 tri[3][3], f32* arg2)
     f32 sp34[3];
     f32 sp28[3];
 
-    func_800F0274(sp40, tri[0], tri[1], arg2);
-    func_800F0274(sp34, tri[1], tri[2], arg2);
-    func_800F0274(sp28, tri[2], tri[0], arg2);
+    ml_getClosestPointOnSegment(sp40, tri[0], tri[1], arg2);
+    ml_getClosestPointOnSegment(sp34, tri[1], tri[2], arg2);
+    ml_getClosestPointOnSegment(sp28, tri[2], tri[0], arg2);
     sp54 = ml_vec3f_distance_sq(sp40, arg2);
     sp50 = ml_vec3f_distance_sq(sp34, arg2);
     temp_f0 = ml_vec3f_distance_sq(sp28, arg2);
@@ -178,7 +178,7 @@ void func_800F0410(f32* arg0, f32 tri[3][3], f32* arg2)
     }
 }
 
-void func_800F0524(f32* arg0, f32* arg1, f32* arg2)
+void ml_projectPointOntoTriPlane(f32* arg0, f32* arg1, f32* arg2)
 {
     f32 sp3C[3];
     f32 sp30[3];
@@ -188,10 +188,10 @@ void func_800F0524(f32* arg0, f32* arg1, f32* arg2)
     ml_getdiff_vec3f(sp30, &arg1[6], arg1);
     ml_vec3f_cross_product(sp24, sp3C, sp30);
     ml_vec3f_normalizeMagnitude(sp24);
-    func_800F03AC(arg0, arg1, sp24, arg2);
+    ml_projectPointOntoPlane(arg0, arg1, sp24, arg2);
 }
 
-void func_800F059C(f32* arg0, f32* arg1, f32* arg2)
+void ml_reflectVectorAcrossPlane(f32* arg0, f32* arg1, f32* arg2)
 {
     f32 sp1C[3];
 
@@ -200,7 +200,7 @@ void func_800F059C(f32* arg0, f32* arg1, f32* arg2)
     ml_getdiff_vec3f(arg0, sp1C, arg0);
 }
 
-s32 func_800F05F8(Vec3f* arg0, Vec3f* arg1, Vec3f* arg2, f32 arg3, f32* arg4)
+s32 ml_getLineCircleHitsXZ(Vec3f* arg0, Vec3f* arg1, Vec3f* arg2, f32 arg3, f32* arg4)
 {
     Vec3f sp3C;
     f32 temp_f2; // sp38
@@ -234,7 +234,7 @@ s32 func_800F05F8(Vec3f* arg0, Vec3f* arg1, Vec3f* arg2, f32 arg3, f32* arg4)
         return 1;
 }
 
-s32 func_800F0734(f32* arg0, f32* arg1, f32* arg2, f32 arg3, f32 arg4, f32* arg5, f32* arg6) {
+s32 ml_clipSegmentToCylinder(f32* arg0, f32* arg1, f32* arg2, f32 arg3, f32 arg4, f32* arg5, f32* arg6) {
     f32 sp74[3];
     f32 sp68[3];
     f32 sp5C[3];
@@ -282,8 +282,8 @@ s32 func_800F0734(f32* arg0, f32* arg1, f32* arg2, f32 arg3, f32 arg4, f32* arg5
 
         sp30 = temp_f2 < temp_f16 ? temp_f16 - temp_f2 : 0.0f;
         sp2C = temp_f16 + temp_f2 < 1.0f ? temp_f16 + temp_f2 : 1.f;
-        func_800EFE50(arg5, arg0, arg1, sp30);
-        func_800EFE50(arg6, arg0, arg1, sp2C);
+        ml_vec3f_interpolate(arg5, arg0, arg1, sp30);
+        ml_vec3f_interpolate(arg6, arg0, arg1, sp2C);
         temp_fv1 = arg2[1] + arg4;
         if ((arg2[1] <= arg5[1]) && (arg5[1] < temp_fv1))
         {
@@ -315,9 +315,37 @@ s32 func_800F0734(f32* arg0, f32* arg1, f32* arg2, f32 arg3, f32 arg4, f32* arg5
     return 0;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EC9740/func_800F0AA4.s")
+// Do the lines arg0-arg1 and arg2-arg3 cross in the xz plane?
+s32 ml_isSegmentCrossingXZ(f32* arg0, f32* arg1, f32* arg2, f32* arg3)
+{
+    f32 a;
+    f32 b;
+    f32 c;
+    f32 side0;
+    f32 side1;
 
-s32 func_800F0BD0(f32* arg0, f32* arg1, f32 arg2, f32 arg3)
+    a = arg1[2] - arg0[2];
+    b = arg0[0] - arg1[0];
+    c = arg1[0] * arg0[2] - arg0[0] * arg1[2];
+    side0 = a * arg2[0] + arg2[2] * b + c;
+    side1 = a * arg3[0] + arg3[2] * b + c;
+    if (side0 * side1 > 0.0f)
+    {
+        return 0;
+    }
+    a = arg3[2] - arg2[2];
+    b = arg2[0] - arg3[0];
+    c = arg3[0] * arg2[2] - arg2[0] * arg3[2];
+    side0 = a * arg0[0] + arg0[2] * b + c;
+    side1 = a * arg1[0] + arg1[2] * b + c;
+    if (side0 * side1 > 0.0f)
+    {
+        return 0;
+    }
+    return 1;
+}
+
+s32 ml_isVectorInCone(f32* arg0, f32* arg1, f32 arg2, f32 arg3)
 {
     f32 temp_f0;
 
@@ -338,13 +366,13 @@ s32 func_800F0BD0(f32* arg0, f32* arg1, f32 arg2, f32 arg3)
     return 1;
 }
 
-f32 func_800F0C68(s32 arg0, f32* arg1, f32 arg2, f32 arg3)
+f32 ml_getConeCosLimit(s32 arg0, f32* arg1, f32 arg2, f32 arg3)
 {
     ml_vec3f_normalizeMagnitude(arg1);
     return arg2 / sqrtf(SQ(arg2) + SQ(arg3));
 }
 
-s32 func_800F0CB4(f32* arg0, f32* arg1, f32* arg2, f32* arg3)
+s32 ml_getLinePlaneIntersection(f32* arg0, f32* arg1, f32* arg2, f32* arg3)
 {
     f32 temp_f0;
 

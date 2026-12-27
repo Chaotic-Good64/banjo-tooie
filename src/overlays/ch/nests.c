@@ -22,29 +22,29 @@ typedef struct
 
 s32 D_808010F0_chnests[] = { 0,0,0x40000000,0x01140401,0x3f1c28f6,0x01cb0d01,0x3f800000,0x01cc0c01,0x0,0x0 };
 
-void func_80800000_chnests(Actor*);
-void func_80800098_chnests(Actor*);
-void func_808002E0_chnests(Actor*);
+void chnests_initNest(Actor*);
+void chnests_actor1CD_init(Actor*);
+void chnests_hideNest(Actor*);
 void chnests_nonCyclingUpdate(Actor*);
 s32 chnests_eventHandler(Actor*, s32, s32);
-void func_80800670_chnests(Actor* arg0, UnkArg2ChNest* arg1);
-void func_808006C4_chnests(Actor*);
+void chnests_collectNestItem(Actor* arg0, UnkArg2ChNest* arg1);
+void chnests_initNote(Actor*);
 void chnests_noteUpdate(Actor*);
-void func_8080082C_chnests(Actor*, GraphicsBuffers*);
-s32 func_80800898_chnests(Actor*, GraphicsBuffers*, f32);
-void func_8080093C_chnests(Actor*, s32);
+void chnests_drawNest(Actor*, GraphicsBuffers*);
+s32 chnests_drawNestModel(Actor*, GraphicsBuffers*, f32);
+void chnests_setOnscreenState(Actor*, s32);
 void func_80800960_chnests(s32);
-void func_80800968_chnests(Actor*, GraphicsBuffers*);
-void func_808009D4_chnests(s32, s32);
+void chnests_drawEggNest(Actor*, GraphicsBuffers*);
+void chnests_setOffscreenState(s32, s32);
 void func_808009F8_chnests(s32);
-void func_80800A00_chnests(Actor*, GraphicsBuffers*);
+void chnests_drawNestAndItem(Actor*, GraphicsBuffers*);
 void func_80800A6C_chnests(s32);
 void func_80800B80_chnests(Actor*);
-void func_80800BD8_chnests(Actor*, s32, f32, f32);
+void chnests_initFeatherNest(Actor*, s32, f32, f32);
 void chnests_cyclingUpdate(Actor*);
-void func_80800D8C_chnests(Actor*, GraphicsBuffers*);
-void func_80800ED8_chnests(Actor*);
-void func_80800F08_chnests(Actor*);
+void chnests_drawChangingNest(Actor*, GraphicsBuffers*);
+void chnests_actor1E9_init(Actor*);
+void chnests_actor4A6_init(Actor*);
 
 D_80801118_chnestsUnk D_80801118_chnests[]={ 
     {0x01CE,ABILITY_31_EGGS_BLUE,0x0003,0x0004,FLAG_02B_FTT_ITEM_EGG,0x40,20,0x02},
@@ -73,7 +73,7 @@ ActorData D_808011E8_chnests =
     /*0x8*/ 0,
     /*0xC*/ chnests_nonCyclingUpdate,
     /*0x10*/ func_80102EC0,
-    /*0x14*/ func_80800968_chnests,
+    /*0x14*/ chnests_drawEggNest,
     /*0x18*/ 0x0000,
     /*0x1A*/ 0x0000,
     /*0x1C*/ 0x00000000,
@@ -85,7 +85,7 @@ ActorData D_808011E8_chnests =
     /*0x2C*/ func_80108ED0,
     /*0x30*/ 0,
     /*0x32*/ 0,
-    /*0x34*/ func_80800000_chnests,
+    /*0x34*/ chnests_initNest,
     /*0x38*/ func_80107C2C,
     /*0x3C*/ 0x8400,
     /*0x3E*/ 0x3010,
@@ -103,7 +103,7 @@ ActorData D_80801230_chnests =
     /*0x8*/ 0,
     /*0xC*/ chnests_nonCyclingUpdate,
     /*0x10*/ func_80102EC0,
-    /*0x14*/ func_80800968_chnests,
+    /*0x14*/ chnests_drawEggNest,
     /*0x18*/ 0x0000,
     /*0x1A*/ 0x0000,
     /*0x1C*/ 0x00000000,
@@ -115,7 +115,7 @@ ActorData D_80801230_chnests =
     /*0x2C*/ func_80108ED0,
     /*0x30*/ 0,
     /*0x32*/ 0,
-    /*0x34*/ func_80800000_chnests,
+    /*0x34*/ chnests_initNest,
     /*0x38*/ func_80107C2C,
     /*0x3C*/ 0x8400,
     /*0x3E*/ 0x3010,
@@ -133,7 +133,7 @@ ActorData D_80801278_chnests =
     /*0x8*/ 0,
     /*0xC*/ chnests_nonCyclingUpdate,
     /*0x10*/ func_80102EC0,
-    /*0x14*/ func_80800968_chnests,
+    /*0x14*/ chnests_drawEggNest,
     /*0x18*/ 0x0000,
     /*0x1A*/ 0x0000,
     /*0x1C*/ 0x00000000,
@@ -145,7 +145,7 @@ ActorData D_80801278_chnests =
     /*0x2C*/ func_80108ED0,
     /*0x30*/ 0,
     /*0x32*/ 0,
-    /*0x34*/ func_80800000_chnests,
+    /*0x34*/ chnests_initNest,
     /*0x38*/ func_80107C2C,
     /*0x3C*/ 0x8400,
     /*0x3E*/ 0x3010,
@@ -163,7 +163,7 @@ ActorData D_808012C0_chnests =
     /*0x8*/ 0,
     /*0xC*/ chnests_nonCyclingUpdate,
     /*0x10*/ func_80102EC0,
-    /*0x14*/ func_80800968_chnests,
+    /*0x14*/ chnests_drawEggNest,
     /*0x18*/ 0x0000,
     /*0x1A*/ 0x0000,
     /*0x1C*/ 0x00000000,
@@ -175,7 +175,7 @@ ActorData D_808012C0_chnests =
     /*0x2C*/ func_80108ED0,
     /*0x30*/ 0,
     /*0x32*/ 0,
-    /*0x34*/ func_80800000_chnests,
+    /*0x34*/ chnests_initNest,
     /*0x38*/ func_80107C2C,
     /*0x3C*/ 0x8400,
     /*0x3E*/ 0x3010,
@@ -193,7 +193,7 @@ ActorData D_80801308_chnests =
     /*0x8*/ 0,
     /*0xC*/ chnests_nonCyclingUpdate,
     /*0x10*/ func_80102EC0,
-    /*0x14*/ func_80800968_chnests,
+    /*0x14*/ chnests_drawEggNest,
     /*0x18*/ 0x0000,
     /*0x1A*/ 0x0000,
     /*0x1C*/ 0x00000000,
@@ -205,7 +205,7 @@ ActorData D_80801308_chnests =
     /*0x2C*/ func_80108ED0,
     /*0x30*/ 0,
     /*0x32*/ 0,
-    /*0x34*/ func_80800000_chnests,
+    /*0x34*/ chnests_initNest,
     /*0x38*/ func_80107C2C,
     /*0x3C*/ 0x8400,
     /*0x3E*/ 0x3010,
@@ -223,7 +223,7 @@ ActorData D_80801350_chnests =
     /*0x8*/ 0,
     /*0xC*/ chnests_nonCyclingUpdate,
     /*0x10*/ func_80102EC0,
-    /*0x14*/ func_80800968_chnests,
+    /*0x14*/ chnests_drawEggNest,
     /*0x18*/ 0x0000,
     /*0x1A*/ 0x0000,
     /*0x1C*/ 0x00000000,
@@ -235,7 +235,7 @@ ActorData D_80801350_chnests =
     /*0x2C*/ func_80108ED0,
     /*0x30*/ 0,
     /*0x32*/ 0,
-    /*0x34*/ func_80800098_chnests,
+    /*0x34*/ chnests_actor1CD_init,
     /*0x38*/ func_80107C2C,
     /*0x3C*/ 0x8400,
     /*0x3E*/ 0x3010,
@@ -253,7 +253,7 @@ ActorData D_80801398_chnests =
     /*0x8*/ 0,
     /*0xC*/ chnests_nonCyclingUpdate,
     /*0x10*/ func_80102EC0,
-    /*0x14*/ func_80800968_chnests,
+    /*0x14*/ chnests_drawEggNest,
     /*0x18*/ 0x0000,
     /*0x1A*/ 0x0000,
     /*0x1C*/ 0x00000000,
@@ -265,7 +265,7 @@ ActorData D_80801398_chnests =
     /*0x2C*/ func_80108ED0,
     /*0x30*/ 0,
     /*0x32*/ 0,
-    /*0x34*/ func_80800000_chnests,
+    /*0x34*/ chnests_initNest,
     /*0x38*/ func_80107C2C,
     /*0x3C*/ 0x8400,
     /*0x3E*/ 0x3010,
@@ -283,7 +283,7 @@ ActorData D_808013E0_chnests =
     /*0x8*/ 0,
     /*0xC*/ chnests_nonCyclingUpdate,
     /*0x10*/ func_80102EC0,
-    /*0x14*/ func_80800A00_chnests,
+    /*0x14*/ chnests_drawNestAndItem,
     /*0x18*/ 0x0000,
     /*0x1A*/ 0x0000,
     /*0x1C*/ 0x00000000,
@@ -295,7 +295,7 @@ ActorData D_808013E0_chnests =
     /*0x2C*/ func_80108ED0,
     /*0x30*/ 0,
     /*0x32*/ 0,
-    /*0x34*/ func_80800000_chnests,
+    /*0x34*/ chnests_initNest,
     /*0x38*/ func_80107C2C,
     /*0x3C*/ 0x8400,
     /*0x3E*/ 0x3010,
@@ -313,7 +313,7 @@ ActorData D_80801428_chnests =
     /*0x8*/ 0,
     /*0xC*/ chnests_nonCyclingUpdate,
     /*0x10*/ func_80102EC0,
-    /*0x14*/ func_80800A00_chnests,
+    /*0x14*/ chnests_drawNestAndItem,
     /*0x18*/ 0x0000,
     /*0x1A*/ 0x0000,
     /*0x1C*/ 0x00000000,
@@ -325,7 +325,7 @@ ActorData D_80801428_chnests =
     /*0x2C*/ func_80108ED0,
     /*0x30*/ 0,
     /*0x32*/ 0,
-    /*0x34*/ func_80800000_chnests,
+    /*0x34*/ chnests_initNest,
     /*0x38*/ func_80107C2C,
     /*0x3C*/ 0x8400,
     /*0x3E*/ 0x3410,
@@ -343,7 +343,7 @@ ActorData D_80801470_chnests =
     /*0x8*/ 0,
     /*0xC*/ chnests_noteUpdate,
     /*0x10*/ func_80102EC0,
-    /*0x14*/ func_8080082C_chnests,
+    /*0x14*/ chnests_drawNest,
     /*0x18*/ 0x0000,
     /*0x1A*/ 0x0000,
     /*0x1C*/ 0x00000000,
@@ -355,7 +355,7 @@ ActorData D_80801470_chnests =
     /*0x2C*/ func_80108ED0,
     /*0x30*/ 0,
     /*0x32*/ 0,
-    /*0x34*/ func_808006C4_chnests,
+    /*0x34*/ chnests_initNote,
     /*0x38*/ func_80107C2C,
     /*0x3C*/ 0x8400,
     /*0x3E*/ 0x3450,
@@ -373,7 +373,7 @@ ActorData D_808014B8_chnests =
     /*0x8*/ 0,
     /*0xC*/ chnests_noteUpdate,
     /*0x10*/ func_80102EC0,
-    /*0x14*/ func_8080082C_chnests,
+    /*0x14*/ chnests_drawNest,
     /*0x18*/ 0x0000,
     /*0x1A*/ 0x0000,
     /*0x1C*/ 0x00000000,
@@ -385,7 +385,7 @@ ActorData D_808014B8_chnests =
     /*0x2C*/ func_80108ED0,
     /*0x30*/ 0,
     /*0x32*/ 0,
-    /*0x34*/ func_808006C4_chnests,
+    /*0x34*/ chnests_initNote,
     /*0x38*/ func_80107C2C,
     /*0x3C*/ 0x8400,
     /*0x3E*/ 0x3450,
@@ -402,7 +402,7 @@ ActorData D_80801500_chnests =
     /*0x8*/ 0,
     /*0xC*/ chnests_cyclingUpdate,
     /*0x10*/ func_80102EC0,
-    /*0x14*/ func_80800D8C_chnests,
+    /*0x14*/ chnests_drawChangingNest,
     /*0x18*/ 0x01F4,
     /*0x1A*/ 0x0000,
     /*0x1C*/ 0x00000000,
@@ -414,7 +414,7 @@ ActorData D_80801500_chnests =
     /*0x2C*/ func_80108ED0,
     /*0x30*/ 0,
     /*0x32*/ 0,
-    /*0x34*/ func_80800ED8_chnests,
+    /*0x34*/ chnests_actor1E9_init,
     /*0x38*/ func_80107C2C,
     /*0x3C*/ 0x8000,
     /*0x3E*/ 0x7010,
@@ -431,7 +431,7 @@ ActorData D_80801548_chnests =
     /*0x8*/ 0,
     /*0xC*/ chnests_cyclingUpdate,
     /*0x10*/ func_80102EC0,
-    /*0x14*/ func_80800D8C_chnests,
+    /*0x14*/ chnests_drawChangingNest,
     /*0x18*/ 0x01F4,
     /*0x1A*/ 0x0000,
     /*0x1C*/ 0x00000000,
@@ -443,7 +443,7 @@ ActorData D_80801548_chnests =
     /*0x2C*/ func_80108ED0,
     /*0x30*/ 0,
     /*0x32*/ 0,
-    /*0x34*/ func_80800F08_chnests,
+    /*0x34*/ chnests_actor4A6_init,
     /*0x38*/ func_80107C2C,
     /*0x3C*/ 0x8000,
     /*0x3E*/ 0x7010,
@@ -456,7 +456,7 @@ extern u8 D_8012762C;
 
 
 
-void func_80800000_chnests(Actor* arg0)
+void chnests_initNest(Actor* arg0)
 {
     s32 var_v1;
     s32 temp_v0;
@@ -477,23 +477,23 @@ void func_80800000_chnests(Actor* arg0)
         return;
     }
     arg0->actorData[1] = (u32)var_v1;
-    arg0->actorData[3] = _subaddiesect_entrypoint_1(arg0);
+    arg0->actorData[3] = _subaddiesect_findSection(arg0);
     if (arg0->actorData[3] != -1U)
     {
-        _subaddiesect_entrypoint_2(arg0, (s32)arg0->actorData[3], 0);
+        _subaddiesect_snapToSection(arg0, (s32)arg0->actorData[3], 0);
     }
 }
 
-void func_80800098_chnests(Actor* arg0)
+void chnests_actor1CD_init(Actor* arg0)
 {
-    func_80800000_chnests(arg0);
-    if ((game_isMultiplayer() == 0) && (func_800F7150(character_getActiveIndex()) != 0))
+    chnests_initNest(arg0);
+    if ((game_isMultiplayer() == 0) && (character_isUsingClockworkEgg(character_getActiveIndex()) != 0))
     {
-        func_808002E0_chnests(arg0);
+        chnests_hideNest(arg0);
     }
 }
 
-void func_808000E8_chnests(Actor* arg0)
+void chnests_showFirstTimeHint(Actor* arg0)
 {
     D_80801118_chnestsUnk* sp1C;
     sp1C = &D_80801118_chnests[arg0->actorData[1]];
@@ -501,7 +501,7 @@ void func_808000E8_chnests(Actor* arg0)
     {
         if (flag_getValue((enum flag_e)sp1C->firstTimeFlag) == 0)
         {
-            _sudialog_entrypoint_0(sp1C->firstTimeFlag, 0);
+            _sudialog_showProgressDialog(sp1C->firstTimeFlag, 0);
         }
     }
 }
@@ -514,7 +514,7 @@ void func_80800144_chnests(Actor* arg0, UnkArg2ChNest* arg1) // some struct that
     temp = var_v1->unk4;
     if (temp != 0)
     {
-        _fxsparkle_entrypoint_1(arg0->position, var_v1->unk4);
+        _fxsparkle_spawnAtPosition(arg0->position, var_v1->unk4);
     }
     if (var_v1->unk6 != 0)
     {
@@ -522,14 +522,14 @@ void func_80800144_chnests(Actor* arg0, UnkArg2ChNest* arg1) // some struct that
     }
     if (var_v1->inventoryId != 0)
     {
-        if ((_gleeprom_entrypoint_0() >> 0x18) == 0x10)
+        if ((_gleeprom_getData() >> 0x18) == 0x10)
         {
-            func_800F7664((u32)arg1->unk1A_5, var_v1->inventoryId, var_v1->itemAmount);
+            character_interruptWithValues((u32)arg1->unk1A_5, var_v1->inventoryId, var_v1->itemAmount);
         }
     }
 }
 
-void func_808001F0_chnests(Actor* arg0, UnkArg2ChNest* arg1)
+void chnests_setNestState(Actor* arg0, UnkArg2ChNest* arg1)
 {
     ActorMarker* sp24;
     s32 temp_v1;
@@ -538,7 +538,7 @@ void func_808001F0_chnests(Actor* arg0, UnkArg2ChNest* arg1)
     sp24 = arg0->marker;
     temp_v1 = (arg0->unk74_7) - 0x32;
     func_80800144_chnests(arg0,arg1);
-    func_808000E8_chnests(arg0);
+    chnests_showFirstTimeHint(arg0);
     switch (temp_v1)
     {
     case 1:
@@ -561,7 +561,7 @@ void func_808001F0_chnests(Actor* arg0, UnkArg2ChNest* arg1)
 
 }
 
-void func_808002E0_chnests(Actor* arg0)
+void chnests_hideNest(Actor* arg0)
 {
     arg0->unk64_16 = 0;
     actor_disableCollision(arg0);
@@ -569,14 +569,14 @@ void func_808002E0_chnests(Actor* arg0)
     func_80101FDC(arg0, 4U);
 }
 
-void func_80800324_chnests(Actor* arg0, UnkArg2ChNest* arg1)
+void chnests_setNestSection(Actor* arg0, UnkArg2ChNest* arg1)
 {
     func_80800144_chnests(arg0,arg1);
-    func_808002E0_chnests(arg0);
+    chnests_hideNest(arg0);
 }
-void func_8080034C_chnests(Actor* arg0)
+void chnests_restoreNest(Actor* arg0)
 {
-    _subaddiefade_entrypoint_2(arg0);
+    _subaddiefade_startFadeIn(arg0);
     func_80103110(arg0, 0U);
     _subaddieDll_entrypoint_4(arg0, 0U);
     actor_enableCollision(arg0);
@@ -589,7 +589,7 @@ void chnests_nonCyclingUpdate(Actor* arg0)
 {
     if (((arg0->unk70_10) == 4) && (timer_reachedZero(&arg0->unk58) != 0))
     {
-        func_8080034C_chnests(arg0);
+        chnests_restoreNest(arg0);
     }
 }
 
@@ -612,34 +612,34 @@ s32 chnests_eventHandler(Actor* arg0, s32 eventType, s32 arg2)
             {
             case 0x1D9:
             case 0x1DA:
-                func_80800670_chnests(arg0, temp2);
+                chnests_collectNestItem(arg0, temp2);
                 break;
             case 0x1D4:
-                func_800F7C0C(temp2->unk1A_5, 0x5F, arg0->rotation[1]);
+                character_checkInterruptWithFloat(temp2->unk1A_5, 0x5F, arg0->rotation[1]);
                 if (arg0->unk74_7 == 0x32)
                 {
-                    func_808001F0_chnests(arg0, temp2);
+                    chnests_setNestState(arg0, temp2);
                 }
                 else
                 {
-                    func_80800324_chnests(arg0, temp2);
+                    chnests_setNestSection(arg0, temp2);
                 }
                 break;
 
             default:
-                func_808001F0_chnests(arg0, temp2);
+                chnests_setNestState(arg0, temp2);
                 break;
             }
             return 1;
         }
         case EVENT_1F_ACTOR_ONSCREEN:
-            if (func_80801014_chnests(arg0) != 0)
+            if (chnests_isEggNest(arg0) != 0)
             {
-                func_8080093C_chnests(arg0, arg2);
+                chnests_setOnscreenState(arg0, arg2);
             }
-            else if (func_808010A0_chnests(arg0) != 0)
+            else if (chnests_isFeatherNest(arg0) != 0)
             {
-                func_808009D4_chnests(arg0, arg2);
+                chnests_setOffscreenState(arg0, arg2);
             }
             break;
         case EVENT_95_ACTOR_SPAWNED:
@@ -647,30 +647,30 @@ s32 chnests_eventHandler(Actor* arg0, s32 eventType, s32 arg2)
 		    {
                 func_80103110(arg0, 0U);
             }
-            func_80109EEC(arg0, 0x44);
+            actor_setFlags(arg0, 0x44);
             break;
         case 0x29:
-            if (func_80801014_chnests(arg0) != 0)
+            if (chnests_isEggNest(arg0) != 0)
             {
-                func_8010DC50(0);
+                actor_startAnimation(0);
             }
-            else if (func_808010A0_chnests(arg0) != 0)
+            else if (chnests_isFeatherNest(arg0) != 0)
             {
-                func_8010DC50(1);
+                actor_startAnimation(1);
             }
             break;
         case 0x2A:
-            if (func_80801014_chnests(arg0) != 0)
+            if (chnests_isEggNest(arg0) != 0)
             {
-                func_8010DCB4(0);
+                actor_stopAnimation(0);
             }
-            else if (func_808010A0_chnests(arg0) != 0)
+            else if (chnests_isFeatherNest(arg0) != 0)
             {
-                func_8010DCB4(1);
+                actor_stopAnimation(1);
             }
             break;
         case 0x76:
-            func_8080034C_chnests(arg0);
+            chnests_restoreNest(arg0);
             func_80101FDC(arg0, 1U);
             break;
         default:
@@ -680,18 +680,18 @@ s32 chnests_eventHandler(Actor* arg0, s32 eventType, s32 arg2)
     return 1;
 }
 
-void func_80800670_chnests(Actor* arg0, UnkArg2ChNest* arg1)
+void chnests_collectNestItem(Actor* arg0, UnkArg2ChNest* arg1)
 {
     func_80800144_chnests(arg0,arg1);
-    func_808000E8_chnests(arg0);
-    if ((_gleeprom_entrypoint_0() >> 0x18) == 0x10)
+    chnests_showFirstTimeHint(arg0);
+    if ((_gleeprom_getData() >> 0x18) == 0x10)
     {
         collectable_collectItem((s32)arg0->actorData[2], 6U);
     }
     actor_mark_delete(arg0);
 }
 
-void func_808006C4_chnests(Actor* arg0)
+void chnests_initNote(Actor* arg0)
 {
     f32 sp20;
     f32 var_f2;
@@ -704,14 +704,14 @@ void func_808006C4_chnests(Actor* arg0)
         actor_mark_delete(arg0);
         return;
     }
-    temp_a0 = (func_800D13E8(6, D_8012762C) + (arg0->unk74_7)) - 0x32;
+    temp_a0 = (collectable_findNoteIndexByColor(6, D_8012762C) + (arg0->unk74_7)) - 0x32;
     arg0->actorData[2] = temp_a0;
     if (collectable_isCollected(temp_a0, 6U) != 0)
     {
         actor_mark_delete(arg0);
         return;
     }
-    func_80800000_chnests(arg0);
+    chnests_initNest(arg0);
     (arg0->actorDataf)[4] = arg0->rotation[1];
     if (rand_percentChance(0.5f) != 0)
     {
@@ -736,9 +736,9 @@ void chnests_noteUpdate(Actor* arg0)
     }
 }
 
-void func_8080082C_chnests(Actor* arg0, GraphicsBuffers* arg1)
+void chnests_drawNest(Actor* arg0, GraphicsBuffers* arg1)
 {
-    if (func_80800898_chnests(arg0, arg1, (arg0->actorDataf)[4]) != 0)
+    if (chnests_drawNestModel(arg0, arg1, (arg0->actorDataf)[4]) != 0)
     {
         func_80101870(arg0, arg1);
         if ((arg0->unk7C_12) && ((arg0->unk70_10) == 2))
@@ -748,62 +748,62 @@ void func_8080082C_chnests(Actor* arg0, GraphicsBuffers* arg1)
     }
 }
 
-s32 func_80800898_chnests(Actor* arg0, GraphicsBuffers* arg1, f32 arg2)
+s32 chnests_drawNestModel(Actor* arg0, GraphicsBuffers* arg1, f32 arg2)
 {
     f32 sp34[3];
     ImageStruct* sp30;
 
     sp30 = asset_load(ASSET_85C_MODEL_ITEM_NEST);
-    func_80101970(arg0);
-    func_80106A98(arg0, sp30);
+    actor_setRenderSettings(arg0);
+    actor_drawLighting(arg0, sp30);
     func_800DF830(1);
-    func_800DF410(_subaddiefade_entrypoint_0(arg0));
+    modelRender_setEnvAlpha(_subaddiefade_getAlpha(arg0));
     ml_vec3f_assign_value(sp34, 0.0f, arg2, 0.0f);
-    return func_800DE448(arg0->position, sp34, arg0->scale, func_801018D8(arg0), (s32)sp30);
+    return modelRender_drawModel(arg0->position, sp34, arg0->scale, actor_getScaledDrawOffset(arg0), (s32)sp30);
 }
 
-void func_8080093C_chnests(Actor* arg0, s32 arg1)
+void chnests_setOnscreenState(Actor* arg0, s32 arg1)
 {
-    func_8010DD20(arg0, 0, arg1);
+    actor_updateAnimation(arg0, 0, arg1);
 }
 
 void func_80800960_chnests(s32 arg0) 
 {
 }
 
-void func_80800968_chnests(Actor* arg0, GraphicsBuffers* arg1)
+void chnests_drawEggNest(Actor* arg0, GraphicsBuffers* arg1)
 {
-    if (func_80800898_chnests(arg0, arg1, arg0->rotation[1]) != 0)
+    if (chnests_drawNestModel(arg0, arg1, arg0->rotation[1]) != 0)
     {
-        func_800DF3E0();
-        func_800DF744(D_80801118_chnests[arg0->actorData[1]].unkC, 1);
-        func_801018A4(arg0, arg1);
+        modelRender_clearAppendageVisibility();
+        modelRender_setAppendageVisibility(D_80801118_chnests[arg0->actorData[1]].unkC, 1);
+        actor_drawWithOnscreenEvent(arg0, arg1);
     }
 }
 
-void func_808009D4_chnests(s32 arg0,s32 arg1)
+void chnests_setOffscreenState(s32 arg0,s32 arg1)
 {
-    func_8010DD20(arg0,0x1,arg1);
+    actor_updateAnimation(arg0,0x1,arg1);
 }
 
 void func_808009F8_chnests(s32 arg0) 
 {
 }
 
-void func_80800A00_chnests(Actor* arg0, GraphicsBuffers* arg1)
+void chnests_drawNestAndItem(Actor* arg0, GraphicsBuffers* arg1)
 {
-    if (func_80800898_chnests(arg0, arg1, arg0->rotation[1]) != 0)
+    if (chnests_drawNestModel(arg0, arg1, arg0->rotation[1]) != 0)
     {
-        func_800DF3E0();
-        func_800DF744(D_80801118_chnests[arg0->actorData[1]].unkC, 1);
-        func_801018A4(arg0, arg1);
+        modelRender_clearAppendageVisibility();
+        modelRender_setAppendageVisibility(D_80801118_chnests[arg0->actorData[1]].unkC, 1);
+        actor_drawWithOnscreenEvent(arg0, arg1);
     }
 }
 void func_80800A6C_chnests(s32 arg0) 
 {
 }
 
-s32 func_80800A74_chnests(s32 nestIndex)
+s32 chnests_findNextAbilityNest(s32 nestIndex)
 {
     s16 associatedAbility;
     s32 temp_s3;
@@ -835,7 +835,7 @@ s32 func_80800A74_chnests(s32 nestIndex)
     return nestIndex;
 }
 
-void func_80800B4C_chnests(Actor* arg0)
+void chnests_resetNoteTimer(Actor* arg0)
 {
     arg0->unk58 = rand_fBounded(arg0->actorDataf[4], arg0->actorDataf[5]);
     arg0->actorData[6] = 0;
@@ -849,23 +849,23 @@ void func_80800B80_chnests(Actor* arg0)
     }
 }
 
-void func_80800BA0_chnests(Actor* arg0, s32 arg1)
+void chnests_setNestType(Actor* arg0, s32 arg1)
 {
     arg0->actorData[1] = arg1;
     arg0->marker->unk24_22 = (D_80801118_chnests[arg1].unk0);
 }
 
-void func_80800BD8_chnests(Actor* arg0, s32 arg1, f32 arg2, f32 arg3)
+void chnests_initFeatherNest(Actor* arg0, s32 arg1, f32 arg2, f32 arg3)
 {
     ActorMarker* temp_v0;
 
     temp_v0 = arg0->marker;
     temp_v0->unk24_22 = arg1;
-    func_80800000_chnests(arg0);
+    chnests_initNest(arg0);
     arg0->unk64_20 = 1;
     (arg0->actorDataf)[4] = arg2;
     (arg0->actorDataf)[5] = arg3;
-    func_80800B4C_chnests(arg0);
+    chnests_resetNoteTimer(arg0);
 }
 
 //Update Cycling Egg/Feather Nests
@@ -876,10 +876,10 @@ void chnests_cyclingUpdate(Actor* arg0)
     case 0:
         if (!(arg0->unk79_0) && (timer_reachedZero(&arg0->unk58) != 0))
         {
-            arg0->unk6C_0 = (func_80800A74_chnests(arg0->actorData[1]));
+            arg0->unk6C_0 = (chnests_findNextAbilityNest(arg0->actorData[1]));
             if ((arg0->unk6C_0) == arg0->actorData[1])
             {
-                func_80800B4C_chnests(arg0);
+                chnests_resetNoteTimer(arg0);
                 return;
             }
             arg0->unk58 = 0.25f;
@@ -890,128 +890,128 @@ void chnests_cyclingUpdate(Actor* arg0)
     case 1:
         if (timer_reachedZero(&arg0->unk58) != 0)
         {
-            func_80800BA0_chnests(arg0, arg0->unk6C_0);
-            func_80800B4C_chnests(arg0);
-            func_8010A828(arg0, 1U);
+            chnests_setNestType(arg0, arg0->unk6C_0);
+            chnests_resetNoteTimer(arg0);
+            actor_setDrawListMask(arg0, 1U);
             return;
         }
         break;
     case 2:
         if (timer_reachedZero(&arg0->unk58) != 0)
         {
-            _subaddiefade_entrypoint_2(arg0);
+            _subaddiefade_startFadeIn(arg0);
             actor_enableCollision(arg0);
             _subaddieDll_entrypoint_4(arg0, 0U);
             arg0->unk64_16 = 1;
             func_80101FDC(arg0, arg0->actorData[0]);
-            func_80800B4C_chnests(arg0);
+            chnests_resetNoteTimer(arg0);
         }
         break;
     }
 }
 
-void func_80800D8C_chnests(Actor* arg0, GraphicsBuffers* arg1)
+void chnests_drawChangingNest(Actor* arg0, GraphicsBuffers* arg1)
 {
     s32 temp_f18;
-    if (func_80800898_chnests(arg0, arg1, arg0->rotation[1]) != 0)
+    if (chnests_drawNestModel(arg0, arg1, arg0->rotation[1]) != 0)
     {
-        func_800DF3E0();
-        func_800DF744(D_80801118_chnests[arg0->actorData[1]].unkC, 1);
+        modelRender_clearAppendageVisibility();
+        modelRender_setAppendageVisibility(D_80801118_chnests[arg0->actorData[1]].unkC, 1);
         if (arg0->actorData[6] == 1)
         {
             temp_f18 = (s32)((arg0->unk58 / 0.25f) * 255.0f);
             arg0->unk7A_14 = 2;
-            _subaddiefade_entrypoint_1(arg0, temp_f18);
-            func_801018A4(arg0, arg1);
-            func_800DF3E0();
-            func_800DF744(D_80801118_chnests[arg0->unk6C_0].unkC, 1);
+            _subaddiefade_setAlpha(arg0, temp_f18);
+            actor_drawWithOnscreenEvent(arg0, arg1);
+            modelRender_clearAppendageVisibility();
+            modelRender_setAppendageVisibility(D_80801118_chnests[arg0->unk6C_0].unkC, 1);
             arg0->unk7A_14 = 1;
-            _subaddiefade_entrypoint_1(arg0, 0xFF - temp_f18);
-            func_801018A4(arg0, arg1);
+            _subaddiefade_setAlpha(arg0, 0xFF - temp_f18);
+            actor_drawWithOnscreenEvent(arg0, arg1);
             arg0->unk7A_14 = 1;
-            _subaddiefade_entrypoint_1(arg0, 0xFF);
+            _subaddiefade_setAlpha(arg0, 0xFF);
             return;
         }
-        func_801018A4(arg0, arg1);
+        actor_drawWithOnscreenEvent(arg0, arg1);
     }
 }
 
-void func_80800ED8_chnests(Actor* arg0)
+void chnests_actor1E9_init(Actor* arg0)
 {
-    func_80800BD8_chnests(arg0, 0x1CE, 1.0f, 1.0f);
+    chnests_initFeatherNest(arg0, 0x1CE, 1.0f, 1.0f);
 }
 
-void func_80800F08_chnests(Actor* arg0)
+void chnests_actor4A6_init(Actor* arg0)
 {
-    func_80800BD8_chnests(arg0, 0x1D5, 1.0f, 1.0f);
+    chnests_initFeatherNest(arg0, 0x1D5, 1.0f, 1.0f);
 }
 //Blue Eggs
-ActorData* chnests_entrypoint_0(void)
+ActorData* chnests_actor1C8_getActorData(void)
 {
     return &D_808011E8_chnests;
 }
 //Fire Egg Nest
-ActorData* chnests_entrypoint_1(void)
+ActorData* chnests_actor1C9_getActorData(void)
 {
     return &D_80801230_chnests;
 }
 //Ice Eggs
-ActorData* chnests_entrypoint_2(void)
+ActorData* chnests_actor1CA_getActorData(void)
 {
     return &D_80801278_chnests;
 }
 //Grenade Eggs
-ActorData* chnests_entrypoint_3(void)
+ActorData* chnests_actor1CB_getActorData(void)
 {
     return &D_808012C0_chnests;
 }
 //Clockwork Eggs
-ActorData* chnests_entrypoint_4(void)
+ActorData* chnests_actor1CC_getActorData(void)
 {
     return &D_80801308_chnests;
 }
 //Gold Eggs
-ActorData* chnests_entrypoint_5(void)
+ActorData* chnests_actor1CD_getActorData(void)
 {
     return &D_80801350_chnests;
 }
 //Proximity Eggs
-ActorData* chnests_entrypoint_6(void)
+ActorData* chnests_actor2B8_getActorData(void)
 {
     return &D_80801398_chnests;
 }
 //Red Feathers
-ActorData* chnests_entrypoint_7(void)
+ActorData* chnests_actor1CE_getActorData(void)
 {
     return &D_808013E0_chnests;
 }
 //Gold Feathers
-ActorData* chnests_entrypoint_8(void)
+ActorData* chnests_actor1CF_getActorData(void)
 {
     return &D_80801428_chnests;
 }
 //Note Nest
-ActorData* chnests_entrypoint_9(void)
+ActorData* chnests_actor1D7_getActorData(void)
 {
     return &D_80801470_chnests;
 }
 //Treble Nest
-ActorData* chnests_entrypoint_10(void)
+ActorData* chnests_actor1D8_getActorData(void)
 {
     return &D_808014B8_chnests;
 }
 //Egg Nest
-ActorData* chnests_entrypoint_11(void)
+ActorData* chnests_actor1E9_getActorData(void)
 {
     return &D_80801500_chnests;
 }
 //Feather Nest
-ActorData* chnests_entrypoint_12(void)
+ActorData* chnests_actor4A6_getActorData(void)
 {
     return &D_80801548_chnests;
 }
 
-u8 chnests_entrypoint_13(s32 arg0)
+u8 chnests_getNestItemAmount(s32 arg0)
 {
     s32 index = 1;
     s32 size = 0xE;
@@ -1026,12 +1026,12 @@ u8 chnests_entrypoint_13(s32 arg0)
 }
 
 //Is Egg Nest
-int func_80801014_chnests(Actor* arg0)
+int chnests_isEggNest(Actor* arg0)
 {
 	return arg0->unk6C_9 == PROP_1C8_NEST_BLUE_EGGS || arg0->unk6C_9 == PROP_1C9_NEST_FIRE_EGGS || arg0->unk6C_9 == PROP_1CA_NEST_ICE_EGGS || arg0->unk6C_9 == PROP_1CB_NEST_GRENADE_EGGS || arg0->unk6C_9 == PROP_1CC_NEST_CLOCKWORK_EGGS || arg0->unk6C_9 == PROP_1CD_NEST_GOLD_EGGS || arg0->unk6C_9 == PROP_2B8_NEST_PROXIMITY_EGGS || arg0->unk6C_9 == PROP_1E9_EGGNEST;
 }
 //Is Feather Nest
-int func_808010A0_chnests(Actor* arg0)
+int chnests_isFeatherNest(Actor* arg0)
 {
 	return (arg0->unk6C_9 == PROP_1CE_NEST_RED_FEATHERS || arg0->unk6C_9 == PROP_1CF_NEST_GOLD_FEATHERS || arg0->unk6C_9 == PROP_4A6_FEATHERNEST);
 }

@@ -3,7 +3,7 @@
 // bsegghead_init
 void bsbegghead_init(PlayerState* player){
     baanim_playForDuration_once(player, ASSET_2A_ANIM_BSEGGHEAD, 1.0f);
-    func_8009FFD8(player, 1,3,1, BA_PHYSICS_3_LOCKED_ROTATION);
+    player_setUpdateTypes(player, 1,3,1, BA_PHYSICS_3_LOCKED_ROTATION);
     yaw_setVelocityBounded(player, 350.0f, 14.0f);
     baphysics_set_target_horizontal_velocity(player, 0.0f);
     func_800A0CF4(player, 1);
@@ -20,20 +20,20 @@ void bsbegghead_update(PlayerState* player) {
 
     next_state = BS_STATE_0_INVALID;
     aCtrl = baanim_getAnimCtrlPtr(player);
-    has_eggs = func_80094BC0(player) != 0;
-    if (bainput_should_shoot_egg(player) && func_80094B14(player)) {
-        player->unk15C.word = ml_min_i(player->unk15C.word + 1, func_800944E0(player, player->unk164.word));
+    has_eggs = player_hasEggs(player) != 0;
+    if (bainput_should_shoot_egg(player) && player_canFireEgg(player)) {
+        player->unk15C.word = ml_min_i(player->unk15C.word + 1, player_getEggCapacity(player, player->unk164.word));
     }
     if (has_eggs) {
         if (anctrl_isAt(aCtrl, 0.1f)) {
-            _baeggsetup_entrypoint_10(player);
+            _baeggsetup_playSelectionSound(player);
         }
         if (anctrl_isAt(aCtrl, 0.4f)) {
-            _baeggsetup_entrypoint_8(player, player->unk164.word);
+            _baeggsetup_playEggTypeSound(player, player->unk164.word);
         }
         if (anctrl_isAt(aCtrl, 0.4704f)) {
-            _baeggsetup_entrypoint_5(player, player->unk164.word, 80.0f, 120.0f);
-            func_800C6DA0(0x43);
+            _baeggsetup_fireForwardEgg(player, player->unk164.word, 80.0f, 120.0f);
+            ability_markFirstUse(0x43);
         }
         if (anctrl_isAt(aCtrl, 0.5919f) && player->unk160.word < player->unk15C.word) {
             anctrl_setStart(aCtrl, 0.3878f);
@@ -41,7 +41,7 @@ void bsbegghead_update(PlayerState* player) {
             player->unk160.word++;
         }
     }
-    if (func_8008DD04(player)) {
+    if (player_shouldFall(player)) {
         next_state = BS_STATE_2F_FALL;
     }
     if (bakey_held(player, BUTTON_Z)) {
@@ -49,7 +49,7 @@ void bsbegghead_update(PlayerState* player) {
             next_state = BS_STATE_7_CROUCH;
         }
         if (0.65f < anctrl_getAnimTimer(aCtrl)) {
-            next_state = _bscrouch_entrypoint_4(player, next_state);
+            next_state = _bscrouch_getNextState(player, next_state);
         }
     } else if (anctrl_isStopped(aCtrl)) {
         next_state = BS_STATE_1_IDLE;
@@ -68,9 +68,9 @@ BsScript D_808002E0_bsbegghead[] = {
     _bsbegghead_end,
     _bsbegghead_init,
     _bsbegghead_update,
-    func_8009AB78
+    bainterrupt_updateHeldActorResponse
 };
 
-BsScript bsbegghead_entrypoint_3(s32 arg0) {
+BsScript bsbegghead_getScript(s32 arg0) {
     return D_808002E0_bsbegghead[arg0];
 }

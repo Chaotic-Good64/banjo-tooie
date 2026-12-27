@@ -2,14 +2,14 @@
 #include "vector.h"
 
 // Alternate memory management functions?
-s16 func_8001B668(s32, s32); // alloc
-void* func_8001B798(s16); // get
-void* func_8001B710(s16, s32); // realloc
-void func_8001B754(s16); // free
+s16 heap_allocHandle(s32, s32); // alloc
+void* heap_getHandlePointer(s16); // get
+void* heap_reallocHandle(s16, s32); // realloc
+void heap_freeHandle(s16); // free
 
 // vector getter related to vector_new
-Vector* func_800B2890(s16 arg0) {
-    return (Vector*)func_8001B798(arg0);
+Vector* vector_getByHandle(s16 arg0) {
+    return (Vector*)heap_getHandlePointer(arg0);
 }
 
 void vector_clear(Vector* vec) {
@@ -58,17 +58,17 @@ void* vector_push_back(Vector** vec_ptr) {
 }
 
 // variant of vector_push_back
-void* func_800B2A58(s16 arg0) {
+void* vector_pushBackByHandle(s16 arg0) {
     void* new_element;
     Vector* vec;
     s32 size;
     s32 mem_size;
 
-    vec = func_8001B798(arg0);
+    vec = heap_getHandlePointer(arg0);
     if(vec->end == vec->mem_end) {
         size = ((u8*)vec->end - (u8*)vec->begin)/vec->element_size;
         mem_size = size + 5;
-        vec = func_8001B710(arg0, mem_size * vec->element_size + sizeof(Vector));
+        vec = heap_reallocHandle(arg0, mem_size * vec->element_size + sizeof(Vector));
         vec->begin = &vec->data;
         vec->end = (u8*)vec->begin + size * vec->element_size;
         vec->mem_end = (u8*)vec->begin + mem_size * vec->element_size;
@@ -92,13 +92,13 @@ void* vector_insert(Vector** vec_ptr, s32 index) {
 }
 
 // variant of vector_insert (unused)
-void* func_800B2C1C(s16 arg0, s32 index) {
+void* vector_insertByHandle(s16 arg0, s32 index) {
     Vector* vec;
     s32 i;
 
-    vec = func_8001B798(arg0);
-    func_800B2A58(arg0);
-    //! BUG: Use after free: func_800B2A58 can reallocate the vector, so `vec` may be invalid at this point.
+    vec = heap_getHandlePointer(arg0);
+    vector_pushBackByHandle(arg0);
+    //! BUG: Use after free: vector_pushBackByHandle can reallocate the vector, so `vec` may be invalid at this point.
     i = ((u8*)vec->end - (u8*)vec->begin) / vec->element_size;
     while(index < --i) {
         aligned4_memcpy((u8*)vec->begin + i *vec->element_size, (u8*)vec->begin + (i - 1) * vec->element_size, vec->element_size);
@@ -110,9 +110,9 @@ void vector_free(Vector* vec) {
     heap_free(vec);
 }
 
-// variant of vector_free, paired up with func_800B2DC0
-void func_800B2D48(s16 arg0) {
-    func_8001B754(arg0);
+// variant of vector_free, paired up with vector_newByHandle
+void vector_freeByHandle(s16 arg0) {
+    heap_freeHandle(arg0);
 }
 
 Vector* vector_new(u32 element_size, u32 count) {
@@ -126,9 +126,9 @@ Vector* vector_new(u32 element_size, u32 count) {
 }
 
 // variant of vector_new
-s16 func_800B2DC0(u32 element_size, u32 count) {
-    s16 ret = func_8001B668(5, count * element_size + sizeof(Vector));
-    Vector* vec = func_8001B798(ret);
+s16 vector_newByHandle(u32 element_size, u32 count) {
+    s16 ret = heap_allocHandle(5, count * element_size + sizeof(Vector));
+    Vector* vec = heap_getHandlePointer(ret);
 
     vec->element_size = element_size;
     vec->begin = vec->data;

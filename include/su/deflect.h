@@ -3,7 +3,7 @@
 
 #include "common.h"
 
-void _sudeflect_entrypoint_0(f32*, f32, f32, s32);
-void _sudeflect_entrypoint_1(f32[3], f32, f32, f32, s32);
+void _sudeflect_updateSphereCollisions(f32*, f32, f32, s32);
+void _sudeflect_updateCylinderCollisions(f32[3], f32, f32, f32, s32);
 
 #endif

@@ -9,14 +9,14 @@
 #include "core2/1EC2FD0.h"
 #include "core2/1EC8070.h"
 
-Prop* _gccubesearch_entrypoint_0(PropId, Actor*);
-Prop* _gccubesearch_entrypoint_1(PropId, f32[3]);
-s32 _gccubesearch_entrypoint_3(s32, f32[3]);
-Prop* _gccubesearch_entrypoint_5(PropId*, f32*);
-s16* _gccubesearch_entrypoint_6(s32*, s32);
+Prop* _nodeprop_findByActorIdAndActorPosition(PropId, Actor*);
+Prop* _nodeprop_findByActorIdAndPosition_f32(PropId, f32[3]);
+s32 _gccubesearch_getPositionFromActorId(s32, f32[3]);
+Prop* _gccubesearch_findNearestProp(PropId*, f32*);
+s16* _gccubesearch_findNearestPropHorizontal(s32*, s32);
 //Find all props of type
-s32 _gccubesearch_entrypoint_9(PropId, Prop**, s32);
-s32 _gccubesearch_entrypoint_13(f32[3], PropId, f32[3]);
-s32 _gccubesearch_entrypoint_14(PropId, s32);
+s32 _gccubesearch_findPropsByActorId(PropId, Prop**, s32);
+s32 _gccubesearch_findNearestPositionHorizontal(f32[3], PropId, f32[3]);
+s32 _gccubesearch_findByActorIdNearPosition(PropId, s32);
 
 #endif

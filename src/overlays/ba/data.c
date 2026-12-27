@@ -1,13 +1,13 @@
 #include "ba/data.h"
 
-s32 func_80800000_badata(PlayerState *self) {
+s32 badata_getAnimIndex(PlayerState *self) {
     s32 sp1C  = bs_getCurrentState(self);
     switch(player_getTransformation(self)) {
         case TRANSFORM_2_SNOWBALL:
             return 2;
 
         case TRANSFORM_6_BEE:
-            if(func_8009CA70(self, sp1C, 0x4000)) {
+            if(bs_hasStateFlags(self, sp1C, 0x4000)) {
                 return 0x1E;
             }
             return 0xB;
@@ -25,13 +25,13 @@ s32 func_80800000_badata(PlayerState *self) {
                 return 0x1F;
             } else if (bs_matchesCurrentStateType(self, BS_STATETYPE_14_BANSNOOZE)) {
                 return 0x20;
-            } else if (func_8009CA70(self, sp1C, 0x400)) {
+            } else if (bs_hasStateFlags(self, sp1C, 0x400)) {
                 return 0x1C;
             } else if (player_inWater(self)) {
                 if (bs_getSplitStatus() == SPLIT_STATE_TALON_TORPEDO) {
                     return 0x21;
                 } else {
-                    switch (func_800F40EC(self)) {
+                    switch (player_getMovementMode(self)) {
                         case 2:
                             return 0x5;
                         default:
@@ -43,7 +43,7 @@ s32 func_80800000_badata(PlayerState *self) {
                 return 0xF;
             }
         case TRANSFORM_B_KAZOOIE:
-            if (func_8009CA70(self, sp1C, 0x200)) {
+            if (bs_hasStateFlags(self, sp1C, 0x200)) {
                 return 0x22;
             } else if (bs_getStateType(self, sp1C) == BS_STATETYPE_9_FLYING) {
                 return 0x3;
@@ -98,18 +98,18 @@ s32 func_80800000_badata(PlayerState *self) {
                 return 0xC;
             } else if (bs_getStateType(self, sp1C) == BS_STATETYPE_9_FLYING) {
                 return 0x7;
-            } else if (func_8009CA70(self, sp1C, 0x40)) {
+            } else if (bs_hasStateFlags(self, sp1C, 0x40)) {
                 return 0x8;
-            } else if (func_8009CA70(self, sp1C, 0x400)) {
+            } else if (bs_hasStateFlags(self, sp1C, 0x400)) {
                 return 0x1C;
             } else if (bastatetimer_get(self, BA_STATE_TIMER_ID_2_LONGLEG) != 0.0f) {
                 return 0x9;
             } else if (func_8009EA4C() == 5) {
                 return 0x5;
-            } else if (func_800F3ED0(self) == 3) {
+            } else if (player_getMoveCategory(self) == 3) {
                 return 0xD;
             } else if (player_inWater(self)) {
-                switch (func_800F40EC(self)) {
+                switch (player_getMovementMode(self)) {
                     case 2:
                         return 0x5;
                     default:
@@ -252,40 +252,40 @@ s32 func_80800388_badata(PlayerState *self) {
     }
 }
 
-void func_808006AC_badata(PlayerState *self , BaData_1 *arg1, s32 *arg2, f32 *arg3) {
-    s32 tmp_v0 = func_80800000_badata(self);
+void badata_getAnimData(PlayerState *self , BaData_1 *arg1, s32 *arg2, f32 *arg3) {
+    s32 tmp_v0 = badata_getAnimIndex(self);
     *arg2 = arg1[tmp_v0].unk2;
     *arg3 = arg1[tmp_v0].unk4;
 }
 
 
-void badata_entrypoint_0(PlayerState *self, AssetId *assetId, f32 *arg2) {
-    func_808006AC_badata(self, D_80801EF8_badata, assetId, arg2);
+void badata_getDroneBubbleAnim(PlayerState *self, AssetId *assetId, f32 *arg2) {
+    badata_getAnimData(self, D_80801EF8_badata, assetId, arg2);
 }
 
-void badata_entrypoint_1(PlayerState *self, AssetId *assetId, f32 *arg2) {
-    func_808006AC_badata(self, D_80801A78_badata, assetId, arg2);
+void badata_getGotoAnim(PlayerState *self, AssetId *assetId, f32 *arg2) {
+    badata_getAnimData(self, D_80801A78_badata, assetId, arg2);
 }
 
-void badata_entrypoint_2(PlayerState *self, AssetId *assetId, f32 *arg2) {
-    func_808006AC_badata(self, D_80801B98_badata, assetId, arg2);
+void badata_getTransformAnim(PlayerState *self, AssetId *assetId, f32 *arg2) {
+    badata_getAnimData(self, D_80801B98_badata, assetId, arg2);
 }
 
-void badata_entrypoint_3(PlayerState *self, AssetId *assetId, f32 *arg2) {
-    func_808006AC_badata(self, D_80801DD8_badata, assetId, arg2);
+void badata_getDroneAnim(PlayerState *self, AssetId *assetId, f32 *arg2) {
+    badata_getAnimData(self, D_80801DD8_badata, assetId, arg2);
 }
 
-void badata_entrypoint_4(PlayerState *self, AssetId *assetId, f32 *arg2) {
-    func_808006AC_badata(self, D_80802018_badata, assetId, arg2);
+void badata_getBittenAnim(PlayerState *self, AssetId *assetId, f32 *arg2) {
+    badata_getAnimData(self, D_80802018_badata, assetId, arg2);
 }
 
-void badata_entrypoint_5(PlayerState *self, AssetId *assetId, f32 *arg2) {
-    func_808006AC_badata(self, D_80801CB8_badata, assetId, arg2);
+void badata_getTransformDroneAnim(PlayerState *self, AssetId *assetId, f32 *arg2) {
+    badata_getAnimData(self, D_80801CB8_badata, assetId, arg2);
 }
 
 
-void badata_entrypoint_6(PlayerState *self, s32 *arg1, f32 *arg2, f32 *arg3, f32 *arg4) {
-    s32 tmp_v0 = func_80800000_badata(self);
+void badata_getFallAnimData(PlayerState *self, s32 *arg1, f32 *arg2, f32 *arg3, f32 *arg4) {
+    s32 tmp_v0 = badata_getAnimIndex(self);
     BaData_3 *tmp_v1 = &D_80801718_badata[tmp_v0];
     *arg1  = tmp_v1->unk2;
     *arg2  = tmp_v1->unk4;
@@ -293,63 +293,63 @@ void badata_entrypoint_6(PlayerState *self, s32 *arg1, f32 *arg2, f32 *arg3, f32
     *arg4  = tmp_v1->unkC;
 }
 
-void badata_entrypoint_7(PlayerState * self, AssetId *assetId, f32 *arg2) {
-    func_808006AC_badata(self, D_80801958_badata, assetId, arg2);
+void badata_getFiredAnim(PlayerState * self, AssetId *assetId, f32 *arg2) {
+    badata_getAnimData(self, D_80801958_badata, assetId, arg2);
 }
 
-void badata_entrypoint_8(PlayerState *self, s32 *arg1, f32 *arg2, f32 *arg3) {
-    s32 tmp_v0 = func_80800000_badata(self);
+void badata_getJumpAnimRange(PlayerState *self, s32 *arg1, f32 *arg2, f32 *arg3) {
+    s32 tmp_v0 = badata_getAnimIndex(self);
     BaData_4 *tmp_v1 = &D_80802648_badata[tmp_v0];
     *arg1  = tmp_v1->unk0;
     *arg2  = tmp_v1->unk4;
     *arg3  = tmp_v1->unk8;
 }
 
-void badata_entrypoint_9(PlayerState *self, AssetId *assetId, f32 *arg2){
-    func_808006AC_badata(self, D_80802138_badata, assetId, arg2);
+void badata_getRestAnim(PlayerState *self, AssetId *assetId, f32 *arg2){
+    badata_getAnimData(self, D_80802138_badata, assetId, arg2);
 }
 
-void badata_entrypoint_10(PlayerState *self, AssetId *assetId, f32 *arg2){
-    func_808006AC_badata(self, D_80802378_badata, assetId, arg2);
+void badata_getAlternateRestAnim(PlayerState *self, AssetId *assetId, f32 *arg2){
+    badata_getAnimData(self, D_80802378_badata, assetId, arg2);
 }
 
-void badata_entrypoint_11(PlayerState *self, AssetId *assetId, f32 *arg2){
-    func_808006AC_badata(self, D_80802258_badata, assetId, arg2);
+void badata_getFirstPersonRestAnim(PlayerState *self, AssetId *assetId, f32 *arg2){
+    badata_getAnimData(self, D_80802258_badata, assetId, arg2);
 }
 
 void badata_entrypoint_12(PlayerState *self, s32 *arg1, f32 *arg2) {
-    s32 tmp_v0 = func_80800000_badata(self);
+    s32 tmp_v0 = badata_getAnimIndex(self);
     BaData_4 *tmp_v1 = &D_80802498_badata[tmp_v0];
     *arg1  = tmp_v1->unk2;
     *arg2  = tmp_v1->unk8;
 }
 
 void badata_entrypoint_13(PlayerState *self, s32 *arg1, f32 *arg2) {
-    s32 tmp_v0 = func_80800000_badata(self);
+    s32 tmp_v0 = badata_getAnimIndex(self);
     BaData_4 *tmp_v1 = &D_80802498_badata[tmp_v0];
     *arg1  = tmp_v1->unk0;
     *arg2  = tmp_v1->unk4;
 }
 
 s32 badata_entrypoint_14(PlayerState *self) {
-    return D_80801640_badata[func_80800000_badata(self)];
+    return D_80801640_badata[badata_getAnimIndex(self)];
 }
 
 s32 badata_entrypoint_15(PlayerState *self) {
-    return D_80801664_badata[func_80800000_badata(self)];
+    return D_80801664_badata[badata_getAnimIndex(self)];
 }
 
-s32 badata_entrypoint_16() {
+s32 badata_getDeathMusicTrack() {
     return 11;
 }
 
-s32 func_80800AA4_badata(PlayerState *self, BaData_5 *arg1, s32 index, s32 *arg3, f32 *arg4, s32 *arg5) {
+s32 badata_getDroneGotoState(PlayerState *self, BaData_5 *arg1, s32 index, s32 *arg3, f32 *arg4, s32 *arg5) {
     s32 max;
     s32 valid;
     s32 tmp_v0;
 
     valid = 1;
-    tmp_v0 = func_80800000_badata(self);
+    tmp_v0 = badata_getAnimIndex(self);
     max = arg1[tmp_v0].count;
     if(index >= max) {
         index = 0;
@@ -362,65 +362,65 @@ s32 func_80800AA4_badata(PlayerState *self, BaData_5 *arg1, s32 index, s32 *arg3
 }
 
 
-void badata_entrypoint_17(PlayerState *self, s32 index, s32 *arg2, f32 *arg3, s32 *arg4) {
-    func_80800AA4_badata(self, D_808010C8_badata, index, arg2, arg3, arg4);
+void badata_getStateSoundEntry(PlayerState *self, s32 index, s32 *arg2, f32 *arg3, s32 *arg4) {
+    badata_getDroneGotoState(self, D_808010C8_badata, index, arg2, arg3, arg4);
 }
 
-f32 badata_entrypoint_18(PlayerState *self) {
-    return D_808010C8_badata[func_80800000_badata(self)].unk8;
+f32 badata_getFiredSoundPitchOffset(PlayerState *self) {
+    return D_808010C8_badata[badata_getAnimIndex(self)].unk8;
 }
 
-void badata_entrypoint_19(PlayerState *self, s32 index, s32 *arg2, f32 *arg3, s32 *arg4) {
-    func_80800AA4_badata(self, D_80801298_badata, index, arg2, arg3, arg4);
+void badata_getReactionState(PlayerState *self, s32 index, s32 *arg2, f32 *arg3, s32 *arg4) {
+    badata_getDroneGotoState(self, D_80801298_badata, index, arg2, arg3, arg4);
 }
 
-s32 badata_entrypoint_20(PlayerState *self) {
+s32 badata_getRandomDeathState(PlayerState *self) {
     if (0.5f < rand_f()) {
-        return D_80801568_badata[func_80800000_badata(self)].unk2;
+        return D_80801568_badata[badata_getAnimIndex(self)].unk2;
     } else {
-        return D_80801568_badata[func_80800000_badata(self)].unk4;
+        return D_80801568_badata[badata_getAnimIndex(self)].unk4;
     }
 }
 
-s32 badata_entrypoint_21(PlayerState *self) {
-    return D_80801A78_badata[func_80800000_badata(self)].unk0;
+s32 badata_getGotoState(PlayerState *self) {
+    return D_80801A78_badata[badata_getAnimIndex(self)].unk0;
 }
 
 s32 badata_entrypoint_22(PlayerState *self) {
-    return D_80801718_badata[func_80800000_badata(self)].unk0;
+    return D_80801718_badata[badata_getAnimIndex(self)].unk0;
 }
 
 s32 badata_entrypoint_23(PlayerState *self) {
-    return D_80802018_badata[func_80800000_badata(self)].unk0;
+    return D_80802018_badata[badata_getAnimIndex(self)].unk0;
 }
 
 s32 badata_entrypoint_24(PlayerState *self) {
-    return D_808014D8_badata[func_80800000_badata(self)];
+    return D_808014D8_badata[badata_getAnimIndex(self)];
 }
 
-s32 badata_entrypoint_25(PlayerState *self) {
-    return D_80801520_badata[func_80800000_badata(self)];
+s32 badata_getControlState(PlayerState *self) {
+    return D_80801520_badata[badata_getAnimIndex(self)];
 }
 
-s32 badata_entrypoint_26(PlayerState *self) {
-    return D_80801568_badata[func_80800000_badata(self)].unk0;
+s32 badata_getHurtState(PlayerState *self) {
+    return D_80801568_badata[badata_getAnimIndex(self)].unk0;
 }
 
 s32 badata_entrypoint_27(PlayerState *self) {
-    func_80800000_badata(self);
-    return D_80801448_badata[func_80800000_badata(self)];
+    badata_getAnimIndex(self);
+    return D_80801448_badata[badata_getAnimIndex(self)];
 }
 
-s32 badata_entrypoint_28(PlayerState *self) {
-    return D_80801688_badata[func_80800000_badata(self)];
+s32 badata_getMovementCallback(PlayerState *self) {
+    return D_80801688_badata[badata_getAnimIndex(self)];
 }
 
 s32 badata_entrypoint_29(PlayerState *self) {
-    return D_80802138_badata[func_80800000_badata(self)].unk0;
+    return D_80802138_badata[badata_getAnimIndex(self)].unk0;
 }
 
 
-s32 badata_entrypoint_30(PlayerState *self, s32 arg1) {
+s32 badata_getFirstPersonState(PlayerState *self, s32 arg1) {
     switch (arg1) {
         case 1:
             return 0x73;
@@ -437,16 +437,16 @@ s32 badata_entrypoint_30(PlayerState *self, s32 arg1) {
     return 0;
 }
 
-s32 badata_entrypoint_31(PlayerState *self) {
-    return D_80802378_badata[func_80800000_badata(self)].unk0;
+s32 badata_getAlternateRestState(PlayerState *self) {
+    return D_80802378_badata[badata_getAnimIndex(self)].unk0;
 }
 
-s32 badata_entrypoint_32(PlayerState *self) {
-    return D_80802258_badata[func_80800000_badata(self)].unk0;
+s32 badata_getFirstPersonRestState(PlayerState *self) {
+    return D_80802258_badata[badata_getAnimIndex(self)].unk0;
 }
 
-s32 badata_entrypoint_33(PlayerState *self) {
-    switch (func_8009EA64()) {
+s32 badata_getRideState(PlayerState *self) {
+    switch (bs_getStoredRidePropId()) {
         case 0x305:
             return 0x12A;
 
@@ -463,7 +463,7 @@ s32 badata_entrypoint_33(PlayerState *self) {
 }
 
 s32 badata_entrypoint_34(PlayerState *self) {
-    return D_80801490_badata[func_80800000_badata(self)];
+    return D_80801490_badata[badata_getAnimIndex(self)];
 }
 
 s32 badata_entrypoint_35(PlayerState *self) {

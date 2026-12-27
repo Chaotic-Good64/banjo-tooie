@@ -4,52 +4,52 @@
 
 .section .bss
 
-dlabel D_8007BCC0
+dlabel zbuffer_rawAlloc
 /* 1E937F0 8007BCC0 */ .space 0x04
 
-dlabel D_8007BCC4
+dlabel zbuffer
 /* 1E937F4 8007BCC4 */ .space 0x0C
 
-dlabel D_8007BCD0
+dlabel gfxBuffers_gfx
 /* 1E93800 8007BCD0 */ .space 0x04
 
 dlabel D_8007BCD4
 /* 1E93804 8007BCD4 */ .space 0x04
 
-dlabel D_8007BCD8
+dlabel gfxBuffers_mtx
 /* 1E93808 8007BCD8 */ .space 0x04
 
 dlabel D_8007BCDC
 /* 1E9380C 8007BCDC */ .space 0x04
 
-dlabel D_8007BCE0
+dlabel gfxBuffers_vtx
 /* 1E93810 8007BCE0 */ .space 0x04
 
 dlabel D_8007BCE4
 /* 1E93814 8007BCE4 */ .space 0x04
 
-dlabel D_8007BCE8
+dlabel gfxBuffers_gfxLarge
 /* 1E93818 8007BCE8 */ .space 0x04
 
 dlabel D_8007BCEC
 /* 1E9381C 8007BCEC */ .space 0x04
 
-dlabel D_8007BCF0
+dlabel gfxBuffers_mtxLarge
 /* 1E93820 8007BCF0 */ .space 0x04
 
 dlabel D_8007BCF4
 /* 1E93824 8007BCF4 */ .space 0x04
 
-dlabel D_8007BCF8
+dlabel gfxTask_ring
 /* 1E93828 8007BCF8 */ .space 0x1E0
 
-dlabel D_8007BED8
+dlabel gfxTask_nextIndex
 /* 1E93A08 8007BED8 */ .space 0x02
 
-dlabel D_8007BEDA
+dlabel gfxBuffers_frame
 /* 1E93A0A 8007BEDA */ .space 0x06
 
-dlabel D_8007BEE0
+dlabel gfxTask_queueLock
 /* 1E93A10 8007BEE0 */ .space 0x18
 
 dlabel D_8007BEF8

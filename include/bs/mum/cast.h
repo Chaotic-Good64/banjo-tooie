@@ -22,8 +22,8 @@
 
 extern s32 D_808004A0_bsmumcast[];
 
-extern void _bsmumcast_entrypoint_0(PlayerState *self);
-extern void _bsmumcast_entrypoint_1(PlayerState *self);
-extern BsScript _bsmumcast_entrypoint_4(BsScriptType);
+extern void _bsmumcast_exit(PlayerState *self);
+extern void _bsmumcast_enter(PlayerState *self);
+extern BsScript _bsmumcast_getScript(BsScriptType);
 
 #endif // __BS_MUM_CAST_H__
