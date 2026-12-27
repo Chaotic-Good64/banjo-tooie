@@ -2,7 +2,7 @@
 
 Fork of [Mr-Wiseguy/banjo-tooie](https://github.com/Mr-Wiseguy/banjo-tooie), finished up with AI. Builds a matching (uncompressed) US 1.0 ROM.
 
-About 93% of the functions have names. They're guesses from reading the code, so expect a few to be off. They're also in `names.csv` if you want them for something else.
+About 93% of the functions have names, worked out from what the code does. They're not Rare's originals, and a few may be off. Most are also in `names.csv` if you want them for something else.
 
 Bring your own ROM. PC port: [banjo-tooie-pc](https://github.com/Chaotic-Good64/banjo-tooie-pc)
 
